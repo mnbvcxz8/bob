@@ -1186,39 +1186,30 @@
   .about-figs > div:hover dt { transform: translateY(-4px); }
 
   .ask-down { transition: translate .7s var(--ease); }
-  /* scroll cue: a dark pill at the foot of the first screen. The arrow drops with a little
-     weight (falls, settles, falls out), so it reads as "keep going down", not as decoration. */
-  .scroll-cue {
-    position: fixed; left: 50%; bottom: max(26px, env(safe-area-inset-bottom)); z-index: 60;
-    transform: translate(-50%, 0); transition: opacity .5s var(--ease), transform .6s var(--ease);
+  /* the cue under the ask box: label, a line that keeps pouring downward, an arrowhead that nods */
+  .ask-more {
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    width: max-content; margin: 26px auto 6px; padding: 4px 18px;
+    color: var(--ink); text-decoration: none;
+    font-family: var(--f-mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase;
+    animation: turnIn 700ms 900ms cubic-bezier(.2,.7,.2,1) both;
   }
-  .scroll-cue.gone { opacity: 0; transform: translate(-50%, 18px); pointer-events: none; }
-  .sc-pill {
-    display: inline-flex; align-items: center; gap: 12px;
-    padding: 12px 20px 12px 16px; border-radius: 999px;
-    background: var(--ink); color: #fff; text-decoration: none;
-    font-family: var(--f-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap;
-    box-shadow: 0 16px 36px -16px rgba(0,0,0,.5);
-    transition: background .3s var(--ease);
-    animation: cueIn .9s 1.4s cubic-bezier(.2,.8,.2,1) both;
+  .ask-more .am-line { width: 1px; height: 44px; background: var(--hair, #e5e5e5); position: relative; overflow: hidden; }
+  .ask-more .am-line::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 100%; background: var(--ink);
+    transform: translateY(-100%); animation: amPour 1.8s cubic-bezier(.65,0,.35,1) infinite;
   }
-  .sc-pill:hover { background: #2a2a2a; }
-  .sc-arrow { position: relative; width: 10px; height: 16px; overflow: hidden; }
-  .sc-arrow::before {
-    content: "↓"; position: absolute; left: 0; top: 0; line-height: 16px; font-size: 13px;
-    animation: cueDrop 1.9s cubic-bezier(.55,0,.25,1) 2.3s infinite both;
+  .ask-more .am-tip {
+    width: 9px; height: 9px; margin-top: -14px;
+    border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); transform: rotate(45deg);
+    animation: amNod 1.8s cubic-bezier(.65,0,.35,1) infinite;
   }
-  @keyframes cueIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-  @keyframes cueDrop {
-    0% { transform: translateY(-110%); opacity: 0; }
-    18% { opacity: 1; }
-    48% { transform: translateY(0); }
-    60% { transform: translateY(-14%); }
-    72% { transform: translateY(0); }
-    100% { transform: translateY(115%); opacity: 0; }
-  }
-  @media (prefers-reduced-motion: reduce) { .sc-pill, .sc-arrow::before { animation: none; } }
-  @media print { .scroll-cue { display: none; } }
+  .ask-more:hover .am-line::after { animation-duration: 1.1s; }
+  .ask-more:hover .am-tip { animation-duration: 1.1s; }
+  @keyframes amPour { 0% { transform: translateY(-100%); } 55% { transform: translateY(0); } 100% { transform: translateY(100%); } }
+  @keyframes amNod { 0%, 45% { transform: translateY(0) rotate(45deg); } 62% { transform: translateY(5px) rotate(45deg); } 80%, 100% { transform: translateY(0) rotate(45deg); } }
+  @media (prefers-reduced-motion: reduce) { .ask-more, .ask-more .am-line::after, .ask-more .am-tip { animation: none; } .ask-more .am-line { background: var(--ink); } }
+
 
   .scroll-line {
     position: fixed; left: 0; right: 0; top: 0; height: 2px; z-index: 90; pointer-events: none;
@@ -1421,14 +1412,16 @@
       <div class="ask-quick" id="ask-quick" aria-label="Quick questions"></div>
     </div>
 
+    <!-- under the ask box: there is more below. A line keeps pouring down into an arrow. -->
+    <a class="ask-more" href="#work-head"><span data-i18n="ask_down">12 AI works below</span><span class="am-line" aria-hidden="true"></span><span class="am-tip" aria-hidden="true"></span></a>
+
     <div class="ask-foot">
       <p class="ask-note" data-i18n="ask_note">Answers come from the project pages below, written by DeepSeek · numbers open the matching entry</p>
       <span class="ask-cv"><span data-i18n="ask_cv">CV</span> <a href="./cv/Bob_Wang_Resume_EN.pdf" target="_blank" rel="noopener">EN</a><i>/</i><a href="./cv/Bob_Wang_Resume_CN.pdf" target="_blank" rel="noopener">中文</a></span>
     </div>
     <button class="ask-back" id="ask-back" type="button"></button>
   </section>
-  <!-- scroll cue: says there is more below the first screen; fades once the page moves -->
-  <div class="scroll-cue" id="scroll-cue"><a class="sc-pill" href="#work-head"><span class="sc-arrow" aria-hidden="true"></span><span data-i18n="ask_down">12 AI works below</span></a></div>
+
 
   <!-- WORK INDEX -->
   <section class="work" style="margin-top: 10vh">
@@ -2769,18 +2762,6 @@
   addEventListener("resize", place);
   document.fonts?.ready.then(place);
   place();
-})();
-</script>
-<script>
-/* scroll cue: visible at the top of the page, gone as soon as the page moves on */
-(() => {
-  const cue = document.getElementById("scroll-cue"), work = document.getElementById("work-head");
-  if (!cue) return;
-  let t = false;
-  const sync = () => { t = false; const near = scrollY < 40; cue.classList.toggle("gone", !near || (work && work.getBoundingClientRect().top < innerHeight * 0.8)); };
-  addEventListener("scroll", () => { if (!t) { t = true; requestAnimationFrame(sync); } }, { passive: true });
-  addEventListener("resize", sync);
-  sync();
 })();
 </script>
 </body>
