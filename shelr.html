@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shelr — Portfolio</title>
+
+<meta name="description" content="Shelr — a Swift-native macOS terminal, about 12 MB: up to 16 local and SSH terminals in one window, servers one keystroke away, and a built-in browser the AI in your terminal can open.">
+<meta name="author" content="Bob Wang">
+<meta name="theme-color" content="#0a0a0a">
+
+<link rel="canonical" href="https://bob.vehicledesign.studio/shelr.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Bob Wang — Portfolio">
+<meta property="og:title" content="Shelr｜王波 作品集">
+<meta property="og:description" content="一个窗口，装下整个开发现场。">
+<meta property="og:url" content="https://bob.vehicledesign.studio/shelr.html">
+<meta property="og:image" content="https://bob.vehicledesign.studio/share/shelr.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_CN">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shelr｜王波 作品集">
+<meta name="twitter:description" content="一个窗口，装下整个开发现场。">
+<meta name="twitter:image" content="https://bob.vehicledesign.studio/share/shelr.jpg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Shelr",
+  "operatingSystem": "macOS 14+",
+  "applicationCategory": "DeveloperApplication",
+  "headline": "One window. The whole dev setup.",
+  "description": "Shelr — a Swift-native macOS terminal, about 12 MB: up to 16 local and SSH terminals in one window, servers one keystroke away, and a built-in browser the AI in your terminal can open.",
+  "url": "https://bob.vehicledesign.studio/shelr.html",
+  "image": "https://bob.vehicledesign.studio/share/shelr.jpg",
+  "inLanguage": "en",
+  "dateCreated": "2026",
+  "creator": {
+    "@type": "Person",
+    "name": "Bob Wang",
+    "url": "https://bob.vehicledesign.studio/"
+  }
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./translay_files/css2" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  :root {
+    --ink: #1d1d1f;
+    --ink-2: #424245;
+    --mute: #6e6e73;
+    --mute-2: #86868b;
+    --hair: #d2d2d7;
+    --paper: #ffffff;
+    --paper-2: #f5f5f7;
+
+    --dark-bg: #000000;
+    --dark-text: #f5f5f7;
+    --dark-mute: #86868b;
+    --dark-hair: #2a2a2c;
+
+    --f-sans: "Geist", "Noto Sans SC", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --f-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+    --px: clamp(20px, 4vw, 56px);
+    --maxw: 1440px;
+    --maxr: 980px;
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--f-sans);
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "ss01","ss02","cv11";
+    overflow-x: hidden;
+  }
+  ::selection { background: #0a0a0a; color: #fff; }
+  a { color: inherit; text-decoration: none; }
+  img, video { display: block; }
+
+  .page-wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--px); }
+
+  /* NAV */
+  .nav {
+    display: flex; align-items: baseline; justify-content: space-between;
+    padding: 24px var(--px) 0;
+    max-width: var(--maxw); margin: 0 auto;
+    font-size: 13px;
+  }
+  .nav .left, .nav .right {
+    display: flex; gap: 28px; align-items: baseline;
+    font-family: var(--f-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase;
+  }
+  .nav .right { color: var(--mute); }
+  .nav .back { color: var(--ink); }
+  .nav .back .ar { display: inline-block; transition: transform .28s cubic-bezier(.22,.61,.36,1); margin-right: 6px; }
+  .nav .back:hover .ar { transform: translateX(-4px); }
+  .nav .crumb { color: var(--mute); }
+  .nav .crumb .cur { color: var(--ink); }
+  .lang-toggle { display: inline-flex; align-items: baseline; gap: 6px; background: none; border: 0; padding: 0; font: inherit; color: var(--ink); cursor: pointer; }
+  .lang-toggle .on { color: var(--ink); }
+  .lang-toggle .off { color: var(--mute-2); }
+  .lang-toggle .sep { color: var(--mute-2); }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 22vh 24px 18vh;
+    max-width: var(--maxr);
+    margin: 0 auto;
+    position: relative;
+    will-change: transform, opacity, filter;
+  }
+  .hero .label {
+    font-family: var(--f-mono);
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mute);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeIn 700ms 100ms cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .hero h1 {
+    margin: 0;
+    font-weight: 600;
+    font-size: clamp(56px, 11vw, 168px);
+    line-height: 0.94;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+  .hero h1 .ink2 { color: var(--ink-2); font-weight: 400; }
+  .hero h1 .mute { color: var(--mute-2); font-weight: 400; }
+  .hero h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.05em; }
+  .hero h1 .w > span {
+    display: inline-block;
+    transform: translateY(110%); opacity: 0;
+    animation: wordUp 1100ms cubic-bezier(.2,.7,.2,1) forwards;
+    animation-delay: var(--d, 0ms);
+  }
+  @keyframes wordUp { 0%{transform:translateY(110%);opacity:0;} 100%{transform:translateY(0);opacity:1;} }
+  @keyframes fadeIn { to { opacity: 1; } }
+  .hero .sub {
+    margin: 36px auto 0;
+    max-width: 32ch;
+    font-size: clamp(18px, 1.6vw, 24px);
+    line-height: 1.42;
+    color: var(--ink-2);
+    font-weight: 400;
+    opacity: 0;
+    animation: fadeIn 900ms 1100ms cubic-bezier(.2,.7,.2,1) forwards;
+  }
+
+  /* CHAPTER */
+  .chapter {
+    padding: 22vh 24px 6vh;
+    text-align: center;
+    max-width: var(--maxw);
+    margin: 0 auto;
+  }
+  .chapter .eyebrow {
+    font-family: var(--f-mono);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mute);
+    margin-bottom: 28px;
+  }
+  .chapter h2 {
+    margin: 0 auto;
+    max-width: 18ch;
+    font-weight: 600;
+    font-size: clamp(40px, 6.5vw, 96px);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  .chapter h2 .mute { color: var(--mute-2); font-weight: 400; }
+  .chapter .lede {
+    margin: 28px auto 0;
+    max-width: 36ch;
+    font-size: clamp(17px, 1.4vw, 21px);
+    line-height: 1.5;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+
+  /* MEDIA — phone variant for vertical iPhone screen recordings */
+  .chapter-media {
+    margin: 6vh auto 0;
+    padding: 0 24px;
+    max-width: var(--maxw);
+  }
+  .chapter-media.phone {
+    display: flex;
+    justify-content: center;
+  }
+  .chapter-media.phone .frame {
+    width: 100%;
+    max-width: 340px;
+    aspect-ratio: 592 / 1200;
+    overflow: hidden;
+    border-radius: 36px;
+    background: #0a0a0a;
+    box-shadow:
+      0 30px 60px -20px rgba(0,0,0,.32),
+      0 18px 38px -22px rgba(0,0,0,.22);
+  }
+  .chapter-media.phone .frame video,
+  .chapter-media.phone .frame img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    background: #0a0a0a;
+  }
+  .dark .chapter-media.phone .frame {
+    box-shadow:
+      0 30px 60px -20px rgba(0,0,0,.6),
+      0 18px 38px -22px rgba(0,0,0,.5);
+  }
+
+  .chapter-cap {
+    max-width: 56ch;
+    margin: 5vh auto 0;
+    padding: 0 24px;
+    text-align: center;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+  .chapter-cap p + p { margin-top: 1.1em; }
+
+  /* DARK */
+  .dark {
+    background: var(--dark-bg);
+    color: var(--dark-text);
+    padding: 22vh 0 18vh;
+    margin-top: 8vh;
+  }
+  .dark .chapter, .dark .chapter-media, .dark .chapter-cap { color: var(--dark-text); }
+  .dark .chapter .eyebrow { color: var(--dark-mute); }
+  .dark .chapter .lede { color: var(--dark-mute); }
+  .dark h2 .mute { color: var(--dark-mute); }
+  .dark .chapter-cap { color: var(--dark-mute); }
+
+  /* STATS */
+  .stats {
+    padding: 24vh 24px 22vh;
+    max-width: var(--maxw);
+    margin: 0 auto;
+    text-align: center;
+  }
+  .stats .eyebrow {
+    font-family: var(--f-mono);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mute);
+    margin-bottom: 32px;
+  }
+  .stats h2 {
+    margin: 0 auto 12vh;
+    max-width: 22ch;
+    font-weight: 600;
+    font-size: clamp(36px, 5.5vw, 80px);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .stats h2 .mute { color: var(--mute-2); font-weight: 400; }
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+    border-top: 1px solid var(--hair);
+  }
+  .stat {
+    padding: 56px 8px 24px;
+    border-right: 1px solid var(--hair);
+  }
+  .stat:last-child { border-right: 0; }
+  .stat .num {
+    font-weight: 500;
+    font-size: clamp(48px, 6.8vw, 100px);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .stat .lbl {
+    margin-top: 18px;
+    font-family: var(--f-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mute);
+  }
+
+  /* META + REFLECT */
+  .meta-strip {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 var(--px);
+  }
+  .meta-strip .grid {
+    border-top: 1px solid var(--hair);
+    padding: 28px 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 24px;
+    font-family: var(--f-mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .meta-strip .k { color: var(--mute); margin-bottom: 6px; }
+  .meta-strip .v { color: var(--ink); }
+
+  .reflect {
+    padding: 18vh 24px 18vh;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .reflect .body {
+    font-weight: 400;
+    font-size: clamp(24px, 3vw, 44px);
+    line-height: 1.28;
+    letter-spacing: -0.022em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .reflect .body .mute { color: var(--mute-2); }
+
+  /* NEXT + FOOT */
+  .next-band {
+    background: var(--paper-2);
+    padding: 8vh 0;
+  }
+  .next {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 var(--px);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+    align-items: end;
+    cursor: pointer;
+    transition: padding 360ms cubic-bezier(.22,.61,.36,1);
+  }
+  .next:hover { padding-left: calc(var(--px) + 8px); }
+  .next .label {
+    font-family: var(--f-mono);
+    font-size: 12px; color: var(--mute);
+    letter-spacing: .12em; text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .next .title {
+    font-size: clamp(40px, 7vw, 104px);
+    font-weight: 600; letter-spacing: -0.035em; line-height: 1;
+  }
+  .next .arr {
+    font-family: var(--f-mono); font-size: 16px; color: var(--mute);
+    transition: color .22s ease, transform .28s cubic-bezier(.22,.61,.36,1);
+    align-self: end; padding-bottom: 14px;
+  }
+  .next:hover .arr { color: var(--ink); transform: translate(6px, -4px); }
+
+  .foot {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 32px var(--px) 36px;
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-top: 1px solid var(--hair);
+    font-family: var(--f-mono); font-size: 11px; color: var(--mute);
+    letter-spacing: .06em; text-transform: uppercase;
+  }
+  .foot a { color: var(--ink); }
+  .foot a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .foot .right { display: flex; gap: 24px; }
+
+  /* REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 1024px) {
+    .stat-row { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 760px) {
+    .nav .right { gap: 14px; } .nav .right .clock { display: none; }
+    .stat-row { grid-template-columns: 1fr; }
+    .stat { border-right: 0; border-bottom: 1px solid var(--hair); padding: 36px 8px; }
+    .stat:last-child { border-bottom: 0; }
+    .meta-strip .grid { grid-template-columns: 1fr 1fr; }
+    .next { grid-template-columns: 1fr; }
+  }
+
+  /* MEDIA — wide variant for iPad / Mac / composed shots */
+  .chapter-media.wide .frame {
+    width: 100%; max-width: 1180px; margin: 0 auto;
+    aspect-ratio: 16 / 10; overflow: hidden; border-radius: 22px; background: #eceae6;
+    box-shadow: 0 30px 70px -30px rgba(0,0,0,.35), 0 18px 38px -22px rgba(0,0,0,.2);
+  }
+  .chapter-media.wide .frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .dark .chapter-media.wide .frame { box-shadow: 0 40px 80px -30px rgba(0,0,0,.7); }
+  .meta-strip .v a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--mute-2); }
+  .meta-strip .v a:hover { border-color: var(--ink); }
+
+  /* Shelr: spec rows and a terminal-style code block */
+  .specs { max-width: 980px; margin: 6vh auto 0; padding: 0 24px; list-style: none; border-top: 1px solid rgba(255,255,255,.22); }
+  .specs li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,.12); font-size: 17px; }
+  .specs li span { font-family: var(--f-mono, ui-monospace, monospace); font-size: 12px; letter-spacing: .08em; opacity: .6; }
+  .term { max-width: 980px; margin: 6vh auto 0; padding: 0 24px; }
+  .term pre { margin: 0; padding: 26px 28px; border-radius: 16px; background: #0b120f; color: #cfe9d9; font-family: var(--f-mono, ui-monospace, monospace); font-size: 15px; line-height: 1.75; overflow-x: auto; box-shadow: 0 30px 70px -40px rgba(0,0,0,.6); }
+  .term pre .c { color: #6f8f7d; } .term pre .p { color: #7ee0a1; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav reveal in">
+  <div class="left">
+    <a class="back" href="./index.html"><span class="ar">←</span><span data-i18n="back">INDEX</span></a>
+    <span class="crumb"><span data-i18n="crumb_sel">SELECTED WORK</span> / <span class="cur" data-i18n="crumb_cur">Shelr</span></span>
+  </div>
+  <div class="right">
+    <span class="clock" id="clock">00:00:00 CST</span>
+    <span data-i18n="of">12 / 12</span>
+    <button class="lang-toggle" id="lang">
+      <span id="lang-en" class="on">EN</span>
+      <span class="sep">/</span>
+      <span id="lang-zh" class="off">中</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="hero">
+  <div class="label" data-i18n="hero_label">SHELR · MACOS · 2026</div>
+  <h1 id="hero-h1" data-i18n-html="hero_h1">One window. <span class="mute">The whole dev setup.</span></h1>
+  <p class="sub" data-i18n="hero_sub">A terminal for macOS, written in Swift and about 12 MB. Local shells and SSH servers, file transfer, port forwarding and a browser live in one window — and the AI tools you run in it can use all of them.</p>
+</header>
+
+<section>
+  <div class="chapter reveal">
+    <div class="eyebrow" data-i18n="c1_eye">CHAPTER 01</div>
+    <h2 data-i18n-html="c1_h">Native, <span class="mute">not a web page in a box.</span></h2>
+    <p class="lede" data-i18n="c1_lede">Shelr began as an Electron app and was rebuilt in Swift with AppKit and SwiftUI. Up to sixteen local and SSH terminals share one workspace: drag a tab to any edge to split, drag dividers to resize, and the processes keep running.</p>
+  </div>
+  <div class="chapter-media phone">
+    <div class="frame"><video data-src="./Shelr/videos/shelr-promo.mp4" muted loop playsinline preload="none" poster="./Shelr/posters/shelr-promo.webp"></video></div>
+  </div>
+  <div class="chapter-cap reveal"><p data-i18n="c1_p1">Every pane is a real terminal with search, a 5,000-line scrollback and reconnect for sessions that exit. Six themes switch live, and ⌘⌥ with the arrow keys moves between panes by where they sit on screen.</p></div>
+</section>
+
+<section class="dark">
+  <div class="chapter reveal">
+    <div class="eyebrow" data-i18n="c2_eye">CHAPTER 02</div>
+    <h2 data-i18n-html="c2_h">Servers, <span class="mute">one keystroke away.</span></h2>
+    <p class="lede" data-i18n="c2_lede">Quick Connect (⌘K) finds any saved host. Shelr handles the parts that usually live in a text file and a password manager.</p>
+  </div>
+  <ul class="specs reveal">
+    <li><b data-i18n="r1" style="font-weight:500">Jump hosts, chained graphically</b><span data-i18n="r1k">ssh -J</span></li>
+    <li><b data-i18n="r2" style="font-weight:500">Passwords and keys in the macOS Keychain</b><span data-i18n="r2k">VAULT</span></li>
+    <li><b data-i18n="r3" style="font-weight:500">Import ~/.ssh/config and known_hosts</b><span data-i18n="r3k">MIGRATION</span></li>
+    <li><b data-i18n="r4" style="font-weight:500">Port forwarding with a one-click open</b><span data-i18n="r4k">FORWARDS</span></li>
+    <li><b data-i18n="r5" style="font-weight:500">SFTP with drag-and-drop folders</b><span data-i18n="r5k">TRANSFER</span></li>
+    <li><b data-i18n="r6" style="font-weight:500">Broadcast input to several servers at once</b><span data-i18n="r6k">BROADCAST</span></li>
+    <li><b data-i18n="r7" style="font-weight:500">Encrypted backup of hosts, keys, snippets</b><span data-i18n="r7k">BACKUP</span></li>
+  </ul>
+  <div class="chapter-cap reveal"><p data-i18n="c2_p1">Saved passwords never reach the command line: the app itself answers OpenSSH's password prompt from the Keychain and leaves every other prompt — host keys, one-time codes — to you.</p></div>
+</section>
+
+<section class="stats reveal">
+  <div class="eyebrow" data-i18n="stats_eye">BY THE NUMBERS</div>
+  <h2 data-i18n-html="stats_h">Small app, <span class="mute">a lot of terminal.</span></h2>
+  <div class="stat-row">
+    <div class="stat"><div class="num">12</div><div class="lbl" data-i18n="s1_lbl">MB, THE WHOLE APP</div></div>
+    <div class="stat"><div class="num">16</div><div class="lbl" data-i18n="s2_lbl">TERMINALS IN ONE WORKSPACE</div></div>
+    <div class="stat"><div class="num">6</div><div class="lbl" data-i18n="s3_lbl">BUILT-IN THEMES</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="chapter reveal">
+    <div class="eyebrow" data-i18n="c3_eye">CHAPTER 03</div>
+    <h2 data-i18n-html="c3_h">AI writes the code. <span class="mute">Now it can show you.</span></h2>
+    <p class="lede" data-i18n="c3_lede">A browser sits on the right of the window. Any shell or AI command-line tool running inside Shelr — Claude Code, Codex, Gemini, OpenCode — can open it, so after a change it shows you the page instead of describing it.</p>
+  </div>
+  <div class="term reveal">
+<pre><span class="c"># inside any Shelr terminal, local or over SSH</span>
+<span class="p">$</span> npm run dev
+  ready on http://localhost:3000
+<span class="p">$</span> shelr browser open http://localhost:3000
+<span class="c"># the page opens in the panel on the right</span></pre>
+  </div>
+  <div class="chapter-cap reveal"><p data-i18n="c3_p1">On a remote server it works too: localhost URLs there are forwarded back over SSH automatically, and access ends when the terminal closes.</p></div>
+</section>
+
+<!-- META STRIP -->
+<div class="meta-strip">
+  <div class="grid reveal">
+    <div><div class="k" data-i18n="m_role">ROLE</div><div class="v" data-i18n="m_role_v">DESIGNER · ENGINEER</div></div>
+    <div><div class="k" data-i18n="m_year">YEAR</div><div class="v">2026</div></div>
+    <div><div class="k" data-i18n="m_team">TEAM</div><div class="v" data-i18n="m_team_v">SOLO · AI-ASSISTED</div></div>
+    <div><div class="k" data-i18n="m_domain">DOMAIN</div><div class="v" data-i18n="m_domain_v">DEVELOPER TOOLS · MACOS</div></div>
+    <div><div class="k" data-i18n="m_status">STATUS</div><div class="v" data-i18n-html="m_status_v">PRIVATE BETA · MACOS 14+</div></div>
+  </div>
+</div>
+
+<!-- REFLECTION -->
+<section class="reflect reveal">
+  <p class="body" data-i18n-html="ref_body">I built the terminal I wanted to work in. <span class="mute">The test was simple: could the AI in it finish a change and show me the result without my leaving the window.</span></p>
+</section>
+
+<!-- NEXT -->
+<div class="next-band">
+  <a class="next reveal" href="./product-design-studio.html">
+    <div>
+      <div class="label" data-i18n="next_label">START OVER — 01 / 12</div>
+      <div class="title" data-i18n="next_title">Product Design Studio</div>
+    </div>
+    <div class="arr">↗</div>
+  </a>
+</div>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div data-i18n="foot_copy">© 2026 — All work shown by permission.</div>
+  <div class="right">
+    <a href="mailto:wangbo77@hotmail.com">EMAIL</a>
+    <a href="https://www.linkedin.com/in/imbob/" target="_blank" rel="me noopener noreferrer">LINKEDIN</a>
+    <a href="https://github.com/mailbobg" target="_blank" rel="me noopener noreferrer">GITHUB</a>
+  </div>
+</footer>
+
+<script>
+  /* i18n */
+  const I18N = {
+    en: {
+      back: "INDEX",
+      crumb_sel: "SELECTED WORK",
+      crumb_cur: "Shelr",
+      of: "12 / 12",
+      hero_label: "SHELR · MACOS · 2026",
+      hero_h1: "One window. <span class='mute'>The whole dev setup.</span>",
+      hero_sub: "A terminal for macOS, written in Swift and about 12 MB. Local shells and SSH servers, file transfer, port forwarding and a browser live in one window — and the AI tools you run in it can use all of them.",
+      c1_eye: "CHAPTER 01",
+      c1_h: "Native, <span class='mute'>not a web page in a box.</span>",
+      c1_lede: "Shelr began as an Electron app and was rebuilt in Swift with AppKit and SwiftUI. Up to sixteen local and SSH terminals share one workspace: drag a tab to any edge to split, drag dividers to resize, and the processes keep running.",
+      c1_p1: "Every pane is a real terminal with search, a 5,000-line scrollback and reconnect for sessions that exit. Six themes switch live, and ⌘⌥ with the arrow keys moves between panes by where they sit on screen.",
+      c2_eye: "CHAPTER 02",
+      c2_h: "Servers, <span class='mute'>one keystroke away.</span>",
+      c2_lede: "Quick Connect (⌘K) finds any saved host. Shelr handles the parts that usually live in a text file and a password manager.",
+      r1: "Jump hosts, chained graphically",
+      r1k: "ssh -J",
+      r2: "Passwords and keys in the macOS Keychain",
+      r2k: "VAULT",
+      r3: "Import ~/.ssh/config and known_hosts",
+      r3k: "MIGRATION",
+      r4: "Port forwarding with a one-click open",
+      r4k: "FORWARDS",
+      r5: "SFTP with drag-and-drop folders",
+      r5k: "TRANSFER",
+      r6: "Broadcast input to several servers at once",
+      r6k: "BROADCAST",
+      r7: "Encrypted backup of hosts, keys, snippets",
+      r7k: "BACKUP",
+      c2_p1: "Saved passwords never reach the command line: the app itself answers OpenSSH's password prompt from the Keychain and leaves every other prompt — host keys, one-time codes — to you.",
+      stats_eye: "BY THE NUMBERS",
+      stats_h: "Small app, <span class='mute'>a lot of terminal.</span>",
+      s1_lbl: "MB, THE WHOLE APP",
+      s2_lbl: "TERMINALS IN ONE WORKSPACE",
+      s3_lbl: "BUILT-IN THEMES",
+      c3_eye: "CHAPTER 03",
+      c3_h: "AI writes the code. <span class='mute'>Now it can show you.</span>",
+      c3_lede: "A browser sits on the right of the window. Any shell or AI command-line tool running inside Shelr — Claude Code, Codex, Gemini, OpenCode — can open it, so after a change it shows you the page instead of describing it.",
+      c3_p1: "On a remote server it works too: localhost URLs there are forwarded back over SSH automatically, and access ends when the terminal closes.",
+      m_role: "ROLE",
+      m_role_v: "DESIGNER · ENGINEER",
+      m_year: "YEAR",
+      m_team: "TEAM",
+      m_team_v: "SOLO · AI-ASSISTED",
+      m_domain: "DOMAIN",
+      m_domain_v: "DEVELOPER TOOLS · MACOS",
+      m_status: "STATUS",
+      m_status_v: "PRIVATE BETA · MACOS 14+",
+      ref_body: "I built the terminal I wanted to work in. <span class='mute'>The test was simple: could the AI in it finish a change and show me the result without my leaving the window.</span>",
+      next_label: "START OVER — 01 / 12",
+      next_title: "Product Design Studio",
+      foot_copy: "© 2026 — All work shown by permission.",
+    },
+    zh: {
+      back: "返回索引",
+      crumb_sel: "精选作品",
+      crumb_cur: "Shelr",
+      of: "12 / 12",
+      hero_label: "SHELR · MACOS · 2026",
+      hero_h1: "一个窗口，<span class='mute'>装下整个开发现场。</span>",
+      hero_sub: "一个用 Swift 写的 macOS 终端，整个应用约 12 MB。本地终端、SSH 服务器、文件传输、端口转发和浏览器都在同一个窗口里，在里面运行的 AI 工具也能直接用上它们。",
+      c1_eye: "第一章",
+      c1_h: "原生应用，<span class='mute'>不是网页套壳。</span>",
+      c1_lede: "Shelr 最早是 Electron 应用，后来用 Swift、AppKit 和 SwiftUI 重写。一个工作区里最多放 16 个本地或 SSH 终端：把标签拖到任意一边就能分屏，拖动分隔线调整大小，进程一直在跑。",
+      c1_p1: "每个窗格都是真正的终端，带搜索、5,000 行回滚和断线重连。六套主题即时切换，⌘⌥ 加方向键按屏幕上的位置在窗格之间移动。",
+      c2_eye: "第二章",
+      c2_h: "服务器，<span class='mute'>一键直连。</span>",
+      c2_lede: "快速连接（⌘K）能找到任何保存过的主机。平时散落在配置文件和密码管理器里的事，Shelr 都接了过来。",
+      r1: "图形化串联跳板机",
+      r1k: "ssh -J",
+      r2: "密码和私钥放在 macOS 钥匙串",
+      r2k: "VAULT",
+      r3: "导入 ~/.ssh/config 和 known_hosts",
+      r3k: "MIGRATION",
+      r4: "端口转发，一键打开对应网页",
+      r4k: "FORWARDS",
+      r5: "SFTP，文件夹直接拖放",
+      r5k: "TRANSFER",
+      r6: "广播输入，同时操作多台服务器",
+      r6k: "BROADCAST",
+      r7: "主机、密钥、代码片段的加密备份",
+      r7k: "BACKUP",
+      c2_p1: "保存的密码从不出现在命令行里：应用自己从钥匙串回答 OpenSSH 的密码提示，主机指纹、一次性验证码这类提示仍然交给你确认。",
+      stats_eye: "用数字说话",
+      stats_h: "应用很小，<span class='mute'>终端很多。</span>",
+      s1_lbl: "MB，整个应用",
+      s2_lbl: "个终端，一个工作区",
+      s3_lbl: "套内置主题",
+      c3_eye: "第三章",
+      c3_h: "AI 写完代码，<span class='mute'>还能打开给你看。</span>",
+      c3_lede: "窗口右侧有一个浏览器。在 Shelr 里运行的任何命令行工具，包括 Claude Code、Codex、Gemini、OpenCode，都能打开它。改完代码，直接把页面摆在你面前，不用再描述。",
+      c3_p1: "在远程服务器上也一样：服务器上的 localhost 地址会自动通过 SSH 转发回来，终端关闭后访问权限随之失效。",
+      m_role: "角色",
+      m_role_v: "设计 · 开发",
+      m_year: "年份",
+      m_team: "团队",
+      m_team_v: "独立 · AI 辅助",
+      m_domain: "领域",
+      m_domain_v: "开发者工具 · MACOS",
+      m_status: "状态",
+      m_status_v: "内测中 · MACOS 14+",
+      ref_body: "我做了一个自己想用的终端。<span class='mute'>检验标准很简单：里面的 AI 改完代码，能不能不离开这个窗口就把结果给我看。</span>",
+      next_label: "从头再看 — 01 / 12",
+      next_title: "Product Design Studio",
+      foot_copy: "© 2026 — 作品授权使用。",
+    }
+  };
+
+  let lang = "en";
+  try { const stored = localStorage.getItem("lang"); if (stored === "zh" || stored === "en") lang = stored; } catch(e){}
+  function applyLang() {
+    document.documentElement.lang = lang === "zh" ? "zh" : "en";
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const k = el.getAttribute("data-i18n");
+      if (I18N[lang][k] !== undefined) el.textContent = I18N[lang][k];
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach(el => {
+      const k = el.getAttribute("data-i18n-html");
+      if (I18N[lang][k] !== undefined) el.innerHTML = I18N[lang][k];
+    });
+    document.getElementById("lang-en").className = lang === "en" ? "on" : "off";
+    document.getElementById("lang-zh").className = lang === "zh" ? "on" : "off";
+    splitHeroWords();
+    // videos with a per-language source (data-src-en / data-src-zh)
+    document.querySelectorAll("video[data-src-en]").forEach(v => {
+      const want = v.dataset["src" + (lang === "zh" ? "Zh" : "En")];
+      const poster = v.dataset["poster" + (lang === "zh" ? "Zh" : "En")];
+      if (poster) v.poster = poster;
+      if (v.dataset.src === want) return;
+      v.dataset.src = want;
+      if (v.src) { v.src = want; v.load(); v.play().catch(() => {}); }
+    });
+    try { localStorage.setItem("lang", lang); } catch(e){}
+  }
+  document.getElementById("lang").addEventListener("click", () => { lang = lang === "en" ? "zh" : "en"; applyLang(); });
+  applyLang();
+
+  /* HERO word-split */
+  function splitHeroWords() {
+    const h1 = document.getElementById("hero-h1");
+    if (!h1) return;
+    const html = h1.innerHTML;
+    const tokens = [];
+    const re = /(<br[^>]*>)|(<span[^>]*>[^<]*<\/span>)|([^\s<]+)|(\s+)/gi;
+    let m;
+    while ((m = re.exec(html)) !== null) {
+      if (m[1]) tokens.push({type:"br"});
+      else if (m[2]) {
+        const inner = m[2].match(/>([^<]*)</)[1];
+        const cls = m[2].match(/class=['"]([^'"]*)['"]/);
+        const c = cls ? cls[1] : "";
+        const parts = inner.split(/\s+/).filter(Boolean);
+        parts.forEach(p => tokens.push({type:"w", text: p, cls: c}));
+      }
+      else if (m[3]) tokens.push({type:"w", text: m[3], cls: ""});
+    }
+    let out = "", i = 0;
+    tokens.forEach(t => {
+      if (t.type === "br") { out += "<br/>"; return; }
+      const d = i * 70 + 200;
+      const cls = t.cls ? ` class="${t.cls}"` : "";
+      out += `<span class="w" style="margin-right:.24em"><span${cls} style="--d:${d}ms; display:inline-block;">${t.text}</span></span>`;
+      i++;
+    });
+    h1.innerHTML = out;
+  }
+
+  /* clock */
+  const clockEl = document.getElementById("clock");
+  function tickClock() {
+    const d = new Date();
+    const pad = n => String(n).padStart(2,"0");
+    clockEl.textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())} CST`;
+  }
+  tickClock(); setInterval(tickClock, 1000);
+
+  /* reveal on scroll */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".reveal:not(.in)").forEach(el => io.observe(el));
+
+  /* hero subtle scroll fade */
+  const hero = document.getElementById("hero");
+  let lastY = -1;
+  function onScroll() {
+    const y = window.scrollY || window.pageYOffset;
+    if (y === lastY) return;
+    lastY = y;
+    const h = window.innerHeight;
+    const range = h * 0.8;
+    const p = Math.min(1, Math.max(0, y / range));
+    const ease = p < 0.5 ? 2*p*p : 1 - Math.pow(-2*p+2, 2)/2;
+    hero.style.opacity = (1 - ease).toFixed(3);
+    hero.style.transform = `translate3d(0, ${(-ease * 40).toFixed(1)}px, 0) scale(${(1 - ease*0.04).toFixed(3)})`;
+    hero.style.filter = `blur(${(ease * 6).toFixed(2)}px)`;
+    hero.style.pointerEvents = (1 - ease) < 0.05 ? "none" : "auto";
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+</script>
+
+<script>
+(function(){
+  const vids = Array.from(document.querySelectorAll('video'));
+  if (!vids.length) return;
+
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saveData = navigator.connection && navigator.connection.saveData;
+  const isWeChat = /MicroMessenger/i.test(navigator.userAgent);
+
+  vids.forEach(attachPosterOverlay);
+
+  function loadVideo(v) {
+    if (v.src || !v.dataset.src) return;
+    v.preload = 'metadata';
+    v.src = v.dataset.src;
+    v.load();
+    v.playbackRate = 1.5;
+  }
+
+  function pauseVideo(v) {
+    if (!v.paused) v.pause();
+  }
+
+  function attachPosterOverlay(v) {
+    if (!v.poster || v.dataset.posterOverlay === 'true') return;
+    v.dataset.posterOverlay = 'true';
+    const parent = v.parentElement;
+    if (!parent) return;
+    if (getComputedStyle(parent).position === 'static') parent.style.position = 'relative';
+
+    const poster = document.createElement('img');
+    poster.src = v.poster;
+    poster.alt = '';
+    poster.decoding = 'async';
+    poster.style.cssText = [
+      'position:absolute',
+      'inset:0',
+      'z-index:2',
+      'width:100%',
+      'height:100%',
+      `object-fit:${getComputedStyle(v).objectFit || 'cover'}`,
+      'background:#0a0a0a',
+      'transition:opacity 180ms ease',
+      'pointer-events:none'
+    ].join(';');
+    parent.appendChild(poster);
+
+    const hidePoster = () => {
+      requestAnimationFrame(() => {
+        poster.style.opacity = '0';
+        window.setTimeout(() => { poster.style.display = 'none'; }, 220);
+      });
+    };
+    v.addEventListener('playing', hidePoster, { once: true });
+  }
+
+  // ── Re-armable tap unlock + WeChat bridge unlock.
+  // Original implementation deferred the WeixinJSBridgeReady listener until
+  // play() had already rejected — by which point on X5/WeChat the event has
+  // usually fired and the listener never runs. Also armUnlock latched on
+  // first tap and never re-armed, so any retry that also rejected (codec
+  // hiccup, race with v.load()) killed subsequent taps. Both are fixed below.
+  let unlockArmed = false;
+  function retryAllPaused() {
+    // Retry only videos that are already loaded — let IntersectionObserver
+    // drive src assignment. Eagerly loading every video on every gesture (or
+    // when the WeChat bridge fires at load) starts N simultaneous downloads
+    // and saturates mobile bandwidth.
+    vids.forEach(v => {
+      if (!v.paused || !v.src) return;
+      const p = v.play();
+      if (p && p.catch) p.catch(err => {
+        console.warn('[video] retry play() failed', v.dataset.src || v.src, err && err.name, err && err.message);
+        armUnlock(); // re-arm — next tap tries again
+      });
+    });
+  }
+  function unlockHandler() {
+    document.removeEventListener('touchend', unlockHandler);
+    document.removeEventListener('pointerup', unlockHandler);
+    unlockArmed = false;
+    retryAllPaused();
+  }
+  function armUnlock() {
+    if (unlockArmed) return;
+    unlockArmed = true;
+    document.addEventListener('touchend', unlockHandler, { passive: true });
+    document.addEventListener('pointerup', unlockHandler, { passive: true });
+  }
+  // WeChat bridge: register before any play attempt, plus handle the case
+  // where the bridge is already ready by the time this script runs.
+  if (typeof window.WeixinJSBridge !== 'undefined') {
+    setTimeout(retryAllPaused, 0);
+  } else {
+    document.addEventListener('WeixinJSBridgeReady', retryAllPaused, { once: true });
+  }
+  // In WeChat, arm the gesture unlock eagerly so the first tap anywhere on
+  // the page retries play — don't wait for tryPlay's catch to do it.
+  if (isWeChat) armUnlock();
+
+  function tryPlay(v) {
+    const p = v.play();
+    if (p && p.catch) p.catch(err => {
+      console.warn('[video] play() failed', v.dataset.src || v.src, err && err.name, err && err.message);
+      armUnlock();
+    });
+  }
+
+  if (reduceMotion || saveData) {
+    vids.forEach(v => {
+      v.addEventListener('click', () => {
+        loadVideo(v);
+        tryPlay(v);
+      }, { once: true });
+    });
+    return;
+  }
+
+  if (!('IntersectionObserver' in window)) {
+    loadVideo(vids[0]);
+    tryPlay(vids[0]);
+    return;
+  }
+
+  const visible = new Map();
+  let scheduled = false;
+
+  function syncPlayback() {
+    scheduled = false;
+    let current = null;
+    let bestRatio = 0;
+    visible.forEach((ratio, v) => {
+      if (ratio > bestRatio) {
+        bestRatio = ratio;
+        current = v;
+      }
+    });
+
+    vids.forEach(v => {
+      if (v === current && bestRatio >= 0.25) {
+        loadVideo(v);
+        tryPlay(v);
+      } else {
+        pauseVideo(v);
+      }
+    });
+  }
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) visible.set(e.target, e.intersectionRatio);
+      else visible.delete(e.target);
+    });
+    if (!scheduled) {
+      scheduled = true;
+      requestAnimationFrame(syncPlayback);
+    }
+  }, { rootMargin: '40px 0px', threshold: [0, 0.25, 0.5, 0.75] });
+
+  vids.forEach(v => io.observe(v));
+})();
+</script>
+</body>
+</html>
