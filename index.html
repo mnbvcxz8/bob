@@ -2648,7 +2648,22 @@
   if (reduce) { introDone = true; renderIntro(false); }
   else setTimeout(() => { if (!introDone) renderIntro(true); }, 700);
   // A pointer user lands ready to type; touch devices keep the keyboard down.
-  if (matchMedia("(pointer: fine)").matches) input.focus({ preventScroll: true });
+  const pointer = matchMedia("(pointer: fine)").matches;
+  if (pointer) input.focus({ preventScroll: true });
+  // Keep it ready: a page opened behind another app or tab, or restored by Back, never ran the
+  // focus above with the window in front. When the window or tab comes forward (or Back restores
+  // the page) and nothing else holds focus while the ask window is on screen, the caret goes back
+  // into the field; typing anywhere on the page also lands there.
+  const idle = () => !document.activeElement || document.activeElement === document.body;
+  const askOnScreen = () => { const r = win.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
+  const refocus = () => { if (pointer && idle() && askOnScreen()) input.focus({ preventScroll: true }); };
+  addEventListener("pageshow", (e) => { if (e.persisted) refocus(); });
+  addEventListener("focus", refocus);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) refocus(); });
+  document.addEventListener("keydown", (e) => {
+    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.key.length !== 1 || !idle() || !askOnScreen()) return;
+    input.focus({ preventScroll: true });   // the key that triggered this goes into the field
+  });
 })();
 </script>
 
