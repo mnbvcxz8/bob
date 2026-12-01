@@ -489,6 +489,20 @@
     .meta-strip .grid { grid-template-columns: 1fr 1fr; }
     .next { grid-template-columns: 1fr; }
   }
+
+  /* FILM — the 47-second piece, with its own sound */
+  .film { max-width: 1440px; margin: 2vh auto 0; padding: 0 24px; }
+  .film .frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 16px; background: #0D0E11;
+    box-shadow: 0 0 0 1px rgba(18,18,18,.06), 0 40px 90px -50px rgba(0,0,0,.45); }
+  .film video { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .film .snd { position: absolute; right: 18px; bottom: 18px; display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #F3EEE4;
+    background: rgba(13,14,17,.6); border: 1px solid rgba(196,162,101,.55); border-radius: 999px; padding: 9px 14px; cursor: pointer;
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: background .2s ease; }
+  .film .snd:hover { background: rgba(13,14,17,.85); }
+  .film .snd i { width: 6px; height: 6px; border-radius: 50%; background: #C4A265; opacity: .35; }
+  .film .snd[aria-pressed="true"] i { opacity: 1; }
+  .film .cap { display: flex; justify-content: space-between; margin-top: 14px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
 </style>
 </head>
 <body>
@@ -518,6 +532,24 @@
   <div><a class="visit" href="https://www.travelguruchina.com" target="_blank" rel="noopener noreferrer"><span data-i18n="hero_visit">VISIT THE LIVE SITE — travelguruchina.com</span><span class="ar">↗</span></a></div>
 </header>
 
+<!-- FILM -->
+<section class="film reveal" aria-label="Film">
+  <div class="frame">
+    <video id="guru-film" muted loop playsinline preload="none" poster="./Guru/film-poster.webp" src="./Guru/film.mp4"></video>
+    <button class="snd" id="guru-snd" type="button" aria-pressed="false"><i></i><span data-i18n="film_snd">Sound</span></button>
+  </div>
+  <div class="cap"><span data-i18n="film_cap">FILM · 47 S · SOUND DESIGN, NO MUSIC</span><span data-i18n="film_note">Real packages, real photography from the live site</span></div>
+</section>
+<script>
+  // play only while on screen; sound only when asked for
+  (() => {
+    const v = document.getElementById("guru-film"), b = document.getElementById("guru-snd");
+    if (!v) return;
+    if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: 0.35 }).observe(v);
+    b.addEventListener("click", () => { v.muted = !v.muted; b.setAttribute("aria-pressed", String(!v.muted)); if (!v.muted) v.play().catch(() => {}); });
+  })();
+</script>
+
 <!-- §1 — The inversion -->
 <section>
   <div class="chapter reveal">
@@ -538,9 +570,6 @@
       <div class="flow" data-i18n="vs_b_flow">see it → say it → AI acts on it</div>
       <p class="note" data-i18n="vs_b_note">You start from real journeys already on screen. The AI works on the page itself — highlighting, opening, recomposing what you see.</p>
     </div>
-  </div>
-  <div class="chapter-media">
-    <div class="frame"><video data-src="./Guru/videos/brand.mp4" muted loop playsinline preload="none" poster="./Guru/posters/brand.jpg"></video></div>
   </div>
   <div class="chapter-cap reveal">
     <p data-i18n="iv_p1">A blank prompt asks people to imagine; a composed page lets them recognise. Faced with real itineraries, real prices and real photography, nobody freezes — they point. Guru is built around that pointing.</p>
@@ -642,7 +671,7 @@
       hero_label: "GURU · 2026",
       hero_h1: "See it. <span class='mute'>Say it.</span>",
       hero_sub: "An AI concierge woven into a live travel site. The content comes first; the conversation follows — and it acts on the page you are looking at.",
-      hero_visit: "VISIT THE LIVE SITE — travelguruchina.com",
+      hero_visit: "VISIT THE LIVE SITE — travelguruchina.com", film_snd: "Sound", film_cap: "FILM · 47 S · SOUND DESIGN, NO MUSIC", film_note: "Real packages, real photography from the live site",
 
       iv_eye: "CHAPTER 01",
       iv_h: "Content first, <span class='mute'>conversation second.</span>",
@@ -684,7 +713,7 @@
       hero_label: "GURU · 2026",
       hero_h1: "即见，<span class='mute'>即说。</span>",
       hero_sub: "长在真实旅行网站里的 AI 礼宾 —— 内容在前，对话在后。它直接作用于你正在看的页面与数据。",
-      hero_visit: "访问线上网站 — travelguruchina.com",
+      hero_visit: "访问线上网站 — travelguruchina.com", film_snd: "声音", film_cap: "影片 · 47 秒 · 音效设计，无配乐", film_note: "真实线路与摄影，均来自线上网站",
 
       iv_eye: "第一章",
       iv_h: "内容在前，<span class='mute'>对话在后。</span>",
