@@ -14,14 +14,14 @@ const PROJECTS = [
   ["02", "PixelForge/Artifax", "pixelforge-artifax.html"],
   ["03", "Sublay", "sublay.html"],
   ["04", "Waycraft", "waycraft.html"],
-  ["05", "DEjob", "dejob.html"],
-  ["06", "Foresee / 境见", "foresee.html"],
-  ["07", "Notisa", "notisa.html"],
-  ["08", "Guru", "guru.html"],
-  ["09", "一念 / One Thought", "yinian.html"],
-  ["10", "Gistory", "gistory.html"],
-  ["11", "ForecastRU", "forecastru.html"],
-  ["12", "Shelr", "shelr.html"],
+  ["05", "Gistory", "gistory.html"],
+  ["06", "ForecastRU", "forecastru.html"],
+  ["07", "Shelr", "shelr.html"],
+  ["08", "DEjob", "dejob.html"],
+  ["09", "Foresee / 境见", "foresee.html"],
+  ["10", "Notisa", "notisa.html"],
+  ["11", "Guru", "guru.html"],
+  ["12", "一念 / One Thought", "yinian.html"],
 ];
 
 const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", mdash: "—", ndash: "–", hellip: "…", middot: "·", rarr: "→", larr: "←" };
