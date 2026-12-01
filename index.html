@@ -322,7 +322,7 @@
   .work-filter button.cited { color: #fff; background: var(--ink); padding: 6px 12px; border-radius: 999px; animation: chipIn .7s var(--ease) both; }
   .work-filter button.cited i { font-style: normal; margin-left: 8px; opacity: .7; }
 
-  .wk-pin { position: relative; height: calc(100svh + (var(--n, 12) - 1) * 32svh); }
+  .wk-pin { position: relative; height: calc(100svh + 10 * 32svh); }
   .wk {
     position: sticky; top: 0; height: 100svh;
     display: grid; grid-template-columns: minmax(0, 8.4fr) minmax(0, 2.6fr); column-gap: clamp(28px, 3.4vw, 60px);
@@ -408,7 +408,7 @@
   .sw { display: none; }
   @media (min-width: 1024px) {
     .wk { display: none; }                      /* the list stays in the DOM as data */
-    .wk-pin { height: calc(100svh + (var(--n, 12) - 1) * 42svh); }
+    .wk-pin { height: calc(100svh + 10 * 42svh); }
     .sw {
       position: sticky; top: 0; height: 100svh; overflow: hidden;
       display: grid; grid-template-columns: minmax(0, 1fr) clamp(190px, 15vw, 240px);
@@ -2009,59 +2009,6 @@
     scrollTo({ top: pin.getBoundingClientRect().top + scrollY + run * ((k + 0.5) / N), behavior: reduce ? "auto" : "smooth" });
   }
   window.workStage = { go(i) { if (!mq.matches) return false; go(i); return true; } };
-  pin.style.setProperty("--n", N);   // scroll length follows the number of entries
-
-  /* One entry per gesture. Inside the pinned stage a wheel/trackpad gesture (or an
-     arrow / page key) moves exactly one entry and settles on it; the rest of the
-     gesture, including trackpad inertia, is absorbed, so a quick flick cannot skip
-     past entries. At the first entry going up, or the last going down, the page
-     scrolls on normally. The scrollbar and the rail labels still jump freely. */
-  const QUIET = 220, MIN_HOLD = 560, STEP = 40;
-  let lockUntil = 0, lastWheel = 0, lastDy = 0, acc = 0, needQuiet = false, wasIn = false;
-  const inStage = () => { const r = pin.getBoundingClientRect(); return r.top <= 2 && r.bottom >= innerHeight - 2; };
-  const indexNow = () => {
-    const run = pin.offsetHeight - innerHeight;
-    return Math.min(N - 1, Math.max(0, Math.floor((-pin.getBoundingClientRect().top / run) * N)));
-  };
-  let target = -1, targetAt = 0;                   // the entry the last step went to (the smooth scroll may still be on its way)
-  const from = (now) => (target >= 0 && now - targetAt < 1400 ? target : indexNow());
-  function step(dir, now) {
-    lockUntil = now + MIN_HOLD; acc = 0; needQuiet = true;
-    target = Math.max(0, Math.min(N - 1, from(now) + dir)); targetAt = now;
-    go(target);
-  }
-  addEventListener("wheel", (e) => {
-    if (!mq.matches || reduce || e.ctrlKey) return;
-    const now = performance.now();
-    const dy = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY, dir = Math.sign(dy);
-    const gap = now - lastWheel, prevDy = lastDy;
-    lastWheel = now; lastDy = dy;
-    if (!inStage()) { wasIn = false; return; }
-    if (!wasIn) {                                   // just arrived: settle on the entry we landed on, swallow the rest of the gesture
-      wasIn = true; e.preventDefault(); target = -1; step(0, now); return;
-    }
-    // a gesture is over after a pause, or when a new swipe starts while the old one's inertia is still decaying
-    const fresh = gap > QUIET || (Math.abs(dy) > 24 && Math.abs(dy) > 2.5 * Math.abs(prevDy) && Math.sign(prevDy) === dir);
-    if (needQuiet && fresh && now > lockUntil) needQuiet = false;
-    const k = from(now);
-    if (!needQuiet && ((dir > 0 && k === N - 1) || (dir < 0 && k === 0))) return;   // leave the stage at either end
-    e.preventDefault();
-    if (needQuiet) return;
-    acc += dy;
-    if (Math.abs(acc) >= STEP) step(Math.sign(acc), now);
-  }, { passive: false });
-  addEventListener("keydown", (e) => {
-    if (!mq.matches || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
-    if (e.target.closest && e.target.closest("input, textarea, select, [contenteditable]")) return;
-    const dir = { ArrowDown: 1, PageDown: 1, " ": e.shiftKey ? -1 : 1, ArrowUp: -1, PageUp: -1 }[e.key];
-    if (!dir || !inStage()) return;
-    const k = from(performance.now());
-    if ((dir > 0 && k === N - 1) || (dir < 0 && k === 0)) return;
-    e.preventDefault();
-    const now = performance.now();
-    if (now < lockUntil) return;
-    step(dir, now);
-  });
 
   new MutationObserver(() => rows.forEach((r, k) => {
     const d = r.classList.contains("is-dim"); clips[k].classList.toggle("dim", d); labels[k].classList.toggle("dim", d);
