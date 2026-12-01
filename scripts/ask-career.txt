@@ -1,0 +1,87 @@
+BOB WANG
+AI Engineering and Innovation
+Electric Mobility and Robotics | Digital Transformation
+Based in Shanghai, China. Email: wangbo77@hotmail.com
+Professional Summary
+AI engineering and product innovation executive with experience at Tesla, KPMG Consulting and GE, combining 20+ years in technology with 3.5 years of hands-on Generative AI (AIGC) work. Experience includes CTO, Group Vice President and product leadership roles.
+Builds LLM applications, multi-model AI workflows and engineering platforms across electric mobility and robotics. System expertise spans E&E, TSP, OTA, HMI and WCS. Built cross-functional engineering organizations of more than 150 people and aligned China and international teams on product priorities and delivery.
+Core Competencies
+Generative AI and LLM Applications: Knowledge assistants, AIGC-enabled robot scheduling and in-vehicle virtual-assistant concepts.
+AI Engineering and Product Development: Multi-stage AI pipelines, multi-LLM routing, structured requirements and HMI prototyping.
+Electric Mobility and Robotics: E&E, VCU/SoC software, TSP, OTA, HMI, WCS, robot scheduling, charging and battery swap.
+Engineering Leadership and Global Collaboration: Team building, technology roadmaps, architecture reviews, system integration and China-global delivery.
+Digital Transformation and Manufacturing: Enterprise platforms, SaaS, ERP/CRM, IoT, RaaS and intelligent manufacturing.
+Professional Experience
+ATOM Automotive
+Oct 2024 - Present
+Head of Product
+Lead global vehicle product definition, coordinating product, AI, design and engineering contributors to translate user needs into vehicle features, system scenarios and development priorities.
+Lead PixelForge / Artifex development for AI-assisted requirements artifacts and HMI prototypes.
+Designed Slot Grammar reasoning and Resolver-based layout mechanisms to improve consistency and control of generated interfaces.
+Built a four-stage AI pipeline with dynamic multi-LLM routing, reducing the PRD-to-prototype cycle from weeks to hours and accelerating design iteration.
+Created Product Design Studio (PDS), linking user research, features, scenes, Product Functions and
+Technical Functions in a traceable framework that connects product intent with engineering requirements.
+Consolidated approximately 3,400 FLreq engineering requirements into around 250 Product
+Functions, creating a shared structure for product and engineering collaboration and requirement reuse.
+Lead intelligent cockpit and HMI product definition, including planning for an in-vehicle LLM and virtual assistant that links conversational interaction with vehicle functions.
+GLP Robotics GRS
+Feb 2022 - Oct 2024
+CTO and Group Vice President
+Built and led product, R&D and project management organizations; owned technology strategy, architecture and platform delivery for robotics products and services.
+Introduced AIGC into robotics operations, including AI-powered knowledge-base assistants and robot scheduling workflows, extending the platform beyond conventional fleet management.
+Designed and delivered a Warehouse Control System (WCS) from 0 to 1, integrating cameras and multi-sensor IoT systems to coordinate heterogeneous robot fleets.
+Led multi-robot scheduling and control-platform development, connecting warehouse operating requirements, robot tasks and sensor inputs within a unified orchestration platform.
+Led integration across robot control software, connected devices and IoT interfaces, bringing hardware inputs and fleet operations into a common system architecture.
+Built Robotics-as-a-Service (RaaS) asset-management and pricing platforms for global enterprise customers across multiple industries, linking technical platforms with service delivery and commercial operations.
+Yadea
+Oct 2020 - Feb 2022
+Chief Technology Officer
+Built and led connected-vehicle, E&E, product and data engineering teams, establishing an end-to-end software and hardware platform for intelligent electric two-wheelers.
+Designed and delivered more than 30 intelligent vehicle functions and completed three smart vehicle product lines in less than two years, supporting sales of over 500,000 vehicles.
+Led E&E architecture and functional scenario definition, electronic-control and VCU/SoC software development, and charging and battery-swap system R&D.
+Led connected-vehicle platform development across TSP, vehicle-to-cloud connectivity and OTA capabilities, linking vehicle electronics with customer-facing software and services.
+Led intelligent instrument-cluster and mobile-app HMI design and development from 0 to 1, establishing consistent interaction across vehicle displays and mobile touchpoints.
+Delivered intelligent manufacturing systems alongside vehicle and service platforms, connecting production capabilities with the broader smart-vehicle product ecosystem.
+Tesla
+Jan 2020 - Oct 2020
+Head of Digital Experience
+Led a 40+ member team delivering customer-facing software and experience platforms across charging, delivery, aftersales and service operations.
+Collaborated with China and U.S. teams to define local requirements and align software initiatives and customer workflows across the global organization.
+Used Tesla's data platforms to inform charging-network deployment, sales-site planning and HMI experience improvements, translating operational insight into product and service decisions.
+BYTON
+Sep 2018 - Jan 2020
+Director of Digitalization
+Led 0-to-1 development of the connected-vehicle ecosystem spanning mobile applications, charging, connected services, aftersales and subscriptions.
+Participated in connected-vehicle architecture and TSP/OTA capability planning, linking vehicle connectivity with cloud services and the ownership experience.
+Participated in smart cockpit and 48-inch Shared Experience Display HMI product initiatives, connecting in-vehicle interaction with the wider connected-service ecosystem.
+Led machine-learning and computer-vision applications for in-vehicle safety and personalization, including driver-fatigue detection and recommendation features.
+Planned and delivered connected-vehicle data platforms to support service development and product analytics across the vehicle and cloud ecosystem.
+Earlier Experience
+Chunxiao Capital
+Apr 2016 - Aug 2018
+CTO
+Led overall business architecture, SaaS platform strategy, and cloud infrastructure planning.
+Created travel-industry SaaS ERP systems, distribution platforms, CRM systems, and intelligent recommendation services.
+Built integrated overseas hotel service ecosystems based on WeChat and mini-program platforms.
+GE Aviation
+Jul 2012 - Apr 2016
+Head of Business and Engineering Applications
+Led enterprise IT system delivery and engineering software implementation for the C919 aircraft development program.
+Established international security governance systems supporting collaboration across teams from 25 countries.
+Led implementation of engineering platforms including Oracle EBS, Windchill, Deltek, and Dimension.
+Panasonic
+Nov 2007 - Jul 2012
+IT Director
+Led manufacturing, sales, finance, and supply chain digital transformation initiatives across large-scale enterprise operations.
+Managed ERP, CRM, call center, and supply chain solution programs across 80+ manufacturing facilities and 30+ sales subsidiaries.
+Led IT governance, development processes, operational standards, and ITIL certification initiatives.
+BearingPoint formerly KPMG Consulting
+Oct 1999 - Nov 2007
+Technical Lead
+Led Oracle EBS enterprise implementation projects, including large-scale consulting, customization, deployment, and QA initiatives.
+Managed project planning, delivery governance, change management, peer review systems, and engineering quality processes.
+Led teams in large international enterprise programs, including a USD 200M Oracle EBS implementation project.
+Participated in and led consulting engagements for aviation, manufacturing, semiconductor, retail, telecom, and public-sector organizations.
+Education
+East China Normal University
+Master's Degree

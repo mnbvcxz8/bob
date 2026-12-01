@@ -1,0 +1,16 @@
+{
+  "name": "bob-ask",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "corpus": "node ../scripts/build-ask-corpus.mjs",
+    "dev": "wrangler dev",
+    "deploy": "npm run corpus && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.169.1"
+  },
+  "allowScripts": {
+    "workerd@1.20261127.1": true
+  }
+}

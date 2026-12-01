@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="zh"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<html lang="zh"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="ask-endpoint" content="https://bob-ask.mailbobg.workers.dev/ask">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bob Wang — Portfolio</title>
 
@@ -61,7 +63,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com/">
 <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500&display=swap" rel="stylesheet">
 <link href="./index_files/css2" rel="stylesheet">
 
 <style>
@@ -178,7 +180,7 @@
     position: absolute;
     top: calc(100% + 18px);
     left: 0;
-    width: 380px;
+    width: min(380px, calc(100vw - var(--px) * 2));
     background: var(--paper);
     border: 1px solid var(--hair);
     padding: 18px 0 14px;
@@ -230,190 +232,6 @@
   .menu-panel .small a { padding: 9px 22px; grid-template-columns: 28px 22px 1fr auto; }
   .menu-panel .small a .t { font-size: 14px; color: var(--ink-2); }
   .menu-panel .small a .logo { background: transparent; box-shadow: none; }
-
-  /* ───────── HERO ───────── */
-  .hero {
-    padding: 22vh 0 16vh;
-    position: relative;
-    will-change: transform, opacity, filter;
-  }
-  .hero .eyebrow {
-    font-family: var(--f-mono);
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--mute);
-    margin-bottom: 32px;
-    display: flex;
-    gap: 24px;
-    align-items: baseline;
-  }
-  .hero .eyebrow .dot {
-    display: inline-block;
-    width: 7px; height: 7px;
-    background: var(--ink);
-    border-radius: 50%;
-    transform: translateY(-1px);
-    animation: dot 2.4s ease-in-out infinite;
-  }
-  @keyframes dot {
-    0%, 100% { transform: translateY(-1px) scale(1); opacity: 1; }
-    50%      { transform: translateY(-1px) scale(0.7); opacity: 0.4; }
-  }
-  .hero h1 {
-    margin: 0;
-    font-weight: 600;
-    font-size: clamp(48px, 8.6vw, 140px);
-    line-height: 0.94;
-    letter-spacing: -0.04em;
-    max-width: 16ch;
-  }
-  /* editorial serif italic accent on emphasised hero line */
-  .hero h1 em {
-    font-family: "Fraunces", Georgia, "Songti SC", "Source Han Serif SC", serif;
-    font-style: italic;
-    font-weight: 600;
-    font-variation-settings: "opsz" 144;
-    color: #8a6537;            /* warm sepia, in family with the work-row spotlight */
-    letter-spacing: -0.018em;
-  }
-  /* Chinese hero — CJK glyphs need more weight to feel as solid as the EN sans does at 400 */
-  html[lang="zh"] .hero h1 {
-    font-weight: 700;
-    letter-spacing: -0.05em;
-  }
-  html[lang="zh"] .hero h1 em {
-    font-family: "ZCOOL XiaoWei", "Source Han Serif SC", "Songti SC", serif;
-    font-style: normal;
-    font-weight: 400;
-    color: #8a6537;
-    letter-spacing: 0.04em;
-  }
-  /* word reveal — padding fits descenders (g/y/p) inside the clip box;
-     negative margin keeps the visual line gap unchanged */
-  .hero h1 .w {
-    display: inline-block;
-    overflow: hidden;
-    vertical-align: top;
-    padding-bottom: 0.22em;
-    margin-bottom: -0.17em;
-  }
-  .hero h1 .w > span {
-    display: inline-block;
-    transform: translateY(110%);
-    opacity: 0;
-    animation: wordUp 1100ms cubic-bezier(.2,.7,.2,1) forwards;
-    animation-delay: var(--d, 0ms);
-  }
-  @keyframes wordUp {
-    0%   { transform: translateY(110%); opacity: 0; }
-    100% { transform: translateY(0%); opacity: 1; }
-  }
-  /* tagline as editorial signature block: hairline + role chip + descriptor */
-  .hero .tagline {
-    margin: 48px 0 0;
-    max-width: 64ch;
-    display: grid;
-    grid-template-columns: auto 1fr;
-    column-gap: 22px;
-    align-items: baseline;
-    position: relative;
-    padding-top: 22px;
-    font-weight: 400;
-    opacity: 0;
-    transform: translateY(12px);
-    animation: subIn 900ms 1100ms cubic-bezier(.2,.7,.2,1) forwards;
-  }
-  .hero .tagline::before {
-    content: "";
-    position: absolute;
-    top: 0; left: 0;
-    width: 52px;
-    height: 1px;
-    background: var(--ink);
-    transform: scaleX(0);
-    transform-origin: left center;
-    animation: hairIn 1000ms 1200ms cubic-bezier(.2,.7,.2,1) forwards;
-  }
-  @keyframes hairIn { to { transform: scaleX(1); } }
-  .hero .tagline .role {
-    font-family: var(--f-mono);
-    font-size: 11px;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--ink);
-    white-space: nowrap;
-    position: relative;
-    padding-right: 14px;
-    transform: translateY(-1px);
-  }
-  .hero .tagline .role::after {
-    content: "";
-    position: absolute;
-    right: 0;
-    top: 12%;
-    bottom: 8%;
-    width: 1px;
-    background: var(--mute-2);
-    transform: skewX(-15deg);
-  }
-  .hero .tagline .desc {
-    font-size: clamp(15px, 1.2vw, 17px);
-    line-height: 1.55;
-    letter-spacing: -0.005em;
-    color: var(--ink-2);
-  }
-  @media (max-width: 520px) {
-    .hero .tagline {
-      grid-template-columns: 1fr;
-      row-gap: 12px;
-      column-gap: 0;
-      padding-top: 18px;
-    }
-    .hero .tagline .role { padding-right: 0; }
-    .hero .tagline .role::after { display: none; }
-  }
-  .hero .sub {
-    margin-top: 28px;
-    font-size: clamp(15px, 1.2vw, 17px);
-    line-height: 1.55;
-    color: var(--mute);
-    max-width: 50ch;
-    letter-spacing: -0.005em;
-    opacity: 0;
-    transform: translateY(12px);
-    animation: subIn 900ms 1600ms cubic-bezier(.2,.7,.2,1) forwards;
-  }
-  @keyframes subIn { to { opacity: 1; transform: none; } }
-
-  /* scroll-indicator pill at bottom of hero */
-  .hero .scroll-cue {
-    margin-top: 64px;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-family: var(--f-mono);
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--mute);
-    opacity: 0;
-    animation: subIn 900ms 1500ms cubic-bezier(.2,.7,.2,1) forwards;
-  }
-  .hero .scroll-cue .bar {
-    width: 40px; height: 1px; background: currentColor; position: relative; overflow: hidden;
-  }
-  .hero .scroll-cue .bar::after {
-    content: ""; position: absolute; inset: 0;
-    background: var(--ink);
-    transform: translateX(-100%);
-    animation: sweep 2.2s cubic-bezier(.7,0,.3,1) infinite;
-  }
-  @keyframes sweep {
-    0%   { transform: translateX(-100%); }
-    50%  { transform: translateX(0%); }
-    100% { transform: translateX(100%); }
-  }
 
   /* ───────── MARQUEE ───────── */
   .marquee {
@@ -484,183 +302,226 @@
     text-transform: uppercase;
   }
 
-  /* ───────── WORK LIST ───────── */
-  .work-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    border-bottom: 1px solid var(--hair);
+  /* ───────── § 01 WORK — a sticky stage on the left, the index on the right; scrolling the index changes the stage ───────── */
+  .work-filter {
+    display: flex; gap: 6px 26px; flex-wrap: wrap; padding: 0 0 8px;
+    font-family: var(--f-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
   }
-  .work-row {
-    position: relative;
-    display: grid;
-    grid-template-columns: 96px 56px 1fr auto;   /* big logo · num · title-block · meta */
-    column-gap: 36px;
+  .work-filter button {
+    font: inherit; letter-spacing: inherit; text-transform: inherit; position: relative;
+    background: none; border: 0; padding: 6px 0; cursor: pointer; color: var(--mute); transition: color .3s var(--ease);
+  }
+  .work-filter button sup { font-size: 9px; margin-left: 4px; color: var(--mute-2); vertical-align: 4px; }
+  .work-filter button:hover, .work-filter button.on { color: var(--ink); }
+  .work-filter button:not(.cited)::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; background: var(--ink);
+    transform: scaleX(0); transform-origin: right; transition: transform .6s var(--ease);
+  }
+  .work-filter button:not(.cited):hover::after { transform: scaleX(.5); transform-origin: left; }
+  .work-filter button.on:not(.cited)::after { transform: scaleX(1); transform-origin: left; }
+  .work-filter button.cited { color: #fff; background: var(--ink); padding: 6px 12px; border-radius: 999px; animation: chipIn .7s var(--ease) both; }
+  .work-filter button.cited i { font-style: normal; margin-left: 8px; opacity: .7; }
+
+  .wk-pin { position: relative; height: calc(100svh + 10 * 32svh); }
+  .wk {
+    position: sticky; top: 0; height: 100svh;
+    display: grid; grid-template-columns: minmax(0, 8.4fr) minmax(0, 2.6fr); column-gap: clamp(28px, 3.4vw, 60px);
     align-items: center;
-    padding: 42px 0 36px;
-    border-top: 1px solid var(--hair);
-    cursor: pointer;
-    isolation: isolate;
-    overflow: hidden;
-    min-height: 220px;        /* reserve enough room for the hover title; kills row-height jitter */
-    contain: layout paint;    /* isolate layout cost from neighbouring rows */
-    --mx: 50%;
-    --my: 50%;
   }
-  /* project logo — sized to match the title cap-height (≈96px on desktop) so it reads as a co-equal mark, not a chip */
-  .work-row .row-logo {
-    width: 96px;
-    height: 96px;
-    border-radius: 20px;
-    overflow: hidden;
-    background: transparent;
-    box-shadow: inset 0 0 0 1px rgba(10,10,10,0.06);
+
+  /* index */
+  .work-list { list-style: none; margin: 0; padding: 0; border: 0; }
+  .work-row {
+    position: relative; cursor: pointer;
+    padding: 2.4vh 0; border-top: 1px solid var(--hair);
+    transition: opacity .6s var(--ease), filter .6s var(--ease);
   }
-  .work-row .row-logo img {
-    width: 100%; height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-  .work-row .row-logo:empty { box-shadow: none; }
-  /* keep num + meta visually aligned to the title row centre even with bigger logo */
-  .work-row .num { padding-top: 0; }
-  /* warm cursor-tracking spotlight — adds paper warmth on hover */
-  .work-row::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(
-      520px circle at var(--mx) var(--my),
-      rgba(247, 234, 198, 0.60) 0%,
-      rgba(247, 234, 198, 0.18) 28%,
-      transparent 62%
-    );
-    opacity: 0;
-    transition: opacity 320ms ease;
-    pointer-events: none;
-    z-index: -2;
-  }
-  .work-row:hover::before { opacity: 1; }
-  /* left-edge accent bar — wipes in vertically */
-  .work-row::after {
-    content: "";
-    position: absolute;
-    left: 0; top: 0; bottom: 0;
-    width: 2px;
-    background: var(--ink);
-    transform: scaleY(0);
-    transform-origin: top;
-    transition: transform 440ms cubic-bezier(.22,.61,.36,1);
-    pointer-events: none;
-    z-index: -1;
-  }
-  .work-row:hover::after { transform: scaleY(1); }
-  .work-row .num {
-    font-family: var(--f-mono);
-    font-size: 13px;
-    color: var(--mute);
-    letter-spacing: 0.06em;
-    padding-top: 0.55em;
-    transition: color 240ms ease, transform 320ms cubic-bezier(.22,.61,.36,1);
-  }
-  .work-row:hover .num {
-    color: var(--ink);
-    transform: translateX(8px);
-  }
-  /* title block — title + kicker stacked, dominate the row */
-  .work-row .titles {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    min-width: 0;
-  }
+  .work-row:first-child { border-top: 0; }
+  .wk-img { display: none; }
+  video.wk-img { background: #111; }
+  .wk-head { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: baseline; column-gap: 10px; }
+  .work-row .num { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .06em; color: var(--mute-2); transition: color .5s var(--ease); }
   .work-row .title {
-    font-size: clamp(22px, 2.6vw, 38px);
-    font-weight: 600;
-    letter-spacing: -0.022em;
-    line-height: 1.02;
-    /* iPhone-17 "Magichromatic" chromatic sweep — left half solid ink (default),
-       right half holds the chromatic spectrum, slid in on hover */
-    background: linear-gradient(
-      90deg,
-      var(--ink) 0%, var(--ink) 50%,
-      #b89dd8 56%, #e08caa 66%, #e09c70 76%, #c6b160 86%, #6fa07e 96%
-    );
-    background-size: 200% 100%;
-    background-position: 0% center;
-    -webkit-background-clip: text;
-            background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
-    transform-origin: left center;
-    will-change: font-size;
-    transition:
-      font-size 340ms cubic-bezier(.22,.7,.32,1),
-      letter-spacing 340ms cubic-bezier(.22,.7,.32,1),
-      background-position 460ms cubic-bezier(.22,.7,.32,1);
+    position: relative; justify-self: start;
+    font-size: clamp(16px, 1.35vw, 22px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2;
+    color: #bdbdbd; transition: color .6s var(--ease), transform .8s var(--ease);
   }
-  .work-row:hover .title {
-    font-size: clamp(48px, 5.6vw, 86px);
-    letter-spacing: -0.032em;
-    background-position: 100% center;
+  .work-row .title::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; border-radius: 2px;
+    background: var(--chroma); transform: scaleX(0); transform-origin: left; transition: transform .9s var(--ease);
   }
-  /* kicker — Fraunces italic body in warm sepia, paired with hero <em> treatment */
-  .work-row .desc {
-    font-family: "Fraunces", Georgia, "Songti SC", "Source Han Serif SC", serif;
-    font-style: italic;
-    font-weight: 400;
-    font-variation-settings: "opsz" 22;
-    font-size: clamp(15px, 1.25vw, 19px);
-    line-height: 1.5;
-    letter-spacing: -0.005em;
-    color: #8a6537;
-    max-width: 58ch;
+  .work-row .year { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .06em; color: var(--mute-2); transition: color .5s var(--ease); }
+  .work-row.on .num, .work-row.on .year { color: var(--ink); }
+  .work-row.on .title { color: var(--ink); transform: translateX(4px); }
+  .work-row.on .title::after { transform: scaleX(1); }
+  .work-row:hover .title { color: #9a9a9a; }
+  .work-row.on:hover .title { color: var(--ink); }
+  .work-row .desc, .work-row .tags { display: none; }
+  .work-row.is-dim { opacity: .25; filter: grayscale(1); }
+  .work-row::before {                                  /* how far through this entry the scroll is */
+    content: ""; position: absolute; left: 0; top: -1px; height: 1px; width: calc(var(--k, 0) * 100%);
+    background: var(--ink); opacity: 0; transition: opacity .4s var(--ease);
   }
-  /* meta column — year + arrow stacked, right-aligned, top-aligned with title cap */
-  .work-row .meta {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 14px;
-    padding-top: 0.55em;
-    white-space: nowrap;
+  .work-row.on::before { opacity: 1; }
+
+  /* phones and tablets: the stage goes away and every entry becomes a card */
+  @media (max-width: 1023px) {
+    .wk-pin { height: auto; }
+    .wk { display: block; position: static; height: auto; margin-top: 18px; }
+    .wk-stage { display: none; }
+    .work-list { padding-bottom: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 40px 28px; }
+    .work-row, .work-row:first-child { padding: 0; border: 0; }
+    .wk-img {
+      display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 14px; background: #f1f1f1;
+      box-shadow: 0 18px 36px -22px rgba(10,10,10,.4); margin-bottom: 18px;
+      transition: transform .8s var(--ease);
+    }
+    .work-row:active .wk-img { transform: scale(.98); }
+    .work-row .title { color: var(--ink); font-size: clamp(24px, 6vw, 32px); }
+    .work-row .num, .work-row .year { color: var(--mute); }
+    .work-row .title::after { display: none; }
+    .work-row .desc { display: block; margin-top: 12px; font-size: 14.5px; line-height: 1.55; color: #4d4d4d; }
+    .work-row .tags {
+      display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 12px;
+      font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute);
+    }
+    .work-row .tags .st { color: var(--ink); }
+    .work-row .tags .st::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 7px; vertical-align: 1px; border: 1px solid var(--ink); }
+    .work-row .tags .st.live::before { background: #6fa07e; border-color: #6fa07e; }
+    .work-row.on .title { transform: none; }
   }
-  .work-row .year {
-    font-family: var(--f-mono);
-    font-size: 13px;
-    color: var(--mute);
-    letter-spacing: 0.06em;
-    text-align: right;
+  @media (max-width: 600px) {
+    .work-filter { flex-wrap: nowrap; overflow-x: auto; gap: 18px; scrollbar-width: none; margin-right: calc(var(--px) * -1); padding-right: var(--px); }
+    .work-filter::-webkit-scrollbar { display: none; }
+    .work-filter button { white-space: nowrap; }
+    .work-list { grid-template-columns: 1fr; }
   }
-  .work-row .arrow {
-    font-family: var(--f-mono);
-    font-size: 16px;
-    color: var(--mute);
-    text-align: right;
-    transition: color 220ms ease;
-    will-change: transform;
+
+
+
+
+
+  /* ═════════ § 01 WORK — the same grammar as § 02 CAREER (desktop) ═════════
+     A pinned stage: text on the left, the clip in the middle, and the career
+     track turned upright on the right — ten segments and a playhead that runs
+     down them as you scroll. */
+  .sw { display: none; }
+  @media (min-width: 1024px) {
+    .wk { display: none; }                      /* the list stays in the DOM as data */
+    .wk-pin { height: calc(100svh + 10 * 42svh); }
+    .sw {
+      position: sticky; top: 0; height: 100svh; overflow: hidden;
+      display: grid; grid-template-columns: minmax(0, 1fr) clamp(190px, 15vw, 240px);
+      column-gap: clamp(32px, 3.6vw, 64px); align-items: center;
+      padding: 0;
+    }
+    .sw { padding-top: var(--sw-top, 112px); }
+    .sw-top {
+      position: absolute; top: 0; left: 0; right: 0; z-index: 4; background: var(--paper);
+      display: flex; align-items: center; justify-content: space-between; gap: 32px;
+      margin-top: 18px; padding: 16px 0 10px; border-top: 1px solid var(--ink);
+    }
+    .sw-top .section-head { margin: 0; padding: 0; display: block; }
+    .sw-top .section-head::before { display: none; }
+    .sw-top .section-head .right { display: none; }               /* the rail already counts 01 / 10 */
+    .sw-top .work-filter { padding: 0; flex-wrap: nowrap; }
+    .sw-ghost {
+      position: absolute; left: -0.06em; bottom: 3svh; z-index: 0; pointer-events: none; user-select: none;
+      font-size: clamp(140px, 17vw, 290px); font-weight: 600; letter-spacing: -0.07em; line-height: .8;
+      font-variant-numeric: tabular-nums; color: transparent; -webkit-text-stroke: 1px rgba(10,10,10,.08);
+      transition: opacity .5s var(--ease);
+    }
+
+    /* left: the entry, set like a career card */
+    /* main area: text card and clips share it; where the text sits depends on the clip's shape */
+    .sw-main { position: relative; z-index: 1; height: calc(100svh - var(--sw-top, 112px) - 5svh); }
+    .sw-card { position: absolute; z-index: 2; }
+    .sw-card.port { left: 0; top: 50%; width: 36%; transform: translateY(-50%); }
+    /* landscape: a band above the picture — name and role on the left, description and link on the right;
+       its height is measured in JS and the picture starts below it */
+    .sw-card.land {
+      left: 0; top: 0; width: var(--land-w, 100%); display: grid; column-gap: clamp(24px, 3vw, 48px); align-items: end;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-areas: "phase desc" "name desc" "role go";
+    }
+    .sw-card.land .sw-phase { grid-area: phase; }
+    .sw-card.land .sw-name { grid-area: name; margin-top: 10px; font-size: clamp(26px, min(3vw, 5.4svh), 54px); line-height: 1; }
+    .sw-card.land .sw-role { grid-area: role; margin-top: 8px; font-size: clamp(13px, 1.05vw, 17px); }
+    .sw-card.land .sw-desc {
+      grid-area: desc; margin: 0; font-size: clamp(13px, 1.02vw, 15px); line-height: 1.5; max-width: 52ch;
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .sw-card.land .sw-go { grid-area: go; margin: 12px 0 0; justify-self: start; }
+    .sw-card.measure { visibility: hidden; pointer-events: none; }
+    .sw[data-mode="land"] .sw-ghost { opacity: 0; }
+    .sw-card > * { transition: opacity .7s var(--ease), transform .9s var(--ease), filter .7s var(--ease); }
+    .sw-card > :nth-child(2) { transition-delay: .04s; } .sw-card > :nth-child(3) { transition-delay: .08s; }
+    .sw-card > :nth-child(4) { transition-delay: .12s; } .sw-card > :nth-child(5) { transition-delay: .16s; }
+    .sw-card.out > * { opacity: 0; transform: translateY(-28px); filter: blur(8px); transition-delay: 0s; transition-duration: .45s; }
+    .sw-card.pre > * { opacity: 0; transform: translateY(34px); filter: blur(8px); transition: none; }
+    .sw-phase { display: flex; align-items: center; gap: 12px; font-family: var(--f-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+    .sw-phase i { width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--ink); }
+    .sw-phase i.live { background: #6fa07e; border-color: #6fa07e; }
+    .sw-name { margin: 22px 0 0; font-size: clamp(40px, 4.7vw, 88px); font-weight: 600; letter-spacing: -0.045em; line-height: .95; text-wrap: balance; }
+    .sw-role { margin-top: 16px; font-size: clamp(15px, 1.25vw, 19px); color: var(--mute); letter-spacing: -0.01em; }
+    .sw-role b { color: var(--ink); font-weight: 500; }
+    .sw-desc { margin: clamp(22px, 4svh, 40px) 0 0; font-size: clamp(15px, 1.15vw, 18px); line-height: 1.5; color: var(--ink-2); max-width: 36ch; }
+    .sw-go {
+      margin-top: 28px; display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+      font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--ink); border: 1px solid rgba(10,10,10,.16); border-radius: 999px; padding: 11px 18px;
+      transition: background .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease), transform .45s var(--spring), translate .7s var(--ease);
+    }
+    .sw-go:hover { background: var(--ink); color: #fff; border-color: var(--ink); transform: translateY(-2px); }
+
+    /* middle: the clip */
+    .sw-clip {
+      position: absolute; cursor: pointer; overflow: hidden; background: #f1f1ef; border-radius: 14px;
+      box-shadow: 0 0 0 1px rgba(10,10,10,.06), 0 30px 60px -36px rgba(10,10,10,.45);
+      opacity: 0; transform: translateY(46px) scale(.97); pointer-events: none;
+      transition: opacity .7s var(--ease), transform 1s var(--ease);
+    }
+    .sw-clip.portrait { border-radius: 34px; box-shadow: 0 0 0 7px var(--ink), 0 36px 70px -36px rgba(10,10,10,.55); }
+    .sw-clip.was { opacity: 0; transform: translateY(-34px) scale(.97); }
+    .sw-clip.on { opacity: 1; transform: none; pointer-events: auto; }
+    .sw-clip > video, .sw-clip > img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1s var(--ease); }
+    .sw-clip.on:hover > video, .sw-clip.on:hover > img { transform: scale(1.025); }
+    .sw-clip.on.dim { filter: grayscale(1); opacity: .35; }   /* only the clip on stage shows the filter; hidden ones stay hidden */
+
+    /* right: the career track, upright */
+    .sw-rail { position: relative; z-index: 2; height: calc(100svh - var(--sw-top, 112px) - 18svh); }
+    .sw-track { position: absolute; right: 0; top: 0; bottom: 0; width: 22px; cursor: pointer; }
+    .sw-seg {
+      position: absolute; right: 8px; width: 6px; background: var(--ink); opacity: .14;
+      border-bottom: 3px solid #fff;
+      transition: right .5s var(--ease), width .5s var(--ease), opacity .5s var(--ease);
+    }
+    .sw-seg.past { opacity: .55; }
+    .sw-seg.on { right: 2px; width: 18px; opacity: 1; }
+    .sw-head {
+      position: absolute; right: -4px; height: 2px; width: 30px; margin-top: -1px; background: var(--ink); top: var(--y, 0%);
+      will-change: top;
+    }
+    .sw-head::before { content: ""; position: absolute; left: -5px; top: -4px; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 4px #fff; }
+    .sw-labels { position: absolute; right: 52px; top: 0; bottom: 0; left: 0; }
+    .sw-labels button {
+      position: absolute; right: 0; transform: translateY(-50%);
+      display: flex; gap: 10px; align-items: baseline; justify-content: flex-end; white-space: nowrap;
+      background: none; border: 0; padding: 4px 0; cursor: pointer; text-align: right;
+      font-family: var(--f-mono); font-size: 11px; letter-spacing: .06em; color: #a6a6a6;
+      transition: color .4s var(--ease), transform .6s var(--ease);
+    }
+    .sw-labels button span { font-family: var(--f-sans); font-size: 13px; letter-spacing: -0.01em; }
+    .sw-labels button:hover { color: var(--mute); }
+    .sw-labels button.past { color: #6f6f6f; }
+    .sw-labels button.on { color: var(--ink); transform: translate(-6px, -50%); }
+    .sw-labels button.on span { font-weight: 600; }
+    .sw-labels button.dim { opacity: .3; }
+    .sw-count { position: absolute; right: 0; top: -40px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .1em; color: var(--mute); font-variant-numeric: tabular-nums; }
+    .sw-count b { color: var(--ink); font-weight: 400; }
   }
-  .work-row:hover .arrow { color: var(--ink); }
-  /* ───────── ROW-BOUND THUMB — slides in from the row's right edge on hover ───────── */
-  .work-row .row-thumb {
-    position: absolute;
-    right: 0;
-    top: 14%;
-    bottom: 14%;
-    width: 40%;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 32%, #000 100%);
-            mask-image: linear-gradient(90deg, transparent 0%, #000 32%, #000 100%);
-    clip-path: inset(0 0 0 100%);
-    transition: clip-path 720ms cubic-bezier(.22, .61, .36, 1);
-    pointer-events: none;
-    z-index: -2;
-    opacity: 0.95;
+  @media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+    .sw-card > *, .sw-clip, .sw-seg, .sw-labels button { transition: none !important; }
   }
-  .work-row:hover .row-thumb { clip-path: inset(0 0 0 0); }
-  @media (max-width: 768px) { .work-row .row-thumb { display: none; } }
 
   /* ───────── FLOATING VIDEO PREVIEW ───────── */
   .preview {
@@ -752,6 +613,136 @@
     50% { opacity: 1; }
   }
 
+  /* ───────── § 02 CAREER — a pinned stage; scrolling moves a playhead through 27 years ───────── */
+  .career { margin-top: 14vh; }
+  .cv-pin { position: relative; height: calc(100svh + 9 * 42svh); }
+  .cv-stage {
+    position: sticky; top: 0; height: 100svh;
+    display: grid; grid-template-rows: auto 1fr auto; overflow: hidden;
+    padding: 28px 0 34px;
+  }
+  .cv-stage .section-head { margin: 0; }
+  .cv-count { font-variant-numeric: tabular-nums; }
+
+  /* the year, huge and faint, counting as the playhead moves */
+  .cv-year {
+    position: absolute; right: 0; bottom: 14svh; z-index: 0; pointer-events: none;
+    font-size: clamp(110px, 19vw, 320px); font-weight: 600; letter-spacing: -0.07em; line-height: .8;
+    font-variant-numeric: tabular-nums; color: transparent;
+    -webkit-text-stroke: 1px rgba(10,10,10,.09);
+    user-select: none;
+  }
+
+  .cv-body { position: relative; z-index: 1; align-self: center; display: grid; }
+  .cv-card { grid-area: 1 / 1; max-width: 980px; }
+  .cv-card > * { transition: opacity .7s var(--ease), transform .9s var(--ease), filter .7s var(--ease); }
+  .cv-card > :nth-child(2) { transition-delay: .04s; } .cv-card > :nth-child(3) { transition-delay: .08s; }
+  .cv-card > :nth-child(4) { transition-delay: .12s; } .cv-card > :nth-child(5) { transition-delay: .16s; }
+  .cv-card.out > * { opacity: 0; transform: translateY(-28px); filter: blur(8px); transition-delay: 0s; transition-duration: .45s; }
+  .cv-card.pre > * { opacity: 0; transform: translateY(34px); filter: blur(8px); transition: none; }
+
+  .cv-phase {
+    display: flex; align-items: center; gap: 12px;
+    font-family: var(--f-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute);
+  }
+  .cv-phase i { width: 26px; height: 3px; background: var(--tone, var(--ink)); display: inline-block; }
+  .cv-co {
+    margin: 22px 0 0; font-size: clamp(44px, 7.2vw, 124px); font-weight: 600;
+    letter-spacing: -0.045em; line-height: .94; text-wrap: balance;
+  }
+  .cv-ro { margin-top: 18px; font-size: clamp(16px, 1.4vw, 21px); color: var(--mute); letter-spacing: -0.01em; }
+  .cv-ro b { color: var(--ink); font-weight: 500; }
+  .cv-fig { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 22px; margin-top: clamp(28px, 5svh, 56px); }
+  .cv-kpi {
+    font-size: clamp(40px, 5.4vw, 92px); font-weight: 600; letter-spacing: -0.05em; line-height: 1;
+    font-variant-numeric: tabular-nums;
+    background: var(--chroma); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .cv-cap { font-size: clamp(15px, 1.25vw, 19px); color: var(--ink-2); max-width: 30ch; line-height: 1.4; }
+  .cv-ask {
+    margin-top: 30px; display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--ink); background: none; border: 1px solid rgba(10,10,10,.16); border-radius: 999px;
+    padding: 11px 18px; cursor: pointer;
+    transition: background .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease), transform .45s var(--spring), translate .7s var(--ease);
+  }
+  .cv-ask:hover { background: var(--ink); color: #fff; border-color: var(--ink); transform: translateY(-2px); }
+  .cv-ask:active { transform: scale(.95); }
+
+  /* the track: proportional to real time, with a playhead */
+  .cv-rail { position: relative; z-index: 1; }
+  .cv-track { position: relative; height: 34px; cursor: pointer; }
+  .cv-seg {
+    position: absolute; top: 14px; height: 6px;
+    background: var(--tone); border-right: 2px solid var(--paper);
+    transform-origin: left center;
+    transition: top .5s var(--ease), height .5s var(--ease), opacity .5s var(--ease);
+    opacity: .55;
+  }
+  .cv-seg.past { opacity: 1; }
+  .cv-seg.on { top: 8px; height: 18px; opacity: 1; }
+  .cv-head {
+    position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--ink);
+    left: var(--x, 0%); will-change: left;
+  }
+  .cv-head::before {
+    content: ""; position: absolute; top: -5px; left: 50%; width: 10px; height: 10px; margin-left: -5px;
+    border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 4px var(--paper);
+  }
+  .cv-phases { position: relative; height: 18px; margin-top: 10px;
+    font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
+  /* each phase label spans its stretch of the track; the current one is ruled, darker and larger */
+  .cv-phases span {
+    position: absolute; top: 0; white-space: nowrap; color: #b3b3b3;
+    transition: color .4s var(--ease), font-size .4s var(--ease), letter-spacing .4s var(--ease);
+  }
+  .cv-phases span::before {
+    content: ""; position: absolute; left: 0; right: 0; top: -7px; height: 2px; background: var(--ink);
+    transform: scaleX(0); transform-origin: left; transition: transform .7s var(--ease);
+  }
+  .cv-phases span.past { color: var(--mute); }
+  .cv-phases span.on { color: var(--ink); font-weight: 600; font-size: 12px; letter-spacing: .08em; }
+  .cv-phases span.on::before { transform: scaleX(1); }
+
+  /* the playhead carries its own label: year · company, right where the eye already is */
+  .cv-tag {
+    position: absolute; bottom: calc(100% + 12px); left: 50%; transform: translateX(var(--tx, -50%));
+    padding: 6px 10px 5px; border-radius: 4px; background: var(--ink); color: #fff; white-space: nowrap; pointer-events: none;
+    font-family: var(--f-mono); font-size: 11px; letter-spacing: .06em; font-variant-numeric: tabular-nums;
+    transition: transform .3s var(--ease);
+  }
+  .cv-tag b { font-weight: 400; color: rgba(255,255,255,.6); margin-right: 8px; }
+  .cv-tag::after {
+    content: ""; position: absolute; top: 100%; left: var(--ax, 50%); margin-left: -5px;
+    border: 5px solid transparent; border-top-color: var(--ink);
+  }
+  .cv-ticks { position: relative; height: 16px; margin-top: 6px;
+    font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .06em; color: var(--mute); }
+  .cv-ticks span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+  .cv-ticks span:first-child { transform: none; }
+  .cv-ticks .now { transform: translateX(-100%); color: var(--ink); }
+  .cv-ticks span { transition: color .4s var(--ease); }
+  .cv-ticks span.near { color: var(--ink); }
+  .cv-hint {
+    position: absolute; right: 0; top: -30px;
+    font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute);
+    transition: opacity .6s var(--ease);
+  }
+  .cv-hint.gone { opacity: 0; }
+
+  @media (max-width: 760px) {
+    .cv-pin { height: calc(100svh + 9 * 36svh); }
+    .cv-stage { padding: 18px 0 26px; }
+    .cv-year { bottom: 22svh; -webkit-text-stroke-width: 1px; }
+    .cv-co { margin-top: 16px; }
+    .cv-phases span:not(.on) { display: none; }
+    .cv-ticks span:nth-child(2), .cv-ticks span:nth-child(4) { display: none; }
+    .cv-hint { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cv-card > *, .cv-seg { transition: none !important; }
+  }
+
   /* ───────── ABOUT ───────── */
   .about {
     padding: 18vh 0 12vh;
@@ -819,14 +810,33 @@
   .about .meta .k { color: var(--mute); }
   .about .meta .v { color: var(--ink); margin-top: 4px; }
   .about-left { display: flex; flex-direction: column; gap: 36px; }
+  .about-figs {
+    grid-column: 1 / -1;
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin: 28px 0 0; border-top: 1px solid var(--ink);
+  }
+  .about-figs > div { padding: 22px 20px 0 0; border-right: 1px solid var(--hair); margin-right: 20px; }
+  .about-figs > div:last-child { border-right: 0; }
+  .about-figs dt {
+    font-size: clamp(36px, 4vw, 64px); font-weight: 600; letter-spacing: -0.045em; line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .about-figs dt small { font-size: .45em; letter-spacing: -0.02em; color: #6fa07e; margin-left: 2px; vertical-align: .9em; }
+  .about-figs dd {
+    margin: 12px 0 0; font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--mute); line-height: 1.5;
+  }
+  @media (max-width: 760px) {
+    .about-figs { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 26px; }
+    .about-figs > div { border-right: 0; margin-right: 0; }
+    .about-figs > div:last-child { grid-column: 1 / -1; }
+  }
   .about-left .portrait {
-    width: clamp(140px, 12vw, 196px);
+    width: clamp(150px, 15vw, 230px);
     aspect-ratio: 1;
-    border-radius: 50%;
+    border-radius: 0;
     overflow: hidden;
-    box-shadow:
-      0 0 0 1px var(--hair),
-      0 22px 38px -22px rgba(0,0,0,.22);
+    box-shadow: 0 0 0 1px var(--hair);
   }
   .about-left .portrait img { width: 100%; height: 100%; display: block; object-fit: cover; }
 
@@ -846,6 +856,11 @@
   .foot a { color: var(--ink); text-decoration: none; }
   .foot a:hover { text-decoration: underline; text-underline-offset: 4px; }
   .foot .right { display: flex; gap: 24px; }
+  .foot a { white-space: nowrap; }
+  @media (max-width: 760px) {
+    .foot { flex-direction: column; gap: 16px; }
+    .foot .right { flex-wrap: wrap; gap: 12px 20px; }
+  }
 
   /* ───────── REVEAL ANIMATION ───────── */
   .reveal {
@@ -863,28 +878,375 @@
 
   /* ───────── SMALL SCREENS ───────── */
   @media (max-width: 900px) {
-    .work-row { grid-template-columns: 64px 40px 1fr auto; column-gap: 22px; padding: 30px 0 26px; }
-    .work-row .row-logo { width: 64px; height: 64px; border-radius: 14px; }
-    .work-row .title { font-size: clamp(40px, 6.4vw, 80px); }
-    .work-row .desc { font-size: 14px; max-width: 50ch; }
-    .work-row .titles { gap: 12px; }
-    .work-row .meta { gap: 10px; }
     .about { grid-template-columns: 1fr; gap: 28px; }
     .nav .meta { gap: 16px; }
   }
   @media (max-width: 520px) {
-    .work-row { grid-template-columns: 32px 1fr auto; column-gap: 16px; padding: 24px 0 22px; }
-    .work-row .row-logo { display: none; }    /* hide logo on phone — title carries the brand */
-    .work-row .title { font-size: clamp(34px, 9vw, 48px); line-height: 1; }
-    .work-row .desc { display: none; }
-    .work-row .meta .year { display: none; }
-    .work-row .num { padding-top: 0.45em; }
     .section-head { grid-template-columns: 1fr; gap: 6px; padding: 24px 0 20px; }
     .section-head .right { justify-self: start; }
   }
+
+  /* ───────── § 00 ASK — the first screen is a conversation with the index ───────── */
+  .ask {
+    --gut: clamp(18px, 2.2vw, 32px);           /* window inner padding */
+    min-height: calc(100svh - 48px);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 5vh 0 4vh;
+  }
+  .ask-meta {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 24px;
+    margin-bottom: 18px;
+    font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute);
+    animation: turnIn 700ms 100ms cubic-bezier(.2,.7,.2,1) both;
+  }
+  .ask-meta .eye { display: inline-flex; gap: 14px; align-items: baseline; }
+  .ask-meta .dot {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--ink); display: inline-block;
+    animation: askPulse 2.4s ease-in-out infinite;
+  }
+  .ask-meta .who { color: var(--ink); }
+
+  /* the window */
+  .ask-window {
+    position: relative;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    box-shadow: 0 1px 0 var(--ink), 0 50px 100px -60px rgba(10,10,10,.45);
+    animation: winIn 900ms 180ms cubic-bezier(.2,.7,.2,1) both;
+  }
+  @keyframes winIn { from { opacity: 0; transform: translateY(22px); clip-path: inset(0 0 100% 0); } }
+  .ask-bar {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+    padding: 13px var(--gut);
+    border-bottom: 1px solid var(--hair);
+    font-family: var(--f-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute);
+  }
+  .ask-bar .idx { color: var(--ink); margin-right: 16px; }
+  .ask-bar .live {
+    display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+    background: #6fa07e; margin-right: 8px; vertical-align: 1px;
+    animation: askPulse 2.4s ease-in-out infinite;
+  }
+  @keyframes askPulse { 50% { opacity: .25; } }
+
+  /* the log scrolls inside the window, so the prompt stays on the first screen */
+  .ask-log {
+    list-style: none; margin: 0;
+    padding: 4px var(--gut) 26px;
+    max-height: min(46vh, 540px); overflow-y: auto; overscroll-behavior: contain;
+    scrollbar-width: thin; scrollbar-color: var(--mute-2) transparent;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22px);
+            mask-image: linear-gradient(to bottom, transparent 0, #000 22px);
+  }
+  .ask-turn {
+    display: grid; grid-template-columns: 56px 1fr; column-gap: 36px;
+    padding: 26px 0 4px;
+    animation: turnIn 520ms cubic-bezier(.2,.7,.2,1) both;
+  }
+  @keyframes turnIn { from { opacity: 0; transform: translateY(10px); } }
+  .ask-turn .tag {
+    font-family: var(--f-mono); font-size: 13px; letter-spacing: .06em; color: var(--mute);
+    padding-top: 2px;
+  }
+  .ask-turn .q {
+    font-family: var(--f-mono); font-size: 14px; letter-spacing: .02em; color: var(--mute);
+    text-transform: uppercase;
+  }
+  .ask-turn .a { grid-column: 2; margin-top: 14px; max-width: 66ch; }
+  .ask-intro .a { margin-top: 0; }
+  .ask-intro .a-text { font-size: clamp(19px, 1.7vw, 25px); line-height: 1.5; color: var(--ink); letter-spacing: -0.014em; }
+  .ask-turn .a-text {
+    font-size: clamp(17px, 1.45vw, 21px); line-height: 1.6; letter-spacing: -0.008em;
+    color: var(--ink-2); margin: 0;
+  }
+  .ask-turn .a-text b { font-weight: 600; color: var(--ink); }
+  .ask-turn .a-text em {
+    font-family: "Fraunces", Georgia, "Songti SC", serif; font-style: italic;
+    font-variation-settings: "opsz" 22; color: #8a6537;
+  }
+  html[lang="zh"] .ask-turn .a-text em { font-family: "Songti SC", "STSong", "Source Han Serif SC", "Noto Serif SC", "SimSun", serif; font-style: normal; font-weight: 600; }
+  .ask-turn .a-text .typing::after,
+  .ask-turn .a-text.typing::after {
+    content: ""; display: inline-block; width: .55em; height: 1.05em; margin-left: 2px;
+    background: var(--ink); vertical-align: -0.17em; animation: caret 900ms steps(1) infinite;
+  }
+  @keyframes caret { 50% { opacity: 0; } }
+
+  /* the prompt: the largest type on the screen */
+  .ask-form {
+    display: grid;
+    grid-template-columns: 56px 1fr auto;
+    column-gap: 36px;
+    align-items: center;
+    padding: clamp(22px, 3vh, 34px) var(--gut);
+    border-top: 1px solid var(--ink);
+    position: relative;
+    background: var(--paper-2);
+    transition: background 300ms ease;
+  }
+  .ask-form:focus-within { background: var(--paper); }
+  .ask-form::before {               /* ink bar that grows in on focus */
+    content: ""; position: absolute; left: 0; top: -1px; bottom: 0; width: 4px;
+    background: var(--ink); transform: scaleY(0); transform-origin: top;
+    transition: transform 500ms cubic-bezier(.2,.7,.2,1);
+  }
+  .ask-form:focus-within::before { transform: scaleY(1); }
+  .ask-form .q-num {
+    font-family: var(--f-mono); font-size: 13px; letter-spacing: .06em; color: var(--mute);
+  }
+  .ask-form:focus-within .q-num { color: var(--ink); }
+  .ask-input {
+    width: 100%; border: 0; outline: 0; background: transparent; padding: 0;
+    font-family: var(--f-sans); font-weight: 500;
+    font-size: clamp(26px, 3.4vw, 52px);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    caret-color: var(--ink);
+  }
+  .ask-input::placeholder { color: var(--mute-2); }
+  .ask-input:disabled { color: var(--mute); }
+  .ask-send {
+    font-family: var(--f-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+    color: #fff; background: var(--ink); border: 0; padding: 10px 14px; cursor: pointer;
+    transition: opacity 200ms ease, transform 200ms ease;
+  }
+  .ask-send:hover { transform: translateY(-1px); }
+  .ask-send[disabled] { opacity: .3; cursor: default; transform: none; }
+
+  /* quick asks */
+  .ask-quick {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    padding: 0 var(--gut) 20px calc(var(--gut) + 92px);
+    background: var(--paper-2);
+    font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+  }
+  .ask-form:focus-within + .ask-quick { background: var(--paper); }
+  .ask-quick button {
+    font: inherit; letter-spacing: inherit; text-transform: inherit;
+    color: var(--ink-2); background: var(--paper); border: 1px solid var(--hair); border-radius: 999px;
+    padding: 7px 13px; cursor: pointer;
+    transition: border-color 160ms ease, background 160ms ease, color 160ms ease;
+  }
+  .ask-quick button::before { content: "→ "; color: var(--mute); }
+  .ask-quick button:hover { border-color: var(--ink); background: var(--ink); color: #fff; }
+  .ask-quick button:hover::before { color: #fff; }
+  .ask-quick button[disabled] { opacity: .35; cursor: default; }
+
+  /* citation: the row number, set as a mono stamp */
+  .cite {
+    font-family: var(--f-mono); font-size: .72em; letter-spacing: .04em;
+    display: inline-block; padding: 1px 5px 0; margin: 0 2px;
+    border: 1px solid var(--ink); color: var(--ink); background: none;
+    vertical-align: .18em; line-height: 1.35; cursor: pointer;
+    transition: background 160ms ease, color 160ms ease;
+  }
+  .cite:hover, .cite:focus-visible { background: var(--ink); color: #fff; outline: 0; }
+
+  /* thinking: the index numbers flicker past */
+  .scan {
+    display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline;
+    font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; color: var(--mute-2);
+    text-transform: uppercase;
+  }
+  .scan .lbl { color: var(--mute); margin-right: 6px; }
+  .scan b { font-weight: 400; transition: color 120ms ease; }
+  .scan b.on { color: var(--ink); }
+  .scan b.hit { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+
+  /* referenced rows: a miniature of the work index */
+  .refs { margin-top: 20px; border-top: 1px solid var(--hair); }
+  .refs .lbl {
+    display: block; padding: 12px 0 6px;
+    font-family: var(--f-mono); font-size: 11px; letter-spacing: .14em; color: var(--mute);
+  }
+  .ref {
+    display: grid; grid-template-columns: 28px 36px 1fr auto; column-gap: 14px; align-items: center;
+    width: 100%; padding: 10px 0; border: 0; border-bottom: 1px solid var(--hair);
+    background: none; text-align: left; cursor: pointer; color: var(--ink);
+    animation: turnIn 420ms cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 70ms);
+  }
+  .ref img { width: 28px; height: 28px; border-radius: 7px; object-fit: cover; box-shadow: inset 0 0 0 1px rgba(10,10,10,.06); }
+  .ref .n, .ref .go { font-family: var(--f-mono); font-size: 12px; color: var(--mute); letter-spacing: .06em; }
+  .ref .t { font-size: 16px; font-weight: 600; letter-spacing: -0.015em; }
+  .ref:hover .n, .ref:hover .go { color: var(--ink); }
+  .ref:hover .go { transform: translateY(2px); }
+  .ref .go { transition: transform 200ms ease; }
+
+  .ask-turn .a-error { color: var(--mute); }
+  .ask-retry {
+    margin-top: 10px; padding: 4px 0; border: 0; background: none; cursor: pointer;
+    font-family: var(--f-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink);
+    text-decoration: underline; text-underline-offset: 4px;
+  }
+
+  /* under the window */
+  .ask-foot {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 24px;
+    padding-top: 18px;
+    font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+    animation: turnIn 700ms 500ms cubic-bezier(.2,.7,.2,1) both;
+  }
+  .ask-note { margin: 0; color: var(--mute); max-width: 70ch; flex: 1; }
+  .ask-cv { color: var(--mute); white-space: nowrap; }
+  .ask-cv a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--mute-2); margin-left: 6px; }
+  .ask-cv a:hover { border-color: var(--ink); }
+  .ask-cv i { font-style: normal; color: var(--mute-2); margin-left: 6px; }
+  .ask-files { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  .ask-files a {
+    font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+    color: #fff; background: var(--ink); padding: 10px 14px; text-decoration: none;
+    animation: turnIn 420ms cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 70ms);
+  }
+  .ask-files a:hover { transform: translateY(-1px); }
+  .ask-down {
+    display: inline-flex; align-items: center; gap: 10px; white-space: nowrap;
+    color: var(--ink); text-decoration: none;
+  }
+  .ask-down .bar { width: 1px; height: 26px; background: var(--mute-2); position: relative; overflow: hidden; }
+  .ask-down .bar::after {
+    content: ""; position: absolute; inset: 0; background: var(--ink);
+    transform: translateY(-100%); animation: drop 2.2s cubic-bezier(.7,0,.3,1) infinite;
+  }
+  @keyframes drop { 50% { transform: translateY(0); } 100% { transform: translateY(100%); } }
+
+  /* a cited row borrows its own hover state for a beat */
+  .ask-back {
+    position: fixed; left: var(--px); bottom: 24px; z-index: 70;
+    font-family: var(--f-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+    color: #fff; background: var(--ink); border: 0; padding: 10px 14px; cursor: pointer;
+    opacity: 0; transform: translateY(8px); pointer-events: none;
+    transition: opacity 240ms ease, transform 240ms cubic-bezier(.2,.7,.2,1);
+  }
+  .ask-back.show { opacity: 1; transform: none; pointer-events: auto; }
+
+  @media (max-width: 900px) {
+    .ask-form { grid-template-columns: 40px 1fr auto; column-gap: 20px; }
+    .ask-turn { grid-template-columns: 40px 1fr; column-gap: 20px; }
+    .ask-quick { padding-left: calc(var(--gut) + 60px); }
+  }
+  @media (max-width: 600px) {
+    .ask { justify-content: flex-start; padding-top: 4vh; min-height: calc(100svh - 44px); }
+    .ask-meta .who { display: none; }
+    .ask-bar .right span:last-child { display: none; }
+    .ask-log { max-height: 50svh; }
+    .ask-form { grid-template-columns: 1fr auto; column-gap: 12px; }
+    .ask-form .q-num { display: none; }
+    .ask-input { font-size: 23px; }
+    .ask-send { font-size: 0; padding: 8px 12px; }
+    .ask-send::after { content: "↵"; font-size: 15px; letter-spacing: 0; }
+    .ask-turn { grid-template-columns: 1fr; }
+    .ask-turn .tag { margin-bottom: 4px; }
+    .ask-turn .a { grid-column: 1; margin-top: 10px; }
+    .ask-quick { padding-left: var(--gut); gap: 6px; }
+    .ask-foot { flex-direction: column; gap: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ask-turn, .ref, .ask-window, .ask-meta, .ask-foot { animation: none; }
+    .ask-turn .a-text .typing::after, .ask-turn .a-text.typing::after, .ask-down .bar::after { animation: none; }
+  }
+  .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* ═════════ POLISH LAYER — motion tokens, atmosphere, the window, micro-interactions ═════════ */
+  :root {
+    --ease: cubic-bezier(.16, 1, .3, 1);          /* expo-out: fast start, long soft landing */
+    --spring: cubic-bezier(.34, 1.56, .64, 1);    /* a small overshoot for presses and lifts */
+    --chroma: linear-gradient(100deg, #b89dd8, #e08caa 30%, #e09c70 55%, #c6b160 78%, #6fa07e);
+  }
+  html { scroll-behavior: smooth; }
+  @property --ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+  /* reveal: rise, unblur, settle */
+  .reveal {
+    transform: translateY(34px); filter: blur(6px);
+    transition: opacity 1s var(--ease), transform 1.2s var(--ease), filter 1s var(--ease);
+  }
+  .reveal.in { filter: none; }
+
+  @keyframes chipIn { from { opacity: 0; transform: translateY(12px); } }
+
+  /* turns arrive out of a blur; answer words stream in the same way */
+  .wi { animation: wordIn .65s var(--ease) both; }
+  @keyframes wordIn { from { opacity: 0; filter: blur(7px); } }
+  .scan .lbl {
+    background: linear-gradient(90deg, var(--mute) 0%, var(--ink) 45%, var(--mute) 90%) 0 0 / 220% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: sheen 1.4s linear infinite;
+  }
+  @keyframes sheen { to { background-position: -220% 0; } }
+
+
+  /* ── about ── */
+  .about-left .portrait { transition: transform .9s var(--ease), box-shadow .9s var(--ease); }
+  .about-left .portrait img { transition: transform 1.2s var(--ease), filter .9s var(--ease); }
+  .about-left .portrait:hover img { transform: scale(1.06); filter: contrast(1.15); }
+  .about-figs dt { transition: transform .8s var(--ease); }
+  .about-figs > div:hover dt { transform: translateY(-4px); }
+
+  .ask-down { transition: translate .7s var(--ease); }
+  .scroll-line {
+    position: fixed; left: 0; right: 0; top: 0; height: 2px; z-index: 90; pointer-events: none;
+    background: var(--chroma); transform-origin: left; transform: scaleX(var(--p, 0));
+  }
+  /* language switch crossfades through a view transition */
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; animation-timing-function: cubic-bezier(.16,1,.3,1); }
+
+  @media (pointer: coarse) { .ask-glow { display: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { transform: none; filter: none; }
+    .ask::before, .ask-glow, .ask-window, .ask-window::before, .ask-quick button, .ask-turn, .wi { animation: none !important; }
+  }
+
+  /* the prompt's caret: a solid Google-blue bar that follows the text (JS below);
+     solid while typing, breathing when idle, faint when the field is not focused */
+  .ask-field { position: relative; display: block; min-width: 0; }
+  .ask-field .ask-input { caret-color: transparent; }
+  .ask-measure {
+    position: absolute; left: 0; top: 0; visibility: hidden; white-space: pre; pointer-events: none;
+    font-family: var(--f-sans); font-weight: 500; font-size: clamp(26px, 3.4vw, 52px); letter-spacing: -0.03em;
+  }
+  .ask-caret {
+    position: absolute; left: 0; top: 50%; width: .52em; height: 1.12em; margin-top: -0.56em; border-radius: 0;   /* terminal block */
+    mix-blend-mode: multiply;                /* a glyph under the block stays readable, dark on blue */
+    font-size: clamp(26px, 3.4vw, 52px); pointer-events: none;
+    background: #1a73e8;                     /* Google Blue (Material primary) — a solid, unmistakable caret */
+    transform: translateX(var(--cx, 0px)); opacity: 0;
+    transition: transform .06s linear;
+  }
+  .ask-field.empty:not(.focus) .ask-caret { animation: caretIdle 1.06s steps(1, end) infinite; }
+  .ask-field.focus .ask-caret { opacity: 1; animation: caretBlink 1.06s steps(1, end) .5s infinite; }
+  .ask-field.focus.typing .ask-caret { animation: none; opacity: 1; }
+  .ask-field.selecting .ask-caret, .ask-field.off .ask-caret { opacity: 0 !important; animation: none !important; }
+  @keyframes caretBlink { 0% { opacity: 1; } 50% { opacity: 0; } }     /* hard on/off, like a terminal */
+  @keyframes caretIdle { 0% { opacity: .35; } 50% { opacity: 0; } }
+  .ask-field .ask-input:placeholder-shown::placeholder { text-indent: .7em; }
+  @media (max-width: 600px) { .ask-caret, .ask-measure { font-size: 23px; } }
+  @media (prefers-reduced-motion: reduce) { .ask-field.focus .ask-caret { animation: none; opacity: 1; } .ask-field.empty:not(.focus) .ask-caret { animation: none; opacity: .4; } }
+
+  /* primary links in § 01 and § 02: solid, larger, with the arrow in its own disc */
+  .sw-go, .cv-ask {
+    display: inline-flex; align-items: center; gap: 14px;
+    padding: 7px 7px 7px 20px; border: 0; border-radius: 999px;
+    background: var(--ink); color: #fff; text-decoration: none; cursor: pointer;
+    font-family: var(--f-sans); font-size: 15px; font-weight: 500; letter-spacing: -0.005em; text-transform: none;
+    box-shadow: 0 10px 22px -12px rgba(10,10,10,.55);
+    transition: transform .45s var(--spring), box-shadow .45s var(--ease), translate .7s var(--ease), background .3s var(--ease);
+  }
+  .sw-go i, .cv-ask i {
+    display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+    background: rgba(255,255,255,.16); font-style: normal; font-size: 14px;
+    transition: background .3s var(--ease), color .3s var(--ease), transform .5s var(--spring);
+  }
+  .sw-go:hover, .cv-ask:hover { background: #000; color: #fff; transform: translateY(-2px); box-shadow: 0 16px 28px -14px rgba(10,10,10,.6); }
+  .sw-go:hover i, .cv-ask:hover i { background: #fff; color: var(--ink); transform: translate(2px, -2px); }
+  .sw-go:active, .cv-ask:active { transform: scale(.97); }
+  .sw-go:focus-visible, .cv-ask:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
 </style>
 </head><body>
 
+<div class="scroll-line" aria-hidden="true"></div>
 <div class="page">
 
   <!-- NAV -->
@@ -909,10 +1271,10 @@
           <span class="t">PixelForge/Artifax</span>
           <span class="y">2024</span>
         </a>
-        <a href="./translay.html" role="menuitem">
-          <span class="logo"><img src="./logos/translay.svg" alt=""></span>
+        <a href="https://www.gistory.work/sublay/" target="_blank" rel="noopener" role="menuitem">
+          <span class="logo"><img src="./logos/sublay.webp" alt=""></span>
           <span class="n">03</span>
-          <span class="t">Translay</span>
+          <span class="t">Sublay</span>
           <span class="y">2025</span>
         </a>
         <a href="./waycraft.html" role="menuitem">
@@ -951,10 +1313,25 @@
           <span class="t">一念 / One Thought</span>
           <span class="y">2026</span>
         </a>
+        <a href="https://www.gistory.work/" target="_blank" rel="noopener" role="menuitem">
+          <span class="logo"><img src="./logos/gistory.webp" alt=""></span>
+          <span class="n">10</span>
+          <span class="t">Gistory</span>
+          <span class="y">2026</span>
+        </a>
+        <a href="./forecastru.html" role="menuitem">
+          <span class="logo"><img src="./logos/mota.webp" alt=""></span>
+          <span class="n">11</span>
+          <span class="t">ForecastRU</span>
+          <span class="y">2026</span>
+        </a>
         <div class="sep"></div>
         <div class="small">
           <a href="#work-head" role="menuitem"><span class="logo"></span><span class="n">↓</span><span class="t" data-i18n="menu_work">Selected Work</span><span class="y"></span></a>
+          <a href="#career" role="menuitem"><span class="logo"></span><span class="n">↓</span><span class="t" data-i18n="menu_career">Career</span><span class="y"></span></a>
           <a href="#about" role="menuitem"><span class="logo"></span><span class="n">↓</span><span class="t" data-i18n="menu_about">About</span><span class="y"></span></a>
+          <a href="./cv/Bob_Wang_Resume_EN.pdf" target="_blank" rel="noopener" role="menuitem"><span class="logo"></span><span class="n">↗</span><span class="t">CV · English</span><span class="y">PDF</span></a>
+          <a href="./cv/Bob_Wang_Resume_CN.pdf" target="_blank" rel="noopener" role="menuitem"><span class="logo"></span><span class="n">↗</span><span class="t">简历 · 中文</span><span class="y">PDF</span></a>
         </div>
       </div>
     </div>
@@ -969,191 +1346,190 @@
     </div>
   </nav>
 
-  <!-- HERO -->
-  <header class="hero" id="hero">
-    <div class="eyebrow reveal in d1">
-      <span class="dot"></span>
-      <span data-i18n="hero_eye">PORTFOLIO · 2025</span>
+  <!-- § 00 ASK — the first screen is the conversation; free-text questions go to the bob-ask Worker (api/) -->
+  <section class="ask" id="ask" aria-labelledby="ask-title">
+    <div class="ask-meta">
+      <span class="eye"><span class="dot" aria-hidden="true"></span><span data-i18n="hero_eye">PORTFOLIO · 2026</span></span>
+      <span class="who" data-i18n="ask_who">Bob Wang · Tech Pragmatist</span>
     </div>
-    <h1 id="hero-h1" data-i18n-html="hero_h1">
-      At the intersection<br>
-      <em>of every</em><br>
-      technology cycle.
-    </h1>
-    <p class="tagline" id="hero-tagline" data-i18n-html="hero_tagline">
-      <span class="role">Tech Pragmatist</span><span class="desc">A deep-dive journey from global architecture to AI-native transformation.</span>
-    </p>
-  </header>
+
+    <div class="ask-window">
+      <div class="ask-bar">
+        <div class="label">
+          <span class="idx">§ 00</span>
+          <span id="ask-title" data-i18n="ask_title">ASK THE INDEX</span>
+        </div>
+        <div class="right"><span data-i18n="ask_right">11 ENTRIES INDEXED</span></div>
+      </div>
+
+      <ol class="ask-log" id="ask-log" aria-live="polite">
+        <li class="ask-turn ask-intro">
+          <span class="tag" aria-hidden="true">A.00</span>
+          <div class="a"><p class="a-text" id="ask-intro"></p></div>
+        </li>
+      </ol>
+
+      <form class="ask-form" id="ask-form" autocomplete="off">
+        <span class="q-num" id="ask-qnum" aria-hidden="true">Q.01</span>
+        <label class="visually-hidden" for="ask-input" data-i18n="ask_label">Ask about Bob's work</label>
+        <span class="ask-field"><input class="ask-input" id="ask-input" type="text" maxlength="200" enterkeyhint="send"><i class="ask-caret" aria-hidden="true"></i><span class="ask-measure" aria-hidden="true"></span></span>
+        <button class="ask-send" type="submit" id="ask-send" data-i18n="ask_send">Return ↵</button>
+      </form>
+
+      <div class="ask-quick" id="ask-quick" aria-label="Quick questions"></div>
+    </div>
+
+    <div class="ask-foot">
+      <p class="ask-note" data-i18n="ask_note">Answers come from the project pages below, written by DeepSeek · numbers open the matching entry</p>
+      <span class="ask-cv"><span data-i18n="ask_cv">CV</span> <a href="./cv/Bob_Wang_Resume_EN.pdf" target="_blank" rel="noopener">EN</a><i>/</i><a href="./cv/Bob_Wang_Resume_CN.pdf" target="_blank" rel="noopener">中文</a></span>
+      <a class="ask-down" href="#work-head" data-magnetic><span data-i18n="ask_down">All eleven entries</span><span class="bar" aria-hidden="true"></span></a>
+    </div>
+    <button class="ask-back" id="ask-back" type="button"></button>
+  </section>
 
   <!-- WORK INDEX -->
-  <section style="margin-top: 8vh">
+  <section class="work" style="margin-top: 10vh">
     <div class="section-head reveal" id="work-head">
       <div class="label">
         <span class="idx">§ 01</span>
         <span data-i18n="work_title">SELECTED WORK</span>
       </div>
       <div class="right">
-        <span data-i18n="work_count">08 ENTRIES · 2024 — 2026</span>
+        <span data-i18n="work_count">11 ENTRIES · 2024 — 2026</span>
       </div>
     </div>
 
-    <ul class="work-list" id="work">
-      <li class="work-row reveal" data-slot="0" data-href="./product-design-studio.html">
-        <div class="row-logo"><img src="./logos/pds.svg" alt=""></div>
-        <div class="num">01</div>
-        <div class="titles">
-          <div class="title">Product Design Studio</div>
-          <div class="desc" data-i18n="p1_desc">A new language for defining cars. I designed an AI framework that turns 3,400 scattered engineering requirements into ~250 clear product capabilities — so teams design around people, not documents.</div>
-        </div>
-        <div class="meta">
-          <div class="year">2025</div>
-          <div class="arrow">↗</div>
-        </div>
-        <div class="row-thumb" style="background-image: url('./PDS/hero.png')"></div>
+    <div class="work-filter" id="work-filter" role="toolbar" aria-label="Filter work">
+      <button type="button" data-f="all" class="on"><span data-i18n="wf_all">All</span><sup>11</sup></button>
+      <button type="button" data-f="live"><span data-i18n="wf_live">Live</span><sup>07</sup></button>
+      <button type="button" data-f="mobility"><span data-i18n="wf_mobility">Mobility</span><sup>03</sup></button>
+      <button type="button" data-f="travel"><span data-i18n="wf_travel">Travel</span><sup>02</sup></button>
+      <button type="button" data-f="germany"><span data-i18n="wf_germany">Germany</span><sup>02</sup></button>
+      <button type="button" data-f="reasoning"><span data-i18n="wf_reasoning">Reasoning</span><sup>02</sup></button>
+      <button type="button" data-f="cited" class="cited" hidden><span class="lbl"></span><i aria-hidden="true">×</i></button>
+    </div>
+
+    <div class="wk-pin" id="wk-pin">
+    <div class="sw" id="sw" aria-label="Selected work">
+      <div class="sw-ghost" id="sw-ghost" aria-hidden="true">01</div>
+      <div class="sw-main" id="sw-media"><div class="sw-card" id="sw-card" aria-live="polite"></div></div>
+      <div class="sw-rail"><span class="sw-count" id="sw-count"></span><div class="sw-labels" id="sw-labels"></div><div class="sw-track" id="sw-track" aria-hidden="true"></div></div>
+    </div>
+    <div class="wk">
+      <ul class="work-list" id="work">
+      <li class="work-row" data-slot="0" data-tags="live mobility" data-href="./product-design-studio.html" data-img="./work/01.webp" data-video="./work/v/01b.mp4" data-poster="./work/v/01b.webp">
+        <video class="wk-img" muted loop playsinline preload="none" poster="./work/v/01b.webp" data-src="./work/v/01b.mp4" aria-hidden="true"></video>
+        <div class="wk-head"><span class="num">01</span><span class="title">Product Design Studio</span><span class="year">2025</span></div>
+        <div class="desc" data-i18n="p1_desc">A new language for defining cars. I designed an AI framework that turns 3,400 scattered engineering requirements into ~250 clear product capabilities — so teams design around people, not documents.</div>
+        <div class="tags"><span class="st live" data-i18n="st_live">Live</span><span data-i18n="dom_1">Intelligent vehicles</span><span data-i18n="team_solo">Solo · AI-assisted</span></div>
+      </li>
+      <li class="work-row" data-slot="1" data-tags="mobility" data-href="./pixelforge-artifax.html" data-img="./work/02.webp" data-video="./work/v/02b.mp4" data-poster="./work/v/02b.webp">
+        <video class="wk-img" muted loop playsinline preload="none" poster="./work/v/02b.webp" data-src="./work/v/02b.mp4" aria-hidden="true"></video>
+        <div class="wk-head"><span class="num">02</span><span class="title">PixelForge/Artifax</span><span class="year">2024</span></div>
+        <div class="desc" data-i18n="p2_desc">Describe a feature in plain words, watch it become a working in-car interface. I built the AI workflow that takes an idea to a clickable prototype — in minutes, not months.</div>
+        <div class="tags"><span class="st proto" data-i18n="st_proto">Prototype</span><span data-i18n="dom_2">Automotive · Agentic</span><span data-i18n="team_team">Lead · 4 engineers</span></div>
+      </li>
+      <li class="work-row" data-slot="2" data-tags="live" data-href="https://www.gistory.work/sublay/" data-img="./work/03.webp" data-shape="portrait" data-ratio="0.5618" data-pposter="./work/v/03pb.webp" data-pvideo="./work/v/03pb.mp4" data-video="./work/v/03.mp4" data-poster="./work/v/03.webp">
+        <video class="wk-img" muted loop playsinline preload="none" poster="./work/v/03.webp" data-src="./work/v/03.mp4" aria-hidden="true"></video>
+        <div class="wk-head"><span class="num">03</span><span class="title">Sublay</span><span class="year">2025</span></div>
+        <div class="desc" data-i18n="p3_desc">Two taps on the back of your iPhone, and any screen comes back in your language, every line where it was. Recognition and translation stay on the phone. Designed, built and shipped on my own.</div>
+        <div class="tags"><span class="st live" data-i18n="st_live">Live</span><span data-i18n="dom_3">iOS · Translation</span><span data-i18n="team_solo">Solo · AI-assisted</span></div>
+      </li>
+      <li class="work-row" data-slot="3" data-tags="live travel" data-href="./waycraft.html" data-img="./work/04.webp" data-video="./work/v/04b.mp4" data-poster="./work/v/04b.webp">
+        <video class="wk-img" muted loop playsinline preload="none" poster="./work/v/04b.webp" data-src="./work/v/04b.mp4" aria-hidden="true"></video>
+        <div class="wk-head"><span class="num">04</span><span class="title">Waycraft</span><span class="year">2025</span></div>
+        <div class="desc" data-i18n="p4_desc">Plan an entire trip just by talking. Waycraft turns a conversation into a visual itinerary on a live map — a product I took from idea to working app, solo.</div>
+        <div class="tags"><span class="st live" data-i18n="st_live">Live</span><span data-i18n="dom_4">AI travel planning</span><span data-i18n="team_solo">Solo · AI-assisted</span></div>
+      </li>
+      <li class="work-row" data-slot="4" data-tags="live germany" data-href="./dejob.html" data-img="./work/05.webp" data-video="./work/v/05b.mp4" data-poster="./work/v/05b.webp">
+        <video class="wk-img" muted loop playsinline preload="none" poster="./work/v/05b.webp" data-src="./work/v/05b.mp4" aria-hidden="true"></video>
+        <div class="wk-head"><span class="num">05</span><span class="title">DEjob</span><span class="year">2025</span></div>
+        <div class="desc" data-i18n="p5_desc">Job-hunting in Germany without reading German. DEjob gathers openings across the country and serves them in Chinese, in one clean feed — built to solve a problem I lived myself.</div>
+        <div class="tags"><span class="st live" data-i18n="st_live">Live</span><span data-i18n="dom_5">Germany job aggregation</span><span data-i18n="team_solo">Solo · AI-assisted</span></div>
+      </li>
+      <li class="work-row" data-slot="5" data-tags="reasoning" data-href="./foresee.html" data-img="./work/06.webp" data-video="./work/v/06b.mp4" data-poster="./work/v/06b.webp">
+        <video class="wk-img" muted loop playsinline preload="none" poster="./work/v/06b.webp" data-src="./work/v/06b.mp4" aria-hidden="true"></video>
+        <div class="wk-head"><span class="num">06</span><span class="title">Foresee / 境见</span><span class="year">2025</span></div>
+        <div class="desc" data-i18n="p6_desc">Ask an ancient question, get a considered answer. I distilled a 100,000-word I Ching classic into a living case library and taught AI to reason with it like a seasoned master.</div>
+        <div class="tags"><span class="st proto" data-i18n="st_proto">Prototype</span><span data-i18n="dom_6">Divination · Agentic</span><span data-i18n="team_solo">Solo · AI-assisted</span></div>
+      </li>
+      <li class="work-row" data-slot="6" data-tags="germany" data-href="./notisa.html" data-img="./work/07.webp" data-video="./work/v/07b.mp4" data-poster="./work/v/07b.webp">
+        <video class="wk-img" muted loop playsinline preload="none" poster="./work/v/07b.webp" data-src="./work/v/07b.mp4" aria-hidden="true"></video>
+        <div class="wk-head"><span class="num">07</span><span class="title">Notisa</span><span class="year">2025</span></div>
+        <div class="desc" data-i18n="p7_desc">Never miss a German deadline again. Notisa knows your neighbourhood and quietly places local tax dates, holidays and benefit windows on your calendar — an everyday safety net I built end to end.</div>
+        <div class="tags"><span class="st proto" data-i18n="st_proto">Prototype</span><span data-i18n="dom_7">Civic · Locale</span><span data-i18n="team_solo">Solo · AI-assisted</span></div>
+      </li>
+      <li class="work-row" data-slot="7" data-tags="live travel" data-href="./guru.html" data-img="./work/08.webp" data-video="./work/v/08b.mp4" data-poster="./work/v/08b.webp">
+        <video class="wk-img" muted loop playsinline preload="none" poster="./work/v/08b.webp" data-src="./work/v/08b.mp4" aria-hidden="true"></video>
+        <div class="wk-head"><span class="num">08</span><span class="title">Guru</span><span class="year">2026</span></div>
+        <div class="desc" data-i18n="p8_desc">Waycraft in reverse: the content comes first. Browse real China journeys, then just say what you want — the AI highlights, opens and recomposes the page as you speak. Live in production.</div>
+        <div class="tags"><span class="st live" data-i18n="st_live">Live</span><span data-i18n="dom_8">Agentic UI · Travel</span><span data-i18n="team_solo">Solo · AI-assisted</span></div>
+      </li>
+      <li class="work-row" data-slot="8" data-tags="reasoning" data-href="./yinian.html" data-img="./work/09.webp" data-shape="portrait" data-ratio="0.4609" data-pposter="./work/v/09p.webp">
+        <img class="wk-img" src="./work/09.webp" alt="" loading="lazy" decoding="async">
+        <div class="wk-head"><span class="num">09</span><span class="title">一念 / One Thought</span><span class="year">2026</span></div>
+        <div class="desc" data-i18n="p9_desc">A reasoning layer above the model. Several models, in distinct roles, compose into one auditable reasoning process — stress-tested on 六爻, an ancient craft with a ground truth and no shortcut. Few-shot accuracy 85% → 100%.</div>
+        <div class="tags"><span class="st proto" data-i18n="st_proto">Prototype</span><span data-i18n="dom_9">Reasoning · Divination</span><span data-i18n="team_solo">Solo · AI-assisted</span></div>
       </li>
 
-      <li class="work-row reveal" data-slot="1" data-href="./pixelforge-artifax.html">
-        <div class="row-logo"><img src="./logos/artifax.svg" alt=""></div>
-        <div class="num">02</div>
-        <div class="titles">
-          <div class="title">PixelForge/Artifax</div>
-          <div class="desc" data-i18n="p2_desc">Describe a feature in plain words, watch it become a working in-car interface. I built the AI workflow that takes an idea to a clickable prototype — in minutes, not months.</div>
-        </div>
-        <div class="meta">
-          <div class="year">2024</div>
-          <div class="arrow">↗</div>
-        </div>
-        <div class="row-thumb" style="background-image: url('./Artifax/Aesthetic variation1.png')"></div>
+      <li class="work-row" data-slot="9" data-tags="live" data-href="https://www.gistory.work/" data-img="./work/10.webp" data-video="./work/v/10b.mp4" data-poster="./work/v/10b.webp">
+        <video class="wk-img" muted loop playsinline preload="none" poster="./work/v/10b.webp" data-src="./work/v/10b.mp4" aria-hidden="true"></video>
+        <div class="wk-head"><span class="num">10</span><span class="title">Gistory</span><span class="year">2026</span></div>
+        <div class="desc" data-i18n="p10_desc">A family of apps for iPhone, iPad, Apple Watch and Mac. They write down what you hear with the translation under each line, and caption your calls in your language — on the device, with no account.</div>
+        <div class="tags"><span class="st live" data-i18n="st_live">Live</span><span data-i18n="dom_10">Speech · Translation</span><span data-i18n="team_solo">Solo · AI-assisted</span></div>
       </li>
 
-      <li class="work-row reveal" data-slot="2" data-href="./translay.html">
-        <div class="row-logo"><img src="./logos/translay.svg" alt=""></div>
-        <div class="num">03</div>
-        <div class="titles">
-          <div class="title">Translay</div>
-          <div class="desc" data-i18n="p3_desc">One shortcut translates whatever is on your iPhone screen — any app, any moment, without breaking your flow. Designed, built and shipped entirely on my own.</div>
-        </div>
-        <div class="meta">
-          <div class="year">2025</div>
-          <div class="arrow">↗</div>
-        </div>
-        <div class="row-thumb" style="background-image: url('./Translay/hero.png')"></div>
+      <li class="work-row" data-slot="10" data-tags="live mobility" data-href="./forecastru.html" data-img="./work/11c.webp" data-video="./work/v/11c.mp4" data-poster="./work/v/11c.webp">
+        <video class="wk-img" muted loop playsinline preload="none" poster="./work/v/11c.webp" data-src="./work/v/11c.mp4" aria-hidden="true"></video>
+        <div class="wk-head"><span class="num">11</span><span class="title">ForecastRU</span><span class="year">2026</span></div>
+        <div class="desc" data-i18n="p11_desc">Four models trained separately for Russia's new-car market, one per powertrain, each held to a rolling backtest before it ships. 136 experiments, including TimesFM and Chronos-2; total-market error one month ahead: 6.0%.</div>
+        <div class="tags"><span class="st live" data-i18n="st_live">Live</span><span data-i18n="dom_11">Forecasting · Model training</span><span data-i18n="team_solo">Solo · AI-assisted</span></div>
       </li>
+      </ul>
+    </div>
+    </div>
+  </section>
 
-      <li class="work-row reveal" data-slot="3" data-href="./waycraft.html">
-        <div class="row-logo"><img src="./logos/waycraft.png" alt=""></div>
-        <div class="num">04</div>
-        <div class="titles">
-          <div class="title">Waycraft</div>
-          <div class="desc" data-i18n="p4_desc">Plan an entire trip just by talking. Waycraft turns a conversation into a visual itinerary on a live map — a product I took from idea to working app, solo.</div>
+  <!-- § 02 CAREER — a pinned stage; scroll moves through the roles (career script below) -->
+  <section class="career" id="career" aria-labelledby="career-title">
+    <div class="cv-pin" id="cv-pin">
+      <div class="cv-stage">
+        <div class="section-head in">
+          <div class="label">
+            <span class="idx">§ 02</span>
+            <span id="career-title" data-i18n="cv_title">CAREER</span>
+          </div>
+          <div class="right"><span class="cv-count" id="cv-count">01 / 09</span></div>
         </div>
-        <div class="meta">
-          <div class="year">2025</div>
-          <div class="arrow">↗</div>
+        <div class="cv-year" id="cv-year" aria-hidden="true">1999</div>
+        <div class="cv-body">
+          <div class="cv-card" id="cv-card" aria-live="polite"></div>
         </div>
-        <div class="row-thumb" style="background-image: url('./Waycraft/hero.png')"></div>
-      </li>
-
-      <li class="work-row reveal" data-slot="4" data-href="./dejob.html">
-        <div class="row-logo"><img src="./logos/dejob.svg" alt=""></div>
-        <div class="num">05</div>
-        <div class="titles">
-          <div class="title">DEjob</div>
-          <div class="desc" data-i18n="p5_desc">Job-hunting in Germany without reading German. DEjob gathers openings across the country and serves them in Chinese, in one clean feed — built to solve a problem I lived myself.</div>
+        <div class="cv-rail">
+          <span class="cv-hint" id="cv-hint" data-i18n="cv_hint">Scroll to move through time ↓</span>
+          <div class="cv-track" id="cv-track" role="slider" aria-label="Career timeline" tabindex="0"></div>
+          <div class="cv-phases" id="cv-phases" aria-hidden="true"></div>
+          <div class="cv-ticks" id="cv-ticks" aria-hidden="true"></div>
         </div>
-        <div class="meta">
-          <div class="year">2025</div>
-          <div class="arrow">↗</div>
-        </div>
-        <div class="row-thumb" style="background-image: url('./Dejob/hero.png')"></div>
-      </li>
-
-      <li class="work-row reveal" data-slot="5" data-href="./foresee.html">
-        <div class="row-logo"><img src="./logos/foresee.png" alt="" onerror="this.parentElement.removeChild(this)"></div>
-        <div class="num">06</div>
-        <div class="titles">
-          <div class="title">Foresee / 境见</div>
-          <div class="desc" data-i18n="p6_desc">Ask an ancient question, get a considered answer. I distilled a 100,000-word I Ching classic into a living case library and taught AI to reason with it like a seasoned master.</div>
-        </div>
-        <div class="meta">
-          <div class="year">2025</div>
-          <div class="arrow">↗</div>
-        </div>
-        <div class="row-thumb" style="background-image: url('./Foresee/hero.png')"></div>
-      </li>
-
-      <li class="work-row reveal" data-slot="6" data-href="./notisa.html">
-        <div class="row-logo"><img src="./logos/notisa.png" alt="" onerror="this.parentElement.removeChild(this)"></div>
-        <div class="num">07</div>
-        <div class="titles">
-          <div class="title">Notisa</div>
-          <div class="desc" data-i18n="p7_desc">Never miss a German deadline again. Notisa knows your neighbourhood and quietly places local tax dates, holidays and benefit windows on your calendar — an everyday safety net I built end to end.</div>
-        </div>
-        <div class="meta">
-          <div class="year">2025</div>
-          <div class="arrow">↗</div>
-        </div>
-        <div class="row-thumb" style="background-image: url('./Notisa/hero.png')"></div>
-      </li>
-
-      <li class="work-row reveal" data-slot="7" data-href="./guru.html">
-        <div class="row-logo"><img src="./logos/guru.svg" alt=""></div>
-        <div class="num">08</div>
-        <div class="titles">
-          <div class="title">Guru</div>
-          <div class="desc" data-i18n="p8_desc">Waycraft in reverse: the content comes first. Browse real China journeys, then just say what you want — the AI highlights, opens and recomposes the page as you speak. Live in production.</div>
-        </div>
-        <div class="meta">
-          <div class="year">2026</div>
-          <div class="arrow">↗</div>
-        </div>
-        <div class="row-thumb" style="background-image: url('./Guru/hero.png')"></div>
-      </li>
-
-      <li class="work-row reveal" data-slot="8" data-href="./yinian.html">
-        <div class="row-logo"><img src="./logos/yinian.png" alt="" onerror="this.parentElement.removeChild(this)"></div>
-        <div class="num">09</div>
-        <div class="titles">
-          <div class="title">一念 / One Thought</div>
-          <div class="desc" data-i18n="p9_desc">A reasoning layer above the model. Several models, in distinct roles, compose into one auditable reasoning process — stress-tested on 六爻, an ancient craft with a ground truth and no shortcut. Few-shot accuracy 85% → 100%.</div>
-        </div>
-        <div class="meta">
-          <div class="year">2026</div>
-          <div class="arrow">↗</div>
-        </div>
-        <div class="row-thumb" style="background-image: url('./Yinian/thumb.png')"></div>
-      </li>
-    </ul>
+      </div>
+    </div>
   </section>
 
   <!-- ABOUT (minimal) -->
   <section class="about reveal" id="about">
     <div class="about-left">
       <div class="label">
-        <span style="color:var(--mute)">§ 02 &nbsp;</span>
+        <span style="color:var(--mute)">§ 03 &nbsp;</span>
         <span data-i18n="about_title">ABOUT</span>
       </div>
-      <div class="portrait"><img src="./me.jpg" alt="Bob Wang — portrait" loading="lazy" decoding="async"></div>
+      <div class="portrait"><img src="./me-halftone.png" alt="Bob Wang — portrait" width="600" height="600" loading="lazy" decoding="async"></div>
     </div>
     <div>
-      <p class="body" data-i18n-html="about_p1">
-        For two decades I have worked at the intersection of technology cycles — enterprise digitalization, internet platforms, smart hardware, the connected vehicle, and now AI-native product systems.
-        <span class="mute">Unlike most managers, I have kept a working instinct for the bottom of the stack: the system, the architecture, the next shape of the product.</span>
-      </p>
-      <p class="body" data-i18n-html="about_p2">
-        For the last three years the work has been
-        <span class="term">Generative AI</span> <span class="term">LLM</span> <span class="term">AI Agent</span> <span class="term">Multimodal</span> <span class="term">AI Workflow</span>
-        — and how each of them rewrites product definition, the R&amp;D process, and the way complex systems are designed.
-      </p>
-      <p class="body" data-i18n-html="about_p3">
-        Currently combining <span class="term">Human Intent</span> <span class="term">Scene-Based Design</span> <span class="term">Structured AI Reasoning</span> into one pipeline
-        — from Product Function to HMI and Prototype, generated automatically.
-        <span class="mute">The wager: AI becomes the production engine of the next generation of industrial products.</span>
-      </p>
+      <p class="body" data-i18n-html="about_p1">Twenty-plus years at the intersection of technology cycles — enterprise software, SaaS, the connected car, electric two-wheelers, warehouse robots, and now AI-native products. For the last three and a half years I have built with generative AI, LLMs and agents, turning product intent into HMI and working prototypes. <span class="mute">The wager: AI becomes the production engine of the next generation of industrial products.</span></p>
       <div class="meta">
         <div>
           <div class="k" data-i18n="m_role">CURRENT</div>
-          <div class="v" data-i18n="m_role_v">Head of Product</div>
+          <div class="v" data-i18n="m_role_v">Head of Product · ATOM Automotive</div>
         </div>
         <div>
           <div class="k" data-i18n="m_base">BASED IN</div>
@@ -1169,12 +1545,21 @@
         </div>
       </div>
     </div>
+    <dl class="about-figs">
+      <div><dt>20+</dt><dd data-i18n="fig_years">years in technology</dd></div>
+      <div><dt>3×</dt><dd data-i18n="fig_cto">CTO, plus group VP</dd></div>
+      <div><dt>150+</dt><dd data-i18n="fig_team">people in teams he built</dd></div>
+      <div><dt>3.5</dt><dd data-i18n="fig_ai">years hands-on with generative AI</dd></div>
+      <div><dt>11<small>/7</small></dt><dd data-i18n="fig_work">projects / live in production</dd></div>
+    </dl>
   </section>
 
   <!-- FOOT -->
   <footer class="foot reveal">
-    <div>© 2025 — All work shown by permission.</div>
+    <div>© 2026 — All work shown by permission.</div>
     <div class="right">
+      <a href="./cv/Bob_Wang_Resume_EN.pdf" target="_blank" rel="noopener">CV · EN</a>
+      <a href="./cv/Bob_Wang_Resume_CN.pdf" target="_blank" rel="noopener">简历 · 中文</a>
       <a href="mailto:wangbo77@hotmail.com">EMAIL</a>
       <a href="https://www.linkedin.com/in/imbob/" target="_blank" rel="me noopener noreferrer">LINKEDIN</a>
       <a href="https://github.com/mailbobg" target="_blank" rel="me noopener noreferrer">GITHUB</a>
@@ -1194,25 +1579,26 @@
       brand: "BOB WANG  ✱  PORTFOLIO",
       loc: "SHANGHAI · 31.23°N",
       status: "AVAILABLE · 2025",
-      hero_eye: "PORTFOLIO · 2025",
+      hero_eye: "PORTFOLIO · 2026",
       hero_h1: "At the intersection<br/><em>of every</em><br/>technology cycle.",
       hero_tagline: "<span class='role'>Tech Pragmatist</span><span class='desc'>A deep-dive journey from global architecture to AI-native transformation.</span>",
       work_title: "SELECTED WORK",
-      work_count: "08 ENTRIES · 2024 — 2026",
+      work_count: "11 ENTRIES · 2024 — 2026",
       p1_desc: "A new language for defining cars. I designed an AI framework that turns 3,400 scattered engineering requirements into ~250 clear product capabilities — so teams design around people, not documents.",
       p2_desc: "Describe a feature in plain words, watch it become a working in-car interface. I built the AI workflow that takes an idea to a clickable prototype — in minutes, not months.",
-      p3_desc: "One shortcut translates whatever is on your iPhone screen — any app, any moment, without breaking your flow. Designed, built and shipped entirely on my own.",
+      p3_desc: "Two taps on the back of your iPhone, and any screen comes back in your language, every line where it was. Recognition and translation stay on the phone. Designed, built and shipped on my own.",
       p4_desc: "Plan an entire trip just by talking. Waycraft turns a conversation into a visual itinerary on a live map — a product I took from idea to working app, solo.",
       p5_desc: "Job-hunting in Germany without reading German. DEjob gathers openings across the country and serves them in Chinese, in one clean feed — built to solve a problem I lived myself.",
       p6_desc: "Ask an ancient question, get a considered answer. I distilled a 100,000-word I Ching classic into a living case library and taught AI to reason with it like a seasoned master.",
       p7_desc: "Never miss a German deadline again. Notisa knows your neighbourhood and quietly places local tax dates, holidays and benefit windows on your calendar — an everyday safety net I built end to end.",
       p8_desc: "Waycraft in reverse: the content comes first. Browse real China journeys, then just say what you want — the AI highlights, opens and recomposes the page as you speak. Live in production.",
       p9_desc: "A reasoning layer above the model. Several models, in distinct roles, compose into one auditable reasoning process — stress-tested on 六爻, an ancient craft with a ground truth and no shortcut. Few-shot accuracy 85% → 100%.",
+      p11_desc: "Four models trained separately for Russia's new-car market, one per powertrain, each held to a rolling backtest before it ships. 136 experiments, including TimesFM and Chronos-2; total-market error one month ahead: 6.0%.",
+      p10_desc: "A family of apps for iPhone, iPad, Apple Watch and Mac. They write down what you hear with the translation under each line, and caption your calls in your language — on the device, with no account.",
       about_title: "ABOUT",
-      about_p1: "For two decades I have worked at the intersection of technology cycles — enterprise digitalization, internet platforms, smart hardware, the connected vehicle, and now AI-native product systems. <span class='mute'>Unlike most managers, I have kept a working instinct for the bottom of the stack: the system, the architecture, the next shape of the product.</span>",
-      about_p2: "For the last three years the work has been <span class='term'>Generative AI</span> <span class='term'>LLM</span> <span class='term'>AI Agent</span> <span class='term'>Multimodal</span> <span class='term'>AI Workflow</span> — and how each of them rewrites product definition, the R&D process, and the way complex systems are designed.",
-      about_p3: "Currently combining <span class='term'>Human Intent</span> <span class='term'>Scene-Based Design</span> <span class='term'>Structured AI Reasoning</span> into one pipeline — from Product Function to HMI and Prototype, generated automatically. <span class='mute'>The wager: AI becomes the production engine of the next generation of industrial products.</span>",
-      m_role: "CURRENT",   m_role_v: "Head of Product",
+      fig_years: "years in technology", fig_cto: "CTO, plus group VP", fig_team: "people in teams he built", fig_ai: "years hands-on with generative AI", fig_work: "projects / live in production",
+      about_p1: "Twenty-plus years at the intersection of technology cycles — enterprise software, SaaS, the connected car, electric two-wheelers, warehouse robots, and now AI-native products. For the last three and a half years I have built with generative AI, LLMs and agents, turning product intent into HMI and working prototypes. <span class='mute'>The wager: AI becomes the production engine of the next generation of industrial products.</span>",
+      m_role: "CURRENT",   m_role_v: "Head of Product · ATOM Automotive",
       m_base: "BASED IN",  m_base_v: "Shanghai",
       m_focus: "FOCUS",    m_focus_v: "Engineering · AI · Product",
       m_avail: "AVAILABLE",m_avail_v: "Open to roles & collaborations",
@@ -1225,25 +1611,26 @@
       brand: "BOB WANG  ✱  作品集",
       loc: "上海 · 北纬31.23°",
       status: "在职可联系 · 2025",
-      hero_eye: "作品集 · 2025",
+      hero_eye: "作品集 · 2026",
       hero_h1: "站在每一轮技术变革的<br/><em>交汇处。</em>",
       hero_tagline: "<span class='role'>Tech Pragmatist</span><span class='desc'>从全局架构到 AI 原生转型的纵深穿越。</span>",
       work_title: "精选作品",
-      work_count: "08 项 · 2024 — 2026",
+      work_count: "11 项 · 2024 — 2026",
       p1_desc: "为造车换一种定义语言。我设计了一套 AI 框架，把 3,400 条零散的工程需求变成约 250 个清晰的产品能力 —— 让团队围绕人来设计，而不是围绕文档。",
       p2_desc: "用一句话描述功能，看着它变成可以上手的座舱界面。我搭建的 AI 工作流，把一个想法直接送到可点击的原型 —— 以分钟计，而不是以月计。",
-      p3_desc: "一个快捷指令，翻译 iPhone 屏幕上的一切 —— 任何 App、任何时刻，不打断你手上的事。从设计到上架，全部独立完成。",
+      p3_desc: "轻点 iPhone 背面两下，任何屏幕都换成你的语言，每一行都在原来的位置。识别和翻译都留在手机上。从设计到上架，全部独立完成。",
       p4_desc: "聊着天，就把整趟旅行安排妥当。Waycraft 把对话变成地图上直观的行程 —— 一个我从想法独立做到可用 App 的产品。",
       p5_desc: "不懂德语，也能在德国找工作。DEjob 汇集全德职位，用中文呈现在一条干净的信息流里 —— 为我自己亲历的难题而做。",
       p6_desc: "把古老的问题，交给一个认真思考的回答者。我把 10 万字的易学典籍提炼成持续生长的案例库，并让 AI 像一位老练的解卦人那样推理。",
       p7_desc: "在德国，不再错过任何关键期限。Notisa 懂你住的街区，悄悄把当地的税务日、假期与福利窗口写进你的日历 —— 一张我从头到尾亲手做的日常安全网。",
       p8_desc: "把 Waycraft 倒过来：内容在前，对话在后。先看到真实的中国行程，再说出想法 —— AI 当场在页面上高亮、打开、重组。已上线运营。即见，即说。",
       p9_desc: "一层架在模型之上的推理。几个模型各司其职，合成一套可审计的推理过程 —— 拿一门有真值、无捷径的古老技艺「六爻」反复检验。少样本正确率 85% → 100%。",
+      p11_desc: "为俄罗斯新车市场分别训练的四个模型：燃油、纯电、插电混动、增程各一个，每个都要通过滚动回测才能上线。136 次实验，对手包括 TimesFM 和 Chronos-2；整体市场提前一个月的误差 6.0%。",
+      p10_desc: "一组 iPhone、iPad、Apple Watch 和 Mac 上的 App：把听到的话逐句记下、配上译文，也给通话加上你的语言的字幕 —— 全在设备上完成，不用注册账号。",
       about_title: "关于",
-      about_p1: "长期处于多个技术周期与产业变革的交汇点 —— 从企业数字化、互联网平台、智能硬件、车联网，演进到 AI-Native 产品体系。 <span class='mute'>相比传统管理者，更长期保持对底层技术、系统架构与未来产品形态的高度敏锐度，并具备持续跨领域学习与重构的能力。</span>",
-      about_p2: "过去三年，重点投入 <span class='term'>Generative AI</span> <span class='term'>LLM</span> <span class='term'>AI Agent</span> <span class='term'>多模态</span> <span class='term'>AI Workflow</span> 的研究与实践 —— 探索 AI 对产品定义、研发流程与复杂系统设计方式的重构。",
-      about_p3: "当前聚焦于将 <span class='term'>Human Intent</span> <span class='term'>Scene-Based Design</span> <span class='term'>Structured AI Reasoning</span> 深度结合 —— 推动从 Product Function 到 HMI / Prototype 的自动化生成。 <span class='mute'>我所坚信的是：AI 成为下一代工业产品的核心生产引擎。</span>",
-      m_role: "现任",   m_role_v: "Head of Product",
+      fig_years: "年技术生涯", fig_cto: "任 CTO，一任集团副总裁", fig_team: "人的跨职能团队", fig_ai: "年生成式 AI 实战", fig_work: "个作品 / 已上线",
+      about_p1: "二十多年，处在技术周期与产业变革的交汇点 —— 从企业软件、SaaS、车联网、智能电动两轮车、仓储机器人，到 AI-Native 产品。过去三年半，我用生成式 AI、大模型和智能体，把产品意图直接变成 HMI 和可运行的原型。<span class='mute'>我所坚信的是：AI 会成为下一代工业产品的核心生产引擎。</span>",
+      m_role: "现任",   m_role_v: "ATOM 汽车 · 产品与 AI 负责人",
       m_base: "所在地",  m_base_v: "上海",
       m_focus: "专注于",    m_focus_v: "技术 · AI · 产品",
       m_avail: "可联系",m_avail_v: "开放机会与合作",
@@ -1361,30 +1748,6 @@
   }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
   document.querySelectorAll(".reveal:not(.in)").forEach(el => io.observe(el));
 
-  /* ───────── SCROLL-DRIVEN HERO EXIT (Apple-style) ───────── */
-  const hero = document.getElementById("hero");
-  const heroEls = hero.querySelectorAll(":scope > *");
-  let lastY = -1;
-  function onScroll() {
-    const y = window.scrollY || window.pageYOffset;
-    if (y === lastY) return;
-    lastY = y;
-    const h = window.innerHeight;
-    const range = h * 0.85;
-    const p = Math.min(1, Math.max(0, y / range));            // 0..1
-    const ease = p < 0.5 ? 2*p*p : 1 - Math.pow(-2*p+2, 2)/2; // easeInOut
-    const op    = 1 - ease;
-    const scale = 1 - ease * 0.06;
-    const ty    = -ease * 60;
-    const blur  = ease * 8;
-    hero.style.opacity = op.toFixed(3);
-    hero.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
-    hero.style.filter = `blur(${blur.toFixed(2)}px)`;
-    // disable pointer when invisible so nothing under is blocked
-    hero.style.pointerEvents = op < 0.05 ? "none" : "auto";
-  }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
 
   /* ───────── HOVER: spotlight + magnetic arrow ─────────
      rAF-throttled so updates ride one frame per tick, eliminating
@@ -1428,5 +1791,907 @@
 
 
 
+<script>
+/* § 01 filter: themes from data-tags on each row, plus a "cited" view that
+   the § 00 ASK answers drive through window.workFilter.cite(). */
+(() => {
+  Object.assign(I18N.en, {
+    wk_open: "Open case study", wf_all: "All", wf_live: "Live", wf_mobility: "Mobility", wf_travel: "Travel", wf_germany: "Germany", wf_reasoning: "Reasoning",
+    st_live: "Live", st_proto: "Prototype", team_solo: "Solo · AI-assisted", team_team: "Lead · 4 engineers",
+    dom_1: "Intelligent vehicles", dom_2: "Automotive · Agentic", dom_3: "iOS · Translation", dom_4: "AI travel planning",
+    dom_5: "Germany job aggregation", dom_6: "Divination · Agentic", dom_7: "Civic · Locale", dom_8: "Agentic UI · Travel", dom_9: "Reasoning · Divination", dom_10: "Speech · Translation", dom_11: "Forecasting · Model training", st_internal: "Internal tool",
+  });
+  Object.assign(I18N.zh, {
+    wk_open: "查看案例", wf_all: "全部", wf_live: "已上线", wf_mobility: "出行", wf_travel: "旅行", wf_germany: "德国", wf_reasoning: "推理",
+    st_live: "已上线", st_proto: "原型", team_solo: "独立 · AI 辅助", team_team: "带队 · 4 名工程师",
+    dom_1: "智能整车", dom_2: "汽车 · 智能体", dom_3: "iOS · 翻译", dom_4: "AI 行程定制",
+    dom_5: "德国招聘信息聚合", dom_6: "易学 · 智能体", dom_7: "民生 · 本地", dom_8: "智能体界面 · 旅行", dom_9: "推理 · 占卜", dom_10: "语音 · 翻译", dom_11: "预测 · 模型训练", st_internal: "内部工具",
+  });
+
+  const bar = document.getElementById("work-filter");
+  const rows = [...document.querySelectorAll(".work-row")];
+  const citedBtn = bar.querySelector('[data-f="cited"]');
+
+  function apply(match, key) {
+    rows.forEach((r) => r.classList.toggle("is-dim", !match(r)));
+    bar.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.f === key));
+    if (key !== "cited") citedBtn.hidden = true;
+  }
+  bar.addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    const f = b.dataset.f;
+    if (f === "cited" || f === "all") return apply(() => true, "all");
+    apply((r) => r.dataset.tags.split(" ").includes(f), f);
+  });
+
+  window.workFilter = {
+    // nums: cited entry numbers (1-based); q: the question number, e.g. "Q.03"
+    cite(nums, q) {
+      if (!nums.length) return;
+      const set = new Set(nums.map((n) => n - 1));
+      citedBtn.querySelector(".lbl").textContent = `${q} · ${document.documentElement.lang.startsWith("zh") ? "引用" : "cited"} ${nums.length}`;
+      citedBtn.hidden = false;
+      apply((r) => set.has(Number(r.dataset.slot)), "cited");
+    },
+  };
+})();
+</script>
+<script>
+/* § 01 on phones and tablets: each card's clip plays while it is mostly on screen. */
+(() => {
+  const narrow = matchMedia("(max-width: 1023px)");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    const v = e.target;
+    if (!narrow.matches || reduce) { if (!v.paused) v.pause(); return; }
+    if (e.isIntersecting && e.intersectionRatio > 0.55) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); }
+    else if (!v.paused) v.pause();
+  }), { threshold: [0, 0.55, 1] });
+  document.querySelectorAll("video.wk-img").forEach((v) => io.observe(v));
+})();
+</script>
+<script>
+/* § 01 stage (desktop ≥1024px), built from the .work-row list. Progress
+   through #wk-pin picks the entry (one equal share each) and moves the
+   playhead continuously down the upright track on the right. */
+(() => {
+  const mq = matchMedia("(min-width: 1024px)");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const pin = document.getElementById("wk-pin"), sw = document.getElementById("sw");
+  const rows = [...document.querySelectorAll(".work-row")], N = rows.length;
+  const zh = () => document.documentElement.lang.startsWith("zh");
+  const pad = (n) => String(n).padStart(2, "0");
+  const card = document.getElementById("sw-card"), ghost = document.getElementById("sw-ghost");
+  const mediaBox = document.getElementById("sw-media"), track = document.getElementById("sw-track");
+  const labelsBox = document.getElementById("sw-labels"), countEl = document.getElementById("sw-count");
+
+  // clips: phone apps portrait (raw recording), the rest 16:10
+  const clips = rows.map((r) => {
+    const portrait = r.dataset.shape === "portrait";
+    const c = document.createElement("div");
+    c.className = "sw-clip" + (portrait ? " portrait" : "");
+    c.dataset.ratio = portrait ? r.dataset.ratio : "1.6";
+    const src = portrait ? r.dataset.pvideo : r.dataset.video, poster = portrait ? r.dataset.pposter : r.dataset.poster;
+    let m;
+    if (src) {
+      m = document.createElement("video");
+      m.muted = true; m.loop = true; m.playsInline = true; m.preload = "none";
+      m.setAttribute("muted", ""); m.setAttribute("playsinline", "");
+      m.poster = poster; m.dataset.src = src;
+    } else { m = document.createElement("img"); m.src = poster || r.dataset.img; m.alt = ""; m.loading = "lazy"; }
+    c.append(m);
+    c.addEventListener("click", () => r.click());
+    mediaBox.append(c);
+    return c;
+  });
+
+  // track: ten equal segments, a playhead, and labels beside them
+  const segs = rows.map((_, k) => {
+    const s = document.createElement("div"); s.className = "sw-seg";
+    s.style.top = (k / N) * 100 + "%"; s.style.height = 100 / N + "%";
+    track.append(s); return s;
+  });
+  const head = document.createElement("div"); head.className = "sw-head"; track.append(head);
+  const labels = rows.map((r, k) => {
+    const b = document.createElement("button"); b.type = "button";
+    b.style.top = ((k + 0.5) / N) * 100 + "%";
+    b.append(pad(k + 1), Object.assign(document.createElement("span"), { textContent: r.querySelector(".title").textContent }));
+    b.addEventListener("click", () => go(k));
+    labelsBox.append(b); return b;
+  });
+  track.addEventListener("click", (e) => { const r = track.getBoundingClientRect(); go(Math.min(N - 1, Math.floor(((e.clientY - r.top) / r.height) * N))); });
+
+  // phones stand as tall as the stage on the right of the text; landscape clips take
+  // the full width under a one-line text band (LAND_TEXT px), at about the same height
+  const GAP = 24;
+  const meas = document.createElement("div"); meas.className = "sw-card land measure"; meas.setAttribute("aria-hidden", "true");
+  // tallest landscape band at a given width (the band spans exactly the picture)
+  function bandHeight(width) {
+    if (!meas.isConnected) mediaBox.append(meas);
+    meas.style.setProperty("--land-w", width + "px");
+    let max = 0;
+    rows.forEach((_, k) => { if (isLand(k)) { build(meas, k); max = Math.max(max, meas.offsetHeight); } });
+    return max;
+  }
+  function layout() {
+    const W = mediaBox.clientWidth, H = mediaBox.clientHeight;
+    // landscape size: settle band height and picture width together (two passes are enough)
+    // the band spans the whole main area (a wide band stays one or two lines tall); the picture takes the rest
+    const band = bandHeight(W);
+    let lw = Math.min(W, (H - band - GAP) * 1.6);
+    const lh = lw / 1.6, ltop = band + GAP;
+    card.style.setProperty("--land-w", W + "px");
+    clips.forEach((c) => {
+      const ratio = parseFloat(c.dataset.ratio);
+      let w, h, x, y;
+      if (ratio >= 1) {
+        w = lw; h = lh; x = 0; y = ltop;
+      } else {
+        h = H * 0.95; w = h * ratio;
+        x = W * 0.42 + (W * 0.58 - w) / 2; y = (H - h) / 2;
+      }
+      Object.assign(c.style, { width: w + "px", height: h + "px", left: x + "px", top: y + "px" });
+    });
+  }
+
+  const isLand = (k) => parseFloat(clips[k].dataset.ratio) >= 1;
+  function fill(k) {
+    sw.dataset.mode = isLand(k) ? "land" : "port";
+    card.classList.toggle("land", isLand(k)); card.classList.toggle("port", !isLand(k));
+    build(card, k);
+    labels.forEach((b, i) => { b.lastChild.textContent = rows[i].querySelector(".title").textContent; });
+  }
+  function build(card, k) {
+    const r = rows[k], st = r.querySelector(".tags .st"), spans = r.querySelectorAll(".tags span");
+    const ext = /^https?:/i.test(r.dataset.href);
+    card.innerHTML = "";
+    const mk = (tag, cls, text) => { const e = document.createElement(tag); e.className = cls; if (text != null) e.textContent = text; return e; };
+    const phase = mk("div", "sw-phase"); const dot = mk("i", st.classList.contains("live") ? "live" : "");
+    phase.append(dot, `${st.textContent} · ${spans[1].textContent}`);
+    const role = mk("div", "sw-role"); role.append(mk("b", "", spans[2].textContent), `  ·  ${r.querySelector(".year").textContent}`);
+    const a = mk("a", "sw-go", ext ? (zh() ? "访问网站" : "Visit the site") : (zh() ? "查看案例" : "Open case study"));
+    a.append(mk("i", "", "↗"));
+    a.href = r.dataset.href; a.dataset.magnetic = ""; if (ext) { a.target = "_blank"; a.rel = "noopener"; }
+    card.append(phase, mk("h3", "sw-name", r.querySelector(".title").textContent), role, mk("p", "sw-desc", r.querySelector(".desc").textContent), a);
+  }
+
+  const media = (k) => clips[k].firstElementChild;
+  function play(k) { const m = media(k); if (m.tagName !== "VIDEO" || reduce) return; if (!m.src) m.src = m.dataset.src; m.currentTime = 0; m.play().catch(() => {}); }
+  const pauseAll = (keep) => clips.forEach((c, k) => { const m = media(k); if (k !== keep && m.tagName === "VIDEO" && !m.paused) m.pause(); });
+
+  let cur = -1, swapT = null;
+  function show(k) {
+    if (k === cur) return;
+    const prev = cur; cur = k;
+    ghost.textContent = pad(k + 1);                       // counters move at once; the text card follows after its fade
+    countEl.innerHTML = `<b>${pad(k + 1)}</b> / ${pad(N)}`;
+    clips.forEach((c, i) => { c.classList.toggle("on", i === k); c.classList.toggle("was", i < k); });
+    segs.forEach((s, i) => { s.classList.toggle("on", i === k); s.classList.toggle("past", i < k); });
+    labels.forEach((b, i) => { b.classList.toggle("on", i === k); b.classList.toggle("past", i < k); });
+    play(k); setTimeout(() => pauseAll(cur), 800);
+    clearTimeout(swapT);
+    if (prev < 0 || reduce) { fill(k); return; }
+    card.classList.add("out");
+    swapT = setTimeout(() => {
+      fill(cur); card.classList.remove("out"); card.classList.add("pre");
+      void card.offsetWidth; card.classList.remove("pre");
+    }, 300);
+  }
+
+  let ticking = false;
+  function update() {
+    ticking = false;
+    if (!mq.matches) return;
+    const run = pin.offsetHeight - innerHeight;
+    const p = Math.min(1, Math.max(0, -pin.getBoundingClientRect().top / run));
+    const i = Math.min(N - 1, Math.floor(p * N));
+    head.style.setProperty("--y", (Math.min(p, 0.9999) * 100).toFixed(3) + "%");
+    show(i);
+  }
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener("resize", () => { if (mq.matches) { layout(); update(); } });
+
+  function go(k) {
+    const run = pin.offsetHeight - innerHeight;
+    scrollTo({ top: pin.getBoundingClientRect().top + scrollY + run * ((k + 0.5) / N), behavior: reduce ? "auto" : "smooth" });
+  }
+  window.workStage = { go(i) { if (!mq.matches) return false; go(i); return true; } };
+
+  new MutationObserver(() => rows.forEach((r, k) => {
+    const d = r.classList.contains("is-dim"); clips[k].classList.toggle("dim", d); labels[k].classList.toggle("dim", d);
+  })).observe(document.getElementById("work"), { attributes: true, subtree: true, attributeFilter: ["class"] });
+  new IntersectionObserver(([e]) => { if (!e.isIntersecting) pauseAll(-1); else if (cur >= 0) play(cur); }).observe(sw);
+  document.getElementById("lang").addEventListener("click", () => { if (mq.matches) layout(); if (cur >= 0) fill(cur); });
+
+  // desktop: the section head and the filters ride inside the pinned stage, as § 02's head does
+  const headEl = document.getElementById("work-head"), filterEl = document.getElementById("work-filter");
+  const top = document.createElement("div"); top.className = "sw-top"; sw.prepend(top);
+  function dock() {
+    if (mq.matches) {
+      top.append(headEl, filterEl); headEl.classList.add("in");
+      sw.style.setProperty("--sw-top", top.offsetHeight + 24 + "px");
+    } else if (headEl.parentElement === top) {
+      pin.before(headEl, filterEl);
+    }
+  }
+  dock();
+  if (mq.matches) { layout(); update(); }
+  mq.addEventListener("change", () => { dock(); if (mq.matches) { layout(); update(); } });
+  addEventListener("resize", () => { if (mq.matches) sw.style.setProperty("--sw-top", top.offsetHeight + 24 + "px"); });
+})();
+</script>
+<script>
+/* § 02 CAREER. A pinned stage: scrolling through #cv-pin moves a playhead
+   along a 1999→now track (proportional to real time); each of the nine
+   roles gets an equal share of the scroll. Figures come from the CV (cv/). */
+(() => {
+  Object.assign(I18N.en, { cv_title: "CAREER", cv_hint: "Scroll to move through time ↓", menu_career: "Career" });
+  Object.assign(I18N.zh, { cv_title: "履历", cv_hint: "向下滚动，穿过这些年 ↓", menu_career: "履历" });
+
+  const PHASES = [
+    { tone: "#cfcfcf", en: "Enterprise software", zh: "企业软件" },
+    { tone: "#a9a9a9", en: "SaaS", zh: "SaaS 平台" },
+    { tone: "#7a7a7a", en: "Mobility", zh: "智能出行" },
+    { tone: "#454545", en: "Robotics", zh: "机器人" },
+    { tone: "#0a0a0a", en: "AI × Vehicles", zh: "AI × 整车" },
+  ];
+  const ROLES = [
+    { p: 0, from: 1999.75, to: 2007.83, yrs: "1999–2007", kpi: ["USD 200M", "2 亿美元"],
+      en: ["KPMG Consulting", "Technical Lead", "Oracle EBS program, one of the large international rollouts he led teams on", "KPMG Consulting"],
+      zh: ["毕博（原毕马威咨询）", "技术负责人", "Oracle EBS 实施项目，他带队交付的大型国际项目之一", "毕博"] },
+    { p: 0, from: 2007.83, to: 2012.5, yrs: "2007–2012", kpi: ["80+", "80+"],
+      en: ["Panasonic", "IT Director", "factories and 30+ sales subsidiaries on ERP, CRM and supply chain", "Panasonic"],
+      zh: ["松下电器", "IT 总监", "家工厂、30 多家销售公司的 ERP、CRM 与供应链", "松下"] },
+    { p: 0, from: 2012.5, to: 2016.25, yrs: "2012–2016", kpi: ["C919", "C919"],
+      en: ["GE Aviation", "Head of Business & Engineering Applications", "engineering software for the airliner program, teams from 25 countries", "GE Aviation"],
+      zh: ["通用电气航空", "业务及工程应用负责人", "大飞机研发的工程软件，25 个国家的团队协作", "GE 航空"] },
+    { p: 1, from: 2016.25, to: 2018.6, yrs: "2016–2018", kpi: ["SaaS", "SaaS"],
+      en: ["Chunxiao Capital", "CTO", "travel-industry ERP, distribution, CRM and overseas hotel services", "Chunxiao Capital"],
+      zh: ["春晓资本", "CTO", "旅游业 ERP、分销、CRM 与海外酒店服务", "春晓资本"] },
+    { p: 2, from: 2018.67, to: 2020.0, yrs: "2018–2020", kpi: ["0 → 1", "0 → 1"],
+      en: ["BYTON", "Director of Digitalization", "the connected-vehicle ecosystem: app, charging, services, subscriptions", "BYTON"],
+      zh: ["拜腾汽车", "数字化总监", "车联网服务生态：APP、充电、联网服务与订阅", "拜腾"] },
+    { p: 2, from: 2020.0, to: 2020.75, yrs: "2020", kpi: ["40+", "40+"],
+      en: ["Tesla", "Head of Digital Experience", "people across charging, delivery, aftersales and service software", "Tesla"],
+      zh: ["特斯拉", "数字化体验负责人", "人团队，覆盖充电、交付、售后与服务软件", "特斯拉"] },
+    { p: 2, from: 2020.75, to: 2022.08, yrs: "2020–2022", kpi: ["500K+", "50 万+"],
+      en: ["Yadea", "CTO", "smart two-wheelers sold; three product lines in under two years", "Yadea"],
+      zh: ["雅迪", "CTO", "辆智能两轮车；不到两年完成 3 款车型", "雅迪"] },
+    { p: 3, from: 2022.08, to: 2024.75, yrs: "2022–2024", kpi: ["WCS", "WCS"],
+      en: ["GLP Robotics", "CTO & Group Vice President", "a warehouse control system for mixed robot fleets, built from zero", "GLP Robotics"],
+      zh: ["普洛斯机器人", "CTO 兼集团副总裁", "从零搭建、统一调度异构机器人的仓储控制系统", "普洛斯"] },
+    { p: 4, from: 2024.75, to: null, yrs: "2024–", kpi: ["3,400 → 250", "3,400 → 250"],
+      en: ["ATOM Automotive", "Head of Product", "engineering requirements, rewritten as product functions", "ATOM"],
+      zh: ["ATOM 汽车", "产品与 AI 负责人", "条工程需求，重写为产品功能", "ATOM"] },
+  ];
+
+  const $ = (id) => document.getElementById(id);
+  const pin = $("cv-pin"), card = $("cv-card"), yearEl = $("cv-year"), count = $("cv-count");
+  const track = $("cv-track"), phasesEl = $("cv-phases"), ticks = $("cv-ticks"), hint = $("cv-hint");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const zh = () => document.documentElement.lang.startsWith("zh");
+  const NOW = new Date().getFullYear() + new Date().getMonth() / 12;
+  const START = 1999.75, SPAN = NOW - START;
+  const pct = (y) => ((y - START) / SPAN) * 100;
+  const end = (r) => r.to ?? NOW;
+  const pad = (n) => String(n).padStart(2, "0");
+
+  // track
+  const segs = ROLES.map((r, i) => {
+    const s = document.createElement("div");
+    s.className = "cv-seg";
+    s.style.cssText = `left:${pct(r.from)}%;width:${pct(end(r)) - pct(r.from)}%;--tone:${PHASES[r.p].tone}`;
+    track.append(s);
+    return s;
+  });
+  const head = document.createElement("div"); head.className = "cv-head"; track.append(head);
+  const tag = document.createElement("div"); tag.className = "cv-tag"; tag.setAttribute("aria-hidden", "true"); head.append(tag);
+
+  function staticBits() {
+    const L = zh() ? 1 : 0;
+    phasesEl.replaceChildren(...PHASES.map((ph, pi) => {
+      const mine = ROLES.filter((r) => r.p === pi);
+      const sp = document.createElement("span");
+      sp.style.left = `${pct(mine[0].from)}%`;
+      sp.style.width = `${pct(end(mine[mine.length - 1])) - pct(mine[0].from)}%`;
+      sp.textContent = L ? ph.zh : ph.en;
+      return sp;
+    }));
+    ticks.replaceChildren();
+    [1999.75, 2005, 2010, 2015, 2020].forEach((y) => {
+      const t = document.createElement("span"); t.style.left = `${pct(y)}%`; t.textContent = Math.floor(y); ticks.append(t);
+    });
+    const n = document.createElement("span"); n.className = "now"; n.style.left = "100%"; n.textContent = L ? "至今" : "NOW"; ticks.append(n);
+  }
+
+  function fill(i) {
+    const r = ROLES[i], L = zh() ? "zh" : "en", [co, ro, cap, short] = r[L];
+    const ph = PHASES[r.p];
+    const yrs = r.yrs.endsWith("–") ? r.yrs + (zh() ? "至今" : "now") : r.yrs;
+    card.style.setProperty("--tone", ph.tone);
+    card.innerHTML = "";
+    const mk = (tag, cls, html) => { const e = document.createElement(tag); e.className = cls; if (html != null) e.textContent = html; return e; };
+    const phase = mk("div", "cv-phase"); phase.append(mk("i", ""), zh() ? ph.zh : ph.en);
+    const h = mk("h3", "cv-co", co);
+    const role = mk("div", "cv-ro"); role.append(mk("b", "", ro), `  ·  ${yrs}`);
+    const fig = mk("div", "cv-fig"); fig.append(mk("span", "cv-kpi", r.kpi[L === "zh" ? 1 : 0]), mk("span", "cv-cap", cap));
+    const btn = mk("button", "cv-ask", zh() ? `问问他在${short}做了什么` : `Ask what he did at ${short}`);
+    btn.append(mk("i", "", "↗"));
+    btn.type = "button"; btn.dataset.magnetic = "";
+    btn.addEventListener("click", () => window.askIndex?.(zh() ? `他在${short}做了什么？` : `What did he do at ${short}?`));
+    card.append(phase, h, role, fig, btn);
+  }
+
+  let cur = -1, swapping = null;
+  function show(i) {
+    if (i === cur) return;
+    const first = cur < 0;
+    cur = i;
+    count.textContent = `${pad(i + 1)} / ${pad(ROLES.length)}`;
+    segs.forEach((s, k) => { s.classList.toggle("on", k === i); s.classList.toggle("past", k < i); });
+    [...phasesEl.children].forEach((sp, pi) => { sp.classList.toggle("on", pi === ROLES[i].p); sp.classList.toggle("past", pi < ROLES[i].p); });
+    if (first || reduce) { fill(i); return; }
+    clearTimeout(swapping);
+    card.classList.add("out");
+    swapping = setTimeout(() => {
+      fill(cur);
+      card.classList.remove("out"); card.classList.add("pre");
+      void card.offsetWidth;                    // commit the start state, then let it rise in
+      card.classList.remove("pre");
+    }, 300);
+  }
+
+  // scroll → progress → role + playhead
+  let ticking = false;
+  function update() {
+    ticking = false;
+    const r = pin.getBoundingClientRect();
+    const run = pin.offsetHeight - innerHeight;
+    const p = Math.min(1, Math.max(0, -r.top / run));
+    const n = ROLES.length;
+    const i = Math.min(n - 1, Math.floor(p * n));
+    const f = p * n - i;                                  // progress inside this role
+    const role = ROLES[i];
+    const t = role.from + (end(role) - role.from) * Math.min(1, f);
+    head.style.setProperty("--x", `${pct(t)}%`);
+    yearEl.textContent = Math.floor(t);
+    // tag: year · company, kept inside the track at both ends (the pointer follows the head)
+    const x = pct(t), L = zh() ? "zh" : "en";
+    tag.innerHTML = `<b>${Math.floor(t)}</b>${role[L][3]}`;
+    const edge = x < 7 ? "left" : x > 93 ? "right" : "mid";
+    tag.style.setProperty("--tx", edge === "left" ? "-12px" : edge === "right" ? "calc(-100% + 12px)" : "-50%");
+    tag.style.setProperty("--ax", edge === "left" ? "12px" : edge === "right" ? "calc(100% - 12px)" : "50%");
+    [...ticks.children].forEach((sp) => { if (!sp.classList.contains("now")) sp.classList.toggle("near", Math.abs(parseFloat(sp.textContent) - t) < 1.2); });
+    hint.classList.toggle("gone", p > 0.02);
+    show(i);
+  }
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener("resize", update);
+
+  // jump: click the track or use arrow keys
+  const jump = (i) => {
+    const run = pin.offsetHeight - innerHeight;
+    const top = pin.getBoundingClientRect().top + scrollY + run * ((i + 0.5) / ROLES.length);
+    scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
+  };
+  track.addEventListener("click", (e) => {
+    const r = track.getBoundingClientRect();
+    const y = START + ((e.clientX - r.left) / r.width) * SPAN;
+    let i = ROLES.findIndex((x) => y >= x.from && y < end(x));
+    if (i < 0) i = y < START ? 0 : ROLES.length - 1;
+    jump(i);
+  });
+  track.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); jump(Math.min(ROLES.length - 1, cur + 1)); }
+    if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); jump(Math.max(0, cur - 1)); }
+  });
+
+  document.getElementById("lang").addEventListener("click", () => { staticBits(); fill(cur); count.textContent = `${pad(cur + 1)} / ${pad(ROLES.length)}`; });
+  staticBits();
+  update();
+})();
+</script>
+<script>
+/* ───────── § 00 ASK ─────────
+   Quick asks are answered here; anything else goes to the endpoint in
+   <meta name="ask-endpoint"> (api/, a Cloudflare Worker on DeepSeek).
+   Replies carry [NN] markers that point at rows of the work index and
+   *phrases* that set in Fraunces italic. */
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isZh = () => document.documentElement.lang.startsWith("zh");
+
+  Object.assign(I18N.en, {
+    ask_title: "ASK THE INDEX", ask_right: "11 ENTRIES INDEXED", ask_label: "Ask about Bob's work",
+    ask_who: "Bob Wang · Tech Pragmatist", ask_down: "All eleven entries", ask_cv: "CV",
+    ask_send: "Return ↵", ask_note: "Answers come from the project pages below, written by DeepSeek · numbers open the matching entry",
+  });
+  Object.assign(I18N.zh, {
+    ask_title: "向索引提问", ask_right: "已收录 11 条", ask_label: "问问 Bob 的作品",
+    ask_who: "Bob Wang · 技术实用派", ask_down: "全部十一个作品", ask_cv: "简历",
+    ask_send: "回车 ↵", ask_note: "回答依据下方的作品页，由 DeepSeek 生成 · 点编号打开对应条目",
+  });
+
+  const P = [
+    { t: "Product Design Studio", logo: "pds.svg", k: "car auto vehicle requirement capability framework product definition 汽车 需求 能力 框架 造车" },
+    { t: "PixelForge/Artifax", logo: "artifax.svg", k: "car cockpit hmi interface prototype workflow generative 座舱 界面 原型 工作流 生成" },
+    { t: "Sublay", logo: "sublay.webp", k: "iphone translate screen back tap ios app sublay 翻译 屏幕 背面 截图" },
+    { t: "Waycraft", logo: "waycraft.png", k: "travel trip itinerary map conversation agent 旅行 行程 地图 对话" },
+    { t: "DEjob", logo: "dejob.svg", k: "germany german job hunting feed 德国 德语 找工作 职位" },
+    { t: "Foresee / 境见", logo: "foresee.png", k: "i ching yijing bazi divination case library 易经 八字 卦 案例 命理" },
+    { t: "Notisa", logo: "notisa.png", k: "germany german calendar tax deadline holiday 德国 日历 税 期限 假期" },
+    { t: "Guru", logo: "guru.svg", k: "china travel voice concierge page live production 中国 旅行 语音 页面 上线" },
+    { t: "一念 / One Thought", logo: "yinian.png", k: "reasoning multi model liu yao accuracy audit 推理 多模型 六爻 正确率 审计" },
+    { t: "Gistory", logo: "gistory.webp", k: "gistory transcribe transcript record meeting caption subtitle watch mac ipad speech translate 录音 转写 字幕 会议 手表 翻译 语音" },
+    { t: "ForecastRU", logo: "mota.webp", k: "forecast forecasting model train training time series backtest mape russia car market sales registration 预测 模型 训练 时间序列 回测 俄罗斯 销量 上牌" },
+  ];
+
+  // Fixed asks are routed in the browser, as songhai.site does; only the
+  // rest would ever reach a model.
+  const INTENTS = [
+    { re: /forecast|predict|time.?series|train|backtest|mape|machine learning|预测|训练|回测|时间序列|机器学习/i,
+      en: "For [11] ForecastRU Bob *trained four separate models* for Russia's new-car market, one per powertrain.\n«Models»: combustion uses STL seasonality with exponential smoothing; battery-electric a level-only model with a policy pull-back; plug-in hybrid a horizon-direct Ridge regression; range-extender a level model. One month ahead, total-market error is 6.0%.\n«Method»: 136 logged experiments, TimesFM 3.0 and Chronos-2 among the challengers, and every one had to beat the frozen model on a 25-origin rolling backtest before shipping. The battery-electric rework cut twelve-month error from 34.9% to 19.6%.\n«In use»: the models rerun inside MOTA (mota.vehicledesign.studio), an analyst workbench with import checks and a ledger that scores every manual override.",
+      zh: "在 [11] ForecastRU 里，Bob *分别训练了四个模型*，按动力类型预测俄罗斯新车市场。\n«模型»：燃油用 STL 季节分解加指数平滑；纯电只估水平，并对政策事件做回落修正；插电混动用分步长直接预测的 Ridge 回归；增程用水平模型。提前一个月，整体市场误差 6.0%。\n«方法»：记录在案的实验 136 次，挑战者包括 TimesFM 3.0 和 Chronos-2，任何新方法都要在 25 个起点的滚动回测上打败冻结模型才能上线。纯电模型的改造把 12 个月误差从 34.9% 降到 19.6%。\n«落地»：模型在分析师工作台 MOTA（mota.vehicledesign.studio）里每月重跑，导入有三道检查，每一次人工调整都记账、按实际值打分。" },
+    { re: /\bai\b|agent|llm|人工智能|大模型|智能体|代理|reasoning|推理/i,
+      en: "Three and a half years of hands-on generative AI, *from business workflows to interfaces to reasoning itself*.\n«At work»: AIGC knowledge assistants and robot scheduling at GLP; at ATOM, a four-stage pipeline with multi-LLM routing that cut PRD-to-prototype from weeks to hours, delivered as [01] Product Design Studio and [02] Artifax.\n«On his own»: conversational products like [08] Guru and [04] Waycraft, on-device speech and translation in [10] Gistory, up to multi-model reasoning in [09] One Thought; he also *trains his own models*, four of them for car-market forecasting in [11] ForecastRU.\n«Earlier groundwork»: driver-fatigue detection and other ML and vision work at BYTON.",
+      zh: "他做生成式 AI 有三年半，*从业务流程做到产品界面，再做到推理本身*。\n«工作中»：在普洛斯把 AIGC 用进机器人知识助手和调度；在 ATOM 搭建四阶段 AI 工作流和多模型动态路由，把 PRD 到原型从几周压到几小时，成果是 [01] Product Design Studio 和 [02] Artifax。\n«个人作品»：从 [08] Guru、[04] Waycraft 这类对话式产品，到 [10] Gistory 的端侧语音与翻译，再到 [09] 一念的多模型推理；他也*自己训练模型*，[11] ForecastRU 里为汽车市场预测训练了四个。\n«更早的积累»：拜腾时期的驾驶疲劳识别等机器学习与视觉应用。" },
+    { re: /industr|sector|行业|领域/i,
+      en: "His career has *followed each technology cycle into a new industry*.\n«Enterprise»: aviation, manufacturing, semiconductor, retail, telecom and public-sector clients at KPMG Consulting; systems for 80+ Panasonic factories and 30+ sales subsidiaries; engineering software for the C919 airliner at GE Aviation.\n«Travel and hospitality»: travel-industry SaaS and overseas hotel services at Chunxiao Capital.\n«Mobility»: connected cars at BYTON and Tesla, smart electric two-wheelers at Yadea (500,000+ sold), and now vehicle product definition at ATOM Automotive.\n«Robotics and logistics»: a warehouse control system and Robotics-as-a-Service platform built from zero at GLP.\nOutside work, his own projects reach into hiring, local services, translation and classical Chinese reasoning, most of them AI-driven.",
+      zh: "他的二十多年，几乎是*跟着每一轮技术周期换一次赛道*。\n«企业数字化»：在毕博服务航空、制造、半导体、零售、通信和公共部门客户；在松下统管 80 多家工厂、30 多家销售公司的系统；在 GE 航空支撑 C919 大飞机研发。\n«旅游与酒店»：在春晓资本搭建旅游业 SaaS 和海外酒店服务平台。\n«智能出行»：拜腾、特斯拉的车联网与数字体验，雅迪的智能电动两轮车（销量超过 50 万辆），到现在 ATOM 的整车产品定义。\n«机器人与物流»：在普洛斯从零搭起仓储控制系统和机器人即服务平台。\n工作之外，他的个人作品又延伸到招聘、本地生活、翻译和易学推理，大多由 AI 驱动。" },
+    { re: /translat|caption|subtitle|transcri|sublay|gistory|翻译|字幕|转写|录音/i,
+      en: "Two of the eleven are about reading and hearing other languages, and both run on the device. [03] Sublay translates any iPhone screen with two taps on the back, drawing each line where the original was. [10] Gistory writes down what you hear with the translation under each line, on iPhone, iPad, Apple Watch and Mac. *Product site: www.gistory.work.*",
+      zh: "十一个作品里有两个关于读懂、听懂另一种语言，都在设备上运行。[03] Sublay 轻点 iPhone 背面两下就翻译整块屏幕，译文画在原文的位置；[10] Gistory 把听到的话逐句记下、配上译文，覆盖 iPhone、iPad、Apple Watch 和 Mac。*产品网站：www.gistory.work。*" },
+    { re: /\bcar\b|auto|vehicle|cockpit|hmi|汽车|座舱|造车|车企/i,
+      en: "Mobility runs through the second half of his career: the connected-vehicle ecosystem and 48-inch Shared Experience Display HMI at BYTON, charging, delivery and aftersales software at Tesla, E&E architecture, OTA and cluster HMI at Yadea, and now vehicle product definition and in-vehicle LLM planning at ATOM. In the work, [01] Product Design Studio turns about 3,400 engineering requirements into around 250 product functions, and [02] Artifax turns one sentence into *a clickable in-car interface*.",
+      zh: "出行贯穿了他职业的后半段：拜腾的车联网生态和 48 英寸共享屏 HMI，特斯拉的充电、交付和售后软件，雅迪的 E&E 架构、OTA 和仪表 HMI，现在在 ATOM 做整车产品定义和车载大模型规划。作品里，[01] Product Design Studio 把约 3,400 条工程需求整理成约 250 个产品功能，[02] Artifax 能从一句话生成*可以点的座舱界面*。" },
+    { re: /solo|alone|indie|by (him|your)self|独立|一个人|自己做/i,
+      en: "Ten of the eleven were built by Bob alone, AI-assisted from design to code, and seven are live, including [03] Sublay, [04] Waycraft and [10] Gistory. The exception is [02] Artifax, where he leads four engineers.",
+      zh: "十一个作品里有十个是他一个人做的，设计和开发都靠 AI 辅助；其中七个已经上线，包括 [03] Sublay、[04] Waycraft 和 [10] Gistory。唯一的例外是 [02] Artifax，由他带四名工程师一起做。" },
+    { re: /german|德国|德语/i,
+      en: "Two entries are about Germany. [05] DEjob pulls Bundesagentur für Arbeit listings in real time and translates them into Chinese; [07] Notisa gathers tax deadlines, holidays and benefit windows for your postcode and *writes them into your calendar*.",
+      zh: "有两个和德国相关。[05] DEjob 实时抓取德国联邦就业局的职位并翻译成中文；[07] Notisa 按邮编收集当地的税务期限、假期和福利窗口，*直接写进你的日历*。" },
+    { re: /travel|trip|journey|旅行|旅游|行程/i,
+      en: "Travel comes up three times. At Chunxiao Capital he built travel-industry SaaS ERP, distribution and overseas hotel services; later, [04] Waycraft draws a trip from a conversation, and [08] Guru starts from real journeys already on the page and *lets you talk to it*.",
+      zh: "旅行他做过三次。早年在春晓资本做旅游业的 SaaS ERP、分销和海外酒店服务；后来的作品里，[04] Waycraft 从一段对话生成带地图的行程，[08] Guru 反过来，从页面上已有的真实线路出发，*让你直接对着页面说话*。" },
+    { re: /i ?ching|yijing|bazi|liu ?yao|易|六爻|八字|卦|命理/i,
+      en: "[06] Foresee distilled a 100,000-word I Ching classic into a case library; [09] One Thought then used 六爻 as a test bench with *a ground truth and no shortcut*, taking few-shot accuracy from 85% to 100%.",
+      zh: "[06] 境见把十万字的易学典籍提炼成案例库；[09] 一念再把六爻当成一块*有标准答案、没有捷径*的试验台，把少样本正确率从 85% 提到 100%。" },
+    { re: /contact|e-?mail|hire|reach|联系|邮箱|合作|招聘/i,
+      en: "Email is quickest: wangbo77@hotmail.com. LinkedIn and GitHub are in the footer. Bob is based in Shanghai and *open to roles and collaborations*.",
+      zh: "发邮件最快：wangbo77@hotmail.com，LinkedIn 和 GitHub 在页面底部。Bob 现居上海，*欢迎工作机会与合作*。" },
+    { re: /\bcv\b|resume|résumé|简历|履历/i, files: true,
+      en: "There are two versions. The English one is organised around AI engineering; the Chinese one goes into more detail on each role. Both cover everything from 1999 to now.",
+      zh: "简历有中英文两版。英文版以 AI 工程为主线，中文版对每段经历写得更细，两份都覆盖从 1999 年到现在的全部工作。" },
+    { re: /\bwho\b|about (bob|him)\b|background|career|work experience|你是谁|他是谁|介绍一下(他|bob)|背景|经历/i,
+      en: "From technical lead to CTO, *a career that has crossed every technology cycle*.\n«1999–2016 · Enterprise software»: technical lead at KPMG Consulting, IT director at Panasonic, head of business and engineering applications at GE Aviation.\n«2016–2018 · SaaS»: CTO at Chunxiao Capital.\n«2018–2022 · Mobility»: Director of Digitalization at BYTON, Head of Digital Experience at Tesla, CTO at Yadea.\n«2022–2024 · Robotics»: CTO and Group VP at GLP Robotics.\n«2024 to now · AI and vehicles»: Head of Product at ATOM Automotive.\nAlong the way he has built teams of 150+ across China and abroad, and taken several platforms from zero to running.",
+      zh: "从技术骨干到 CTO，*他的职业正好踩过每一轮技术周期*。\n«1999–2016 · 企业软件»：毕博技术负责人、松下 IT 总监、GE 航空业务及工程应用负责人。\n«2016–2018 · SaaS 平台»：春晓资本 CTO。\n«2018–2022 · 智能出行»：拜腾数字化总监、特斯拉数字体验负责人、雅迪 CTO。\n«2022–2024 · 机器人»：普洛斯机器人 CTO 兼集团副总裁。\n«2024 至今 · AI 与整车»：ATOM 汽车产品与 AI 负责人。\n一路组建过 150 人以上的跨职能团队，多个平台都是从零搭起来的。" },
+  ];
+
+  // A.00 — the old hero line, now said by the index itself.
+  const INTRO = {
+    en: "Bob Wang has spent twenty-plus years in technology, as CTO, group vice president and head of product, across enterprise software, *electric mobility and robotics*; the last three and a half in hands-on AI engineering. Eleven of his projects are indexed here. Ask about any of them, or start with a question below.",
+    zh: "Bob Wang 做了二十多年技术，当过 CTO、集团副总裁和产品负责人，经历过企业软件、*智能出行和机器人*几个领域，最近三年半专注 AI 工程。这里收录了他的十一个作品，想了解什么直接问，或者从下面的问题开始。",
+  };
+
+  const QUICK = {
+    en: [["AI work", "What has he built with AI?"], ["Model training", "Has he trained his own models?"], ["Industries", "Which industries has he worked in?"], ["Career", "What's his career path?"], ["Built solo", "What did he build by himself?"], ["CV", "Can I see his CV?"], ["Contact", "How do I contact him?"]],
+    zh: [["AI 作品", "他用 AI 做过什么？"], ["训练模型", "他自己训练过模型吗？"], ["从业行业", "他做过哪些行业？"], ["职业经历", "他的职业经历是怎样的？"], ["独立作品", "哪些是他一个人做的？"], ["简历", "有简历吗？"], ["联系方式", "怎么联系他？"]],
+  };
+
+  // Quick asks and obvious intents are answered here for free.
+  let lastHit = null;
+  function localAnswer(q) {
+    lastHit = INTENTS.find((i) => i.re.test(q)) || null;
+    return lastHit ? (isZh() ? lastHit.zh : lastHit.en) : null;
+  }
+
+  function cvFiles(target) {
+    const box = document.createElement("div");
+    box.className = "ask-files";
+    [["./cv/Bob_Wang_Resume_EN.pdf", "CV · English ↗"], ["./cv/Bob_Wang_Resume_CN.pdf", "简历 · 中文 ↗"]].forEach(([href, label], i) => {
+      const a = document.createElement("a");
+      a.href = href; a.target = "_blank"; a.rel = "noopener"; a.textContent = label; a.style.setProperty("--i", i);
+      box.append(a);
+    });
+    target.append(box);
+    setTimeout(() => stick(), 60);
+  }
+
+  // Used only when no endpoint is configured (offline demo).
+  function offlineAnswer(q) {
+    const zh = isZh();
+    const terms = q.toLowerCase().split(/[\s,，。.?？!！]+/).filter((w) => w.length > 1);
+    const scored = P.map((p, i) => ({ i, s: terms.filter((w) => p.k.includes(w) || p.t.toLowerCase().includes(w)).length }))
+      .filter((x) => x.s).sort((a, b) => b.s - a.s).slice(0, 2);
+    if (!scored.length) return zh
+      ? "索引里暂时没有对得上的条目。试试下面的快捷问题，或者*直接写信给 Bob*。"
+      : "Nothing in the index matches that yet. Try one of the quick asks, or *write to Bob directly*.";
+    const refs = scored.map(({ i }) => `[${String(i + 1).padStart(2, "0")}] ${P[i].t}`).join(zh ? "；" : "; ");
+    return zh ? `最接近的条目：${refs}。*往下看对应那一行。*` : `Closest entries in the index: ${refs}. *Each number opens its row below.*`;
+  }
+
+  const log = $("#ask-log"), form = $("#ask-form"), input = $("#ask-input");
+  const qnum = $("#ask-qnum"), quick = $("#ask-quick"), send = $("#ask-send");
+  const back = $("#ask-back");
+  let count = 0, busy = false;
+  const win = $(".ask-window");
+  back.addEventListener("click", () => {
+    win.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+    back.classList.remove("show");
+  });
+  // The log scrolls inside the window; follow the newest line unless the
+  // reader has scrolled up to reread something.
+  let follow = true;
+  let auto = 0;
+  log.addEventListener("scroll", () => {
+    if (Date.now() < auto) return;                       // our own smooth scroll, not the reader's
+    follow = log.scrollHeight - log.scrollTop - log.clientHeight < 60;
+  }, { passive: true });
+  const stick = (force) => {
+    if (force) follow = true;
+    if (!follow) return;
+    auto = Date.now() + 700;
+    log.scrollTo({ top: log.scrollHeight, behavior: reduce ? "auto" : "smooth" });
+  };
+
+  const intro = $("#ask-intro");
+  let introDone = false;
+  function renderIntro(typed) {
+    const text = INTRO[isZh() ? "zh" : "en"];
+    intro.replaceChildren();
+    if (!typed) {
+      intro.classList.remove("typing");
+      text.split(/(\*[^*]+\*)/).filter(Boolean).forEach((part) => {
+        const em = part.startsWith("*");
+        intro.append(em ? Object.assign(document.createElement("em"), { textContent: part.slice(1, -1) }) : part);
+      });
+      return;
+    }
+    return type(intro, text).then(() => { introDone = true; });
+  }
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) back.classList.remove("show"); })
+    .observe(form);
+  const pad = (n) => String(n).padStart(2, "0");
+
+  function renderStatic() {
+    const zh = isZh();
+    input.placeholder = zh ? "问问他做过的东西…" : "Ask about the work…";
+    quick.replaceChildren(...QUICK[zh ? "zh" : "en"].map(([label, prompt], i) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = label; b.disabled = busy;
+      b.style.setProperty("--i", i);
+      b.addEventListener("click", () => ask(prompt));
+      return b;
+    }));
+  }
+
+  function cite(n) {
+    const row = document.querySelector(`.work-row[data-slot="${n - 1}"]`);
+    if (!row) return;
+    document.querySelectorAll(".work-row.is-cited").forEach((r) => r.classList.remove("is-cited"));
+    if (!window.workStage?.go(n - 1)) row.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+    row.classList.add("is-cited");
+    clearTimeout(row._cited);
+    row._cited = setTimeout(() => row.classList.remove("is-cited"), 3200);
+    back.textContent = `↑ ${isZh() ? "回到提问" : "Back to"} Q.${pad(count)}`;
+    back.classList.add("show");
+  }
+
+  function citeButton(n) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "cite"; b.textContent = pad(n);
+    b.setAttribute("aria-label", `${isZh() ? "跳到作品" : "Go to entry"} ${pad(n)} ${P[n - 1]?.t || ""}`);
+    b.addEventListener("click", () => cite(n));
+    return b;
+  }
+
+  // The thinking state reads the index: numbers keep flickering past until
+  // the answer is back, then the cited ones stay.
+  function scan(target) {
+    const wrap = document.createElement("div");
+    wrap.className = "scan"; wrap.setAttribute("aria-hidden", "true");
+    const lbl = document.createElement("span");
+    lbl.className = "lbl"; lbl.textContent = isZh() ? "检索索引" : "Reading index";
+    wrap.append(lbl);
+    const cells = P.map((_, i) => { const b = document.createElement("b"); b.textContent = pad(i + 1); wrap.append(b); return b; });
+    target.append(wrap);
+    const started = Date.now();
+    let step = 0;
+    const t = reduce ? 0 : setInterval(() => {
+      cells.forEach((c) => c.classList.remove("on"));
+      cells[step++ % P.length].classList.add("on");
+    }, 55);
+    const slow = setTimeout(() => { lbl.textContent = isZh() ? "还在读，稍等" : "Still reading"; }, 8000);
+    return {
+      // Always show at least one full pass, so a fast answer still reads as a lookup.
+      async settle(hits) {
+        const wait = reduce ? 0 : Math.max(0, P.length * 55 - (Date.now() - started));
+        await new Promise((r) => setTimeout(r, wait));
+        clearInterval(t); clearTimeout(slow);
+        cells.forEach((c) => c.classList.remove("on"));
+        hits.forEach((n) => cells[n - 1]?.classList.add("hit"));
+        if (!reduce && hits.length) await new Promise((r) => setTimeout(r, 380));
+        wrap.remove();
+      },
+    };
+  }
+
+  const endpoint = document.querySelector('meta[name="ask-endpoint"]')?.content.trim();
+  const history = [];
+
+  async function remoteAnswer(q) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 45000);
+    try {
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ q, lang: isZh() ? "zh" : "en", history: history.slice(-4) }),
+        signal: ctrl.signal,
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || typeof data.text !== "string") throw Object.assign(new Error(data.error || "failed"), { status: res.status });
+      return data.text;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function failure(error) {
+    const zh = isZh();
+    if (error?.name === "AbortError") return zh ? "等太久了，这次没有回答。" : "That took too long and no answer came back.";
+    if (error?.status === 403) return zh ? "当前页面地址不在问答服务的白名单里，部署到正式域名后就能用。" : "This page's address isn't allowed by the answer service; it works on the live domain.";
+    if (error?.status === 429) return zh ? "问得有点快，过一分钟再试。" : "That's a lot of questions in a minute. Try again shortly.";
+    return zh ? "这次没能回答，再试一次通常就好。" : "Something went wrong on the way. Trying again usually works.";
+  }
+
+  // Answers stream in word by word (character by character for CJK), each
+  // token rising out of a blur; [NN], *em* and «label» keep their own nodes.
+  const TOKENS = /[\u3000-\u303f\u3400-\u9fff\uff00-\uffef]|[^\s\u3000-\u303f\u3400-\u9fff\uff00-\uffef]+\s*|\s+/g;
+  async function type(p, text) {
+    const parts = text.split(/(\[\d{2}\]|\*[^*]+\*|«[^»]+»|\n)/).filter(Boolean);
+    const speed = isZh() ? 16 : 30;
+    let n = 0;
+    for (const part of parts) {
+      if (p._stop) return;
+      if (part === "\n") { p.append(document.createElement("br")); continue; }
+      const c = part.match(/^\[(\d{2})\]$/);
+      if (c) { const b = citeButton(Number(c[1])); b.classList.add("wi"); p.append(b); continue; }
+      const em = part.startsWith("*") && part.endsWith("*");
+      const label = part.startsWith("«") && part.endsWith("»");
+      const box = em ? document.createElement("em") : label ? document.createElement("b") : p;
+      if (box !== p) p.append(box);
+      const str = em || label ? part.slice(1, -1) : part;
+      if (reduce) { box.append(str); continue; }
+      for (const tok of str.match(TOKENS) || []) {
+        if (p._stop) return;
+        const w = document.createElement("span");
+        w.className = "wi"; w.textContent = tok;
+        box.append(w);
+        if (++n % 5 === 0) stick();
+        await new Promise((r) => setTimeout(r, /^\s+$/.test(tok) ? 0 : speed));
+      }
+    }
+    stick();
+  }
+
+  function refs(target, nums) {
+    if (!nums.length) return;
+    const box = document.createElement("div");
+    box.className = "refs";
+    const lbl = document.createElement("span");
+    lbl.className = "lbl"; lbl.textContent = isZh() ? "引用条目" : "REFERENCED";
+    box.append(lbl);
+    nums.forEach((n, i) => {
+      const p = P[n - 1]; if (!p) return;
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "ref"; b.style.setProperty("--i", i);
+      const img = document.createElement("img"); img.src = `./logos/${p.logo}`; img.alt = "";
+      const num = document.createElement("span"); num.className = "n"; num.textContent = pad(n);
+      const t = document.createElement("span"); t.className = "t"; t.textContent = p.t;
+      const go = document.createElement("span"); go.className = "go"; go.textContent = "↓";
+      b.append(img, num, t, go);
+      b.addEventListener("click", () => cite(n));
+      box.append(b);
+    });
+    target.append(box);
+    setTimeout(() => stick(), 60);
+  }
+
+  function setBusy(v) {
+    document.getElementById("ask").classList.toggle("busy", v);
+    busy = v; send.disabled = v;
+    quick.querySelectorAll("button").forEach((b) => (b.disabled = v));
+  }
+
+  async function ask(raw) {
+    const q = raw.trim();
+    if (!q || busy) return;
+    setBusy(true);
+    input.value = "";
+    count++;
+    const li = document.createElement("li");
+    li.className = "ask-turn";
+    const tag = document.createElement("span"); tag.className = "tag"; tag.textContent = `Q.${pad(count)}`;
+    const qq = document.createElement("span"); qq.className = "q"; qq.textContent = q;
+    const a = document.createElement("div"); a.className = "a";
+    li.append(tag, qq, a);
+    // A question asked before the intro finishes typing ends the intro.
+    if (!introDone) { intro._stop = true; introDone = true; renderIntro(false); }
+    log.append(li);
+    stick(true);
+    qnum.textContent = `Q.${pad(count + 1)}`;
+
+    const scanning = scan(a);
+    let text, local = null, failed = null;
+    try {
+      text = localAnswer(q);
+      local = lastHit;
+      text ??= endpoint ? await remoteAnswer(q) : offlineAnswer(q);
+    } catch (error) {
+      failed = error;
+      console.error("ask failed", error);
+    }
+    const nums = text ? [...new Set([...text.matchAll(/\[(\d{2})\]/g)].map((m) => Number(m[1])))] : [];
+    await scanning.settle(nums);
+
+    if (failed) {
+      const p = document.createElement("p"); p.className = "a-text a-error";
+      p.textContent = failure(failed);
+      const retry = document.createElement("button");
+      retry.type = "button"; retry.className = "ask-retry"; retry.textContent = isZh() ? "再试一次 ↻" : "Try again ↻";
+      retry.addEventListener("click", () => { if (busy) return; li.remove(); count--; qnum.textContent = `Q.${pad(count + 1)}`; ask(q); });
+      a.append(p, retry);
+      stick();
+      setBusy(false);
+      return;
+    }
+
+    const p = document.createElement("p"); p.className = "a-text";
+    a.append(p);
+    await type(p, text);
+    refs(a, nums);
+    window.workFilter?.cite(nums, `Q.${pad(count)}`);
+    // Local CV intent, or a model answer that points at the CV, gets the files.
+    if (local?.files || /\bCV\b|resume|简历/i.test(text)) cvFiles(a);
+    history.push({ q, text });
+    setBusy(false);
+  }
+
+  form.addEventListener("submit", (e) => { e.preventDefault(); ask(input.value); });
+  // Other sections (the § 02 timeline) ask through here: bring the window into view, then ask.
+  window.askIndex = (q) => {
+    win.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+    setTimeout(() => ask(q), reduce ? 0 : 450);
+  };
+  document.getElementById("lang").addEventListener("click", () => {
+    renderStatic();
+    intro._stop = true; introDone = true; renderIntro(false);
+  });
+  applyLang();
+  renderStatic();
+  setTimeout(() => quick.classList.add("ready"), 1600);   // later re-renders (language) skip the load delay
+  // Type the opening line once; settle straight to text for reduced motion.
+  if (reduce) { introDone = true; renderIntro(false); }
+  else setTimeout(() => { if (!introDone) renderIntro(true); }, 700);
+  // A pointer user lands ready to type; touch devices keep the keyboard down.
+  if (matchMedia("(pointer: fine)").matches) input.focus({ preventScroll: true });
+})();
+</script>
+
+<script>
+/* Motion: pointer-led glow, magnetic controls, counted figures, scroll line,
+   and a crossfade for the language switch. All of it stands down for
+   prefers-reduced-motion and touch. */
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine = matchMedia("(pointer: fine)").matches;
+  const raf = (fn) => { let q = false, a; return (...args) => { a = args; if (q) return; q = true; requestAnimationFrame(() => { q = false; fn(...a); }); }; };
+
+  // scroll line
+  const line = document.querySelector(".scroll-line");
+  const onScroll = raf(() => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    line.style.setProperty("--p", max > 0 ? (scrollY / max).toFixed(4) : 0);
+  });
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  if (!reduce && fine) {
+    // the hero glow and dot field drift toward the pointer
+    const hero = document.getElementById("ask");
+    hero.addEventListener("pointermove", raf((e) => {
+      const r = hero.getBoundingClientRect();
+      hero.style.setProperty("--gx", `${(((e.clientX - r.left) / r.width) * 100).toFixed(1)}%`);
+      hero.style.setProperty("--gy", `${(((e.clientY - r.top) / r.height) * 100).toFixed(1)}%`);
+    }));
+
+    // magnetic controls: pulled a little toward the pointer, released with a soft return
+    const pull = (el, e) => {
+      const r = el.getBoundingClientRect();
+      const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+      el.style.translate = `${(dx * 0.22).toFixed(1)}px ${(dy * 0.3).toFixed(1)}px`;
+    };
+    document.addEventListener("pointerover", (e) => {
+      const el = e.target.closest("[data-magnetic]");
+      if (!el || el._mag) return;
+      el._mag = true;
+      const move = raf((ev) => pull(el, ev));
+      el.addEventListener("pointermove", move);
+      el.addEventListener("pointerleave", () => { el.style.translate = ""; el._mag = false; el.removeEventListener("pointermove", move); }, { once: true });
+    });
+  }
+
+  // figures count up once, when they come into view
+  const figs = document.querySelector(".about-figs");
+  if (figs && !reduce) {
+    const items = [...figs.querySelectorAll("dt")].map((dt) => {
+      const t = dt.firstChild, m = t && t.nodeType === 3 && t.textContent.match(/^([\d.]+)(.*)$/);
+      return m && { t, to: parseFloat(m[1]), dec: (m[1].split(".")[1] || "").length, rest: m[2] };
+    }).filter(Boolean);
+    items.forEach((x) => { x.t.textContent = (0).toFixed(x.dec) + x.rest; });
+    new IntersectionObserver(([e], obs) => {
+      if (!e.isIntersecting) return;
+      obs.disconnect();
+      const t0 = performance.now(), D = 1600;
+      const tick = (now) => {
+        const k = Math.min(1, (now - t0) / D), ease = 1 - Math.pow(2, -10 * k);
+        items.forEach((x) => { x.t.textContent = (x.to * (k === 1 ? 1 : ease)).toFixed(x.dec) + x.rest; });
+        if (k < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }, { threshold: 0.4 }).observe(figs);
+  }
+
+  // language switch: wrap every listener's work in one view transition
+  const langBtn = document.getElementById("lang");
+  let inVT = false;
+  langBtn.addEventListener("click", (e) => {
+    if (inVT || reduce || !document.startViewTransition) return;
+    e.stopImmediatePropagation(); e.preventDefault();
+    inVT = true;
+    document.startViewTransition(() => langBtn.click()).finished.finally(() => { inVT = false; });
+  }, { capture: true });
+})();
+</script>
+<script>
+/* The prompt's caret: measures the text before the selection with a mirror
+   span and moves the drawn bar there; hides on a range selection. */
+(() => {
+  const field = document.querySelector(".ask-field");
+  if (!field) return;
+  const input = field.querySelector(".ask-input"), mirror = field.querySelector(".ask-measure");
+  let typingT = null;
+  function place() {
+    const empty = !input.value;
+    field.classList.toggle("empty", empty);
+    field.classList.toggle("off", input.disabled);
+    const a = input.selectionStart ?? input.value.length, b = input.selectionEnd ?? a;
+    field.classList.toggle("selecting", a !== b);
+    mirror.textContent = input.value.slice(0, a);
+    const x = empty ? 0 : mirror.offsetWidth - input.scrollLeft;
+    field.style.setProperty("--cx", Math.max(0, Math.min(x, input.clientWidth - 2)) + "px");
+  }
+  function typing() {
+    field.classList.add("typing");
+    clearTimeout(typingT);
+    typingT = setTimeout(() => field.classList.remove("typing"), 550);
+  }
+  input.addEventListener("input", () => { typing(); place(); });
+  ["keydown", "keyup", "click", "select", "scroll", "mouseup"].forEach((ev) => input.addEventListener(ev, () => requestAnimationFrame(place)));
+  document.addEventListener("selectionchange", () => { if (document.activeElement === input) place(); });
+  input.addEventListener("focus", () => { field.classList.add("focus"); place(); });
+  input.addEventListener("blur", () => field.classList.remove("focus"));
+  new MutationObserver(place).observe(input, { attributes: true, attributeFilter: ["disabled"] });
+  // the answer flow clears the field programmatically
+  const desc = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value");
+  Object.defineProperty(input, "value", { get() { return desc.get.call(this); }, set(v) { desc.set.call(this, v); requestAnimationFrame(place); } });
+  if (document.activeElement === input) field.classList.add("focus");
+  addEventListener("resize", place);
+  document.fonts?.ready.then(place);
+  place();
+})();
+</script>
 </body>
 </html>

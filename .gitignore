@@ -12,3 +12,7 @@ __pycache__/
 
 # Local script caches
 scripts/.logo_cache/
+
+# Worker local secrets
+api/.dev.vars
+api/.wrangler/

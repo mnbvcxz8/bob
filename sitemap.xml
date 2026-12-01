@@ -20,7 +20,7 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://bob.vehicledesign.studio/translay.html</loc>
+    <loc>https://bob.vehicledesign.studio/sublay.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -51,6 +51,16 @@
   </url>
   <url>
     <loc>https://bob.vehicledesign.studio/guru.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://bob.vehicledesign.studio/gistory.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://bob.vehicledesign.studio/forecastru.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>

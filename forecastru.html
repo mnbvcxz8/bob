@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ForecastRU — Portfolio</title>
+
+<meta name="description" content="ForecastRU (MOTA) — monthly forecasts of Russian new-car registrations from four separately trained models (ICE, BEV, PHEV, REEV), each held to a rolling-origin backtest, run in an analyst workbench.">
+<meta name="author" content="Bob Wang">
+<meta name="theme-color" content="#0a0a0a">
+
+<link rel="canonical" href="https://bob.vehicledesign.studio/forecastru.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Bob Wang — Portfolio">
+<meta property="og:title" content="ForecastRU｜王波 作品集">
+<meta property="og:description" content="四个模型，一个市场。">
+<meta property="og:url" content="https://bob.vehicledesign.studio/forecastru.html">
+<meta property="og:image" content="https://bob.vehicledesign.studio/share/forecastru-film.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_CN">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ForecastRU｜王波 作品集">
+<meta name="twitter:description" content="四个模型，一个市场。">
+<meta name="twitter:image" content="https://bob.vehicledesign.studio/share/forecastru-film.jpg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "ForecastRU",
+  "alternateName": "MOTA",
+  "headline": "Four models, one market.",
+  "description": "ForecastRU (MOTA) — monthly forecasts of Russian new-car registrations from four separately trained models (ICE, BEV, PHEV, REEV), each held to a rolling-origin backtest, run in an analyst workbench.",
+  "url": "https://bob.vehicledesign.studio/forecastru.html",
+  "image": "https://bob.vehicledesign.studio/share/forecastru-film.jpg",
+  "inLanguage": "en",
+  "dateCreated": "2026",
+  "creator": {
+    "@type": "Person",
+    "name": "Bob Wang",
+    "url": "https://bob.vehicledesign.studio/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Bob Wang — Portfolio",
+    "url": "https://bob.vehicledesign.studio/"
+  }
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./translay_files/css2" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  :root {
+    --ink: #1d1d1f;
+    --ink-2: #424245;
+    --mute: #6e6e73;
+    --mute-2: #86868b;
+    --hair: #d2d2d7;
+    --paper: #ffffff;
+    --paper-2: #f5f5f7;
+
+    --dark-bg: #000000;
+    --dark-text: #f5f5f7;
+    --dark-mute: #86868b;
+    --dark-hair: #2a2a2c;
+
+    --f-sans: "Geist", "Noto Sans SC", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --f-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+    --px: clamp(20px, 4vw, 56px);
+    --maxw: 1440px;
+    --maxr: 980px;
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--f-sans);
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "ss01","ss02","cv11";
+    overflow-x: hidden;
+  }
+  ::selection { background: #0a0a0a; color: #fff; }
+  a { color: inherit; text-decoration: none; }
+  img, video { display: block; }
+
+  .page-wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--px); }
+
+  /* NAV */
+  .nav {
+    display: flex; align-items: baseline; justify-content: space-between;
+    padding: 24px var(--px) 0;
+    max-width: var(--maxw); margin: 0 auto;
+    font-size: 13px;
+  }
+  .nav .left, .nav .right {
+    display: flex; gap: 28px; align-items: baseline;
+    font-family: var(--f-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase;
+  }
+  .nav .right { color: var(--mute); }
+  .nav .back { color: var(--ink); }
+  .nav .back .ar { display: inline-block; transition: transform .28s cubic-bezier(.22,.61,.36,1); margin-right: 6px; }
+  .nav .back:hover .ar { transform: translateX(-4px); }
+  .nav .crumb { color: var(--mute); }
+  .nav .crumb .cur { color: var(--ink); }
+  .lang-toggle { display: inline-flex; align-items: baseline; gap: 6px; background: none; border: 0; padding: 0; font: inherit; color: var(--ink); cursor: pointer; }
+  .lang-toggle .on { color: var(--ink); }
+  .lang-toggle .off { color: var(--mute-2); }
+  .lang-toggle .sep { color: var(--mute-2); }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 22vh 24px 18vh;
+    max-width: var(--maxr);
+    margin: 0 auto;
+    position: relative;
+    will-change: transform, opacity, filter;
+  }
+  .hero .label {
+    font-family: var(--f-mono);
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mute);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeIn 700ms 100ms cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .hero h1 {
+    margin: 0;
+    font-weight: 600;
+    font-size: clamp(56px, 11vw, 168px);
+    line-height: 0.94;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+  .hero h1 .ink2 { color: var(--ink-2); font-weight: 400; }
+  .hero h1 .mute { color: var(--mute-2); font-weight: 400; }
+  .hero h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.05em; }
+  .hero h1 .w > span {
+    display: inline-block;
+    transform: translateY(110%); opacity: 0;
+    animation: wordUp 1100ms cubic-bezier(.2,.7,.2,1) forwards;
+    animation-delay: var(--d, 0ms);
+  }
+  @keyframes wordUp { 0%{transform:translateY(110%);opacity:0;} 100%{transform:translateY(0);opacity:1;} }
+  @keyframes fadeIn { to { opacity: 1; } }
+  .hero .sub {
+    margin: 36px auto 0;
+    max-width: 32ch;
+    font-size: clamp(18px, 1.6vw, 24px);
+    line-height: 1.42;
+    color: var(--ink-2);
+    font-weight: 400;
+    opacity: 0;
+    animation: fadeIn 900ms 1100ms cubic-bezier(.2,.7,.2,1) forwards;
+  }
+
+  /* CHAPTER */
+  .chapter {
+    padding: 22vh 24px 6vh;
+    text-align: center;
+    max-width: var(--maxw);
+    margin: 0 auto;
+  }
+  .chapter .eyebrow {
+    font-family: var(--f-mono);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mute);
+    margin-bottom: 28px;
+  }
+  .chapter h2 {
+    margin: 0 auto;
+    max-width: 18ch;
+    font-weight: 600;
+    font-size: clamp(40px, 6.5vw, 96px);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  .chapter h2 .mute { color: var(--mute-2); font-weight: 400; }
+  .chapter .lede {
+    margin: 28px auto 0;
+    max-width: 36ch;
+    font-size: clamp(17px, 1.4vw, 21px);
+    line-height: 1.5;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+
+  /* MEDIA — phone variant for vertical iPhone screen recordings */
+  .chapter-media {
+    margin: 6vh auto 0;
+    padding: 0 24px;
+    max-width: var(--maxw);
+  }
+  .chapter-media.phone {
+    display: flex;
+    justify-content: center;
+  }
+  .chapter-media.phone .frame {
+    width: 100%;
+    max-width: 340px;
+    aspect-ratio: 592 / 1200;
+    overflow: hidden;
+    border-radius: 36px;
+    background: #0a0a0a;
+    box-shadow:
+      0 30px 60px -20px rgba(0,0,0,.32),
+      0 18px 38px -22px rgba(0,0,0,.22);
+  }
+  .chapter-media.phone .frame video,
+  .chapter-media.phone .frame img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    background: #0a0a0a;
+  }
+  .dark .chapter-media.phone .frame {
+    box-shadow:
+      0 30px 60px -20px rgba(0,0,0,.6),
+      0 18px 38px -22px rgba(0,0,0,.5);
+  }
+
+  .chapter-cap {
+    max-width: 56ch;
+    margin: 5vh auto 0;
+    padding: 0 24px;
+    text-align: center;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+  .chapter-cap p + p { margin-top: 1.1em; }
+
+  /* DARK */
+  .dark {
+    background: var(--dark-bg);
+    color: var(--dark-text);
+    padding: 22vh 0 18vh;
+    margin-top: 8vh;
+  }
+  .dark .chapter, .dark .chapter-media, .dark .chapter-cap { color: var(--dark-text); }
+  .dark .chapter .eyebrow { color: var(--dark-mute); }
+  .dark .chapter .lede { color: var(--dark-mute); }
+  .dark h2 .mute { color: var(--dark-mute); }
+  .dark .chapter-cap { color: var(--dark-mute); }
+
+  /* STATS */
+  .stats {
+    padding: 24vh 24px 22vh;
+    max-width: var(--maxw);
+    margin: 0 auto;
+    text-align: center;
+  }
+  .stats .eyebrow {
+    font-family: var(--f-mono);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mute);
+    margin-bottom: 32px;
+  }
+  .stats h2 {
+    margin: 0 auto 12vh;
+    max-width: 22ch;
+    font-weight: 600;
+    font-size: clamp(36px, 5.5vw, 80px);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .stats h2 .mute { color: var(--mute-2); font-weight: 400; }
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+    border-top: 1px solid var(--hair);
+  }
+  .stat {
+    padding: 56px 8px 24px;
+    border-right: 1px solid var(--hair);
+  }
+  .stat:last-child { border-right: 0; }
+  .stat .num {
+    font-weight: 500;
+    font-size: clamp(48px, 6.8vw, 100px);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .stat .lbl {
+    margin-top: 18px;
+    font-family: var(--f-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mute);
+  }
+
+  /* META + REFLECT */
+  .meta-strip {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 var(--px);
+  }
+  .meta-strip .grid {
+    border-top: 1px solid var(--hair);
+    padding: 28px 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 24px;
+    font-family: var(--f-mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .meta-strip .k { color: var(--mute); margin-bottom: 6px; }
+  .meta-strip .v { color: var(--ink); }
+
+  .reflect {
+    padding: 18vh 24px 18vh;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .reflect .body {
+    font-weight: 400;
+    font-size: clamp(24px, 3vw, 44px);
+    line-height: 1.28;
+    letter-spacing: -0.022em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .reflect .body .mute { color: var(--mute-2); }
+
+  /* NEXT + FOOT */
+  .next-band {
+    background: var(--paper-2);
+    padding: 8vh 0;
+  }
+  .next {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 var(--px);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+    align-items: end;
+    cursor: pointer;
+    transition: padding 360ms cubic-bezier(.22,.61,.36,1);
+  }
+  .next:hover { padding-left: calc(var(--px) + 8px); }
+  .next .label {
+    font-family: var(--f-mono);
+    font-size: 12px; color: var(--mute);
+    letter-spacing: .12em; text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .next .title {
+    font-size: clamp(40px, 7vw, 104px);
+    font-weight: 600; letter-spacing: -0.035em; line-height: 1;
+  }
+  .next .arr {
+    font-family: var(--f-mono); font-size: 16px; color: var(--mute);
+    transition: color .22s ease, transform .28s cubic-bezier(.22,.61,.36,1);
+    align-self: end; padding-bottom: 14px;
+  }
+  .next:hover .arr { color: var(--ink); transform: translate(6px, -4px); }
+
+  .foot {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 32px var(--px) 36px;
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-top: 1px solid var(--hair);
+    font-family: var(--f-mono); font-size: 11px; color: var(--mute);
+    letter-spacing: .06em; text-transform: uppercase;
+  }
+  .foot a { color: var(--ink); }
+  .foot a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .foot .right { display: flex; gap: 24px; }
+
+  /* REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 1024px) {
+    .stat-row { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 760px) {
+    .nav .right { gap: 14px; } .nav .right .clock { display: none; }
+    .stat-row { grid-template-columns: 1fr; }
+    .stat { border-right: 0; border-bottom: 1px solid var(--hair); padding: 36px 8px; }
+    .stat:last-child { border-bottom: 0; }
+    .meta-strip .grid { grid-template-columns: 1fr 1fr; }
+    .next { grid-template-columns: 1fr; }
+  }
+
+  /* MEDIA — wide variant for iPad / Mac / composed shots */
+  .chapter-media.wide .frame {
+    width: 100%; max-width: 1180px; margin: 0 auto;
+    aspect-ratio: 16 / 10; overflow: hidden; border-radius: 22px; background: #eceae6;
+    box-shadow: 0 30px 70px -30px rgba(0,0,0,.35), 0 18px 38px -22px rgba(0,0,0,.2);
+  }
+  .chapter-media.wide .frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .dark .chapter-media.wide .frame { box-shadow: 0 40px 80px -30px rgba(0,0,0,.7); }
+  .meta-strip .v a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--mute-2); }
+  .meta-strip .v a:hover { border-color: var(--ink); }
+
+  /* ForecastRU: the four models, and the challengers they had to beat */
+  .models { max-width: 1180px; margin: 6vh auto 0; padding: 0 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--ink); }
+  .model { padding: 26px 22px 30px 0; border-right: 1px solid var(--hair); margin-right: 22px; }
+  .model:last-child { border-right: 0; margin-right: 0; }
+  .model .tag { font-family: var(--f-mono, ui-monospace, monospace); font-size: 11px; letter-spacing: .12em; color: var(--mute); text-transform: uppercase; }
+  .model .nm { margin-top: 10px; font-size: clamp(30px, 3.2vw, 46px); font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
+  .model .full { margin-top: 6px; font-size: 14px; color: var(--mute); }
+  .model .how { margin-top: 18px; font-size: 15px; line-height: 1.5; color: var(--ink-2); min-height: 4.5em; }
+  .model .err { margin-top: 22px; font-size: clamp(40px, 4.4vw, 64px); font-weight: 600; letter-spacing: -0.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .model .err small { display: block; margin-top: 8px; font-size: 11px; font-weight: 400; letter-spacing: .1em; color: var(--mute); text-transform: uppercase; font-family: var(--f-mono, ui-monospace, monospace); }
+  .models-note { max-width: 1180px; margin: 14px auto 0; padding: 0 24px; font-size: 13px; color: var(--mute); }
+  .rivals { max-width: 980px; margin: 6vh auto 0; padding: 0 24px; list-style: none; border-top: 1px solid rgba(255,255,255,.22); }
+  .rivals li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,.12); font-size: 17px; }
+  .rivals li span { font-family: var(--f-mono, ui-monospace, monospace); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .55; }
+  .rivals li.win span { opacity: 1; color: #8fd0a3; }
+  @media (max-width: 900px) { .models { grid-template-columns: repeat(2, minmax(0, 1fr)); } .model:nth-child(2) { border-right: 0; margin-right: 0; } .model:nth-child(-n+2) { border-bottom: 1px solid var(--hair); } }
+  @media (max-width: 560px) { .models { grid-template-columns: 1fr; } .model { border-right: 0; margin-right: 0; border-bottom: 1px solid var(--hair); } }
+
+  .hero .visit { display: inline-flex; align-items: baseline; gap: 8px; margin-top: 32px; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); border-bottom: 1px solid var(--hair); padding-bottom: 6px; opacity: 0; animation: fadeIn 900ms 1500ms cubic-bezier(.2,.7,.2,1) forwards; transition: border-color .22s ease; }
+  .hero .visit:hover { border-color: var(--ink); }
+  .hero .visit .ar { display: inline-block; transition: transform .28s cubic-bezier(.22,.61,.36,1); }
+  .hero .visit:hover .ar { transform: translate(3px, -2px); }
+
+  /* FILM — the 48-second piece, set on the page like a plate */
+  .film { max-width: 1440px; margin: 2vh auto 0; padding: 0 24px; }
+  .film .frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 16px; background: #F1EFEA;
+    box-shadow: 0 0 0 1px rgba(18,18,18,.06), 0 40px 90px -50px rgba(0,0,0,.35); }
+  .film video { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .film .cap { display: flex; justify-content: space-between; margin-top: 14px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav reveal in">
+  <div class="left">
+    <a class="back" href="./index.html"><span class="ar">←</span><span data-i18n="back">INDEX</span></a>
+    <span class="crumb"><span data-i18n="crumb_sel">SELECTED WORK</span> / <span class="cur" data-i18n="crumb_cur">ForecastRU</span></span>
+  </div>
+  <div class="right">
+    <span class="clock" id="clock">00:00:00 CST</span>
+    <span data-i18n="of">11 / 11</span>
+    <button class="lang-toggle" id="lang">
+      <span id="lang-en" class="on">EN</span>
+      <span class="sep">/</span>
+      <span id="lang-zh" class="off">中</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="hero">
+  <div class="label" data-i18n="hero_label">FORECASTRU · MOTA · 2026</div>
+  <h1 id="hero-h1" data-i18n-html="hero_h1">Four models, <span class="mute">one market.</span></h1>
+  <p class="sub" data-i18n="hero_sub">Monthly forecasts of Russia's new-car registrations, split by powertrain. Four models are trained separately (combustion, battery-electric, plug-in hybrid, range-extender), each held to its own rolling backtest, and they run inside MOTA, a workbench analysts use every month.</p>
+  <div><a class="visit" href="https://mota.vehicledesign.studio/" target="_blank" rel="noopener noreferrer"><span data-i18n="hero_visit">OPEN THE WORKSPACE — mota.vehicledesign.studio</span><span class="ar">↗</span></a></div>
+</header>
+
+<!-- FILM -->
+<section class="film reveal" aria-label="Film">
+  <div class="frame">
+    <video id="fru-film" muted loop playsinline preload="none" poster="./ForecastRU/film-poster.webp" src="./ForecastRU/film.mp4"></video>
+  </div>
+  <div class="cap"><span data-i18n="film_cap">FILM · 48 S · NO SOUND</span><span data-i18n="film_note">Curves are real, values removed</span></div>
+</section>
+<script>
+  // play only while on screen
+  (() => { const v = document.getElementById("fru-film"); if (!v || !("IntersectionObserver" in window)) return;
+    new IntersectionObserver(([e]) => { e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: 0.35 }).observe(v); })();
+</script>
+
+<section>
+  <div class="chapter reveal">
+    <div class="eyebrow" data-i18n="c1_eye">CHAPTER 01</div>
+    <h2 data-i18n-html="c1_h">One model <span class="mute">per powertrain.</span></h2>
+    <p class="lede" data-i18n="c1_lede">The four series behave differently, so each gets its own model and its own test. Combustion is large and seasonal; battery-electric swings with import fees; plug-in hybrids keep expanding; range-extenders fell and rebounded.</p>
+  </div>
+  <div class="models">
+    <div class="model reveal"><div class="tag">MODEL 01</div><div class="nm">ICE</div><div class="full" data-i18n="m_ice">Combustion</div><p class="how" data-i18n="m_ice_how">Long-run STL seasonality with exponential smoothing on the level.</p><div class="err">6.4%<small data-i18n="err_lbl">1-month error (MAPE)</small></div></div>
+    <div class="model reveal"><div class="tag">MODEL 02</div><div class="nm">BEV</div><div class="full" data-i18n="m_bev">Battery-electric</div><p class="how" data-i18n="m_bev_how">Borrowed seasonal shape, level-only smoothing, and a pull-back for import-fee events.</p><div class="err">17.4%<small data-i18n="err_lbl">1-month error (MAPE)</small></div></div>
+    <div class="model reveal"><div class="tag">MODEL 03</div><div class="nm">PHEV</div><div class="full" data-i18n="m_phev">Plug-in hybrid</div><p class="how" data-i18n="m_phev_how">Horizon-direct Ridge regression: one model per forecast distance.</p><div class="err">33.2%<small data-i18n="err_lbl">1-month error (MAPE)</small></div></div>
+    <div class="model reveal"><div class="tag">MODEL 04</div><div class="nm">REEV</div><div class="full" data-i18n="m_reev">Range-extender</div><p class="how" data-i18n="m_reev_how">Deseasonalised level model that follows the latest regime.</p><div class="err">12.6%<small data-i18n="err_lbl">1-month error (MAPE)</small></div></div>
+  </div>
+  <p class="models-note" data-i18n="models_note">Same 14 target months, June 2025 – July 2026, one month ahead. The whole market comes out at 6.0%. NEV is never forecast on its own: it is the sum of the three electrified models, so the parts always add up.</p>
+  <div class="chapter-cap reveal"><p data-i18n="c1_p1">Errors are reported as they are. Plug-in hybrids are the hardest series, because a level model cannot express steady expansion; that is written down, not hidden.</p></div>
+</section>
+
+<section class="dark">
+  <div class="chapter reveal">
+    <div class="eyebrow" data-i18n="c2_eye">CHAPTER 02</div>
+    <h2 data-i18n-html="c2_h">136 experiments, <span class="mute">one rule.</span></h2>
+    <p class="lede" data-i18n="c2_lede">Every challenger has to beat the frozen model on the same rolling-origin backtest — 25 origins, 234 forecast pairs, one to twelve months ahead — before it can ship.</p>
+  </div>
+  <ul class="rivals reveal">
+    <li><b data-i18n="r1" style="font-weight:500">Google TimesFM 3.0, univariate and joint</b><span data-i18n="rs_lose">Did not beat the baseline</span></li>
+    <li><b data-i18n="r2" style="font-weight:500">Amazon Chronos-2 with covariates</b><span data-i18n="rs_lose">Did not beat the baseline</span></li>
+    <li><b data-i18n="r3" style="font-weight:500">Seasonal ARIMA and state-space models</b><span data-i18n="rs_lose">Did not beat the baseline</span></li>
+    <li><b data-i18n="r4" style="font-weight:500">Ridge AR and direct multi-step ensembles</b><span data-i18n="rs_lose">Did not beat the baseline</span></li>
+    <li><b data-i18n="r5" style="font-weight:500">Top-down: total market first, then split</b><span data-i18n="rs_lose">Did not beat the baseline</span></li>
+    <li><b data-i18n="r6" style="font-weight:500">LLM reading of policy news (DeepSeek)</b><span data-i18n="rs_lose">Did not beat the baseline</span></li>
+    <li class="win"><b data-i18n="r7" style="font-weight:500">Clean BEV definition + level-only smoothing</b><span data-i18n="rs_win">Shipped · BEV 34.9% → 19.6%</span></li>
+  </ul>
+  <div class="chapter-cap reveal"><p data-i18n="c2_p1">The battery-electric model itself came out of this loop: counting battery cars by record-level tags instead of nameplates, and estimating level instead of trend, cut twelve-month error from 34.9% to 19.6%.</p></div>
+</section>
+
+<section class="stats reveal">
+  <div class="eyebrow" data-i18n="stats_eye">BY THE NUMBERS</div>
+  <h2 data-i18n-html="stats_h">Four models, <span class="mute">136 experiments, 6% error.</span></h2>
+  <div class="stat-row">
+    <div class="stat"><div class="num">4</div><div class="lbl" data-i18n="s1_lbl">MODELS TRAINED</div></div>
+    <div class="stat"><div class="num">136</div><div class="lbl" data-i18n="s2_lbl">EXPERIMENTS LOGGED</div></div>
+    <div class="stat"><div class="num">6.0%</div><div class="lbl" data-i18n="s3_lbl">TOTAL-MARKET ERROR, 1 MONTH</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="chapter reveal">
+    <div class="eyebrow" data-i18n="c3_eye">CHAPTER 03</div>
+    <h2 data-i18n-html="c3_h">Forecasts that <span class="mute">run themselves.</span></h2>
+    <p class="lede" data-i18n="c3_lede">MOTA reruns every model when new registration data lands. Each import passes three checks before anything is recomputed, and if any step fails the last good forecast stays online.</p>
+  </div>
+  <div class="chapter-media wide">
+    <div class="frame"><img src="./ForecastRU/film-error.webp" alt="One-month-ahead forecasts against actual registrations, June 2025 to July 2026: 6.0% total-market error" loading="lazy" decoding="async"></div>
+  </div>
+  <div class="chapter-cap reveal"><p data-i18n="c3_p1">Analysts adjust the final numbers in a workbench. Every override is logged and scored against actuals, and a person whose edits keep hurting accuracy has their sliders locked. Policy news is collected daily and confirmed by hand.</p></div>
+</section>
+
+<!-- META STRIP -->
+<div class="meta-strip">
+  <div class="grid reveal">
+    <div><div class="k" data-i18n="m_role">ROLE</div><div class="v" data-i18n="m_role_v">LEAD · MODELS & PRODUCT</div></div>
+    <div><div class="k" data-i18n="m_year">YEAR</div><div class="v">2026</div></div>
+    <div><div class="k" data-i18n="m_team">TEAM</div><div class="v" data-i18n="m_team_v">SOLO · AI-ASSISTED</div></div>
+    <div><div class="k" data-i18n="m_domain">DOMAIN</div><div class="v" data-i18n="m_domain_v">FORECASTING · AUTOMOTIVE</div></div>
+    <div><div class="k" data-i18n="m_status">STATUS</div><div class="v" data-i18n-html="m_status_v">LIVE · <a href="https://mota.vehicledesign.studio/" target="_blank" rel="noopener">mota.vehicledesign.studio ↗</a></div></div>
+  </div>
+</div>
+
+<!-- REFLECTION -->
+<section class="reflect reveal">
+  <p class="body" data-i18n-html="ref_body">Every number on this page comes from a backtest, not a demo. <span class="mute">The models stay simple on purpose: anything bigger has to earn its place against them first.</span></p>
+</section>
+
+<!-- NEXT -->
+<div class="next-band">
+  <a class="next reveal" href="./product-design-studio.html">
+    <div>
+      <div class="label" data-i18n="next_label">NEXT — 01 / 11</div>
+      <div class="title" data-i18n="next_title">Product Design Studio</div>
+    </div>
+    <div class="arr">↗</div>
+  </a>
+</div>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div data-i18n="foot_copy">© 2026 — All work shown by permission.</div>
+  <div class="right">
+    <a href="mailto:wangbo77@hotmail.com">EMAIL</a>
+    <a href="https://www.linkedin.com/in/imbob/" target="_blank" rel="me noopener noreferrer">LINKEDIN</a>
+    <a href="https://github.com/mailbobg" target="_blank" rel="me noopener noreferrer">GITHUB</a>
+  </div>
+</footer>
+
+<script>
+  /* i18n */
+  const I18N = {
+    en: {
+      back: "INDEX",
+      crumb_sel: "SELECTED WORK",
+      crumb_cur: "ForecastRU",
+      of: "11 / 11",
+      hero_label: "FORECASTRU · MOTA · 2026",
+      hero_h1: "Four models, <span class='mute'>one market.</span>",
+      hero_sub: "Monthly forecasts of Russia's new-car registrations, split by powertrain. Four models are trained separately (combustion, battery-electric, plug-in hybrid, range-extender), each held to its own rolling backtest, and they run inside MOTA, a workbench analysts use every month.",
+      c1_eye: "CHAPTER 01",
+      c1_h: "One model <span class='mute'>per powertrain.</span>",
+      c1_lede: "The four series behave differently, so each gets its own model and its own test. Combustion is large and seasonal; battery-electric swings with import fees; plug-in hybrids keep expanding; range-extenders fell and rebounded.",
+      m_ice: "Combustion",
+      m_ice_how: "Long-run STL seasonality with exponential smoothing on the level.",
+      m_bev: "Battery-electric",
+      m_bev_how: "Borrowed seasonal shape, level-only smoothing, and a pull-back for import-fee events.",
+      m_phev: "Plug-in hybrid",
+      m_phev_how: "Horizon-direct Ridge regression: one model per forecast distance.",
+      m_reev: "Range-extender",
+      m_reev_how: "Deseasonalised level model that follows the latest regime.",
+      err_lbl: "1-month error (MAPE)",
+      models_note: "Same 14 target months, June 2025 – July 2026, one month ahead. The whole market comes out at 6.0%. NEV is never forecast on its own: it is the sum of the three electrified models, so the parts always add up.",
+      c1_p1: "Errors are reported as they are. Plug-in hybrids are the hardest series, because a level model cannot express steady expansion; that is written down, not hidden.",
+      c2_eye: "CHAPTER 02",
+      c2_h: "136 experiments, <span class='mute'>one rule.</span>",
+      c2_lede: "Every challenger has to beat the frozen model on the same rolling-origin backtest — 25 origins, 234 forecast pairs, one to twelve months ahead — before it can ship.",
+      r1: "Google TimesFM 3.0, univariate and joint",
+      r2: "Amazon Chronos-2 with covariates",
+      r3: "Seasonal ARIMA and state-space models",
+      r4: "Ridge AR and direct multi-step ensembles",
+      r5: "Top-down: total market first, then split",
+      r6: "LLM reading of policy news (DeepSeek)",
+      r7: "Clean BEV definition + level-only smoothing",
+      rs_lose: "Did not beat the baseline",
+      rs_win: "Shipped · BEV 34.9% → 19.6%",
+      c2_p1: "The battery-electric model itself came out of this loop: counting battery cars by record-level tags instead of nameplates, and estimating level instead of trend, cut twelve-month error from 34.9% to 19.6%.",
+      stats_eye: "BY THE NUMBERS",
+      stats_h: "Four models, <span class='mute'>136 experiments, 6% error.</span>",
+      s1_lbl: "MODELS TRAINED",
+      s2_lbl: "EXPERIMENTS LOGGED",
+      s3_lbl: "TOTAL-MARKET ERROR, 1 MONTH",
+      c3_eye: "CHAPTER 03",
+      c3_h: "Forecasts that <span class='mute'>run themselves.</span>",
+      c3_lede: "MOTA reruns every model when new registration data lands. Each import passes three checks before anything is recomputed, and if any step fails the last good forecast stays online.",
+      c3_p1: "Analysts adjust the final numbers in a workbench. Every override is logged and scored against actuals, and a person whose edits keep hurting accuracy has their sliders locked. Policy news is collected daily and confirmed by hand.",
+      m_role: "ROLE",
+      m_role_v: "LEAD · MODELS & PRODUCT",
+      m_year: "YEAR",
+      m_team: "TEAM",
+      m_team_v: "SOLO · AI-ASSISTED",
+      m_domain: "DOMAIN",
+      m_domain_v: "FORECASTING · AUTOMOTIVE",
+      m_status: "STATUS",
+      m_status_v: "LIVE · <a href='https://mota.vehicledesign.studio/' target='_blank' rel='noopener'>mota.vehicledesign.studio ↗</a>", hero_visit: "OPEN THE WORKSPACE — mota.vehicledesign.studio", film_cap: "FILM · 48 S · NO SOUND", film_note: "Curves are real, values removed",
+      ref_body: "Every number on this page comes from a backtest, not a demo. <span class='mute'>The models stay simple on purpose: anything bigger has to earn its place against them first.</span>",
+      next_label: "NEXT — 01 / 11",
+      next_title: "Product Design Studio",
+      foot_copy: "© 2026 — All work shown by permission.",
+    },
+    zh: {
+      back: "返回索引",
+      crumb_sel: "精选作品",
+      crumb_cur: "ForecastRU",
+      of: "11 / 11",
+      hero_label: "FORECASTRU · MOTA · 2026",
+      hero_h1: "四个模型，<span class='mute'>一个市场。</span>",
+      hero_sub: "俄罗斯新车上牌量的月度预测，按动力类型拆开。燃油、纯电、插电混动、增程四个模型分别训练，各自接受滚动回测，运行在分析师每月使用的工作台 MOTA 里。",
+      c1_eye: "第一章",
+      c1_h: "一种动力，<span class='mute'>一个模型。</span>",
+      c1_lede: "四条序列的走法完全不同，所以各用各的模型、各做各的检验。燃油车体量大、季节性强；纯电随进口报废税大起大落；插电混动一路扩张；增程先跌后反弹。",
+      m_ice: "燃油车",
+      m_ice_how: "长期 STL 季节分解，加上对水平项的指数平滑。",
+      m_bev: "纯电",
+      m_bev_how: "借用季节形状，只估水平不估趋势，并对报废税事件做回落修正。",
+      m_phev: "插电混动",
+      m_phev_how: "分步长直接预测的 Ridge 回归：每个预测距离一个模型。",
+      m_reev: "增程",
+      m_reev_how: "去季节后的水平模型，跟随最新的走势。",
+      err_lbl: "提前 1 个月误差（MAPE）",
+      models_note: "同样 14 个目标月（2025 年 6 月至 2026 年 7 月），提前一个月预测。整体市场误差 6.0%。新能源合计不单独预测，而是三个新能源模型相加，保证分项永远对得上总数。",
+      c1_p1: "误差照实写。插电混动是最难的一条，因为水平模型表达不了持续扩张；这一点写进了文档，没有藏起来。",
+      c2_eye: "第二章",
+      c2_h: "136 次实验，<span class='mute'>一条规则。</span>",
+      c2_lede: "任何挑战者都必须在同一套滚动回测上打败冻结的模型才能上线：25 个起点、234 对预测、提前 1 到 12 个月。",
+      r1: "Google TimesFM 3.0，单变量与联合预测",
+      r2: "Amazon Chronos-2，带协变量",
+      r3: "季节性 ARIMA 与状态空间模型",
+      r4: "Ridge 自回归与直接多步组合",
+      r5: "先预测总量、再拆分动力类型",
+      r6: "用大模型（DeepSeek）读政策新闻",
+      r7: "纯电口径修正 + 只估水平",
+      rs_lose: "没有打败基线",
+      rs_win: "已上线 · 纯电 34.9% → 19.6%",
+      c2_p1: "纯电模型本身就是这个循环的产物：按记录级标签而不是车型名统计纯电车，只估水平不估趋势，把 12 个月误差从 34.9% 降到 19.6%。",
+      stats_eye: "用数字说话",
+      stats_h: "四个模型，<span class='mute'>136 次实验，6% 误差。</span>",
+      s1_lbl: "个模型",
+      s2_lbl: "次实验记录",
+      s3_lbl: "整体市场 1 个月误差",
+      c3_eye: "第三章",
+      c3_h: "预测，<span class='mute'>自己会跑。</span>",
+      c3_lede: "新的上牌数据一到，MOTA 就重跑全部模型。每次导入先过三道检查才会重算；任何一步出错，线上保留上一版可用的预测。",
+      c3_p1: "分析师在工作台上调整最终数字。每一次人工调整都被记账、按实际值打分；谁的调整持续拉低准确率，谁的滑块就会被锁住。政策新闻每天自动收集，人工确认。",
+      m_role: "角色",
+      m_role_v: "负责人 · 模型与产品",
+      m_year: "年份",
+      m_team: "团队",
+      m_team_v: "独立 · AI 辅助",
+      m_domain: "领域",
+      m_domain_v: "预测 · 汽车",
+      m_status: "状态",
+      m_status_v: "已上线 · <a href='https://mota.vehicledesign.studio/' target='_blank' rel='noopener'>mota.vehicledesign.studio ↗</a>", hero_visit: "打开工作台 — mota.vehicledesign.studio", film_cap: "影片 · 48 秒 · 无声", film_note: "曲线为真实走势，已去掉数值",
+      ref_body: "页面上的每个数字都来自回测，不是演示。<span class='mute'>模型刻意保持简单：更大的模型想进来，得先打败它们。</span>",
+      next_label: "下一个 — 01 / 11",
+      next_title: "Product Design Studio",
+      foot_copy: "© 2026 — 作品授权使用。",
+    }
+  };
+
+  let lang = "en";
+  try { const stored = localStorage.getItem("lang"); if (stored === "zh" || stored === "en") lang = stored; } catch(e){}
+  function applyLang() {
+    document.documentElement.lang = lang === "zh" ? "zh" : "en";
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const k = el.getAttribute("data-i18n");
+      if (I18N[lang][k] !== undefined) el.textContent = I18N[lang][k];
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach(el => {
+      const k = el.getAttribute("data-i18n-html");
+      if (I18N[lang][k] !== undefined) el.innerHTML = I18N[lang][k];
+    });
+    document.getElementById("lang-en").className = lang === "en" ? "on" : "off";
+    document.getElementById("lang-zh").className = lang === "zh" ? "on" : "off";
+    splitHeroWords();
+    // videos with a per-language source (data-src-en / data-src-zh)
+    document.querySelectorAll("video[data-src-en]").forEach(v => {
+      const want = v.dataset["src" + (lang === "zh" ? "Zh" : "En")];
+      const poster = v.dataset["poster" + (lang === "zh" ? "Zh" : "En")];
+      if (poster) v.poster = poster;
+      if (v.dataset.src === want) return;
+      v.dataset.src = want;
+      if (v.src) { v.src = want; v.load(); v.play().catch(() => {}); }
+    });
+    try { localStorage.setItem("lang", lang); } catch(e){}
+  }
+  document.getElementById("lang").addEventListener("click", () => { lang = lang === "en" ? "zh" : "en"; applyLang(); });
+  applyLang();
+
+  /* HERO word-split */
+  function splitHeroWords() {
+    const h1 = document.getElementById("hero-h1");
+    if (!h1) return;
+    const html = h1.innerHTML;
+    const tokens = [];
+    const re = /(<br[^>]*>)|(<span[^>]*>[^<]*<\/span>)|([^\s<]+)|(\s+)/gi;
+    let m;
+    while ((m = re.exec(html)) !== null) {
+      if (m[1]) tokens.push({type:"br"});
+      else if (m[2]) {
+        const inner = m[2].match(/>([^<]*)</)[1];
+        const cls = m[2].match(/class=['"]([^'"]*)['"]/);
+        const c = cls ? cls[1] : "";
+        const parts = inner.split(/\s+/).filter(Boolean);
+        parts.forEach(p => tokens.push({type:"w", text: p, cls: c}));
+      }
+      else if (m[3]) tokens.push({type:"w", text: m[3], cls: ""});
+    }
+    let out = "", i = 0;
+    tokens.forEach(t => {
+      if (t.type === "br") { out += "<br/>"; return; }
+      const d = i * 70 + 200;
+      const cls = t.cls ? ` class="${t.cls}"` : "";
+      out += `<span class="w" style="margin-right:.24em"><span${cls} style="--d:${d}ms; display:inline-block;">${t.text}</span></span>`;
+      i++;
+    });
+    h1.innerHTML = out;
+  }
+
+  /* clock */
+  const clockEl = document.getElementById("clock");
+  function tickClock() {
+    const d = new Date();
+    const pad = n => String(n).padStart(2,"0");
+    clockEl.textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())} CST`;
+  }
+  tickClock(); setInterval(tickClock, 1000);
+
+  /* reveal on scroll */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".reveal:not(.in)").forEach(el => io.observe(el));
+
+  /* hero subtle scroll fade */
+  const hero = document.getElementById("hero");
+  let lastY = -1;
+  function onScroll() {
+    const y = window.scrollY || window.pageYOffset;
+    if (y === lastY) return;
+    lastY = y;
+    const h = window.innerHeight;
+    const range = h * 0.8;
+    const p = Math.min(1, Math.max(0, y / range));
+    const ease = p < 0.5 ? 2*p*p : 1 - Math.pow(-2*p+2, 2)/2;
+    hero.style.opacity = (1 - ease).toFixed(3);
+    hero.style.transform = `translate3d(0, ${(-ease * 40).toFixed(1)}px, 0) scale(${(1 - ease*0.04).toFixed(3)})`;
+    hero.style.filter = `blur(${(ease * 6).toFixed(2)}px)`;
+    hero.style.pointerEvents = (1 - ease) < 0.05 ? "none" : "auto";
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+</script>
+
+<script>
+(function(){
+  const vids = Array.from(document.querySelectorAll('video'));
+  if (!vids.length) return;
+
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saveData = navigator.connection && navigator.connection.saveData;
+  const isWeChat = /MicroMessenger/i.test(navigator.userAgent);
+
+  vids.forEach(attachPosterOverlay);
+
+  function loadVideo(v) {
+    if (v.src || !v.dataset.src) return;
+    v.preload = 'metadata';
+    v.src = v.dataset.src;
+    v.load();
+    v.playbackRate = 1.5;
+  }
+
+  function pauseVideo(v) {
+    if (!v.paused) v.pause();
+  }
+
+  function attachPosterOverlay(v) {
+    if (!v.poster || v.dataset.posterOverlay === 'true') return;
+    v.dataset.posterOverlay = 'true';
+    const parent = v.parentElement;
+    if (!parent) return;
+    if (getComputedStyle(parent).position === 'static') parent.style.position = 'relative';
+
+    const poster = document.createElement('img');
+    poster.src = v.poster;
+    poster.alt = '';
+    poster.decoding = 'async';
+    poster.style.cssText = [
+      'position:absolute',
+      'inset:0',
+      'z-index:2',
+      'width:100%',
+      'height:100%',
+      `object-fit:${getComputedStyle(v).objectFit || 'cover'}`,
+      'background:#0a0a0a',
+      'transition:opacity 180ms ease',
+      'pointer-events:none'
+    ].join(';');
+    parent.appendChild(poster);
+
+    const hidePoster = () => {
+      requestAnimationFrame(() => {
+        poster.style.opacity = '0';
+        window.setTimeout(() => { poster.style.display = 'none'; }, 220);
+      });
+    };
+    v.addEventListener('playing', hidePoster, { once: true });
+  }
+
+  // ── Re-armable tap unlock + WeChat bridge unlock.
+  // Original implementation deferred the WeixinJSBridgeReady listener until
+  // play() had already rejected — by which point on X5/WeChat the event has
+  // usually fired and the listener never runs. Also armUnlock latched on
+  // first tap and never re-armed, so any retry that also rejected (codec
+  // hiccup, race with v.load()) killed subsequent taps. Both are fixed below.
+  let unlockArmed = false;
+  function retryAllPaused() {
+    // Retry only videos that are already loaded — let IntersectionObserver
+    // drive src assignment. Eagerly loading every video on every gesture (or
+    // when the WeChat bridge fires at load) starts N simultaneous downloads
+    // and saturates mobile bandwidth.
+    vids.forEach(v => {
+      if (!v.paused || !v.src) return;
+      const p = v.play();
+      if (p && p.catch) p.catch(err => {
+        console.warn('[video] retry play() failed', v.dataset.src || v.src, err && err.name, err && err.message);
+        armUnlock(); // re-arm — next tap tries again
+      });
+    });
+  }
+  function unlockHandler() {
+    document.removeEventListener('touchend', unlockHandler);
+    document.removeEventListener('pointerup', unlockHandler);
+    unlockArmed = false;
+    retryAllPaused();
+  }
+  function armUnlock() {
+    if (unlockArmed) return;
+    unlockArmed = true;
+    document.addEventListener('touchend', unlockHandler, { passive: true });
+    document.addEventListener('pointerup', unlockHandler, { passive: true });
+  }
+  // WeChat bridge: register before any play attempt, plus handle the case
+  // where the bridge is already ready by the time this script runs.
+  if (typeof window.WeixinJSBridge !== 'undefined') {
+    setTimeout(retryAllPaused, 0);
+  } else {
+    document.addEventListener('WeixinJSBridgeReady', retryAllPaused, { once: true });
+  }
+  // In WeChat, arm the gesture unlock eagerly so the first tap anywhere on
+  // the page retries play — don't wait for tryPlay's catch to do it.
+  if (isWeChat) armUnlock();
+
+  function tryPlay(v) {
+    const p = v.play();
+    if (p && p.catch) p.catch(err => {
+      console.warn('[video] play() failed', v.dataset.src || v.src, err && err.name, err && err.message);
+      armUnlock();
+    });
+  }
+
+  if (reduceMotion || saveData) {
+    vids.forEach(v => {
+      v.addEventListener('click', () => {
+        loadVideo(v);
+        tryPlay(v);
+      }, { once: true });
+    });
+    return;
+  }
+
+  if (!('IntersectionObserver' in window)) {
+    loadVideo(vids[0]);
+    tryPlay(vids[0]);
+    return;
+  }
+
+  const visible = new Map();
+  let scheduled = false;
+
+  function syncPlayback() {
+    scheduled = false;
+    let current = null;
+    let bestRatio = 0;
+    visible.forEach((ratio, v) => {
+      if (ratio > bestRatio) {
+        bestRatio = ratio;
+        current = v;
+      }
+    });
+
+    vids.forEach(v => {
+      if (v === current && bestRatio >= 0.25) {
+        loadVideo(v);
+        tryPlay(v);
+      } else {
+        pauseVideo(v);
+      }
+    });
+  }
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) visible.set(e.target, e.intersectionRatio);
+      else visible.delete(e.target);
+    });
+    if (!scheduled) {
+      scheduled = true;
+      requestAnimationFrame(syncPlayback);
+    }
+  }, { rootMargin: '40px 0px', threshold: [0, 0.25, 0.5, 0.75] });
+
+  vids.forEach(v => io.observe(v));
+})();
+</script>
+</body>
+</html>

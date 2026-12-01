@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sublay — Portfolio</title>
+
+<meta name="description" content="Sublay — an iPhone app that translates any screen. Tap the back twice in any app; the translation is drawn where the text was. Recognition and translation run on the iPhone, 20 languages.">
+<meta name="author" content="Bob Wang">
+<meta name="theme-color" content="#0a0a0a">
+
+<link rel="canonical" href="https://bob.vehicledesign.studio/sublay.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Bob Wang — Portfolio">
+<meta property="og:title" content="Sublay｜王波 作品集">
+<meta property="og:description" content="轻点 iPhone 背面，翻译任何屏幕。">
+<meta property="og:url" content="https://bob.vehicledesign.studio/sublay.html">
+<meta property="og:image" content="https://bob.vehicledesign.studio/share/sublay.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_CN">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sublay｜王波 作品集">
+<meta name="twitter:description" content="轻点 iPhone 背面，翻译任何屏幕。">
+<meta name="twitter:image" content="https://bob.vehicledesign.studio/share/sublay.jpg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Sublay",
+  "headline": "Every screen, in your language.",
+  "description": "Sublay — an iPhone app that translates any screen. Tap the back twice in any app; the translation is drawn where the text was. Recognition and translation run on the iPhone, 20 languages.",
+  "url": "https://bob.vehicledesign.studio/sublay.html",
+  "image": "https://bob.vehicledesign.studio/work/03.webp",
+  "inLanguage": "en",
+  "dateCreated": "2025",
+  "sameAs": "https://www.gistory.work/sublay/",
+  "creator": {
+    "@type": "Person",
+    "name": "Bob Wang",
+    "url": "https://bob.vehicledesign.studio/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Bob Wang — Portfolio",
+    "url": "https://bob.vehicledesign.studio/"
+  }
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./translay_files/css2" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  :root {
+    --ink: #1d1d1f;
+    --ink-2: #424245;
+    --mute: #6e6e73;
+    --mute-2: #86868b;
+    --hair: #d2d2d7;
+    --paper: #ffffff;
+    --paper-2: #f5f5f7;
+
+    --dark-bg: #000000;
+    --dark-text: #f5f5f7;
+    --dark-mute: #86868b;
+    --dark-hair: #2a2a2c;
+
+    --f-sans: "Geist", "Noto Sans SC", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --f-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+    --px: clamp(20px, 4vw, 56px);
+    --maxw: 1440px;
+    --maxr: 980px;
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--f-sans);
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "ss01","ss02","cv11";
+    overflow-x: hidden;
+  }
+  ::selection { background: #0a0a0a; color: #fff; }
+  a { color: inherit; text-decoration: none; }
+  img, video { display: block; }
+
+  .page-wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--px); }
+
+  /* NAV */
+  .nav {
+    display: flex; align-items: baseline; justify-content: space-between;
+    padding: 24px var(--px) 0;
+    max-width: var(--maxw); margin: 0 auto;
+    font-size: 13px;
+  }
+  .nav .left, .nav .right {
+    display: flex; gap: 28px; align-items: baseline;
+    font-family: var(--f-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase;
+  }
+  .nav .right { color: var(--mute); }
+  .nav .back { color: var(--ink); }
+  .nav .back .ar { display: inline-block; transition: transform .28s cubic-bezier(.22,.61,.36,1); margin-right: 6px; }
+  .nav .back:hover .ar { transform: translateX(-4px); }
+  .nav .crumb { color: var(--mute); }
+  .nav .crumb .cur { color: var(--ink); }
+  .lang-toggle { display: inline-flex; align-items: baseline; gap: 6px; background: none; border: 0; padding: 0; font: inherit; color: var(--ink); cursor: pointer; }
+  .lang-toggle .on { color: var(--ink); }
+  .lang-toggle .off { color: var(--mute-2); }
+  .lang-toggle .sep { color: var(--mute-2); }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 22vh 24px 18vh;
+    max-width: var(--maxr);
+    margin: 0 auto;
+    position: relative;
+    will-change: transform, opacity, filter;
+  }
+  .hero .label {
+    font-family: var(--f-mono);
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mute);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeIn 700ms 100ms cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .hero h1 {
+    margin: 0;
+    font-weight: 600;
+    font-size: clamp(56px, 11vw, 168px);
+    line-height: 0.94;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+  .hero h1 .ink2 { color: var(--ink-2); font-weight: 400; }
+  .hero h1 .mute { color: var(--mute-2); font-weight: 400; }
+  .hero h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.05em; }
+  .hero h1 .w > span {
+    display: inline-block;
+    transform: translateY(110%); opacity: 0;
+    animation: wordUp 1100ms cubic-bezier(.2,.7,.2,1) forwards;
+    animation-delay: var(--d, 0ms);
+  }
+  @keyframes wordUp { 0%{transform:translateY(110%);opacity:0;} 100%{transform:translateY(0);opacity:1;} }
+  @keyframes fadeIn { to { opacity: 1; } }
+  .hero .sub {
+    margin: 36px auto 0;
+    max-width: 32ch;
+    font-size: clamp(18px, 1.6vw, 24px);
+    line-height: 1.42;
+    color: var(--ink-2);
+    font-weight: 400;
+    opacity: 0;
+    animation: fadeIn 900ms 1100ms cubic-bezier(.2,.7,.2,1) forwards;
+  }
+
+  /* CHAPTER */
+  .chapter {
+    padding: 22vh 24px 6vh;
+    text-align: center;
+    max-width: var(--maxw);
+    margin: 0 auto;
+  }
+  .chapter .eyebrow {
+    font-family: var(--f-mono);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mute);
+    margin-bottom: 28px;
+  }
+  .chapter h2 {
+    margin: 0 auto;
+    max-width: 18ch;
+    font-weight: 600;
+    font-size: clamp(40px, 6.5vw, 96px);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  .chapter h2 .mute { color: var(--mute-2); font-weight: 400; }
+  .chapter .lede {
+    margin: 28px auto 0;
+    max-width: 36ch;
+    font-size: clamp(17px, 1.4vw, 21px);
+    line-height: 1.5;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+
+  /* MEDIA — phone variant for vertical iPhone screen recordings */
+  .chapter-media {
+    margin: 6vh auto 0;
+    padding: 0 24px;
+    max-width: var(--maxw);
+  }
+  .chapter-media.phone {
+    display: flex;
+    justify-content: center;
+  }
+  .chapter-media.phone .frame {
+    width: 100%;
+    max-width: 340px;
+    aspect-ratio: 592 / 1200;
+    overflow: hidden;
+    border-radius: 36px;
+    background: #0a0a0a;
+    box-shadow:
+      0 30px 60px -20px rgba(0,0,0,.32),
+      0 18px 38px -22px rgba(0,0,0,.22);
+  }
+  .chapter-media.phone .frame video,
+  .chapter-media.phone .frame img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    background: #0a0a0a;
+  }
+  .dark .chapter-media.phone .frame {
+    box-shadow:
+      0 30px 60px -20px rgba(0,0,0,.6),
+      0 18px 38px -22px rgba(0,0,0,.5);
+  }
+
+  .chapter-cap {
+    max-width: 56ch;
+    margin: 5vh auto 0;
+    padding: 0 24px;
+    text-align: center;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+  .chapter-cap p + p { margin-top: 1.1em; }
+
+  /* DARK */
+  .dark {
+    background: var(--dark-bg);
+    color: var(--dark-text);
+    padding: 22vh 0 18vh;
+    margin-top: 8vh;
+  }
+  .dark .chapter, .dark .chapter-media, .dark .chapter-cap { color: var(--dark-text); }
+  .dark .chapter .eyebrow { color: var(--dark-mute); }
+  .dark .chapter .lede { color: var(--dark-mute); }
+  .dark h2 .mute { color: var(--dark-mute); }
+  .dark .chapter-cap { color: var(--dark-mute); }
+
+  /* STATS */
+  .stats {
+    padding: 24vh 24px 22vh;
+    max-width: var(--maxw);
+    margin: 0 auto;
+    text-align: center;
+  }
+  .stats .eyebrow {
+    font-family: var(--f-mono);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mute);
+    margin-bottom: 32px;
+  }
+  .stats h2 {
+    margin: 0 auto 12vh;
+    max-width: 22ch;
+    font-weight: 600;
+    font-size: clamp(36px, 5.5vw, 80px);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .stats h2 .mute { color: var(--mute-2); font-weight: 400; }
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+    border-top: 1px solid var(--hair);
+  }
+  .stat {
+    padding: 56px 8px 24px;
+    border-right: 1px solid var(--hair);
+  }
+  .stat:last-child { border-right: 0; }
+  .stat .num {
+    font-weight: 500;
+    font-size: clamp(48px, 6.8vw, 100px);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .stat .lbl {
+    margin-top: 18px;
+    font-family: var(--f-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mute);
+  }
+
+  /* META + REFLECT */
+  .meta-strip {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 var(--px);
+  }
+  .meta-strip .grid {
+    border-top: 1px solid var(--hair);
+    padding: 28px 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 24px;
+    font-family: var(--f-mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .meta-strip .k { color: var(--mute); margin-bottom: 6px; }
+  .meta-strip .v { color: var(--ink); }
+
+  .reflect {
+    padding: 18vh 24px 18vh;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .reflect .body {
+    font-weight: 400;
+    font-size: clamp(24px, 3vw, 44px);
+    line-height: 1.28;
+    letter-spacing: -0.022em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .reflect .body .mute { color: var(--mute-2); }
+
+  /* NEXT + FOOT */
+  .next-band {
+    background: var(--paper-2);
+    padding: 8vh 0;
+  }
+  .next {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 var(--px);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+    align-items: end;
+    cursor: pointer;
+    transition: padding 360ms cubic-bezier(.22,.61,.36,1);
+  }
+  .next:hover { padding-left: calc(var(--px) + 8px); }
+  .next .label {
+    font-family: var(--f-mono);
+    font-size: 12px; color: var(--mute);
+    letter-spacing: .12em; text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .next .title {
+    font-size: clamp(40px, 7vw, 104px);
+    font-weight: 600; letter-spacing: -0.035em; line-height: 1;
+  }
+  .next .arr {
+    font-family: var(--f-mono); font-size: 16px; color: var(--mute);
+    transition: color .22s ease, transform .28s cubic-bezier(.22,.61,.36,1);
+    align-self: end; padding-bottom: 14px;
+  }
+  .next:hover .arr { color: var(--ink); transform: translate(6px, -4px); }
+
+  .foot {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 32px var(--px) 36px;
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-top: 1px solid var(--hair);
+    font-family: var(--f-mono); font-size: 11px; color: var(--mute);
+    letter-spacing: .06em; text-transform: uppercase;
+  }
+  .foot a { color: var(--ink); }
+  .foot a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .foot .right { display: flex; gap: 24px; }
+
+  /* REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 1024px) {
+    .stat-row { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 760px) {
+    .nav .right { gap: 14px; } .nav .right .clock { display: none; }
+    .stat-row { grid-template-columns: 1fr; }
+    .stat { border-right: 0; border-bottom: 1px solid var(--hair); padding: 36px 8px; }
+    .stat:last-child { border-bottom: 0; }
+    .meta-strip .grid { grid-template-columns: 1fr 1fr; }
+    .next { grid-template-columns: 1fr; }
+  }
+
+  /* MEDIA — wide variant for iPad / Mac / composed shots */
+  .chapter-media.wide .frame {
+    width: 100%; max-width: 1180px; margin: 0 auto;
+    aspect-ratio: 16 / 10; overflow: hidden; border-radius: 22px; background: #eceae6;
+    box-shadow: 0 30px 70px -30px rgba(0,0,0,.35), 0 18px 38px -22px rgba(0,0,0,.2);
+  }
+  .chapter-media.wide .frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .dark .chapter-media.wide .frame { box-shadow: 0 40px 80px -30px rgba(0,0,0,.7); }
+  .meta-strip .v a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--mute-2); }
+  .meta-strip .v a:hover { border-color: var(--ink); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav reveal in">
+  <div class="left">
+    <a class="back" href="./index.html"><span class="ar">←</span><span data-i18n="back">INDEX</span></a>
+    <span class="crumb"><span data-i18n="crumb_sel">SELECTED WORK</span> / <span class="cur" data-i18n="crumb_cur">Sublay</span></span>
+  </div>
+  <div class="right">
+    <span class="clock" id="clock">00:00:00 CST</span>
+    <span data-i18n="of">03 / 11</span>
+    <button class="lang-toggle" id="lang">
+      <span id="lang-en" class="on">EN</span>
+      <span class="sep">/</span>
+      <span id="lang-zh" class="off">中</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="hero">
+  <div class="label" data-i18n="hero_label">SUBLAY · 2025</div>
+  <h1 id="hero-h1" data-i18n-html="hero_h1">Every screen, <span class="mute">in your language.</span></h1>
+  <p class="sub" data-i18n="hero_sub">An iPhone app that translates whatever is on the screen. Tap the back twice in any app; Sublay finds the text and draws the translation where it was. Recognition and translation run on the iPhone.</p>
+</header>
+
+<section>
+  <div class="chapter reveal">
+    <div class="eyebrow" data-i18n="c1_eye">CHAPTER 01</div>
+    <h2 data-i18n-html="c1_h">Two taps. <span class="mute">Any app.</span></h2>
+    <p class="lede" data-i18n="c1_lede">Add the Sublay shortcut once and assign it to Back Tap or the Action Button. In a game, a shopping app, a form or a chat, two taps on the back and the screen comes back in your language.</p>
+  </div>
+  <div class="chapter-media phone">
+    <div class="frame"><video data-src-en="./Sublay/videos/sublay-intro-en.mp4" data-src-zh="./Sublay/videos/sublay-intro-zh.mp4" data-poster-en="./Sublay/posters/sublay-video-poster-en.webp" data-poster-zh="./Sublay/posters/sublay-video-poster-zh.webp" data-src="./Sublay/videos/sublay-intro-en.mp4" muted loop playsinline preload="none" poster="./Sublay/posters/sublay-video-poster-en.webp"></video></div>
+  </div>
+  <div class="chapter-cap reveal">
+    <p data-i18n="c1_p1">Every line is drawn where the original text was. One tap on Show original brings the source back to compare, and the translated screenshot can be shared.</p>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="chapter reveal">
+    <div class="eyebrow" data-i18n="c2_eye">CHAPTER 02</div>
+    <h2 data-i18n-html="c2_h">On the iPhone, <span class="mute">not on a server.</span></h2>
+    <p class="lede" data-i18n="c2_lede">Text recognition, translation and Explain all run on the device. iOS downloads each language once from Apple; after that, translation works offline and no screenshot is uploaded.</p>
+  </div>
+  <div class="chapter-media phone">
+    <div class="frame"><img src="./Sublay/screens/sublay-result.webp" alt="" loading="lazy" decoding="async"></div>
+  </div>
+  <div class="chapter-cap reveal">
+    <p data-i18n="c2_p1">Explain answers what a menu item, a sign or a phrase means, using Apple Intelligence on the iPhone.</p>
+  </div>
+</section>
+
+<section class="stats reveal">
+  <div class="eyebrow" data-i18n="stats_eye">BY THE NUMBERS</div>
+  <h2 data-i18n-html="stats_h">Twenty languages, <span class="mute">two taps, nothing uploaded.</span></h2>
+  <div class="stat-row">
+    <div class="stat">
+      <div class="num">20</div>
+      <div class="lbl" data-i18n="s1_lbl">LANGUAGES</div>
+    </div>
+    <div class="stat">
+      <div class="num">2</div>
+      <div class="lbl" data-i18n="s2_lbl">TAPS ON THE BACK</div>
+    </div>
+    <div class="stat">
+      <div class="num">0</div>
+      <div class="lbl" data-i18n="s3_lbl">SCREENS UPLOADED</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="chapter reveal">
+    <div class="eyebrow" data-i18n="c3_eye">CHAPTER 03</div>
+    <h2 data-i18n-html="c3_h">Every translation, <span class="mute">kept.</span></h2>
+    <p class="lede" data-i18n="c3_lede">Translations stay in a history you can search, so the menu or the form is there again when you need it.</p>
+  </div>
+  <div class="chapter-media phone">
+    <div class="frame"><img src="./Sublay/screens/sublay-history.webp" alt="" loading="lazy" decoding="async"></div>
+  </div>
+  <div class="chapter-cap reveal">
+    <p data-i18n="c3_p1">Free to download with five translations, then Sublay Pro by the year. Sublay is part of the Gistory family of apps, next to Gistory for iPhone, iPad, Apple Watch and Mac.</p>
+  </div>
+</section>
+
+<!-- META STRIP -->
+<div class="meta-strip">
+  <div class="grid reveal">
+    <div><div class="k" data-i18n="m_role">ROLE</div><div class="v" data-i18n="m_role_v">FOUNDER · DESIGNER</div></div>
+    <div><div class="k" data-i18n="m_year">YEAR</div><div class="v">2025</div></div>
+    <div><div class="k" data-i18n="m_team">TEAM</div><div class="v" data-i18n="m_team_v">SOLO · AI-ASSISTED</div></div>
+    <div><div class="k" data-i18n="m_domain">DOMAIN</div><div class="v" data-i18n="m_domain_v">iOS · TRANSLATION</div></div>
+    <div><div class="k" data-i18n="m_status">STATUS</div><div class="v" data-i18n-html="m_status_v">LIVE · <a href="https://www.gistory.work/sublay/" target="_blank" rel="noopener">gistory.work/sublay ↗</a></div></div>
+  </div>
+</div>
+
+<!-- REFLECTION -->
+<section class="reflect reveal">
+  <p class="body" data-i18n-html="ref_body">Translation tools have spent fifteen years pulling text out of context to fix it. <span class="mute">The harder discipline is to leave the context exactly where it stood — and to set the translation under it, not in front of it.</span></p>
+</section>
+
+<!-- NEXT -->
+<div class="next-band">
+  <a class="next reveal" href="./waycraft.html">
+    <div>
+      <div class="label" data-i18n="next_label">NEXT — 04 / 11</div>
+      <div class="title" data-i18n="next_title">Waycraft</div>
+    </div>
+    <div class="arr">↗</div>
+  </a>
+</div>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div data-i18n="foot_copy">© 2026 — All work shown by permission.</div>
+  <div class="right">
+    <a href="mailto:wangbo77@hotmail.com">EMAIL</a>
+    <a href="https://www.linkedin.com/in/imbob/" target="_blank" rel="me noopener noreferrer">LINKEDIN</a>
+    <a href="https://github.com/mailbobg" target="_blank" rel="me noopener noreferrer">GITHUB</a>
+  </div>
+</footer>
+
+<script>
+  /* i18n */
+  const I18N = {
+    en: {
+      back: "INDEX",
+      crumb_sel: "SELECTED WORK",
+      m_role: "ROLE",
+      m_year: "YEAR",
+      m_team: "TEAM",
+      m_domain: "DOMAIN",
+      m_status: "STATUS",
+      foot_copy: "© 2026 — All work shown by permission.",
+      crumb_cur: "Sublay",
+      of: "03 / 11",
+      hero_label: "SUBLAY · 2025",
+      hero_h1: "Every screen, <span class='mute'>in your language.</span>",
+      hero_sub: "An iPhone app that translates whatever is on the screen. Tap the back twice in any app; Sublay finds the text and draws the translation where it was. Recognition and translation run on the iPhone.",
+      c1_eye: "CHAPTER 01",
+      c1_h: "Two taps. <span class='mute'>Any app.</span>",
+      c1_lede: "Add the Sublay shortcut once and assign it to Back Tap or the Action Button. In a game, a shopping app, a form or a chat, two taps on the back and the screen comes back in your language.",
+      c1_p1: "Every line is drawn where the original text was. One tap on Show original brings the source back to compare, and the translated screenshot can be shared.",
+      c2_eye: "CHAPTER 02",
+      c2_h: "On the iPhone, <span class='mute'>not on a server.</span>",
+      c2_lede: "Text recognition, translation and Explain all run on the device. iOS downloads each language once from Apple; after that, translation works offline and no screenshot is uploaded.",
+      c2_p1: "Explain answers what a menu item, a sign or a phrase means, using Apple Intelligence on the iPhone.",
+      stats_eye: "BY THE NUMBERS",
+      stats_h: "Twenty languages, <span class='mute'>two taps, nothing uploaded.</span>",
+      s1_lbl: "LANGUAGES",
+      s2_lbl: "TAPS ON THE BACK",
+      s3_lbl: "SCREENS UPLOADED",
+      c3_eye: "CHAPTER 03",
+      c3_h: "Every translation, <span class='mute'>kept.</span>",
+      c3_lede: "Translations stay in a history you can search, so the menu or the form is there again when you need it.",
+      c3_p1: "Free to download with five translations, then Sublay Pro by the year. Sublay is part of the Gistory family of apps, next to Gistory for iPhone, iPad, Apple Watch and Mac.",
+      m_role_v: "FOUNDER · DESIGNER",
+      m_team_v: "SOLO · AI-ASSISTED",
+      m_domain_v: "iOS · TRANSLATION",
+      m_status_v: "LIVE · <a href='https://www.gistory.work/sublay/' target='_blank' rel='noopener'>gistory.work/sublay ↗</a>",
+      ref_body: "Translation tools have spent fifteen years pulling text out of context to fix it. <span class='mute'>The harder discipline is to leave the context exactly where it stood — and to set the translation under it, not in front of it.</span>",
+      next_label: "NEXT — 04 / 11",
+      next_title: "Waycraft",
+    },
+    zh: {
+      back: "返回索引",
+      crumb_sel: "精选作品",
+      m_role: "角色",
+      m_year: "年份",
+      m_team: "团队",
+      m_domain: "领域",
+      m_status: "状态",
+      foot_copy: "© 2026 — 作品授权使用。",
+      crumb_cur: "Sublay",
+      of: "03 / 11",
+      hero_label: "SUBLAY · 2025",
+      hero_h1: "每块屏幕，<span class='mute'>都是你的语言。</span>",
+      hero_sub: "翻译屏幕上任何内容的 iPhone App。在任何 App 里轻点背面两下，Sublay 找出文字，把译文画在原来的位置。识别和翻译都在 iPhone 上完成。",
+      c1_eye: "第一章",
+      c1_h: "轻点两下，<span class='mute'>任何 App。</span>",
+      c1_lede: "添加一次 Sublay 快捷指令，设到背面轻点或操作按钮上。游戏、购物 App、表单、聊天，轻点背面两下，屏幕就换成你的语言。",
+      c1_p1: "每一行译文都画在原文的位置。点「显示原文」可以对照，翻译好的截图也能直接分享。",
+      c2_eye: "第二章",
+      c2_h: "在 iPhone 上，<span class='mute'>不在服务器上。</span>",
+      c2_lede: "文字识别、翻译和「解释」都在本机完成。iOS 从 Apple 下载每种语言一次，之后离线也能翻译，截图从不上传。",
+      c2_p1: "「解释」借助 iPhone 上的 Apple Intelligence，告诉你菜单上的菜、路牌或一句话是什么意思。",
+      stats_eye: "用数字说话",
+      stats_h: "20 种语言，<span class='mute'>轻点两下，零上传。</span>",
+      s1_lbl: "种语言",
+      s2_lbl: "背面轻点",
+      s3_lbl: "截图上传",
+      c3_eye: "第三章",
+      c3_h: "每次翻译，<span class='mute'>都留着。</span>",
+      c3_lede: "翻译保存在可以搜索的历史里，需要时还能再找到那份菜单或表格。",
+      c3_p1: "免费下载可翻译 5 次，之后用 Sublay Pro 按年订阅。Sublay 属于 Gistory 系列，同系列还有 iPhone、iPad、Apple Watch 和 Mac 上的 Gistory。",
+      m_role_v: "创始人 · 设计师",
+      m_team_v: "独立 · AI 辅助",
+      m_domain_v: "iOS · 翻译",
+      m_status_v: "已上线 · <a href='https://www.gistory.work/zh/sublay/' target='_blank' rel='noopener'>gistory.work/sublay ↗</a>",
+      ref_body: "过去十五年的翻译工具，一直在把文字从上下文里拽出来再修。<span class='mute'>更难的功夫，是让上下文一动不动 —— 把译文垫在它下面，而不是挡在前面。</span>",
+      next_label: "下一个 — 04 / 11",
+      next_title: "Waycraft",
+    }
+  };
+
+  let lang = "en";
+  try { const stored = localStorage.getItem("lang"); if (stored === "zh" || stored === "en") lang = stored; } catch(e){}
+  function applyLang() {
+    document.documentElement.lang = lang === "zh" ? "zh" : "en";
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const k = el.getAttribute("data-i18n");
+      if (I18N[lang][k] !== undefined) el.textContent = I18N[lang][k];
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach(el => {
+      const k = el.getAttribute("data-i18n-html");
+      if (I18N[lang][k] !== undefined) el.innerHTML = I18N[lang][k];
+    });
+    document.getElementById("lang-en").className = lang === "en" ? "on" : "off";
+    document.getElementById("lang-zh").className = lang === "zh" ? "on" : "off";
+    splitHeroWords();
+    // videos with a per-language source (data-src-en / data-src-zh)
+    document.querySelectorAll("video[data-src-en]").forEach(v => {
+      const want = v.dataset["src" + (lang === "zh" ? "Zh" : "En")];
+      const poster = v.dataset["poster" + (lang === "zh" ? "Zh" : "En")];
+      if (poster) v.poster = poster;
+      if (v.dataset.src === want) return;
+      v.dataset.src = want;
+      if (v.src) { v.src = want; v.load(); v.play().catch(() => {}); }
+    });
+    try { localStorage.setItem("lang", lang); } catch(e){}
+  }
+  document.getElementById("lang").addEventListener("click", () => { lang = lang === "en" ? "zh" : "en"; applyLang(); });
+  applyLang();
+
+  /* HERO word-split */
+  function splitHeroWords() {
+    const h1 = document.getElementById("hero-h1");
+    if (!h1) return;
+    const html = h1.innerHTML;
+    const tokens = [];
+    const re = /(<br[^>]*>)|(<span[^>]*>[^<]*<\/span>)|([^\s<]+)|(\s+)/gi;
+    let m;
+    while ((m = re.exec(html)) !== null) {
+      if (m[1]) tokens.push({type:"br"});
+      else if (m[2]) {
+        const inner = m[2].match(/>([^<]*)</)[1];
+        const cls = m[2].match(/class=['"]([^'"]*)['"]/);
+        const c = cls ? cls[1] : "";
+        const parts = inner.split(/\s+/).filter(Boolean);
+        parts.forEach(p => tokens.push({type:"w", text: p, cls: c}));
+      }
+      else if (m[3]) tokens.push({type:"w", text: m[3], cls: ""});
+    }
+    let out = "", i = 0;
+    tokens.forEach(t => {
+      if (t.type === "br") { out += "<br/>"; return; }
+      const d = i * 70 + 200;
+      const cls = t.cls ? ` class="${t.cls}"` : "";
+      out += `<span class="w" style="margin-right:.24em"><span${cls} style="--d:${d}ms; display:inline-block;">${t.text}</span></span>`;
+      i++;
+    });
+    h1.innerHTML = out;
+  }
+
+  /* clock */
+  const clockEl = document.getElementById("clock");
+  function tickClock() {
+    const d = new Date();
+    const pad = n => String(n).padStart(2,"0");
+    clockEl.textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())} CST`;
+  }
+  tickClock(); setInterval(tickClock, 1000);
+
+  /* reveal on scroll */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".reveal:not(.in)").forEach(el => io.observe(el));
+
+  /* hero subtle scroll fade */
+  const hero = document.getElementById("hero");
+  let lastY = -1;
+  function onScroll() {
+    const y = window.scrollY || window.pageYOffset;
+    if (y === lastY) return;
+    lastY = y;
+    const h = window.innerHeight;
+    const range = h * 0.8;
+    const p = Math.min(1, Math.max(0, y / range));
+    const ease = p < 0.5 ? 2*p*p : 1 - Math.pow(-2*p+2, 2)/2;
+    hero.style.opacity = (1 - ease).toFixed(3);
+    hero.style.transform = `translate3d(0, ${(-ease * 40).toFixed(1)}px, 0) scale(${(1 - ease*0.04).toFixed(3)})`;
+    hero.style.filter = `blur(${(ease * 6).toFixed(2)}px)`;
+    hero.style.pointerEvents = (1 - ease) < 0.05 ? "none" : "auto";
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+</script>
+
+<script>
+(function(){
+  const vids = Array.from(document.querySelectorAll('video'));
+  if (!vids.length) return;
+
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saveData = navigator.connection && navigator.connection.saveData;
+  const isWeChat = /MicroMessenger/i.test(navigator.userAgent);
+
+  vids.forEach(attachPosterOverlay);
+
+  function loadVideo(v) {
+    if (v.src || !v.dataset.src) return;
+    v.preload = 'metadata';
+    v.src = v.dataset.src;
+    v.load();
+    v.playbackRate = 1.5;
+  }
+
+  function pauseVideo(v) {
+    if (!v.paused) v.pause();
+  }
+
+  function attachPosterOverlay(v) {
+    if (!v.poster || v.dataset.posterOverlay === 'true') return;
+    v.dataset.posterOverlay = 'true';
+    const parent = v.parentElement;
+    if (!parent) return;
+    if (getComputedStyle(parent).position === 'static') parent.style.position = 'relative';
+
+    const poster = document.createElement('img');
+    poster.src = v.poster;
+    poster.alt = '';
+    poster.decoding = 'async';
+    poster.style.cssText = [
+      'position:absolute',
+      'inset:0',
+      'z-index:2',
+      'width:100%',
+      'height:100%',
+      `object-fit:${getComputedStyle(v).objectFit || 'cover'}`,
+      'background:#0a0a0a',
+      'transition:opacity 180ms ease',
+      'pointer-events:none'
+    ].join(';');
+    parent.appendChild(poster);
+
+    const hidePoster = () => {
+      requestAnimationFrame(() => {
+        poster.style.opacity = '0';
+        window.setTimeout(() => { poster.style.display = 'none'; }, 220);
+      });
+    };
+    v.addEventListener('playing', hidePoster, { once: true });
+  }
+
+  // ── Re-armable tap unlock + WeChat bridge unlock.
+  // Original implementation deferred the WeixinJSBridgeReady listener until
+  // play() had already rejected — by which point on X5/WeChat the event has
+  // usually fired and the listener never runs. Also armUnlock latched on
+  // first tap and never re-armed, so any retry that also rejected (codec
+  // hiccup, race with v.load()) killed subsequent taps. Both are fixed below.
+  let unlockArmed = false;
+  function retryAllPaused() {
+    // Retry only videos that are already loaded — let IntersectionObserver
+    // drive src assignment. Eagerly loading every video on every gesture (or
+    // when the WeChat bridge fires at load) starts N simultaneous downloads
+    // and saturates mobile bandwidth.
+    vids.forEach(v => {
+      if (!v.paused || !v.src) return;
+      const p = v.play();
+      if (p && p.catch) p.catch(err => {
+        console.warn('[video] retry play() failed', v.dataset.src || v.src, err && err.name, err && err.message);
+        armUnlock(); // re-arm — next tap tries again
+      });
+    });
+  }
+  function unlockHandler() {
+    document.removeEventListener('touchend', unlockHandler);
+    document.removeEventListener('pointerup', unlockHandler);
+    unlockArmed = false;
+    retryAllPaused();
+  }
+  function armUnlock() {
+    if (unlockArmed) return;
+    unlockArmed = true;
+    document.addEventListener('touchend', unlockHandler, { passive: true });
+    document.addEventListener('pointerup', unlockHandler, { passive: true });
+  }
+  // WeChat bridge: register before any play attempt, plus handle the case
+  // where the bridge is already ready by the time this script runs.
+  if (typeof window.WeixinJSBridge !== 'undefined') {
+    setTimeout(retryAllPaused, 0);
+  } else {
+    document.addEventListener('WeixinJSBridgeReady', retryAllPaused, { once: true });
+  }
+  // In WeChat, arm the gesture unlock eagerly so the first tap anywhere on
+  // the page retries play — don't wait for tryPlay's catch to do it.
+  if (isWeChat) armUnlock();
+
+  function tryPlay(v) {
+    const p = v.play();
+    if (p && p.catch) p.catch(err => {
+      console.warn('[video] play() failed', v.dataset.src || v.src, err && err.name, err && err.message);
+      armUnlock();
+    });
+  }
+
+  if (reduceMotion || saveData) {
+    vids.forEach(v => {
+      v.addEventListener('click', () => {
+        loadVideo(v);
+        tryPlay(v);
+      }, { once: true });
+    });
+    return;
+  }
+
+  if (!('IntersectionObserver' in window)) {
+    loadVideo(vids[0]);
+    tryPlay(vids[0]);
+    return;
+  }
+
+  const visible = new Map();
+  let scheduled = false;
+
+  function syncPlayback() {
+    scheduled = false;
+    let current = null;
+    let bestRatio = 0;
+    visible.forEach((ratio, v) => {
+      if (ratio > bestRatio) {
+        bestRatio = ratio;
+        current = v;
+      }
+    });
+
+    vids.forEach(v => {
+      if (v === current && bestRatio >= 0.25) {
+        loadVideo(v);
+        tryPlay(v);
+      } else {
+        pauseVideo(v);
+      }
+    });
+  }
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) visible.set(e.target, e.intersectionRatio);
+      else visible.delete(e.target);
+    });
+    if (!scheduled) {
+      scheduled = true;
+      requestAnimationFrame(syncPlayback);
+    }
+  }, { rootMargin: '40px 0px', threshold: [0, 0.25, 0.5, 0.75] });
+
+  vids.forEach(v => io.observe(v));
+})();
+</script>
+</body>
+</html>
