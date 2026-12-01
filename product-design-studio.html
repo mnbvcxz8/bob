@@ -454,6 +454,20 @@
     .meta-strip .grid { grid-template-columns: 1fr 1fr; }
     .next { grid-template-columns: 1fr; }
   }
+
+  /* FILM — the scene design piece, with its own sound */
+  .film { max-width: 1440px; margin: 2vh auto 0; padding: 0 24px; }
+  .film .frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 16px; background: #060A12;
+    box-shadow: 0 0 0 1px rgba(18,18,18,.06), 0 40px 90px -50px rgba(0,0,0,.45); }
+  .film video { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .film .snd { position: absolute; z-index: 3; right: 18px; bottom: 18px; display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #EEF2F8;
+    background: rgba(6,10,18,.6); border: 1px solid rgba(255,180,90,.55); border-radius: 999px; padding: 9px 14px; cursor: pointer;
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: background .2s ease; }
+  .film .snd:hover { background: rgba(6,10,18,.85); }
+  .film .snd i { width: 6px; height: 6px; border-radius: 50%; background: #FFB45A; opacity: .35; }
+  .film .snd[aria-pressed="true"] i { opacity: 1; }
+  .film .cap { display: flex; justify-content: space-between; gap: 16px; margin-top: 14px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
 </style>
 </head>
 <body>
@@ -481,6 +495,23 @@
   <h1 id="hero-h1" data-i18n-html="hero_h1"><span class="w" style="margin-right:.24em"><span style="--d:200ms; display:inline-block;">span</span></span><span class="w" style="margin-right:.24em"><span style="--d:270ms; display:inline-block;">class="w"</span></span><span class="w" style="margin-right:.24em"><span style="--d:340ms; display:inline-block;">style="margin-right:.24em"&gt;</span></span><span class="w" style="margin-right:.24em"><span style="--d:410ms; display:inline-block;">A</span></span><span class="w" style="margin-right:.24em"><span style="--d:480ms; display:inline-block;">/span&gt;</span></span><span class="w" style="margin-right:.24em"><span style="--d:550ms; display:inline-block;">span</span></span><span class="w" style="margin-right:.24em"><span style="--d:620ms; display:inline-block;">class="w"</span></span><span class="w" style="margin-right:.24em"><span style="--d:690ms; display:inline-block;">style="margin-right:.24em"&gt;</span></span><span class="w" style="margin-right:.24em"><span style="--d:760ms; display:inline-block;">cabin</span></span><span class="w" style="margin-right:.24em"><span style="--d:830ms; display:inline-block;">/span&gt;</span></span><span class="w" style="margin-right:.24em"><span style="--d:900ms; display:inline-block;">span</span></span><span class="w" style="margin-right:.24em"><span style="--d:970ms; display:inline-block;">class="w"</span></span><span class="w" style="margin-right:.24em"><span style="--d:1040ms; display:inline-block;">style="margin-right:.24em"&gt;</span></span><span class="w" style="margin-right:.24em"><span style="--d:1110ms; display:inline-block;">that</span></span><span class="w" style="margin-right:.24em"><span style="--d:1180ms; display:inline-block;">/span&gt;</span></span><span class="w" style="margin-right:.24em"><span style="--d:1250ms; display:inline-block;">span</span></span><span class="w" style="margin-right:.24em"><span style="--d:1320ms; display:inline-block;">class="w"</span></span><span class="w" style="margin-right:.24em"><span style="--d:1390ms; display:inline-block;">style="margin-right:.24em"&gt;</span></span><span class="w" style="margin-right:.24em"><span class="mute" style="--d:1460ms; display:inline-block;">reads</span></span><span class="w" style="margin-right:.24em"><span style="--d:1530ms; display:inline-block;">/span&gt;</span></span><span class="w" style="margin-right:.24em"><span style="--d:1600ms; display:inline-block;">span</span></span><span class="w" style="margin-right:.24em"><span style="--d:1670ms; display:inline-block;">class="w"</span></span><span class="w" style="margin-right:.24em"><span style="--d:1740ms; display:inline-block;">style="margin-right:.24em"&gt;</span></span><span class="w" style="margin-right:.24em"><span class="mute" style="--d:1810ms; display:inline-block;">the</span></span><span class="w" style="margin-right:.24em"><span style="--d:1880ms; display:inline-block;">/span&gt;</span></span><span class="w" style="margin-right:.24em"><span style="--d:1950ms; display:inline-block;">span</span></span><span class="w" style="margin-right:.24em"><span style="--d:2020ms; display:inline-block;">class="w"</span></span><span class="w" style="margin-right:.24em"><span style="--d:2090ms; display:inline-block;">style="margin-right:.24em"&gt;</span></span><span class="w" style="margin-right:.24em"><span class="mute" style="--d:2160ms; display:inline-block;">room.</span></span><span class="w" style="margin-right:.24em"><span style="--d:2230ms; display:inline-block;">/span&gt;</span></span></h1>
   <p class="sub" data-i18n="hero_sub">A studio for vehicle product experiences, authored from a single brief — and a cabin that responds to who is in it.</p>
 </header>
+
+<!-- FILM — scene design, one scene followed from a sentence to the spec. Played by the page's video manager (src, not data-src: normal speed). -->
+<section class="film reveal" aria-label="Film">
+  <div class="frame">
+    <video id="pds-film" muted loop playsinline preload="none" poster="./PDS/film-poster.webp" src="./PDS/film.mp4"></video>
+    <button class="snd" id="pds-snd" type="button" aria-pressed="false"><i></i><span data-i18n="film_snd">Sound</span></button>
+  </div>
+  <div class="cap"><span data-i18n="film_cap">FILM · 60 S · SCENE DESIGN</span><span data-i18n="film_note">One rainy night, from a sentence to the spec</span></div>
+</section>
+<script>
+  // sound only when asked for; play/pause is handled by the page's video manager below
+  (() => {
+    const v = document.getElementById("pds-film"), b = document.getElementById("pds-snd");
+    if (!v || !b) return;
+    b.addEventListener("click", () => { v.muted = !v.muted; b.setAttribute("aria-pressed", String(!v.muted)); if (!v.muted) v.play().catch(() => {}); });
+  })();
+</script>
 
 <!-- §1 — Master Library Overview -->
 <section>
@@ -626,6 +657,7 @@
       hero_label: "PRODUCT DESIGN STUDIO · 2025",
       hero_h1: "From Human Intent to <span class='mute'>Engineering Reality.</span>",
       hero_sub: "An AI-powered design operating system that turns rough vehicle ideas into clear, working product plans — without losing the thread between intent and spec.",
+      film_snd: "Sound", film_cap: "FILM · 60 S · SCENE DESIGN", film_note: "One rainy night, from a sentence to the spec",
 
       ml_eye: "CHAPTER 01",
       ml_h: "The <span class='mute'>Master Library.</span>",
@@ -671,6 +703,7 @@
       hero_label: "PRODUCT DESIGN STUDIO · 2025",
       hero_h1: "从人的意图，<span class='mute'>到工程的现实。</span>",
       hero_sub: "一套 AI 驱动的产品定义操作系统 —— 把粗糙的整车想法，沉淀成清晰、可执行的产品方案，路径不丢。",
+      film_snd: "声音", film_cap: "影片 · 60 秒 · 场景设计", film_note: "一个雨夜，从一句话到一份规格",
 
       ml_eye: "第一章",
       ml_h: "<span class='mute'>Master Library。</span>",
