@@ -1186,6 +1186,40 @@
   .about-figs > div:hover dt { transform: translateY(-4px); }
 
   .ask-down { transition: translate .7s var(--ease); }
+  /* scroll cue: a dark pill at the foot of the first screen. The arrow drops with a little
+     weight (falls, settles, falls out), so it reads as "keep going down", not as decoration. */
+  .scroll-cue {
+    position: fixed; left: 50%; bottom: max(26px, env(safe-area-inset-bottom)); z-index: 60;
+    transform: translate(-50%, 0); transition: opacity .5s var(--ease), transform .6s var(--ease);
+  }
+  .scroll-cue.gone { opacity: 0; transform: translate(-50%, 18px); pointer-events: none; }
+  .sc-pill {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 12px 20px 12px 16px; border-radius: 999px;
+    background: var(--ink); color: #fff; text-decoration: none;
+    font-family: var(--f-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap;
+    box-shadow: 0 16px 36px -16px rgba(0,0,0,.5);
+    transition: background .3s var(--ease);
+    animation: cueIn .9s 1.4s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .sc-pill:hover { background: #2a2a2a; }
+  .sc-arrow { position: relative; width: 10px; height: 16px; overflow: hidden; }
+  .sc-arrow::before {
+    content: "↓"; position: absolute; left: 0; top: 0; line-height: 16px; font-size: 13px;
+    animation: cueDrop 1.9s cubic-bezier(.55,0,.25,1) 2.3s infinite both;
+  }
+  @keyframes cueIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes cueDrop {
+    0% { transform: translateY(-110%); opacity: 0; }
+    18% { opacity: 1; }
+    48% { transform: translateY(0); }
+    60% { transform: translateY(-14%); }
+    72% { transform: translateY(0); }
+    100% { transform: translateY(115%); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .sc-pill, .sc-arrow::before { animation: none; } }
+  @media print { .scroll-cue { display: none; } }
+
   .scroll-line {
     position: fixed; left: 0; right: 0; top: 0; height: 2px; z-index: 90; pointer-events: none;
     background: var(--chroma); transform-origin: left; transform: scaleX(var(--p, 0));
@@ -1390,10 +1424,11 @@
     <div class="ask-foot">
       <p class="ask-note" data-i18n="ask_note">Answers come from the project pages below, written by DeepSeek · numbers open the matching entry</p>
       <span class="ask-cv"><span data-i18n="ask_cv">CV</span> <a href="./cv/Bob_Wang_Resume_EN.pdf" target="_blank" rel="noopener">EN</a><i>/</i><a href="./cv/Bob_Wang_Resume_CN.pdf" target="_blank" rel="noopener">中文</a></span>
-      <a class="ask-down" href="#work-head" data-magnetic><span data-i18n="ask_down">All twelve entries</span><span class="bar" aria-hidden="true"></span></a>
     </div>
     <button class="ask-back" id="ask-back" type="button"></button>
   </section>
+  <!-- scroll cue: says there is more below the first screen; fades once the page moves -->
+  <div class="scroll-cue" id="scroll-cue"><a class="sc-pill" href="#work-head"><span class="sc-arrow" aria-hidden="true"></span><span data-i18n="ask_down">12 AI works below</span></a></div>
 
   <!-- WORK INDEX -->
   <section class="work" style="margin-top: 10vh">
@@ -2244,12 +2279,12 @@
 
   Object.assign(I18N.en, {
     ask_title: "ASK THE INDEX", ask_right: "12 ENTRIES INDEXED", ask_label: "Ask about Bob's work",
-    ask_who: "Bob Wang · Tech Pragmatist", ask_down: "All twelve entries", ask_cv: "CV",
+    ask_who: "Bob Wang · Tech Pragmatist", ask_down: "12 AI works below", ask_cv: "CV",
     ask_send: "Return ↵", ask_note: "Answers come from the project pages below, written by DeepSeek · numbers open the matching entry",
   });
   Object.assign(I18N.zh, {
     ask_title: "向索引提问", ask_right: "已收录 12 条", ask_label: "问问 Bob 的作品",
-    ask_who: "Bob Wang · 技术实用派", ask_down: "全部十二个作品", ask_cv: "简历",
+    ask_who: "Bob Wang · 技术实用派", ask_down: "下面还有 12 个 AI 作品", ask_cv: "简历",
     ask_send: "回车 ↵", ask_note: "回答依据下方的作品页，由 DeepSeek 生成 · 点编号打开对应条目",
   });
 
@@ -2734,6 +2769,18 @@
   addEventListener("resize", place);
   document.fonts?.ready.then(place);
   place();
+})();
+</script>
+<script>
+/* scroll cue: visible at the top of the page, gone as soon as the page moves on */
+(() => {
+  const cue = document.getElementById("scroll-cue"), work = document.getElementById("work-head");
+  if (!cue) return;
+  let t = false;
+  const sync = () => { t = false; const near = scrollY < 40; cue.classList.toggle("gone", !near || (work && work.getBoundingClientRect().top < innerHeight * 0.8)); };
+  addEventListener("scroll", () => { if (!t) { t = true; requestAnimationFrame(sync); } }, { passive: true });
+  addEventListener("resize", sync);
+  sync();
 })();
 </script>
 </body>
