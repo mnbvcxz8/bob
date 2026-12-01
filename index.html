@@ -367,6 +367,7 @@
   /* phones and tablets: the stage goes away and every entry becomes a card */
   @media (max-width: 1023px) {
     .wk-pin { height: auto; }
+    .work-row.is-dim { display: none; }               /* a filter shows only its entries */
     .wk { display: block; position: static; height: auto; margin-top: 18px; }
     .wk-stage { display: none; }
     .work-list { padding-bottom: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 40px 28px; }
@@ -408,7 +409,7 @@
   .sw { display: none; }
   @media (min-width: 1024px) {
     .wk { display: none; }                      /* the list stays in the DOM as data */
-    .wk-pin { height: calc(100svh + 10 * 42svh); }
+    .wk-pin { height: calc(100svh + var(--m, 12) * 35svh); }   /* --m: entries in the current filter */
     .sw {
       position: sticky; top: 0; height: 100svh; overflow: hidden;
       display: grid; grid-template-columns: minmax(0, 1fr) clamp(190px, 15vw, 240px);
@@ -516,6 +517,7 @@
     .sw-labels button.on { color: var(--ink); transform: translate(-6px, -50%); }
     .sw-labels button.on span { font-weight: 600; }
     .sw-labels button.dim { opacity: .3; }
+    .sw-seg.out, .sw-labels button.out { display: none; }
     .sw-count { position: absolute; right: 0; top: -40px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .1em; color: var(--mute); font-variant-numeric: tabular-nums; }
     .sw-count b { color: var(--ink); font-weight: 400; }
   }
@@ -1912,7 +1914,7 @@
     b.addEventListener("click", () => go(k));
     labelsBox.append(b); return b;
   });
-  track.addEventListener("click", (e) => { const r = track.getBoundingClientRect(); go(Math.min(N - 1, Math.floor(((e.clientY - r.top) / r.height) * N))); });
+  track.addEventListener("click", (e) => { const r = track.getBoundingClientRect(); go(vis[Math.min(vis.length - 1, Math.floor(((e.clientY - r.top) / r.height) * vis.length))]); });
 
   // phones stand as tall as the stage on the right of the text; landscape clips take
   // the full width under a one-line text band (LAND_TEXT px), at about the same height
@@ -1972,15 +1974,30 @@
   function play(k) { const m = media(k); if (m.tagName !== "VIDEO" || reduce) return; if (!m.src) m.src = m.dataset.src; m.currentTime = 0; m.play().catch(() => {}); }
   const pauseAll = (keep) => clips.forEach((c, k) => { const m = media(k); if (k !== keep && m.tagName === "VIDEO" && !m.paused) m.pause(); });
 
+  // entries in the current filter (all of them unless a filter chip or an ASK citation narrows the list)
+  let vis = rows.map((_, k) => k);
+  const posOf = (k) => Math.max(0, vis.indexOf(k));
+  function placeRail() {
+    const M = vis.length;
+    pin.style.setProperty("--m", M);
+    rows.forEach((_, k) => {
+      const j = vis.indexOf(k), out = j < 0;
+      segs[k].classList.toggle("out", out); labels[k].classList.toggle("out", out);
+      if (!out) { segs[k].style.top = (j / M) * 100 + "%"; segs[k].style.height = 100 / M + "%"; labels[k].style.top = ((j + 0.5) / M) * 100 + "%"; }
+    });
+  }
+
   let cur = -1, swapT = null;
-  function show(k) {
-    if (k === cur) return;
+  function show(k, force) {
+    if (k === cur && !force) return;
     const prev = cur; cur = k;
+    const pk = posOf(k);
     ghost.textContent = pad(k + 1);                       // counters move at once; the text card follows after its fade
-    countEl.innerHTML = `<b>${pad(k + 1)}</b> / ${pad(N)}`;
-    clips.forEach((c, i) => { c.classList.toggle("on", i === k); c.classList.toggle("was", i < k); });
-    segs.forEach((s, i) => { s.classList.toggle("on", i === k); s.classList.toggle("past", i < k); });
-    labels.forEach((b, i) => { b.classList.toggle("on", i === k); b.classList.toggle("past", i < k); });
+    countEl.innerHTML = `<b>${pad(pk + 1)}</b> / ${pad(vis.length)}`;
+    clips.forEach((c, i) => { c.classList.toggle("on", i === k); c.classList.toggle("was", vis.indexOf(i) >= 0 && posOf(i) < pk); });
+    segs.forEach((s, i) => { s.classList.toggle("on", i === k); s.classList.toggle("past", vis.indexOf(i) >= 0 && posOf(i) < pk); });
+    labels.forEach((b, i) => { b.classList.toggle("on", i === k); b.classList.toggle("past", vis.indexOf(i) >= 0 && posOf(i) < pk); });
+    if (k === prev) return;
     play(k); setTimeout(() => pauseAll(cur), 800);
     clearTimeout(swapT);
     if (prev < 0 || reduce) { fill(k); return; }
@@ -1997,22 +2014,32 @@
     if (!mq.matches) return;
     const run = pin.offsetHeight - innerHeight;
     const p = Math.min(1, Math.max(0, -pin.getBoundingClientRect().top / run));
-    const i = Math.min(N - 1, Math.floor(p * N));
+    const i = vis[Math.min(vis.length - 1, Math.floor(p * vis.length))];
     head.style.setProperty("--y", (Math.min(p, 0.9999) * 100).toFixed(3) + "%");
     show(i);
   }
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   addEventListener("resize", () => { if (mq.matches) { layout(); update(); } });
 
-  function go(k) {
+  function go(k, behavior) {
     const run = pin.offsetHeight - innerHeight;
-    scrollTo({ top: pin.getBoundingClientRect().top + scrollY + run * ((k + 0.5) / N), behavior: reduce ? "auto" : "smooth" });
+    scrollTo({ top: pin.getBoundingClientRect().top + scrollY + run * ((posOf(k) + 0.5) / vis.length), behavior: behavior || (reduce ? "auto" : "smooth") });
   }
   window.workStage = { go(i) { if (!mq.matches) return false; go(i); return true; } };
 
-  new MutationObserver(() => rows.forEach((r, k) => {
-    const d = r.classList.contains("is-dim"); clips[k].classList.toggle("dim", d); labels[k].classList.toggle("dim", d);
-  })).observe(document.getElementById("work"), { attributes: true, subtree: true, attributeFilter: ["class"] });
+  // a filter (or an ASK citation) narrows the stage to its entries and starts at the first of them
+  new MutationObserver(() => {
+    const next = rows.map((_, k) => k).filter((k) => !rows[k].classList.contains("is-dim"));
+    const nv = next.length ? next : rows.map((_, k) => k);
+    if (nv.join() === vis.join()) return;
+    const all = nv.length === N;
+    vis = nv; placeRail();
+    if (!mq.matches) return;
+    const k = all && cur >= 0 ? cur : vis[0];
+    const inside = pin.getBoundingClientRect().top <= 2;
+    show(k, true);
+    if (inside) go(k, "auto");
+  }).observe(document.getElementById("work"), { attributes: true, subtree: true, attributeFilter: ["class"] });
   new IntersectionObserver(([e]) => { if (!e.isIntersecting) pauseAll(-1); else if (cur >= 0) play(cur); }).observe(sw);
   document.getElementById("lang").addEventListener("click", () => { if (mq.matches) layout(); if (cur >= 0) fill(cur); });
 
