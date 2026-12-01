@@ -426,6 +426,12 @@
   }
   .chapter-media.wide .frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .dark .chapter-media.wide .frame { box-shadow: 0 40px 80px -30px rgba(0,0,0,.7); }
+  /* FILM — the 45-second piece, set under the hero like a plate */
+  .film { max-width: 1440px; margin: 2vh auto 0; padding: 0 24px; }
+  .film .frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 22px; background: #eceae6;
+    box-shadow: 0 0 0 1px rgba(0,0,0,.05), 0 40px 90px -50px rgba(0,0,0,.35); }
+  .film video { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .film .cap { display: flex; justify-content: space-between; gap: 16px; margin-top: 14px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
   .meta-strip .v a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--mute-2); }
   .meta-strip .v a:hover { border-color: var(--ink); }
 </style>
@@ -455,6 +461,19 @@
   <h1 id="hero-h1" data-i18n-html="hero_h1">Every word, <span class="mute">kept and translated.</span></h1>
   <p class="sub" data-i18n="hero_sub">A family of apps for iPhone, iPad, Apple Watch and Mac. They write down what you hear with the translation under each line, and caption your calls in your language. Recognition and translation run on the device, with no account.</p>
 </header>
+
+<!-- FILM -->
+<section class="film reveal" aria-label="Film">
+  <div class="frame">
+    <video id="gst-film" muted loop playsinline preload="none" poster="./Gistory/film-poster.webp" src="./Gistory/film.mp4"></video>
+  </div>
+  <div class="cap"><span data-i18n="film_cap">FILM · 45 S · NO SOUND</span><span data-i18n="film_note">One week, four cities, three apps</span></div>
+</section>
+<script>
+  // play only while on screen
+  (() => { const v = document.getElementById("gst-film"); if (!v || !("IntersectionObserver" in window)) return;
+    new IntersectionObserver(([e]) => { e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: 0.35 }).observe(v); })();
+</script>
 
 <section>
   <div class="chapter reveal">
@@ -571,6 +590,7 @@
       hero_label: "GISTORY · 2026",
       hero_h1: "Every word, <span class='mute'>kept and translated.</span>",
       hero_sub: "A family of apps for iPhone, iPad, Apple Watch and Mac. They write down what you hear with the translation under each line, and caption your calls in your language. Recognition and translation run on the device, with no account.",
+      film_cap: "FILM · 45 S · NO SOUND", film_note: "One week, four cities, three apps",
       c1_eye: "CHAPTER 01",
       c1_h: "Read along, <span class='mute'>in your language.</span>",
       c1_lede: "Gistory on iPhone writes each line down as it is said: the original on top, your language underneath, while the other person is still talking. On Apple Watch, tap to start, tap to mark a moment, hold to stop.",
@@ -610,6 +630,7 @@
       hero_label: "GISTORY · 2026",
       hero_h1: "每句话，<span class='mute'>都记下，都翻译。</span>",
       hero_sub: "一组 iPhone、iPad、Apple Watch 和 Mac 上的 App：把你听到的话写下来，每句下面附上译文，也给通话配上你的语言的字幕。识别和翻译都在设备上完成，不用注册账号。",
+      film_cap: "影片 · 45 秒 · 无声", film_note: "一周，四座城市，三个 App",
       c1_eye: "第一章",
       c1_h: "跟着读，<span class='mute'>用你的语言。</span>",
       c1_lede: "iPhone 上的 Gistory 边听边记：原话在上，你的语言在下，对方还在说你就能看。在 Apple Watch 上，点一下开始，再点标记，长按停止。",
