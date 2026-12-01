@@ -516,7 +516,7 @@
     <p class="lede" data-i18n="ly_lede">Cast a hexagram, then read it. The AI reasons over 100,000 words of classical Liu Yao theory, distilled into 1,500 curated cases — every interpretation is a chain of explicit inferences, not a one-line oracle.</p>
   </div>
   <div class="chapter-media reveal">
-    <div class="phone"><video data-src="./Foresee/videos/liuyao.mp4" muted loop playsinline preload="none" poster="./Foresee/posters/liuyao.jpg"></video></div>
+    <div class="phone"><video data-src="./Foresee/videos/liuyao.mp4" muted loop playsinline webkit-playsinline x5-playsinline preload="none" poster="./Foresee/posters/liuyao.jpg"></video></div>
   </div>
   <div class="chapter-cap reveal">
     <p data-i18n-html="ly_p1">The cast — coin throw, six lines, moving lines — produces the same <span class="glyph">本卦 → 变卦</span> structure a practitioner would draw on paper. From there, the AI traces palace assignment, six relatives, hidden gods and the question's relation to each line — and reads them in order.</p>
@@ -532,7 +532,7 @@
     <p class="lede" data-i18n="bz_lede">Birth time becomes a chart of heavenly stems and earthly branches. The AI reads the chart against classical BaZi texts — four pillars, five elements, ten gods — and turns the configuration into prose you can actually act on.</p>
   </div>
   <div class="chapter-media reveal">
-    <div class="phone"><video data-src="./Foresee/videos/bazi.mp4" muted loop playsinline preload="none" poster="./Foresee/posters/bazi.jpg"></video></div>
+    <div class="phone"><video data-src="./Foresee/videos/bazi.mp4" muted loop playsinline webkit-playsinline x5-playsinline preload="none" poster="./Foresee/posters/bazi.jpg"></video></div>
   </div>
   <div class="chapter-cap reveal">
     <p data-i18n-html="bz_p1">Charting is mechanical — pillar of year, month, day, hour. Interpretation is where the classical texts disagree most, and where the model earns its weight: it carries the disagreement instead of flattening it, surfacing <span class="glyph">三命通会 · 滴天髓 · 子平真诠</span> in the same reading when they pull in different directions.</p>
@@ -567,7 +567,7 @@
     <p class="lede" data-i18n-html="opt_lede">Low-match readings flag themselves. A nightly job re-weights the case-matching algorithm — the engine that interprets the hexagram is also the engine that improves it. <span class="formula">w' = w + η · (target − match)</span></p>
   </div>
   <div class="chapter-media reveal">
-    <div class="phone"><video data-src="./Foresee/videos/optimize.mp4" muted loop playsinline preload="none" poster="./Foresee/posters/optimize.jpg"></video></div>
+    <div class="phone"><video data-src="./Foresee/videos/optimize.mp4" muted loop playsinline webkit-playsinline x5-playsinline preload="none" poster="./Foresee/posters/optimize.jpg"></video></div>
   </div>
   <div class="chapter-cap reveal">
     <p data-i18n="opt_p1">Every reading carries a match score against the closest precedent case. Scores below threshold are queued; the queue feeds an offline optimizer that nudges the weights — palace, season, ten-gods, hidden stem — until the same hexagram, asked again, matches more confidently.</p>
@@ -938,5 +938,6 @@
   vids.forEach(v => io.observe(v));
 })();
 </script>
+<script src="./autoplay.js" defer></script>
 </body>
 </html>

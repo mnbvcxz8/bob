@@ -539,7 +539,7 @@
 <!-- FILM -->
 <section class="film reveal" aria-label="Film">
   <div class="frame">
-    <video id="guru-film" muted loop playsinline preload="none" poster="./Guru/film-poster.webp" src="./Guru/film.mp4"></video>
+    <video id="guru-film" muted loop playsinline webkit-playsinline x5-playsinline preload="none" poster="./Guru/film-poster.webp" src="./Guru/film.mp4"></video>
     <button class="snd" id="guru-snd" type="button" aria-pressed="false"><i></i><span data-i18n="film_snd">Sound</span></button>
   </div>
   <div class="cap"><span data-i18n="film_cap">FILM · 47 S · SOUND DESIGN, NO MUSIC</span><span data-i18n="film_note">Real packages, real photography from the live site</span></div>
@@ -588,7 +588,7 @@
     <p class="lede" data-i18n="ss_lede">Ask about Shanghai and the concierge doesn't paste links into a chat — it highlights the matching packages right on the page, then opens the one that catches your eye.</p>
   </div>
   <div class="chapter-media">
-    <div class="frame"><video data-src="./Guru/videos/see-say.mp4" muted loop playsinline preload="none" poster="./Guru/posters/see-say.jpg"></video></div>
+    <div class="frame"><video data-src="./Guru/videos/see-say.mp4" muted loop playsinline webkit-playsinline x5-playsinline preload="none" poster="./Guru/posters/see-say.jpg"></video></div>
   </div>
   <div class="chapter-cap reveal">
     <p data-i18n-html="ss_p1">The model shares the page's live state — which city you are browsing, which package is open, which section is on screen. A fixed set of verbs, <span class="formula">highlightPackages</span> and <span class="formula">openPackageDetails</span> among them, lets it act on the page instead of describing it.</p>
@@ -603,7 +603,7 @@
     <p class="lede" data-i18n="cp_lede">“Shanghai Disney, plus five days in Hangzhou.” The concierge assembles a multi-day journey out of real packages — day by day, priced, mapped — without ever leaving the page.</p>
   </div>
   <div class="chapter-media">
-    <div class="frame"><video data-src="./Guru/videos/compose.mp4" muted loop playsinline preload="none" poster="./Guru/posters/compose.jpg"></video></div>
+    <div class="frame"><video data-src="./Guru/videos/compose.mp4" muted loop playsinline webkit-playsinline x5-playsinline preload="none" poster="./Guru/posters/compose.jpg"></video></div>
   </div>
   <div class="chapter-cap reveal">
     <p data-i18n="cp_p1">Composition, not generation: every day in the plan is a real, bookable package from the catalogue. The AI arranges inventory — it doesn't invent it. One more tap and the whole journey lands on a route map.</p>
@@ -1000,5 +1000,6 @@
   vids.forEach(v => io.observe(v));
 })();
 </script>
+<script src="./autoplay.js" defer></script>
 </body>
 </html>

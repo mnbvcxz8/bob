@@ -518,7 +518,7 @@
     <p class="lede" data-i18n="loc_lede">Pick a Bundesland and a postal code — or tap «use my location» and let GPS resolve it. From that one fact, Notisa decides which Berlin trash days, Bavarian school holidays, or Mitte welfare deadlines belong on your home screen.</p>
   </div>
   <div class="chapter-media reveal">
-    <div class="phone"><video data-src="./Notisa/videos/locale.mp4" muted loop playsinline preload="none" poster="./Notisa/posters/locale.jpg"></video></div>
+    <div class="phone"><video data-src="./Notisa/videos/locale.mp4" muted loop playsinline webkit-playsinline x5-playsinline preload="none" poster="./Notisa/posters/locale.jpg"></video></div>
   </div>
   <div class="chapter-cap reveal">
     <p data-i18n-html="loc_p1">Two pickers — <span class="glyph">state → PLZ</span> — and the entire calendar reshapes around you. Settings also carry household type (local resident or new arrival), reminder lead-time, and per-category toggles, so the feed stays in your noise band, not the city's.</p>
@@ -534,7 +534,7 @@
     <p class="lede" data-i18n="ai_lede">An on-device GovHome assistant. Ask for school holidays in Berlin, family-allowance deadlines, or this week's community events — Notisa returns curated cards, and one confirm writes them into iOS Calendar with a deadline-aware reminder.</p>
   </div>
   <div class="chapter-media reveal">
-    <div class="phone"><video data-src="./Notisa/videos/ai.mp4" muted loop playsinline preload="none" poster="./Notisa/posters/ai.jpg"></video></div>
+    <div class="phone"><video data-src="./Notisa/videos/ai.mp4" muted loop playsinline webkit-playsinline x5-playsinline preload="none" poster="./Notisa/posters/ai.jpg"></video></div>
   </div>
   <div class="chapter-cap reveal">
     <p data-i18n-html="ai_p1">The conversation is the index. Categories surface as chips — <span class="glyph">垃圾 · 假期 · 学校 · 家庭 · 移民 · 税务</span> — and the assistant answers each in cards with a single «Select» action. Selection becomes calendar event; no app-hopping, no copy-paste.</p>
@@ -570,7 +570,7 @@
     <p class="lede" data-i18n-html="live_lede">Every card is scraped from a primary .de source — feiertage.net, the Bundeszentralamt, the per-state portals — and rendered in Auto / DE / EN / 中文 on the fly. The original link is always one tap away. <span class="chip">QUELLE / SOURCE</span></p>
   </div>
   <div class="chapter-media reveal">
-    <div class="phone"><video data-src="./Notisa/videos/live.mp4" muted loop playsinline preload="none" poster="./Notisa/posters/live.jpg"></video></div>
+    <div class="phone"><video data-src="./Notisa/videos/live.mp4" muted loop playsinline webkit-playsinline x5-playsinline preload="none" poster="./Notisa/posters/live.jpg"></video></div>
   </div>
   <div class="chapter-cap reveal">
     <p data-i18n-html="live_p1">Translation happens at read-time, not at scrape-time. The card stores the German original and a translation pair; switching language is instant, and the source link goes to the .de page exactly as the agency published it — <span class="glyph">QUELLE</span> stays sovereign.</p>
@@ -943,5 +943,6 @@
   vids.forEach(v => io.observe(v));
 })();
 </script>
+<script src="./autoplay.js" defer></script>
 </body>
 </html>

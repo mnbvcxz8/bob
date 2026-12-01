@@ -471,7 +471,7 @@
     <p class="lede" data-i18n="c1_lede">Shelr began as an Electron app and was rebuilt in Swift with AppKit and SwiftUI. Up to sixteen local and SSH terminals share one workspace: drag a tab to any edge to split, drag dividers to resize, and the processes keep running.</p>
   </div>
   <div class="chapter-media phone">
-    <div class="frame"><video data-src="./Shelr/videos/shelr-promo.mp4" muted loop playsinline preload="none" poster="./Shelr/posters/shelr-promo.webp"></video></div>
+    <div class="frame"><video data-src="./Shelr/videos/shelr-promo.mp4" muted loop playsinline webkit-playsinline x5-playsinline preload="none" poster="./Shelr/posters/shelr-promo.webp"></video></div>
   </div>
   <div class="chapter-cap reveal"><p data-i18n="c1_p1">Every pane is a real terminal with search, a 5,000-line scrollback and reconnect for sessions that exit. Six themes switch live, and ⌘⌥ with the arrow keys moves between panes by where they sit on screen.</p></div>
 </section>
@@ -924,5 +924,6 @@
   vids.forEach(v => io.observe(v));
 })();
 </script>
+<script src="./autoplay.js" defer></script>
 </body>
 </html>

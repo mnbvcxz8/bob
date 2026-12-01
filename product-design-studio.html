@@ -503,7 +503,7 @@
 <!-- FILM — scene design, one scene followed from a sentence to the spec. Played by the page's video manager (src, not data-src: normal speed). -->
 <section class="film reveal" aria-label="Film">
   <div class="frame">
-    <video id="pds-film" muted loop playsinline preload="none" poster="./PDS/film-poster.webp" src="./PDS/film.mp4"></video>
+    <video id="pds-film" muted loop playsinline webkit-playsinline x5-playsinline preload="none" poster="./PDS/film-poster.webp" src="./PDS/film.mp4"></video>
     <button class="snd" id="pds-snd" type="button" aria-pressed="false"><i></i><span data-i18n="film_snd">Sound</span></button>
   </div>
   <div class="cap"><span data-i18n="film_cap">FILM · 80 S · SCENE DESIGN</span><span data-i18n="film_note">One rainy night, from a sentence to the spec</span></div>
@@ -525,7 +525,7 @@
     <p class="lede" data-i18n-html="ml_lede">A single authoritative graph: <b>11 Domains</b> → <b>54 Features</b> → <b>299 Product Functions</b> → indexed Tech Functions. Search any term, the studio returns its parents and dependents.</p>
   </div>
   <div class="chapter-media">
-    <div class="frame"><video data-src="./PDS/videos/master-library-overview.mp4" muted loop playsinline preload="none" poster="./PDS/posters/master-library-overview.jpg"></video></div>
+    <div class="frame"><video data-src="./PDS/videos/master-library-overview.mp4" muted loop playsinline webkit-playsinline x5-playsinline preload="none" poster="./PDS/posters/master-library-overview.jpg"></video></div>
   </div>
   <div class="chapter-cap reveal">
     <p data-i18n="ml_p1">Every PF inherits its lineage, status, and the team conversations that produced it. Every TF (TF-xxxxx) traces back to a Feature and a Domain. The library is the source of truth — not a brainstorming canvas.</p>
@@ -540,7 +540,7 @@
     <p class="lede" data-i18n="gd_lede">A protocol, not a rule book — the depth at which each entity is allowed to live, and the dimensions along which it is allowed to stretch.</p>
   </div>
   <div class="chapter-media">
-    <div class="frame"><video data-src="./PDS/videos/granularity-dimension.mp4" muted loop playsinline preload="none" poster="./PDS/posters/granularity-dimension.jpg"></video></div>
+    <div class="frame"><video data-src="./PDS/videos/granularity-dimension.mp4" muted loop playsinline webkit-playsinline x5-playsinline preload="none" poster="./PDS/posters/granularity-dimension.jpg"></video></div>
   </div>
   <div class="chapter-cap reveal">
     <p data-i18n="gd_p1">Reading depth — intent → scene → interaction → function → spec — sets which questions a team must answer to move on. Seven sensory dimensions and five system dimensions keep the language tight: nothing slips into "it depends".</p>
@@ -555,7 +555,7 @@
     <p class="lede" data-i18n-html="sd_lede"><span class="formula">Scene-Mode = f(User Intent, Situation Context, User State, Experience Goal)</span>. Three columns — Context &amp; Scope, Scene Definition, Refine &amp; Generate — compose against the Master Library, never outside its bounds.</p>
   </div>
   <div class="chapter-media">
-    <div class="frame"><video data-src="./PDS/videos/scene-design.mp4" muted loop playsinline preload="none" poster="./PDS/posters/scene-design.jpg"></video></div>
+    <div class="frame"><video data-src="./PDS/videos/scene-design.mp4" muted loop playsinline webkit-playsinline x5-playsinline preload="none" poster="./PDS/posters/scene-design.jpg"></video></div>
   </div>
   <div class="chapter-cap reveal">
     <p data-i18n="sd_p1">Two dozen canonical Scene Modes seed the library — Morning Preparation, Commute, Arrival, Departure, Comfort Drive, Cinema, Gaming, Lock &amp; Leave. Each Mode owns its scenes; scenes own their flowcharts; flowcharts ground every spec the studio emits.</p>
@@ -594,7 +594,7 @@
     <p class="lede" data-i18n="intel_lede">A continuous feed of OTA releases, model launches, and competitive moves — auto-classified, summarised, and queryable against the Master Library.</p>
   </div>
   <div class="chapter-media">
-    <div class="frame"><video data-src="./PDS/videos/intel-center.mp4" muted loop playsinline preload="none" poster="./PDS/posters/intel-center.jpg"></video></div>
+    <div class="frame"><video data-src="./PDS/videos/intel-center.mp4" muted loop playsinline webkit-playsinline x5-playsinline preload="none" poster="./PDS/posters/intel-center.jpg"></video></div>
   </div>
   <div class="chapter-cap reveal">
     <p data-i18n="intel_p1">"Did the new Xiaomi update ship a feature we have defined?" — the answer is one query away. AI Intelligent Analysis cross-references each item against the Feature catalog, surfacing gaps and overlaps in seconds, not weeks.</p>
@@ -609,7 +609,7 @@
     <p class="lede" data-i18n="pc_lede">One click on a Feature emits campaign copy, persona prompts, and target-customer narratives — all grounded in the Master Library so the marketing language never drifts from engineering reality.</p>
   </div>
   <div class="chapter-media">
-    <div class="frame"><video data-src="./PDS/videos/product-copywriting.mp4" muted loop playsinline preload="none" poster="./PDS/posters/product-copywriting.jpg"></video></div>
+    <div class="frame"><video data-src="./PDS/videos/product-copywriting.mp4" muted loop playsinline webkit-playsinline x5-playsinline preload="none" poster="./PDS/posters/product-copywriting.jpg"></video></div>
   </div>
   <div class="chapter-cap reveal">
     <p data-i18n="pc_p1">Define with intent. Build with confidence. Sell with the same vocabulary you built it with — no rebriefing the agency, no re-translating the spec.</p>
@@ -1001,5 +1001,6 @@
   vids.forEach(v => io.observe(v));
 })();
 </script>
+<script src="./autoplay.js" defer></script>
 </body>
 </html>

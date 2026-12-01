@@ -469,7 +469,7 @@
 <!-- FILM -->
 <section class="film reveal" aria-label="Film">
   <div class="frame">
-    <video id="gst-film" muted loop playsinline preload="none" poster="./Gistory/film-poster.webp" src="./Gistory/film.mp4"></video>
+    <video id="gst-film" muted loop playsinline webkit-playsinline x5-playsinline preload="none" poster="./Gistory/film-poster.webp" src="./Gistory/film.mp4"></video>
   </div>
   <div class="cap"><span data-i18n="film_cap">FILM · 45 S · NO SOUND</span><span data-i18n="film_note">One week, four cities, three apps</span></div>
 </section>
@@ -918,5 +918,6 @@
   vids.forEach(v => io.observe(v));
 })();
 </script>
+<script src="./autoplay.js" defer></script>
 </body>
 </html>

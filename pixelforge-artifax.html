@@ -473,7 +473,7 @@
 
 <!-- §1 — FULL-BLEED OVERVIEW VIDEO -->
 <section class="stage tall">
-  <video data-src="./Artifax/videos/media.mp4" muted loop playsinline preload="none" poster="./Artifax/posters/media.jpg" style="width:100%;height:100%;object-fit:contain;display:block;background:#0a0a0a;"></video>
+  <video data-src="./Artifax/videos/media.mp4" muted loop playsinline webkit-playsinline x5-playsinline preload="none" poster="./Artifax/posters/media.jpg" style="width:100%;height:100%;object-fit:contain;display:block;background:#0a0a0a;"></video>
 </section>
 
 <!-- §2 — Voice -->
@@ -484,7 +484,7 @@
     <p class="lede" data-i18n="c2_lede">Speech analysis runs on-device. The cabin acts on the dimension a driver is least equipped to manage themselves — their own state.</p>
   </div>
   <div class="chapter-media">
-    <div class="frame"><video data-src="./Artifax/videos/climate.mp4" muted loop playsinline preload="none" poster="./Artifax/posters/climate.jpg"></video></div>
+    <div class="frame"><video data-src="./Artifax/videos/climate.mp4" muted loop playsinline webkit-playsinline x5-playsinline preload="none" poster="./Artifax/posters/climate.jpg"></video></div>
   </div>
   <div class="chapter-cap reveal">
     <p data-i18n="c2_p1">The system listens for paralinguistic features — pace, pitch contour, breathiness — not the words. Nothing leaves the car.</p>
@@ -552,7 +552,7 @@
     <p class="lede" data-i18n="c6_lede">One editor pane. One live cabin preview. The brief is the design file.</p>
   </div>
   <div class="chapter-media">
-    <div class="frame"><video data-src="./Artifax/videos/atom-navigation.mp4" muted loop playsinline preload="none" poster="./Artifax/posters/atom-navigation.jpg"></video></div>
+    <div class="frame"><video data-src="./Artifax/videos/atom-navigation.mp4" muted loop playsinline webkit-playsinline x5-playsinline preload="none" poster="./Artifax/posters/atom-navigation.jpg"></video></div>
   </div>
   <div class="chapter-cap reveal">
     <p data-i18n="c6_p1">Every sentence in the brief is parsed into a constraint. "The car is a daily commuter for an introvert" is a different sentence than "the car is a Friday weekend toy" — the model composes the cabin against those constraints.</p>
@@ -964,5 +964,6 @@
   vids.forEach(v => io.observe(v));
 })();
 </script>
+<script src="./autoplay.js" defer></script>
 </body>
 </html>

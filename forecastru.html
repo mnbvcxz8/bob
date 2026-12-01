@@ -494,7 +494,7 @@
 <!-- FILM -->
 <section class="film reveal" aria-label="Film">
   <div class="frame">
-    <video id="fru-film" muted loop playsinline preload="none" poster="./ForecastRU/film-poster.webp" src="./ForecastRU/film.mp4"></video>
+    <video id="fru-film" muted loop playsinline webkit-playsinline x5-playsinline preload="none" poster="./ForecastRU/film-poster.webp" src="./ForecastRU/film.mp4"></video>
   </div>
   <div class="cap"><span data-i18n="film_cap">FILM · 48 S · NO SOUND</span><span data-i18n="film_note">Curves are real, values removed</span></div>
 </section>
@@ -974,5 +974,6 @@
   vids.forEach(v => io.observe(v));
 })();
 </script>
+<script src="./autoplay.js" defer></script>
 </body>
 </html>
