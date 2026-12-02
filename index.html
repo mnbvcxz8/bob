@@ -512,7 +512,24 @@
     .sw-clip.on { opacity: 1; transform: none; pointer-events: auto; }
     .sw-clip > video, .sw-clip > img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1s var(--ease); }
     .sw-clip.on:hover > video, .sw-clip.on:hover > img { transform: scale(1.025); }
-    .sw-clip.on.dim { filter: grayscale(1); opacity: .35; }   /* only the clip on stage shows the filter; hidden ones stay hidden */
+    .sw-clip.on.dim { filter: grayscale(1); opacity: .35; }
+    /* One Thought: three phones staggered in depth, rising in the order the app is used */
+    .sw-clip.trio { overflow: visible; background: none; border-radius: 0; box-shadow: none; }
+    .sw-clip.trio .ph { position: absolute; margin: 0; width: 35%; aspect-ratio: 900 / 1951; transition: transform 1s var(--ease), opacity .8s var(--ease), filter .8s var(--ease); }
+    .sw-clip.trio .ph img { width: 100%; height: 100%; display: block; object-fit: cover; border-radius: 13% / 6%;
+      box-shadow: 0 0 0 5px var(--ink), 0 34px 60px -30px rgba(10,10,10,.6); transform: none !important; }
+    .sw-clip.trio .ph0 { left: 0;     top: 9%;  z-index: 1; filter: brightness(.94); }
+    .sw-clip.trio .ph1 { left: 32.5%; top: 0;   z-index: 3; }
+    .sw-clip.trio .ph2 { left: 65%;   top: 5%;  z-index: 2; filter: brightness(.94); }
+    .sw-clip.trio figcaption { margin-top: 18px; text-align: center; font-family: var(--f-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+    .sw-clip.trio figcaption b { color: var(--ink); font-weight: 500; margin-right: 6px; letter-spacing: 0; font-family: var(--f-sans); font-size: 13px; }
+    .sw-clip.trio:not(.on) .ph { opacity: 0; transform: translateY(70px); }
+    .sw-clip.trio.on .ph { opacity: 1; transform: none; transition: transform 1.1s var(--spring), opacity .7s var(--ease), filter .8s var(--ease); }
+    .sw-clip.trio.on .ph0 { transition-delay: .05s; } .sw-clip.trio.on .ph1 { transition-delay: .2s; } .sw-clip.trio.on .ph2 { transition-delay: .35s; }
+    .sw-clip.trio.on:hover .ph0 { transform: translate(-14px, 6px) rotate(-1.5deg); }
+    .sw-clip.trio.on:hover .ph2 { transform: translate(14px, 6px) rotate(1.5deg); }
+    .sw-clip.trio.on:hover .ph1 { transform: translateY(-8px); }
+   /* only the clip on stage shows the filter; hidden ones stay hidden */
 
     /* right: the career track, upright */
     .sw-rail { position: relative; z-index: 2; height: calc(100svh - var(--sw-top, 112px) - 18svh); }
@@ -1558,7 +1575,7 @@
         <div class="desc" data-i18n="p8_desc">Waycraft in reverse: the content comes first. Browse real China journeys, then just say what you want — the AI highlights, opens and recomposes the page as you speak. Live in production.</div>
         <div class="tags"><span class="st live" data-i18n="st_live">Live</span><span data-i18n="dom_8">Agentic UI · Travel</span><span data-i18n="team_solo">Solo · AI-assisted</span></div>
       </li>
-      <li class="work-row" data-slot="12" data-tags="reasoning" data-href="./yinian.html" data-img="./work/09.webp" data-shape="portrait" data-ratio="0.4609" data-pposter="./work/v/09p.webp">
+      <li class="work-row" data-slot="12" data-tags="reasoning" data-href="./yinian.html" data-img="./work/09.webp" data-shape="portrait" data-ratio="0.4609" data-pposter="./work/v/09p.webp" data-trio="./Yinian/screens/home.png|./Yinian/screens/result.png|./Yinian/screens/detail.png">
         <img class="wk-img" src="./work/09.webp" alt="" loading="lazy" decoding="async">
         <div class="wk-head"><span class="num">13</span><span class="title">一念 / One Thought</span><span class="year">2026</span></div>
         <div class="desc" data-i18n="p9_desc">A reasoning layer above the model. Several models, in distinct roles, compose into one auditable reasoning process — stress-tested on 六爻, an ancient craft with a ground truth and no shortcut. Few-shot accuracy 85% → 100%.</div>
@@ -1961,7 +1978,22 @@
   const labelsBox = document.getElementById("sw-labels"), countEl = document.getElementById("sw-count");
 
   // clips: phone apps portrait (raw recording), the rest 16:10
+  const TRIO_LABELS = [["问", "Ask"], ["断", "Verdict"], ["解", "Reasoning"]];
   const clips = rows.map((r) => {
+    if (r.dataset.trio) {
+      // three phones read left to right as the app is used: ask, the verdict, the reasoning
+      const c = document.createElement("div");
+      c.className = "sw-clip trio"; c.dataset.ratio = "0.9"; c.dataset.trio = "1";
+      r.dataset.trio.split("|").forEach((src, i) => {
+        const ph = document.createElement("figure"); ph.className = "ph ph" + i;
+        const im = document.createElement("img"); im.src = src; im.alt = ""; im.loading = "lazy"; im.decoding = "async";
+        const cap = document.createElement("figcaption"); cap.innerHTML = `<b>${TRIO_LABELS[i][0]}</b> ${TRIO_LABELS[i][1]}`;
+        ph.append(im, cap); c.append(ph);
+      });
+      c.addEventListener("click", () => r.click());
+      mediaBox.append(c);
+      return c;
+    }
     const portrait = r.dataset.shape === "portrait";
     const c = document.createElement("div");
     c.className = "sw-clip" + (portrait ? " portrait" : "");
@@ -2019,7 +2051,10 @@
     clips.forEach((c) => {
       const ratio = parseFloat(c.dataset.ratio);
       let w, h, x, y;
-      if (ratio >= 1) {
+      if (c.dataset.trio) {                       // three phones: the right-hand stage, a little wider than one phone
+        h = H * 0.96; w = Math.min(W * 0.58, h * 1.12);
+        x = W * 0.42 + (W * 0.58 - w) / 2; y = (H - h) / 2;
+      } else if (ratio >= 1) {
         w = lw; h = lh; x = 0; y = ltop;
       } else {
         h = H * 0.95; w = h * ratio;
@@ -2050,7 +2085,7 @@
     card.append(phase, mk("h3", "sw-name", r.querySelector(".title").textContent), role, mk("p", "sw-desc", r.querySelector(".desc").textContent), a);
   }
 
-  const media = (k) => clips[k].firstElementChild;
+  const media = (k) => clips[k].querySelector("video, img");
   function play(k) { const m = media(k); if (m.tagName !== "VIDEO" || reduce) return; if (!m.src) m.src = m.dataset.src; m.currentTime = 0; m.play().catch(() => {}); }
   const pauseAll = (keep) => clips.forEach((c, k) => { const m = media(k); if (k !== keep && m.tagName === "VIDEO" && !m.paused) m.pause(); });
 
