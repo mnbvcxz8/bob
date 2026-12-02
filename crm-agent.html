@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRM Agent Layer｜王波 AI 作品集</title>
+
+<meta name="description" content="十年前的 Oracle APEX CRM 不重建，在前面加一层业务命令层：AI 只做页面上本来就有的动作，以真人身份执行，涉及钱的写入由本人确认。">
+<meta name="author" content="Bob Wang">
+<meta name="theme-color" content="#0a0a0a">
+
+<link rel="canonical" href="https://bob.vehicledesign.studio/crm-agent.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Bob Wang — Portfolio">
+<meta property="og:title" content="CRM Agent Layer｜王波 AI 作品集">
+<meta property="og:description" content="十年前的 Oracle APEX CRM 不重建，在前面加一层业务命令层：AI 只做页面上本来就有的动作，以真人身份执行，涉及钱的写入由本人确认。">
+<meta property="og:url" content="https://bob.vehicledesign.studio/crm-agent.html">
+<meta property="og:image" content="https://bob.vehicledesign.studio/share/v2/crm.jpg">
+<meta property="og:image:alt" content="CRM Agent Layer｜王波 AI 作品集">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_CN">
+
+<meta itemprop="name" content="CRM Agent Layer｜王波 AI 作品集">
+<meta itemprop="description" content="十年前的 Oracle APEX CRM 不重建，在前面加一层业务命令层：AI 只做页面上本来就有的动作，以真人身份执行，涉及钱的写入由本人确认。">
+<meta itemprop="image" content="https://bob.vehicledesign.studio/share/v2/crm.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CRM Agent Layer｜王波 AI 作品集">
+<meta name="twitter:description" content="十年前的 Oracle APEX CRM 不重建，在前面加一层业务命令层：AI 只做页面上本来就有的动作，以真人身份执行，涉及钱的写入由本人确认。">
+<meta name="twitter:image" content="https://bob.vehicledesign.studio/share/v2/crm.jpg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "CRM Agent Layer",
+  "headline": "Keep the old system. Give AI its rules.",
+  "description": "An AI entry for a decade-old Oracle APEX CRM, without rebuilding it: a business command layer that lets chat agents do only what a page button can do, as the real person, with money moves confirmed by that person.",
+  "url": "https://bob.vehicledesign.studio/crm-agent.html",
+  "image": "https://bob.vehicledesign.studio/CRM/film-poster.webp",
+  "inLanguage": "en",
+  "dateCreated": "2026",
+  "creator": {
+    "@type": "Person",
+    "name": "Bob Wang",
+    "url": "https://bob.vehicledesign.studio/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Bob Wang — Portfolio",
+    "url": "https://bob.vehicledesign.studio/"
+  }
+}
+</script>
+
+<link rel="stylesheet" href="./waycraft_files/css2" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="./waycraft_files/css2"></noscript>
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  :root {
+    --ink: #1d1d1f;
+    --ink-2: #424245;
+    --mute: #6e6e73;
+    --mute-2: #86868b;
+    --hair: #d2d2d7;
+    --paper: #ffffff;
+    --paper-2: #f5f5f7;
+
+    --dark-bg: #000000;
+    --dark-text: #f5f5f7;
+    --dark-mute: #86868b;
+    --dark-hair: #2a2a2c;
+
+    --f-sans: "Geist", "Noto Sans SC", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --f-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+    --px: clamp(20px, 4vw, 56px);
+    --maxw: 1440px;
+    --maxr: 980px;  /* reading width */
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--f-sans);
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "ss01","ss02","cv11";
+    overflow-x: hidden;
+  }
+  ::selection { background: #0a0a0a; color: #fff; }
+  a { color: inherit; text-decoration: none; }
+  img, video { display: block; }
+
+  .page-wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--px); }
+
+  /* ──────────────── NAV ──────────────── */
+  .nav {
+    display: flex; align-items: baseline; justify-content: space-between;
+    padding: 24px var(--px) 0;
+    max-width: var(--maxw); margin: 0 auto;
+    font-size: 13px;
+  }
+  .nav .left, .nav .right {
+    display: flex; gap: 28px; align-items: baseline;
+    font-family: var(--f-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase;
+  }
+  .nav .right { color: var(--mute); }
+  .nav .back { color: var(--ink); }
+  .nav .back .ar { display: inline-block; transition: transform .28s cubic-bezier(.22,.61,.36,1); margin-right: 6px; }
+  .nav .back:hover .ar { transform: translateX(-4px); }
+  .nav .crumb { color: var(--mute); }
+  .nav .crumb .cur { color: var(--ink); }
+  .lang-toggle { display: inline-flex; align-items: baseline; gap: 6px; background: none; border: 0; padding: 0; font: inherit; color: var(--ink); cursor: pointer; }
+  .lang-toggle .on { color: var(--ink); }
+  .lang-toggle .off { color: var(--mute-2); }
+  .lang-toggle .sep { color: var(--mute-2); }
+
+  /* ──────────────── HERO ──────────────── */
+  .hero {
+    text-align: center;
+    padding: 22vh 24px 18vh;
+    max-width: var(--maxr);
+    margin: 0 auto;
+    position: relative;
+    will-change: transform, opacity, filter;
+  }
+  .hero .label {
+    font-family: var(--f-mono);
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mute);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeIn 700ms 100ms cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .hero h1 {
+    margin: 0;
+    font-weight: 600;
+    font-size: clamp(56px, 11vw, 168px);
+    line-height: 0.94;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+  .hero h1 .ink2 { color: var(--ink-2); font-weight: 400; }
+  .hero h1 .mute { color: var(--mute-2); font-weight: 400; }
+  .hero h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.05em; }
+  .hero h1 .w > span {
+    display: inline-block;
+    transform: translateY(110%); opacity: 0;
+    animation: wordUp 1100ms cubic-bezier(.2,.7,.2,1) forwards;
+    animation-delay: var(--d, 0ms);
+  }
+  @keyframes wordUp { 0%{transform:translateY(110%);opacity:0;} 100%{transform:translateY(0);opacity:1;} }
+  @keyframes fadeIn { to { opacity: 1; } }
+  .hero .sub {
+    margin: 36px auto 0;
+    max-width: 30ch;
+    font-size: clamp(18px, 1.6vw, 24px);
+    line-height: 1.42;
+    color: var(--ink-2);
+    font-weight: 400;
+    opacity: 0;
+    animation: fadeIn 900ms 1100ms cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .hero .visit {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-top: 32px;
+    font-family: var(--f-mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+    border-bottom: 1px solid var(--hair);
+    padding-bottom: 6px;
+    opacity: 0;
+    animation: fadeIn 900ms 1500ms cubic-bezier(.2,.7,.2,1) forwards;
+    transition: border-color .22s ease;
+  }
+  .hero .visit:hover { border-color: var(--ink); }
+  .hero .visit .ar {
+    display: inline-block;
+    transition: transform .28s cubic-bezier(.22,.61,.36,1);
+  }
+  .hero .visit:hover .ar { transform: translate(3px, -2px); }
+
+  /* ──────────────── CHAPTER ──────────────── */
+  .chapter {
+    padding: 22vh 24px 6vh;
+    text-align: center;
+    max-width: var(--maxw);
+    margin: 0 auto;
+  }
+  .chapter .eyebrow {
+    font-family: var(--f-mono);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mute);
+    margin-bottom: 28px;
+  }
+  .chapter h2 {
+    margin: 0 auto;
+    max-width: 18ch;
+    font-weight: 600;
+    font-size: clamp(40px, 6.5vw, 96px);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  .chapter h2 .mute { color: var(--mute-2); font-weight: 400; }
+  .chapter .lede {
+    margin: 28px auto 0;
+    max-width: 38ch;
+    font-size: clamp(17px, 1.4vw, 21px);
+    line-height: 1.5;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+  /* media slot below a chapter */
+  .chapter-media {
+    margin: 6vh auto 0;
+    padding: 0 24px;
+    max-width: var(--maxw);
+  }
+  .chapter-media .frame {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #0a0a0a;
+  }
+  .chapter-media .frame img, .chapter-media .frame video {
+    width: 100%; height: 100%; object-fit: contain;  /* fit whole video, no crop */
+    background: #0a0a0a;
+  }
+  .chapter-cap {
+    max-width: 56ch;
+    margin: 5vh auto 0;
+    padding: 0 24px;
+    text-align: center;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+  .chapter-cap p + p { margin-top: 1.1em; }
+
+  /* ──────────────── DARK SECTION ──────────────── */
+  .dark {
+    background: var(--dark-bg);
+    color: var(--dark-text);
+    padding: 22vh 0 18vh;
+    margin-top: 8vh;
+  }
+  .dark .chapter, .dark .chapter-media, .dark .chapter-cap { color: var(--dark-text); }
+  .dark .chapter .eyebrow { color: var(--dark-mute); }
+  .dark .chapter .lede { color: var(--dark-mute); }
+  .dark h2 .mute { color: var(--dark-mute); }
+  .dark .chapter-cap { color: var(--dark-mute); }
+
+  /* ──────────────── VERSUS — the inversion, side by side ──────────────── */
+  .versus {
+    margin: 8vh auto 0;
+    padding: 0 24px;
+    max-width: 1100px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    text-align: left;
+  }
+  .versus .cell {
+    border: 1px solid var(--hair);
+    padding: 32px 30px 30px;
+  }
+  .dark .versus .cell { border-color: var(--dark-hair); }
+  .versus .cell .tag {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mute);
+    margin-bottom: 18px;
+  }
+  .versus .cell .name {
+    font-size: clamp(22px, 2.2vw, 30px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+  }
+  .versus .cell .flow {
+    font-family: var(--f-mono);
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    color: #8a6537;
+    background: rgba(138, 101, 55, 0.08);
+    padding: 10px 14px;
+    border-radius: 2px;
+    margin-bottom: 16px;
+    white-space: nowrap;
+  }
+  .dark .versus .cell .flow { color: #c4a265; background: rgba(196, 162, 101, 0.10); }
+  .versus .cell .note {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--mute);
+  }
+  @media (max-width: 760px) {
+    .versus { grid-template-columns: 1fr; }
+    .versus .cell .flow { white-space: normal; }
+  }
+
+  /* ──────────────── PINNED STATS ──────────────── */
+  .stats {
+    padding: 24vh 24px 22vh;
+    max-width: var(--maxw);
+    margin: 0 auto;
+    text-align: center;
+  }
+  .stats .eyebrow {
+    font-family: var(--f-mono);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mute);
+    margin-bottom: 32px;
+  }
+  .stats h2 {
+    margin: 0 auto 12vh;
+    max-width: 22ch;
+    font-weight: 600;
+    font-size: clamp(36px, 5.5vw, 80px);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .stats h2 .mute { color: var(--mute-2); font-weight: 400; }
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+    border-top: 1px solid var(--hair);
+  }
+  .stat {
+    padding: 56px 8px 24px;
+    border-right: 1px solid var(--hair);
+  }
+  .stat:last-child { border-right: 0; }
+  .stat .num {
+    font-weight: 500;
+    font-size: clamp(48px, 6.8vw, 100px);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .stat .lbl {
+    margin-top: 18px;
+    font-family: var(--f-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mute);
+  }
+
+  /* ──────────────── META + REFLECTION ──────────────── */
+  .meta-strip {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 var(--px);
+  }
+  .meta-strip .grid {
+    border-top: 1px solid var(--hair);
+    padding: 28px 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 24px;
+    font-family: var(--f-mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .meta-strip .k { color: var(--mute); margin-bottom: 6px; }
+  .meta-strip .v { color: var(--ink); }
+  .meta-strip .v a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  .reflect {
+    padding: 18vh 24px 18vh;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .reflect .body {
+    font-weight: 400;
+    font-size: clamp(24px, 3vw, 44px);
+    line-height: 1.28;
+    letter-spacing: -0.022em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .reflect .body .mute { color: var(--mute-2); }
+
+  /* monospace formula inline — keeps tool verbs visually distinct */
+  .formula {
+    font-family: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 0.86em;
+    background: rgba(138, 101, 55, 0.08);
+    color: #8a6537;
+    padding: 0.12em 0.5em;
+    border-radius: 2px;
+    letter-spacing: -0.005em;
+    white-space: nowrap;
+  }
+  .dark .formula { color: #c4a265; background: rgba(196, 162, 101, 0.10); }
+  @media (max-width: 720px) { .formula { white-space: normal; } }
+
+  /* ──────────────── NEXT + FOOT ──────────────── */
+  .next-band {
+    background: var(--paper-2);
+    padding: 8vh 0;
+  }
+  .next {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 var(--px);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+    align-items: end;
+    cursor: pointer;
+    transition: padding 360ms cubic-bezier(.22,.61,.36,1);
+  }
+  .next:hover { padding-left: calc(var(--px) + 8px); }
+  .next .label {
+    font-family: var(--f-mono);
+    font-size: 12px; color: var(--mute);
+    letter-spacing: .12em; text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .next .title {
+    font-size: clamp(40px, 7vw, 104px);
+    font-weight: 600; letter-spacing: -0.035em; line-height: 1;
+  }
+  .next .arr {
+    font-family: var(--f-mono); font-size: 16px; color: var(--mute);
+    transition: color .22s ease, transform .28s cubic-bezier(.22,.61,.36,1);
+    align-self: end; padding-bottom: 14px;
+  }
+  .next:hover .arr { color: var(--ink); transform: translate(6px, -4px); }
+
+  .foot {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 32px var(--px) 36px;
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-top: 1px solid var(--hair);
+    font-family: var(--f-mono); font-size: 11px; color: var(--mute);
+    letter-spacing: .06em; text-transform: uppercase;
+  }
+  .foot a { color: var(--ink); }
+  .foot a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .foot .right { display: flex; gap: 24px; }
+
+  /* ──────────────── REVEAL ──────────────── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* small screens */
+  @media (max-width: 1024px) {
+    .stat-row { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(2n) { border-right: 0; }
+    .stat:nth-child(3), .stat:nth-child(4) { border-top: 1px solid var(--hair); }
+  }
+  @media (max-width: 760px) {
+    .nav .right { gap: 14px; } .nav .right .clock { display: none; }
+    .stat-row { grid-template-columns: 1fr; }
+    .stat { border-right: 0; border-bottom: 1px solid var(--hair); padding: 36px 8px; border-top: 0 !important; }
+    .stat:last-child { border-bottom: 0; }
+    .meta-strip .grid { grid-template-columns: 1fr 1fr; }
+    .next { grid-template-columns: 1fr; }
+  }
+
+  /* FILM — the 102-second piece, with its own score */
+  .film { max-width: 1440px; margin: 2vh auto 0; padding: 0 24px; }
+  .film .frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 16px; background: #0D0E11;
+    box-shadow: 0 0 0 1px rgba(18,18,18,.06), 0 40px 90px -50px rgba(0,0,0,.45); }
+  .film video { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .film .snd { position: absolute; right: 18px; bottom: 18px; display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #F3EEE4;
+    background: rgba(13,14,17,.6); border: 1px solid rgba(196,162,101,.55); border-radius: 999px; padding: 9px 14px; cursor: pointer;
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: background .2s ease; }
+  .film .snd:hover { background: rgba(13,14,17,.85); }
+  .film .snd i { width: 6px; height: 6px; border-radius: 50%; background: #C4A265; opacity: .35; }
+  .film .snd[aria-pressed="true"] i { opacity: 1; }
+  .film .cap { display: flex; justify-content: space-between; margin-top: 14px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+</style>
+</head>
+<body>
+<div class="wx-share" style="display:none" aria-hidden="true"><img src="https://bob.vehicledesign.studio/share/v2/crm.jpg" width="1200" height="1200" alt="" loading="lazy"></div>
+
+<!-- NAV -->
+<nav class="nav reveal in">
+  <div class="left">
+    <a class="back" href="./index.html"><span class="ar">←</span><span data-i18n="back">INDEX</span></a>
+    <span class="crumb"><span data-i18n="crumb_sel">AI WORK</span> / <span class="cur" data-i18n="crumb_cur">CRM AGENT LAYER</span></span>
+  </div>
+  <div class="right">
+    <span class="clock" id="clock">--:--:--</span>
+    <span data-i18n="of">13 / 13</span>
+    <button class="lang-toggle" id="lang">
+      <span id="lang-en" class="on">EN</span>
+      <span class="sep">/</span>
+      <span id="lang-zh" class="off">中</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="hero">
+  <div class="label" data-i18n="hero_label">CRM AGENT LAYER · 2026</div>
+  <h1 id="hero-h1" data-i18n-html="hero_h1">Keep the old system. <span class="mute">Give AI its rules.</span></h1>
+  <p class="sub" data-i18n="hero_sub">A decade-old Oracle APEX CRM — 518 pages, its rules in triggers — gets an AI entry without being rebuilt. A business command layer lets chat agents do only what a page button can do, as the real person, and leaves money moves for that person to confirm.</p>
+</header>
+
+<!-- FILM -->
+<section class="film reveal" aria-label="Film">
+  <div class="frame">
+    <video id="crm-film" muted loop playsinline webkit-playsinline x5-playsinline preload="none" poster="./CRM/film-poster.webp" src="./CRM/film.mp4"></video>
+    <button class="snd" id="crm-snd" type="button" aria-pressed="false"><i></i><span data-i18n="film_snd">Sound</span></button>
+  </div>
+  <div class="cap"><span data-i18n="film_cap">FILM · 102 S · ORIGINAL SCORE</span><span data-i18n="film_note">Interfaces drawn from the design; data from its worked examples</span></div>
+</section>
+<script>
+  // play only while on screen; sound only when asked for
+  (() => {
+    const v = document.getElementById("crm-film"), b = document.getElementById("crm-snd");
+    if (!v) return;
+    if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: 0.35 }).observe(v);
+    b.addEventListener("click", () => { v.muted = !v.muted; b.setAttribute("aria-pressed", String(!v.muted)); if (!v.muted) v.play().catch(() => {}); });
+  })();
+</script>
+
+<!-- §1 — Neither rebuild nor raw SQL -->
+<section>
+  <div class="chapter reveal">
+    <div class="eyebrow" data-i18n="c1_eye">CHAPTER 01</div>
+    <h2 data-i18n-html="c1_h">Neither a rebuild <span class='mute'>nor raw SQL.</span></h2>
+    <p class="lede" data-i18n="c1_lede">The CRM runs a travel business: a handful of users, 60 to 200 orders a year. A 6–12-month rebuild doesn't pay back. Handing the model a generic SQL tool bypasses every permission, and the triggers can no longer tell who acted.</p>
+  </div>
+  <div class="versus reveal">
+    <div class="cell">
+      <div class="tag" data-i18n="vs_a_tag">THE EASY ANSWERS</div>
+      <div class="name" data-i18n="vs_a_name">Rebuild, or raw SQL</div>
+      <div class="flow" data-i18n="vs_a_flow">rewrite the rules → or skip them</div>
+      <p class="note" data-i18n="vs_a_note">Either every rule in 518 pages and their triggers is found and rewritten before anything ships, or the model writes to tables directly and the audit trail loses the person.</p>
+    </div>
+    <div class="cell">
+      <div class="tag" data-i18n="vs_b_tag">THIS DESIGN</div>
+      <div class="name" data-i18n="vs_b_name">A command layer in front</div>
+      <div class="flow" data-i18n="vs_b_flow">AI → command layer → the CRM's own logic</div>
+      <p class="note" data-i18n="vs_b_note">Pages, tables and triggers stay as they are. The layer only calls what the CRM already has, and every write names the page button it stands for.</p>
+    </div>
+  </div>
+  <div class="chapter-cap reveal">
+    <p data-i18n="c1_p1">The CRM remains the single source of data and rules. The layer stores no business data, deletes nothing physically, and undoes things only with the reverse actions the pages already offer.</p>
+  </div>
+</section>
+
+<!-- §2 — DARK — Four rules -->
+<section class="dark">
+  <div class="chapter reveal">
+    <div class="eyebrow" data-i18n="c2_eye">CHAPTER 02</div>
+    <h2 data-i18n-html="c2_h">Reuse what is native, <span class='mute'>change nothing.</span></h2>
+    <p class="lede" data-i18n="c2_lede">Four rules carry the whole design, and each one leans on something the old system already does.</p>
+  </div>
+  <div class="chapter-media">
+    <div class="frame"><video data-src="./CRM/videos/pillars.mp4" muted loop playsinline webkit-playsinline x5-playsinline preload="none" poster="./CRM/posters/pillars.jpg"></video></div>
+  </div>
+  <div class="chapter-cap reveal">
+    <p data-i18n-html="c2_p1"><span class='formula'>Unchanged</span> Pages, table structures and triggers are untouched; there is no copy of business data. <span class='formula'>Native</span> Each write opens an APEX session as the real user, so the existing triggers record the real operator; button conditions, page roles, amounts and close-out checks come from the CRM's own functions. <span class='formula'>Same permissions</span> Account and page roles, record ownership, data scope and tool visibility match the pages, so a salesperson never even sees the payment tools. <span class='formula'>Preview, then confirm</span> Preview and commit run the same database code; anything involving money is confirmed on a page under the person's own CRM login, which the model cannot reach.</p>
+  </div>
+</section>
+
+<!-- §3 — Lines, tools, skills, journeys -->
+<section>
+  <div class="chapter reveal">
+    <div class="eyebrow" data-i18n="c3_eye">CHAPTER 03</div>
+    <h2 data-i18n-html="c3_h">Lines, tools, skills, <span class='mute'>journeys.</span></h2>
+    <p class="lede" data-i18n="c3_lede">8 business lines, each with its own endpoint. 36 tools, each a button or a view on a page. 17 skills, each one person's errand, ending where the next person takes over. A journey — an order from quote to close — is skills joined end to end.</p>
+  </div>
+  <div class="chapter-media">
+    <div class="frame"><video data-src="./CRM/videos/spine.mp4" muted loop playsinline webkit-playsinline x5-playsinline preload="none" poster="./CRM/posters/spine.jpg"></video></div>
+  </div>
+  <div class="chapter-cap reveal">
+    <p data-i18n="c3_p1">Routing narrows in three steps: find the record; work out what this person may do with it right now from its state and their role, usually three to six skills; then let the model choose. The same sentence from a salesperson and from finance lands on different skills.</p>
+  </div>
+</section>
+
+<!-- §4 — DARK — Chat and the old CRM -->
+<section class="dark">
+  <div class="chapter reveal">
+    <div class="eyebrow" data-i18n="c4_eye">CHAPTER 04</div>
+    <h2 data-i18n-html="c4_h">Chat on one side, <span class='mute'>the old CRM on the other.</span></h2>
+    <p class="lede" data-i18n="c4_lede">A salesperson sends a payment screenshot and one sentence. Two independent readings must agree on the amount; the order is found, the allowed actions are worked out, a preview is drafted. Then the model stops: the person confirms in the CRM, and the old trigger writes the receipt under their name.</p>
+  </div>
+  <div class="chapter-media">
+    <div class="frame"><video data-src="./CRM/videos/live.mp4" muted loop playsinline webkit-playsinline x5-playsinline preload="none" poster="./CRM/posters/live.jpg"></video></div>
+  </div>
+  <div class="chapter-cap reveal">
+    <p data-i18n="c4_p1">On 217 real vouchers, 198 were filled automatically and none was filled wrong; the rest went to a person with the candidate amounts. Every call is logged, reads, writes and refusals alike, and the log can only grow.</p>
+  </div>
+</section>
+
+<!-- §5 — STATS -->
+<section class="stats reveal">
+  <div class="eyebrow" data-i18n="stats_eye">BY THE NUMBERS</div>
+  <h2 data-i18n-html="stats_h">Built on top, <span class='mute'>not instead.</span></h2>
+  <div class="stat-row">
+    <div class="stat"><div class="num">36</div><div class="lbl" data-i18n="s1_lbl">TOOLS</div></div>
+    <div class="stat"><div class="num">17</div><div class="lbl" data-i18n="s2_lbl">SKILLS</div></div>
+    <div class="stat"><div class="num">0</div><div class="lbl" data-i18n="s3_lbl">TABLE STRUCTURES CHANGED</div></div>
+  </div>
+</section>
+
+<!-- META STRIP -->
+<div class="meta-strip">
+  <div class="grid reveal">
+    <div><div class="k" data-i18n="m_role">ROLE</div><div class="v" data-i18n="m_role_v">ARCHITECT · BUILDER</div></div>
+    <div><div class="k" data-i18n="m_year">YEAR</div><div class="v">2026</div></div>
+    <div><div class="k" data-i18n="m_team">TEAM</div><div class="v" data-i18n="m_team_v">SOLO · AI-ASSISTED</div></div>
+    <div><div class="k" data-i18n="m_domain">DOMAIN</div><div class="v" data-i18n="m_domain_v">ENTERPRISE SYSTEMS · AGENTS</div></div>
+    <div><div class="k" data-i18n="m_status">STATUS</div><div class="v" data-i18n="m_status_v">PILOT · STAGED ROLLOUT</div></div>
+  </div>
+</div>
+
+<!-- REFLECTION -->
+<section class="reflect reveal">
+  <p class="body" data-i18n-html="ref_body">Most companies will not rebuild the system that runs them. <span class='mute'>They can still give it an AI entry, as long as the AI keeps the same rules as everyone else.</span></p>
+</section>
+
+<!-- NEXT -->
+<div class="next-band">
+  <a class="next reveal" href="./product-design-studio.html">
+    <div>
+      <div class="label" data-i18n="next_label">NEXT — 01 / 13</div>
+      <div class="title" data-i18n="next_title">Product Design Studio</div>
+    </div>
+    <div class="arr">↗</div>
+  </a>
+</div>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div data-i18n="foot_copy">© 2025 — All work shown by permission.</div>
+  <div class="right">
+    <a href="mailto:wangbo77@hotmail.com">EMAIL</a>
+    <a href="https://www.linkedin.com/in/imbob/" target="_blank" rel="me noopener noreferrer">LINKEDIN</a>
+    <a href="https://github.com/mailbobg" target="_blank" rel="me noopener noreferrer">GITHUB</a>
+  </div>
+</footer>
+
+<script>
+  /* i18n */
+  const I18N = {
+    en: {
+      back: "INDEX",
+      crumb_sel: "AI WORK",
+      crumb_cur: "CRM AGENT LAYER",
+      of: "13 / 13",
+      hero_label: "CRM AGENT LAYER · 2026",
+      hero_h1: "Keep the old system. <span class='mute'>Give AI its rules.</span>",
+      hero_sub: "A decade-old Oracle APEX CRM — 518 pages, its rules in triggers — gets an AI entry without being rebuilt. A business command layer lets chat agents do only what a page button can do, as the real person, and leaves money moves for that person to confirm.",
+      film_snd: "Sound",
+      film_cap: "FILM · 102 S · ORIGINAL SCORE",
+      film_note: "Interfaces drawn from the design; data from its worked examples",
+      c1_eye: "CHAPTER 01",
+      c1_h: "Neither a rebuild <span class='mute'>nor raw SQL.</span>",
+      c1_lede: "The CRM runs a travel business: a handful of users, 60 to 200 orders a year. A 6–12-month rebuild doesn't pay back. Handing the model a generic SQL tool bypasses every permission, and the triggers can no longer tell who acted.",
+      vs_a_tag: "THE EASY ANSWERS",
+      vs_a_name: "Rebuild, or raw SQL",
+      vs_a_flow: "rewrite the rules → or skip them",
+      vs_a_note: "Either every rule in 518 pages and their triggers is found and rewritten before anything ships, or the model writes to tables directly and the audit trail loses the person.",
+      vs_b_tag: "THIS DESIGN",
+      vs_b_name: "A command layer in front",
+      vs_b_flow: "AI → command layer → the CRM's own logic",
+      vs_b_note: "Pages, tables and triggers stay as they are. The layer only calls what the CRM already has, and every write names the page button it stands for.",
+      c1_p1: "The CRM remains the single source of data and rules. The layer stores no business data, deletes nothing physically, and undoes things only with the reverse actions the pages already offer.",
+      c2_eye: "CHAPTER 02",
+      c2_h: "Reuse what is native, <span class='mute'>change nothing.</span>",
+      c2_lede: "Four rules carry the whole design, and each one leans on something the old system already does.",
+      c2_p1: "<span class='formula'>Unchanged</span> Pages, table structures and triggers are untouched; there is no copy of business data. <span class='formula'>Native</span> Each write opens an APEX session as the real user, so the existing triggers record the real operator; button conditions, page roles, amounts and close-out checks come from the CRM's own functions. <span class='formula'>Same permissions</span> Account and page roles, record ownership, data scope and tool visibility match the pages, so a salesperson never even sees the payment tools. <span class='formula'>Preview, then confirm</span> Preview and commit run the same database code; anything involving money is confirmed on a page under the person's own CRM login, which the model cannot reach.",
+      c3_eye: "CHAPTER 03",
+      c3_h: "Lines, tools, skills, <span class='mute'>journeys.</span>",
+      c3_lede: "8 business lines, each with its own endpoint. 36 tools, each a button or a view on a page. 17 skills, each one person's errand, ending where the next person takes over. A journey — an order from quote to close — is skills joined end to end.",
+      c3_p1: "Routing narrows in three steps: find the record; work out what this person may do with it right now from its state and their role, usually three to six skills; then let the model choose. The same sentence from a salesperson and from finance lands on different skills.",
+      c4_eye: "CHAPTER 04",
+      c4_h: "Chat on one side, <span class='mute'>the old CRM on the other.</span>",
+      c4_lede: "A salesperson sends a payment screenshot and one sentence. Two independent readings must agree on the amount; the order is found, the allowed actions are worked out, a preview is drafted. Then the model stops: the person confirms in the CRM, and the old trigger writes the receipt under their name.",
+      c4_p1: "On 217 real vouchers, 198 were filled automatically and none was filled wrong; the rest went to a person with the candidate amounts. Every call is logged, reads, writes and refusals alike, and the log can only grow.",
+      stats_eye: "BY THE NUMBERS",
+      stats_h: "Built on top, <span class='mute'>not instead.</span>",
+      s1_lbl: "TOOLS",
+      s2_lbl: "SKILLS",
+      s3_lbl: "TABLE STRUCTURES CHANGED",
+      m_role: "ROLE",
+      m_role_v: "ARCHITECT · BUILDER",
+      m_year: "YEAR",
+      m_team: "TEAM",
+      m_team_v: "SOLO · AI-ASSISTED",
+      m_domain: "DOMAIN",
+      m_domain_v: "ENTERPRISE SYSTEMS · AGENTS",
+      m_status: "STATUS",
+      m_status_v: "PILOT · STAGED ROLLOUT",
+      ref_body: "Most companies will not rebuild the system that runs them. <span class='mute'>They can still give it an AI entry, as long as the AI keeps the same rules as everyone else.</span>",
+      next_label: "NEXT — 01 / 13",
+      next_title: "Product Design Studio",
+      foot_copy: "© 2025 — All work shown by permission.",
+    },
+    zh: {
+      back: "返回索引",
+      crumb_sel: "AI 作品",
+      crumb_cur: "CRM AGENT LAYER",
+      of: "13 / 13",
+      hero_label: "CRM AGENT LAYER · 2026",
+      hero_h1: "老系统不动，<span class='mute'>守它的规矩。</span>",
+      hero_sub: "一套十年前的 Oracle APEX CRM，518 个页面，规则写在触发器里。不重建，在它前面加一层业务命令层：聊天里的 AI 只能做页面上本来就有的动作，以真人身份执行，涉及钱的写入留给本人确认。",
+      film_snd: "声音",
+      film_cap: "影片 · 102 秒 · 原创配乐",
+      film_note: "界面按设计方案绘制，数据取自文档示例",
+      c1_eye: "第一章",
+      c1_h: "不重建，<span class='mute'>也不让 AI 直接写表。</span>",
+      c1_lede: "这套 CRM 支撑一家旅行公司：几个人在用，一年 60 到 200 单。花 6 到 12 个月重建，投入和收益不成比例；给模型一个通用 SQL 工具，又会绕过所有权限，触发器也认不出是谁在操作。",
+      vs_a_tag: "省事的两条路",
+      vs_a_name: "重建，或者直接写表",
+      vs_a_flow: "把规则重写一遍 → 或者干脆绕过",
+      vs_a_note: "要么先把 518 个页面和触发器里的规则全部找出来重写，才能上线；要么让模型直接写表，审计记录里就丢了操作人。",
+      vs_b_tag: "这个方案",
+      vs_b_name: "在前面加一层命令层",
+      vs_b_flow: "AI → 命令层 → CRM 自己的逻辑",
+      vs_b_note: "页面、表、触发器原样不动。这一层只调用 CRM 已有的东西，每个写入都能指出它对应页面上的哪个按钮。",
+      c1_p1: "CRM 仍是数据和规则的唯一来源。命令层不存业务数据，不做物理删除，要撤销只用页面本来就有的反向动作。",
+      c2_eye: "第二章",
+      c2_h: "复用原生能力，<span class='mute'>什么都不改。</span>",
+      c2_lede: "整个设计靠四条规矩撑着，每一条都借用老系统本来就有的能力。",
+      c2_p1: "<span class='formula'>不改原系统</span> 页面、表结构、触发器都不动，也不复制业务数据。<span class='formula'>复用原生能力</span> 每次写入都以真人身份开 APEX 会话，原有触发器照常记下真实操作人；按钮条件、页面角色、金额口径、结单检查，都直接调 CRM 自己的函数。<span class='formula'>权限照搬页面</span> 账号和页面角色、记录归属、数据范围、工具可见性都和页面一致，销售连付款工具都看不到。<span class='formula'>先预览，再确认</span> 预览和执行走同一段数据库代码；涉及钱的写入，确认页在本人的 CRM 登录下，模型够不着。",
+      c3_eye: "第三章",
+      c3_h: "业务线、工具、技能、<span class='mute'>旅程。</span>",
+      c3_lede: "8 条业务线，各有自己的端点。36 个工具，每个是页面上的一个按钮或一个视图。17 个技能，每个是一个人要办的一件事，办到换人为止。一张订单从报价到结单的旅程，就是技能首尾相接。",
+      c3_p1: "路由分三步收窄：先定对象；再按记录状态和这个人的角色算出此刻能做什么，一般三到六个技能；最后让模型从里面选。同一句话，销售说和财务说，落到的技能不一样。",
+      c4_eye: "第四章",
+      c4_h: "一边是聊天，<span class='mute'>一边是老 CRM。</span>",
+      c4_lede: "销售发来一张收款截图和一句话。两种识别方式必须读到同一个金额；接着找到订单、算出能做的动作、生成预览。然后模型停下：本人在 CRM 里确认，老系统的触发器以他的名字记下这笔收款。",
+      c4_p1: "在 217 张真实凭证上实测：198 张自动填写，没有一张填错，其余带着候选金额转给人核对。每次调用都记，读、写、被拒都记，记录只增不改。",
+      stats_eye: "数字",
+      stats_h: "长在老系统之上，<span class='mute'>不替代它。</span>",
+      s1_lbl: "个工具",
+      s2_lbl: "个技能",
+      s3_lbl: "张表的结构被修改",
+      m_role: "角色",
+      m_role_v: "架构 · 实现",
+      m_year: "年份",
+      m_team: "团队",
+      m_team_v: "独立 · AI 辅助",
+      m_domain: "领域",
+      m_domain_v: "企业系统 · 智能体",
+      m_status: "状态",
+      m_status_v: "试运行 · 分阶段上线",
+      ref_body: "大多数公司不会重建支撑自己运转的系统。<span class='mute'>但可以给它开一个 AI 入口，前提是 AI 和其他人守同一套规矩。</span>",
+      next_label: "下一个 — 01 / 13",
+      next_title: "Product Design Studio",
+      foot_copy: "© 2025 — 作品授权使用。",
+    },
+  };
+
+  let lang = "en";
+  try { const stored = localStorage.getItem("lang"); if (stored === "zh" || stored === "en") lang = stored; } catch(e){}
+  function applyLang() {
+    document.documentElement.lang = lang === "zh" ? "zh" : "en";
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const k = el.getAttribute("data-i18n");
+      if (I18N[lang][k] !== undefined) el.textContent = I18N[lang][k];
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach(el => {
+      const k = el.getAttribute("data-i18n-html");
+      if (I18N[lang][k] !== undefined) el.innerHTML = I18N[lang][k];
+    });
+    document.getElementById("lang-en").className = lang === "en" ? "on" : "off";
+    document.getElementById("lang-zh").className = lang === "zh" ? "on" : "off";
+    splitHeroWords();
+    try { localStorage.setItem("lang", lang); } catch(e){}
+  }
+  document.getElementById("lang").addEventListener("click", () => { lang = lang === "en" ? "zh" : "en"; applyLang(); });
+  applyLang();
+
+  /* HERO word-split */
+  function splitHeroWords() {
+    const h1 = document.getElementById("hero-h1");
+    if (!h1) return;
+    const html = h1.innerHTML;
+    // tokenize: <span class="mute">...</span>, <br>, word, ws
+    const tokens = [];
+    const re = /(<br[^>]*>)|(<span[^>]*>[^<]*<\/span>)|([^\s<]+)|(\s+)/gi;
+    let m;
+    while ((m = re.exec(html)) !== null) {
+      if (m[1]) tokens.push({type:"br"});
+      else if (m[2]) {
+        // split inner text of span into words
+        const inner = m[2].match(/>([^<]*)</)[1];
+        const cls = m[2].match(/class=['"]([^'"]*)['"]/);
+        const c = cls ? cls[1] : "";
+        const parts = inner.split(/\s+/).filter(Boolean);
+        parts.forEach(p => tokens.push({type:"w", text: p, cls: c}));
+      }
+      else if (m[3]) tokens.push({type:"w", text: m[3], cls: ""});
+    }
+    let out = "", i = 0;
+    tokens.forEach(t => {
+      if (t.type === "br") { out += "<br/>"; return; }
+      const d = i * 70 + 200;
+      const cls = t.cls ? ` class="${t.cls}"` : "";
+      out += `<span class="w" style="margin-right:.24em"><span${cls} style="--d:${d}ms; display:inline-block;">${t.text}</span></span>`;
+      i++;
+    });
+    h1.innerHTML = out;
+  }
+
+  /* clock */
+  const clockEl = document.getElementById("clock");
+  function tickClock() {
+    const d = new Date();
+    const pad = n => String(n).padStart(2,"0");
+    clockEl.textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())} CST`;
+  }
+  tickClock(); setInterval(tickClock, 1000);
+
+  /* reveal on scroll */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".reveal:not(.in)").forEach(el => io.observe(el));
+
+  /* hero subtle scroll fade (Apple-style) */
+  const hero = document.getElementById("hero");
+  let lastY = -1;
+  function onScroll() {
+    const y = window.scrollY || window.pageYOffset;
+    if (y === lastY) return;
+    lastY = y;
+    const h = window.innerHeight;
+    const range = h * 0.8;
+    const p = Math.min(1, Math.max(0, y / range));
+    const ease = p < 0.5 ? 2*p*p : 1 - Math.pow(-2*p+2, 2)/2;
+    hero.style.opacity = (1 - ease).toFixed(3);
+    hero.style.transform = `translate3d(0, ${(-ease * 40).toFixed(1)}px, 0) scale(${(1 - ease*0.04).toFixed(3)})`;
+    hero.style.filter = `blur(${(ease * 6).toFixed(2)}px)`;
+    hero.style.pointerEvents = (1 - ease) < 0.05 ? "none" : "auto";
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+</script>
+
+<script>
+(function(){
+  const vids = Array.from(document.querySelectorAll('video'));
+  if (!vids.length) return;
+
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saveData = navigator.connection && navigator.connection.saveData;
+  const isWeChat = /MicroMessenger/i.test(navigator.userAgent);
+
+  vids.forEach(attachPosterOverlay);
+
+  function loadVideo(v) {
+    if (v.src || !v.dataset.src) return;
+    v.preload = 'metadata';
+    v.src = v.dataset.src;
+    v.load();
+    v.playbackRate = 1.5;
+  }
+
+  function pauseVideo(v) {
+    if (!v.paused) v.pause();
+  }
+
+  function attachPosterOverlay(v) {
+    if (!v.poster || v.dataset.posterOverlay === 'true') return;
+    v.dataset.posterOverlay = 'true';
+    const parent = v.parentElement;
+    if (!parent) return;
+    if (getComputedStyle(parent).position === 'static') parent.style.position = 'relative';
+
+    const poster = document.createElement('img');
+    poster.src = v.poster;
+    poster.alt = '';
+    poster.decoding = 'async';
+    poster.style.cssText = [
+      'position:absolute',
+      'inset:0',
+      'z-index:2',
+      'width:100%',
+      'height:100%',
+      `object-fit:${getComputedStyle(v).objectFit || 'cover'}`,
+      'background:#0a0a0a',
+      'transition:opacity 180ms ease',
+      'pointer-events:none'
+    ].join(';');
+    parent.appendChild(poster);
+
+    const hidePoster = () => {
+      requestAnimationFrame(() => {
+        poster.style.opacity = '0';
+        window.setTimeout(() => { poster.style.display = 'none'; }, 220);
+      });
+    };
+    v.addEventListener('playing', hidePoster, { once: true });
+  }
+
+  // ── Re-armable tap unlock + WeChat bridge unlock.
+  let unlockArmed = false;
+  function retryAllPaused() {
+    // Retry only videos that are already loaded — let IntersectionObserver
+    // drive src assignment. Eagerly loading every video on every gesture (or
+    // when the WeChat bridge fires at load) starts N simultaneous downloads
+    // and saturates mobile bandwidth.
+    vids.forEach(v => {
+      if (!v.paused || !v.src) return;
+      const p = v.play();
+      if (p && p.catch) p.catch(err => {
+        console.warn('[video] retry play() failed', v.dataset.src || v.src, err && err.name, err && err.message);
+        armUnlock(); // re-arm — next tap tries again
+      });
+    });
+  }
+  function unlockHandler() {
+    document.removeEventListener('touchend', unlockHandler);
+    document.removeEventListener('pointerup', unlockHandler);
+    unlockArmed = false;
+    retryAllPaused();
+  }
+  function armUnlock() {
+    if (unlockArmed) return;
+    unlockArmed = true;
+    document.addEventListener('touchend', unlockHandler, { passive: true });
+    document.addEventListener('pointerup', unlockHandler, { passive: true });
+  }
+  // WeChat bridge: register before any play attempt, plus handle the case
+  // where the bridge is already ready by the time this script runs.
+  if (typeof window.WeixinJSBridge !== 'undefined') {
+    setTimeout(retryAllPaused, 0);
+  } else {
+    document.addEventListener('WeixinJSBridgeReady', retryAllPaused, { once: true });
+  }
+  // In WeChat, arm the gesture unlock eagerly so the first tap anywhere on
+  // the page retries play — don't wait for tryPlay's catch to do it.
+  if (isWeChat) armUnlock();
+
+  function tryPlay(v) {
+    const p = v.play();
+    if (p && p.catch) p.catch(err => {
+      console.warn('[video] play() failed', v.dataset.src || v.src, err && err.name, err && err.message);
+      armUnlock();
+    });
+  }
+
+  if (reduceMotion || saveData) {
+    vids.forEach(v => {
+      v.addEventListener('click', () => {
+        loadVideo(v);
+        tryPlay(v);
+      }, { once: true });
+    });
+    return;
+  }
+
+  if (!('IntersectionObserver' in window)) {
+    loadVideo(vids[0]);
+    tryPlay(vids[0]);
+    return;
+  }
+
+  const visible = new Map();
+  let scheduled = false;
+
+  function syncPlayback() {
+    scheduled = false;
+    let current = null;
+    let bestRatio = 0;
+    visible.forEach((ratio, v) => {
+      if (ratio > bestRatio) {
+        bestRatio = ratio;
+        current = v;
+      }
+    });
+
+    vids.forEach(v => {
+      if (v === current && bestRatio >= 0.25) {
+        loadVideo(v);
+        tryPlay(v);
+      } else {
+        pauseVideo(v);
+      }
+    });
+  }
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) visible.set(e.target, e.intersectionRatio);
+      else visible.delete(e.target);
+    });
+    if (!scheduled) {
+      scheduled = true;
+      requestAnimationFrame(syncPlayback);
+    }
+  }, { rootMargin: '40px 0px', threshold: [0, 0.25, 0.5, 0.75] });
+
+  vids.forEach(v => io.observe(v));
+})();
+</script>
+<script src="./autoplay.js" defer></script>
+</body>
+</html>

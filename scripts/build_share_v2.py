@@ -48,7 +48,7 @@ F_MONO = font(["/System/Library/Fonts/SFNSMono.ttf", "/System/Library/Fonts/Menl
 # page, card, icon, name on the card, og:title, description (WeChat shows about two lines)
 PAGES = [
     ("index.html", "index", None, None, "王波 Bob Wang｜AI 作品集",
-     "产品与 AI 负责人，曾任 CTO、集团副总裁。12 个 AI 作品：智能汽车产品定义、AI 原型、翻译与语音 App、预测模型、终端工具，多数独立完成并已上线。"),
+     "产品与 AI 负责人，曾任 CTO、集团副总裁。13 个 AI 作品：智能汽车产品定义、AI 原型、翻译与语音 App、预测模型、终端工具、老系统的 AI 入口，多数独立完成并已上线。"),
     ("product-design-studio.html", "pds", "pds", "Product Design Studio", "Product Design Studio｜王波 AI 作品集",
      "从人的意图，到工程的现实。一套 AI 框架把 3,400 条工程需求变成约 250 个产品能力，场景设计从一句话推到规格。"),
     ("pixelforge-artifax.html", "artifax", "artifax", "PixelForge/Artifax", "PixelForge/Artifax｜王波 AI 作品集",
@@ -73,6 +73,8 @@ PAGES = [
      "即见，即说。先看真实的中国行程，再开口，AI 当场在页面上高亮、打开、重组。已上线。"),
     ("yinian.html", "yinian", "yinian", "一念 One Thought", "一念 One Thought｜王波 AI 作品集",
      "架在模型之上的推理层：多个模型各司其职，用六爻检验，少样本正确率 85% → 100%。"),
+    ("crm-agent.html", "crm", "crm", "CRM Agent Layer", "CRM Agent Layer｜王波 AI 作品集",
+     "十年前的 Oracle APEX CRM 不重建，在前面加一层业务命令层：AI 只做页面上本来就有的动作，以真人身份执行，涉及钱的写入由本人确认。"),
 ]
 
 def rounded_mask(size, r):

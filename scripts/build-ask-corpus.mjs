@@ -22,6 +22,7 @@ const PROJECTS = [
   ["10", "Notisa", "notisa.html"],
   ["11", "Guru", "guru.html"],
   ["12", "一念 / One Thought", "yinian.html"],
+  ["13", "CRM Agent Layer", "crm-agent.html"],
 ];
 
 const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", mdash: "—", ndash: "–", hellip: "…", middot: "·", rarr: "→", larr: "←" };
