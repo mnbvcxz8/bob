@@ -10,19 +10,19 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 // Order and numbers must match the work index on index.html (data-slot + 1).
 const PROJECTS = [
-  ["01", "Product Design Studio", "product-design-studio.html"],
-  ["02", "PixelForge/Artifax", "pixelforge-artifax.html"],
-  ["03", "Sublay", "sublay.html"],
-  ["04", "Waycraft", "waycraft.html"],
-  ["05", "Gistory", "gistory.html"],
-  ["06", "ForecastRU", "forecastru.html"],
-  ["07", "Shelr", "shelr.html"],
-  ["08", "DEjob", "dejob.html"],
-  ["09", "Foresee / 境见", "foresee.html"],
-  ["10", "Notisa", "notisa.html"],
-  ["11", "Guru", "guru.html"],
-  ["12", "一念 / One Thought", "yinian.html"],
-  ["13", "CRM Agent Layer", "crm-agent.html"],
+  ["01", "ERP/CRM Agent", "crm-agent.html"],
+  ["02", "Product Design Studio", "product-design-studio.html"],
+  ["03", "PixelForge/Artifax", "pixelforge-artifax.html"],
+  ["04", "Sublay", "sublay.html"],
+  ["05", "Waycraft", "waycraft.html"],
+  ["06", "Gistory", "gistory.html"],
+  ["07", "ForecastRU", "forecastru.html"],
+  ["08", "Shelr", "shelr.html"],
+  ["09", "DEjob", "dejob.html"],
+  ["10", "Foresee / 境见", "foresee.html"],
+  ["11", "Notisa", "notisa.html"],
+  ["12", "Guru", "guru.html"],
+  ["13", "一念 / One Thought", "yinian.html"],
 ];
 
 const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", mdash: "—", ndash: "–", hellip: "…", middot: "·", rarr: "→", larr: "←" };

@@ -73,7 +73,7 @@ PAGES = [
      "即见，即说。先看真实的中国行程，再开口，AI 当场在页面上高亮、打开、重组。已上线。"),
     ("yinian.html", "yinian", "yinian", "一念 One Thought", "一念 One Thought｜王波 AI 作品集",
      "架在模型之上的推理层：多个模型各司其职，用六爻检验，少样本正确率 85% → 100%。"),
-    ("crm-agent.html", "crm", "crm", "CRM Agent Layer", "CRM Agent Layer｜王波 AI 作品集",
+    ("crm-agent.html", "crm", "crm", "ERP/CRM Agent", "ERP/CRM Agent｜王波 AI 作品集",
      "十年前的 Oracle APEX CRM 不重建，在前面加一层业务命令层：AI 只做页面上本来就有的动作，以真人身份执行，涉及钱的写入由本人确认。"),
 ]
 
