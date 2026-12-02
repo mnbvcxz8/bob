@@ -14,5 +14,8 @@
   "ratelimits": [
     { "name": "ASK_RATE_LIMIT", "namespace_id": "1001", "simple": { "limit": 8, "period": 60 } }
   ],
+  // Own subdomain: *.workers.dev is DNS-poisoned in mainland China, so the site calls this instead.
+  "workers_dev": true,
+  "routes": [{ "pattern": "ask.vehicledesign.studio", "custom_domain": true }],
   "observability": { "enabled": true }
 }
