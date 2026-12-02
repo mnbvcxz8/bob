@@ -393,6 +393,29 @@
     .work-row .tags .st::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 7px; vertical-align: 1px; border: 1px solid var(--ink); }
     .work-row .tags .st.live::before { background: #6fa07e; border-color: #6fa07e; }
     .work-row.on .title { transform: none; }
+
+    /* each entry reads as its own section: room around it, a hairline between, the number leads */
+    .work-list { gap: 0 36px; }
+    .work-row, .work-row:first-child { padding: 44px 0 52px; border-top: 1px solid var(--hair); }
+    .work-row:first-child { border-top: 0; padding-top: 8px; }
+    .work-row .wk-head { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; }
+    .work-row .num { order: -1; flex-basis: 100%; margin-bottom: 8px; font-size: 12px; letter-spacing: .18em; color: var(--ink); }
+    .work-row .num::after { content: " —"; color: var(--mute-2); }
+    .work-row .title { flex: 1; min-width: 0; }
+    /* two lines of description, the rest on the case page */
+    .work-row .desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; font-size: 15px; }
+    .wk-go {
+      display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; text-decoration: none;
+      font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--ink); border: 1px solid rgba(10,10,10,.18); border-radius: 999px; padding: 12px 18px;
+    }
+    .wk-go i { font-style: normal; }
+    .work-row:active .wk-go { background: var(--ink); color: #fff; border-color: var(--ink); }
+  }
+  /* phones: the clip runs edge to edge */
+  @media (max-width: 700px) {
+    .wk-img { width: calc(100% + 2 * var(--px)); max-width: none; margin-left: calc(-1 * var(--px)); border-radius: 0; box-shadow: none; margin-bottom: 22px; }
+    .work-row:active .wk-img { transform: none; }
   }
   @media (max-width: 600px) {
     .work-filter { flex-wrap: nowrap; overflow-x: auto; gap: 18px; scrollbar-width: none; margin-right: calc(var(--px) * -1); padding-right: var(--px); }
@@ -1801,6 +1824,17 @@
      The row-bound thumb reveal is pure CSS (clip-path on :hover). */
   document.querySelectorAll(".work-row").forEach(row => {
     const arrow = row.querySelector(".arrow");
+    if (row.dataset.href && !row.querySelector(".wk-go")) {
+      const ext = /^https?:/i.test(row.dataset.href), zh = document.documentElement.lang.startsWith("zh");
+      const go = document.createElement("a");
+      go.className = "wk-go"; go.href = row.dataset.href;
+      if (ext) { go.target = "_blank"; go.rel = "noopener"; }
+      const lbl = document.createElement("span"); lbl.dataset.i18n = ext ? "wk_visit" : "wk_open";
+      lbl.textContent = ext ? (zh ? "访问网站" : "Visit the site") : (zh ? "查看案例" : "Open case study");
+      go.append(lbl, Object.assign(document.createElement("i"), { textContent: "↗" }));
+      go.addEventListener("click", (e) => e.stopPropagation());   // the row's own click would open it twice
+      row.append(go);
+    }
     if (row.dataset.href) {
       const isExternal = /^https?:/i.test(row.dataset.href);
       row.addEventListener("click", () => {
@@ -1842,13 +1876,13 @@
    the § 00 ASK answers drive through window.workFilter.cite(). */
 (() => {
   Object.assign(I18N.en, {
-    wk_open: "Open case study", wf_all: "All", wf_live: "Live", wf_mobility: "Mobility", wf_travel: "Travel", wf_germany: "Germany", wf_reasoning: "Reasoning",
+    wk_open: "Open case study", wk_visit: "Visit the site", wf_all: "All", wf_live: "Live", wf_mobility: "Mobility", wf_travel: "Travel", wf_germany: "Germany", wf_reasoning: "Reasoning",
     st_live: "Live", st_proto: "Prototype", team_solo: "Solo · AI-assisted", team_team: "Lead · 4 engineers",
     dom_1: "Intelligent vehicles", dom_2: "Automotive · Agentic", dom_3: "iOS · Translation", dom_4: "AI travel planning",
     dom_5: "Germany job aggregation", dom_6: "Divination · Agentic", dom_7: "Civic · Locale", dom_8: "Agentic UI · Travel", dom_9: "Reasoning · Divination", dom_10: "Speech · Translation", dom_11: "Forecasting · Model training", dom_12: "macOS · Developer tools", st_beta: "Private beta", st_internal: "Internal tool",
   });
   Object.assign(I18N.zh, {
-    wk_open: "查看案例", wf_all: "全部", wf_live: "已上线", wf_mobility: "出行", wf_travel: "旅行", wf_germany: "德国", wf_reasoning: "推理",
+    wk_open: "查看案例", wk_visit: "访问网站", wf_all: "全部", wf_live: "已上线", wf_mobility: "出行", wf_travel: "旅行", wf_germany: "德国", wf_reasoning: "推理",
     st_live: "已上线", st_proto: "原型", team_solo: "独立 · AI 辅助", team_team: "带队 · 4 名工程师",
     dom_1: "智能整车", dom_2: "汽车 · 智能体", dom_3: "iOS · 翻译", dom_4: "AI 行程定制",
     dom_5: "德国招聘信息聚合", dom_6: "易学 · 智能体", dom_7: "民生 · 本地", dom_8: "智能体界面 · 旅行", dom_9: "推理 · 占卜", dom_10: "语音 · 翻译", dom_11: "预测 · 模型训练", dom_12: "macOS · 开发者工具", st_beta: "内测中", st_internal: "内部工具",
