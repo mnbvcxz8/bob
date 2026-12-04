@@ -1006,6 +1006,7 @@
     color: var(--ink-2); margin: 0;
   }
   .ask-turn .a-text b { font-weight: 600; color: var(--ink); }
+  .ask-turn .a-text.a-follow { margin-top: 14px; font-size: clamp(14px, 1.1vw, 16px); color: var(--mute); }
   .ask-turn .a-text em {
     font-family: "Fraunces", Georgia, "Songti SC", serif; font-style: italic;
     font-variation-settings: "opsz" 22; color: #8a6537;
@@ -2956,11 +2957,11 @@
 
     const scanning = scan(a);
     turn = { a, trace: null, cv: false, mail: null, demo: null };
-    let text, local = null, failed = null;
+    let text, local = null, failed = null, chip = false;
     try {
       // The quick-ask chips are answered here, instantly. Anything typed goes to the
       // page-acting agent; if it can't answer, the local intents, then plain /ask.
-      const chip = Object.values(QUICK).flat().some(([, prompt]) => prompt === q);
+      chip = Object.values(QUICK).flat().some(([, prompt]) => prompt === q);
       if (chip || !agentUrl) { text = localAnswer(q); local = lastHit; }
       if (text == null && agentUrl) {
         try { text = await agentAnswer(q); }
@@ -3001,8 +3002,31 @@
     // A tour starts once its framing answer has been read in.
     if (turn.tour) { const stops = turn.tour; setTimeout(() => tour.play(stops), reduce ? 300 : 1100); }
     history.push({ q, text });
+    // A quick ask shows its stored answer at once; then the agent acts on the
+    // page for it (opens, filters, offers buttons) and adds one line.
+    if (chip && local && agentUrl && !STATIC_ASKS.has(q)) await chipFollowUp(q, text);
     turn = null;
     setBusy(false);
+  }
+
+  // Quick asks that only hand over links: nothing for the agent to show.
+  const STATIC_ASKS = new Set(["Can I see his CV?", "How do I contact him?", "有简历吗？", "怎么联系他？"]);
+
+  async function chipFollowUp(q, shown) {
+    const a = turn.a;
+    const hadDemo = !!a.querySelector('.ask-files a[href*="app.vehicledesign.studio"]');
+    Object.assign(turn, { mail: null, demo: null, tour: null, filtered: false });
+    const note = "The visitor already sees the answer below on screen; do not repeat it. Now show on the page what it talks about, using your tools, and reply with one short sentence (at most 20 English words or 30 Chinese characters) saying what the page now shows.";
+    let text;
+    try { text = await agentAnswer(`${q}\n\n[${note}]\n\"\"\"${shown.slice(0, 1500)}\"\"\"`); }
+    catch (error) { console.warn("quick-ask follow-up skipped", error?.code || error); return; }
+    const p = document.createElement("p"); p.className = "a-text a-follow";
+    a.append(p);
+    await type(p, text);
+    if (turn.mail) a.append(turn.mail);
+    if (turn.demo && !hadDemo) a.append(turn.demo);
+    if (turn.tour) { const stops = turn.tour; setTimeout(() => tour.play(stops), reduce ? 300 : 1100); }
+    setTimeout(() => stick(), 60);
   }
 
   form.addEventListener("submit", (e) => { e.preventDefault(); ask(input.value); });
