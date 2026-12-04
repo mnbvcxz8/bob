@@ -462,6 +462,7 @@
   .film video { width: 100%; height: 100%; display: block; object-fit: cover; }
   .film .cap { display: flex; justify-content: space-between; margin-top: 14px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
 </style>
+<script>/* language before first paint: the visitor's choice, else the browser's preference */try{var s=localStorage.getItem("lang"),p=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""]).filter(function(l){return /^(zh|en)\b/i.test(l)})[0]||"";document.documentElement.lang=(s==="zh"||s==="en")?s:(/^zh/i.test(p)?"zh":"en");}catch(e){}</script>
 </head>
 <body>
 <div class="wx-share" style="display:none" aria-hidden="true"><img src="https://bob.vehicledesign.studio/share/v2/forecastru.jpg" width="1200" height="1200" alt="" loading="lazy"></div>
@@ -719,7 +720,15 @@
   };
 
   let lang = "en";
-  try { const stored = localStorage.getItem("lang"); if (stored === "zh" || stored === "en") lang = stored; } catch(e){}
+  let langChosen = false;
+  try {
+    const stored = localStorage.getItem("lang");
+    if (stored === "zh" || stored === "en") lang = stored;
+    // First visit, nothing chosen yet: follow the browser's language list (usually the system's).
+    else if (/^zh\b/i.test((navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""]).find((l) => /^(zh|en)\b/i.test(l)) || "")) lang = "zh";
+  } catch(e){}
+  // Only a click on EN/中 is remembered; a detected language is not stored.
+  document.getElementById("lang")?.addEventListener("click", () => { langChosen = true; }, true);
   function applyLang() {
     document.documentElement.lang = lang === "zh" ? "zh" : "en";
     document.querySelectorAll("[data-i18n]").forEach(el => {
@@ -742,7 +751,7 @@
       v.dataset.src = want;
       if (v.src) { v.src = want; v.load(); v.play().catch(() => {}); }
     });
-    try { localStorage.setItem("lang", lang); } catch(e){}
+    if (langChosen) { try { localStorage.setItem("lang", lang); } catch(e){} }
   }
   document.getElementById("lang").addEventListener("click", () => { lang = lang === "en" ? "zh" : "en"; applyLang(); });
   applyLang();
