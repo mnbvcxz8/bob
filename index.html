@@ -1484,7 +1484,7 @@
 
       <form class="ask-form" id="ask-form" autocomplete="off">
         <span class="q-num" id="ask-qnum" aria-hidden="true">Q.01</span>
-        <label class="visually-hidden" for="ask-input" data-i18n="ask_label">Ask about Bob's work</label>
+        <label class="visually-hidden" for="ask-input" data-i18n="ask_label">Ask Bob</label>
         <span class="ask-field"><input class="ask-input" id="ask-input" type="text" maxlength="200" enterkeyhint="send"><i class="ask-caret" aria-hidden="true"></i><span class="ask-measure" aria-hidden="true"></span></span>
         <button class="ask-send" type="submit" id="ask-send" data-i18n="ask_send">Return ↵</button>
       </form>
@@ -2435,12 +2435,12 @@
   const isZh = () => document.documentElement.lang.startsWith("zh");
 
   Object.assign(I18N.en, {
-    ask_title: "ASK THE INDEX", ask_right: "13 ENTRIES INDEXED", ask_label: "Ask about Bob's work",
+    ask_title: "ASK THE INDEX", ask_right: "13 ENTRIES INDEXED", ask_label: "Ask Bob",
     ask_who: "Bob Wang · Tech Pragmatist", ask_down: "13 AI works below", ask_cv: "CV",
     ask_send: "Return ↵", ask_note: "Answered by Bob's stand-in, from the project pages below · numbers open the matching entry",
   });
   Object.assign(I18N.zh, {
-    ask_title: "向索引提问", ask_right: "已收录 13 条", ask_label: "问问 Bob 的作品",
+    ask_title: "向索引提问", ask_right: "已收录 13 条", ask_label: "问问 Bob",
     ask_who: "Bob Wang · 技术实用派", ask_down: "下面还有 13 个 AI 作品", ask_cv: "简历",
     ask_send: "回车 ↵", ask_note: "由 Bob 的替身作答，依据下方的作品页 · 点编号打开对应条目",
   });
@@ -2613,7 +2613,7 @@
 
   function renderStatic() {
     const zh = isZh();
-    input.placeholder = zh ? "问问他做过的东西…" : "Ask about the work…";
+    input.placeholder = zh ? "问问 Bob…" : "Ask Bob…";
     quick.replaceChildren(...QUICK[zh ? "zh" : "en"].map(([label, prompt], i) => {
       const b = document.createElement("button");
       b.type = "button"; b.textContent = label; b.disabled = busy;
