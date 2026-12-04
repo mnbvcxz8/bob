@@ -5,6 +5,7 @@
 import { CORPUS, ENTRY_COUNT } from "./corpus.js";
 import { INSTRUCTIONS } from "./prompt.js";
 import { handleAgent } from "./agent.js";
+import { claudeText } from "./claude.js";
 
 // DeepSeek, OpenAI-compatible chat completions. Prefix caching is automatic,
 // so keeping SYSTEM byte-identical across requests is what makes it cheap.
@@ -86,8 +87,19 @@ export default {
     const history = Array.isArray(body?.history) ? body.history : [];
 
     const reply = (text) => json({ text }, 200, cors);
+    // DeepSeek first; Claude when it errors or times out (claude.js).
+    const fallbackText = async () => {
+      if (!env.ANTHROPIC_API_KEY) return "";
+      try {
+        const text = cleanCitations(await claudeText({ env, stable: SYSTEM, messages: buildMessages(q, lang, history), signal: AbortSignal.timeout(30_000) }));
+        return text;
+      } catch (error) {
+        console.error("claude fallback failed", String(error?.message || error).slice(0, 300));
+        return "";
+      }
+    };
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 40_000);
+    const timer = setTimeout(() => ctrl.abort(), 15_000);   // past this, Claude answers instead
     try {
       const res = await fetch(env.DEEPSEEK_API_URL || API_URL, {
         method: "POST",
@@ -106,7 +118,9 @@ export default {
       if (!res.ok) {
         const detail = await res.text().catch(() => "");
         console.error("DeepSeek error", res.status, detail.slice(0, 300));
-        // 429 = account concurrency, 402 = balance ran out, 5xx = overloaded.
+        // 429 = account concurrency, 402 = balance ran out, 5xx = overloaded. Claude answers instead.
+        const text = await fallbackText();
+        if (text) return reply(text);
         return json({ error: res.status === 429 || res.status === 503 ? "busy" : "upstream" }, res.status === 429 || res.status === 503 ? 503 : 502, cors);
       }
 
@@ -124,6 +138,8 @@ export default {
       return reply(text);
     } catch (error) {
       console.error("ask failed", error?.name === "AbortError" ? "timeout" : error);
+      const text = await fallbackText();
+      if (text) return reply(text);
       return json({ error: error?.name === "AbortError" ? "timeout" : "failed" }, error?.name === "AbortError" ? 504 : 500, cors);
     } finally {
       clearTimeout(timer);

@@ -16,6 +16,7 @@ import { createOpenAI } from "@ai-sdk/openai";
 import { streamText } from "ai";
 import { CORPUS } from "./corpus.js";
 import { INSTRUCTIONS } from "./prompt.js";
+import { claudeAgentStream } from "./claude.js";
 
 const MODEL = "deepseek-flash";
 const BASE_PATH = "/agent";
@@ -31,7 +32,7 @@ You can also act on the page the visitor is reading, through the tools provided.
 - When the answer is about a role, an employer or a period of Bob's career, call jumpToCareer with the company name or a year.
 - When the visitor asks for the CV or resume, call showCV.
 - When the visitor wants to contact, hire or work with Bob, call draftEmail with a short subject and a two-sentence body in the visitor's language, written from the visitor to Bob. It only shows a button; nothing is sent.
-Call at most two tools per question, and never the same tool twice. Write your answer and make the tool calls in the same response: the answer text first, under the same format rules, then the calls. The tools act at once, so describe what the visitor will see, not that you are about to do it. You only get another turn if a tool result starts with "FAILED": that means the page did not change, so say so plainly and do not claim it did. Never name the tools in your reply.`;
+Call at most two tools per question, and never the same tool twice. Write your answer and make the tool calls in the same response: the answer text first, under the same format rules, then the calls. The tools act at once, so describe what the visitor will see, not that you are about to do it. Mention a change to the page (filtered, opened, moved) only when you make the matching tool call in this same response; otherwise say nothing about the page. You only get another turn if a tool result starts with "FAILED": that means the page did not change, so say so plainly and do not claim it did. Never name the tools in your reply.`;
 
 const SYSTEM = `${INSTRUCTIONS}\n${TOOLS_GUIDE}\n\n${CORPUS}`;
 
@@ -57,7 +58,7 @@ A startTour tool is available. Call it, instead of the other tools, when the vis
 - Pick three stops, four at most, that best fit what this visitor said. Mix projects from the work index with roles from the career history when both are relevant; order them so they build a story.
 - A project stop uses its entry number; a career stop uses the company name as the CV gives it.
 - Each stop's "why" is one sentence in the visitor's language, at most 18 English words or 30 Chinese characters, and says why this stop matters for this visitor, not what it is.
-- Your answer text, written in the same response, is one or two sentences that frame the tour for this visitor. Do not list the stops in the text; the tour shows them.
+- Your answer text, written in the same response, is one or two short sentences, at most 40 English words or 60 Chinese characters, that say why this tour fits this visitor. Do not summarise his career or list the stops: the tour shows them.
 </guided_tour>`;
 
 // Page state from the browser (addContext) goes after the cached prefix.
@@ -67,39 +68,67 @@ function contextBlock(context) {
   return `\n\n<page_state>\n${lines.join("\n")}\n</page_state>`;
 }
 
-// Pass stream parts through, but swap any upstream error for a plain one, so
-// provider messages (keys, quotas, request ids) stay in the Worker logs.
-async function* sanitized(stream) {
+// DeepSeek answers first. If it errors, or stays silent past FIRST_OUTPUT_MS,
+// before producing any text or tool call, the same request goes to Claude
+// (claude.js). A failure after output has started is not retried: the visitor
+// would get two answers stitched together. Upstream error text never reaches
+// the browser; it stays in the Worker logs.
+const FIRST_OUTPUT_MS = 12_000;
+async function* withFallback({ env, primary, fallback, abortSignal }) {
+  const ctrl = new AbortController();
+  const onAbort = () => ctrl.abort();
+  abortSignal?.addEventListener("abort", onAbort);
+  let started = false;
   try {
-    for await (const part of stream) {
-      if (part?.type === "error") {
-        console.error("agent stream error", part.error);
-        yield { type: "error", error: new Error("upstream") };
-        continue;
-      }
+    const it = primary(ctrl.signal)[Symbol.asyncIterator]();
+    while (true) {
+      let timer;
+      const stall = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error("stalled before first output")), FIRST_OUTPUT_MS); });
+      let step;
+      try { step = await (started ? it.next() : Promise.race([it.next(), stall])); }
+      finally { clearTimeout(timer); }
+      if (step.done) return;
+      const part = step.value;
+      if (part?.type === "error") throw part.error ?? new Error("stream error");
+      if (part?.type === "tool-call" || part?.type === "tool-input-start" || (part?.type === "text-delta" && part.text)) started = true;
       yield part;
     }
   } catch (error) {
-    console.error("agent stream threw", error);
-    throw new Error("upstream");
+    if (abortSignal?.aborted) return;
+    console.error("deepseek failed", started ? "mid-answer" : "before output", String(error?.message || error).slice(0, 300));
+    ctrl.abort();
+    if (started || !env.ANTHROPIC_API_KEY) { yield { type: "error", error: new Error("upstream") }; return; }
+    try { yield* fallback(abortSignal); }
+    catch (e2) { console.error("claude fallback failed", String(e2?.message || e2).slice(0, 300)); yield { type: "error", error: new Error("upstream") }; }
+  } finally {
+    abortSignal?.removeEventListener("abort", onAbort);
   }
 }
 
 function makeRuntime(env) {
-  const deepseek = createOpenAI({ apiKey: env.DEEPSEEK_API_KEY, baseURL: "https://api.deepseek.com/v1", fetch: deepseekFetch });
+  const deepseek = createOpenAI({ apiKey: env.DEEPSEEK_API_KEY, baseURL: env.DEEPSEEK_BASE_URL || "https://api.deepseek.com/v1", fetch: deepseekFetch });
   const agent = new BuiltInAgent({
     type: "aisdk",
     factory: ({ input, abortSignal }) => {
-      const result = streamText({
-        model: deepseek.chat(MODEL),
-        system: SYSTEM + ((input.tools || []).some((t) => t?.name === "startTour") ? TOUR_GUIDE : "") + contextBlock(input.context),
-        messages: convertMessagesToVercelAISDKMessages((input.messages || []).slice(-MAX_MESSAGES)),
-        tools: convertToolsToVercelAITools(input.tools),
-        temperature: 0.4,
-        maxOutputTokens: 600,
-        abortSignal,
-      });
-      return { fullStream: sanitized(result.fullStream) };
+      const stable = SYSTEM + ((input.tools || []).some((t) => t?.name === "startTour") ? TOUR_GUIDE : "");
+      const volatile = contextBlock(input.context);
+      const messages = (input.messages || []).slice(-MAX_MESSAGES);
+      return {
+        fullStream: withFallback({
+          env, abortSignal,
+          primary: (signal) => streamText({
+            model: deepseek.chat(MODEL),
+            system: stable + volatile,
+            messages: convertMessagesToVercelAISDKMessages(messages),
+            tools: convertToolsToVercelAITools(input.tools),
+            temperature: 0.4,
+            maxOutputTokens: 600,
+            maxRetries: 0,          // a failure goes to Claude, not to a second DeepSeek try
+            abortSignal: signal,
+          }).fullStream,
+          fallback: (signal) => claudeAgentStream({ env, stable, volatile, messages, tools: input.tools, signal }),
+        }),
+      };
     },
   });
   return new CopilotRuntime({ agents: { default: agent } });

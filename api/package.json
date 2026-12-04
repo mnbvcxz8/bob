@@ -15,6 +15,7 @@
   },
   "dependencies": {
     "@ai-sdk/openai": "^3.0.147",
+    "@anthropic-ai/sdk": "^1.17.0",
     "@copilotkit/runtime": "1.90.2",
     "ai": "^6.0.342"
   }
