@@ -15,6 +15,8 @@ const TAGS = ["all", "live", "mobility", "travel", "germany", "reasoning"];
 // action, and returns what really happened. "FAILED: …" tells the model the
 // page did not change, so it never claims otherwise.
 function tools(bridge) {
+  // followUp: false on every tool — the answer is written in the same response as
+  // the calls (one model round, not two). ask() asks again only if a tool failed.
   const safe = (fn) => async (args) => {
     try { return await fn(args || {}); }
     catch (error) { console.error("ask tool failed", error); return "FAILED: the page could not do that."; }
@@ -56,16 +58,36 @@ function tools(bridge) {
       }),
       handler: safe(({ subject, body }) => bridge.draftEmail(String(subject || "").slice(0, 120), String(body || "").slice(0, 800))),
     },
-  ];
+    {
+      name: "startTour",
+      description: "Play a short guided tour of the page for this visitor: the page moves through each stop in order, with the stop's reason shown on screen.",
+      parameters: z.object({
+        stops: z.array(z.object({
+          kind: z.enum(["project", "career"]).describe("project = an entry of the work index; career = a role in the career history"),
+          ref: z.string().describe("For a project: its entry number, e.g. \"7\". For a career stop: the company name, e.g. \"Tesla\"."),
+          why: z.string().describe("One sentence: why this stop matters for this visitor"),
+        })).describe("Three stops, four at most, in the order to visit them"),
+      }),
+      handler: safe(({ stops }) => {
+        const list = (Array.isArray(stops) ? stops : []).slice(0, 4)
+          .map((st) => ({ kind: st?.kind === "career" ? "career" : "project", ref: String(st?.ref ?? "").trim(), why: String(st?.why ?? "").trim().slice(0, 160) }))
+          .filter((st) => st.ref);
+        if (list.length < 2) return "FAILED: a tour needs at least two stops.";
+        return bridge.startTour(list);
+      }),
+    },
+  ].map((t) => ({ ...t, followUp: false }));
 }
 
 export function createAskAgent({ runtimeUrl, bridge }) {
   const core = new CopilotKitCore({ runtimeUrl, runtimeTransport: "rest", tools: tools(bridge) });
   let lastError = null;
   let onTool = null;
+  let toolFailed = false;
   core.subscribe({
     onError: ({ code, error }) => { lastError = { code, error }; },
     onToolExecutionStart: ({ toolName, args }) => { onTool?.(toolName, args); },
+    onToolExecutionEnd: ({ result }) => { if (/^FAILED/.test(String(result ?? ""))) toolFailed = true; },
   });
 
   const ready = new Promise((resolve, reject) => {
@@ -92,16 +114,23 @@ export function createAskAgent({ runtimeUrl, bridge }) {
     const before = agent.messages.slice();
     agent.addMessage({ id: `u-${Date.now()}`, role: "user", content: q });
     lastError = null;
+    toolFailed = false;
     onTool = onToolCall || null;
     const timer = setTimeout(() => core.stopAgent({ agent }), RUN_TIMEOUT);
+    const textOf = () => agent.messages.slice(before.length + 1)
+      .filter((m) => m.role === "assistant" && typeof m.content === "string" && m.content.trim()).map((m) => m.content.trim());
     try {
       await core.runAgent({ agent });
+      // One round is the norm. A second only when the model acted without
+      // writing anything, or a tool failed and the answer must say so.
+      if (!lastError && (toolFailed || !textOf().length) && agent.messages.slice(-1)[0]?.role === "tool") {
+        await core.runAgent({ agent });
+      }
     } finally {
       clearTimeout(timer);
       onTool = null;
     }
-    const fresh = agent.messages.slice(before.length + 1);
-    const texts = fresh.filter((m) => m.role === "assistant" && typeof m.content === "string" && m.content.trim()).map((m) => m.content.trim());
+    const texts = textOf();
     if (lastError || !texts.length) {
       // A failed run must not poison the next one: roll the thread back.
       agent.setMessages(before);

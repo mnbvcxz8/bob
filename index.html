@@ -1141,6 +1141,31 @@
   /* page actions the agent took for this answer, set like a log line */
   .ask-trace { margin: 2px 0 12px; font-family: var(--f-mono); font-size: 12px; letter-spacing: .02em; color: var(--mute); }
   .ask-trace div { animation: turnIn 420ms cubic-bezier(.2,.7,.2,1) both; }
+
+  /* guided tour: one black strip at the foot of the screen, the page moves behind it */
+  .tour {
+    position: fixed; left: 50%; bottom: 22px; z-index: 60; width: min(760px, calc(100vw - 32px));
+    background: var(--ink); color: #fff; padding: 16px 20px 18px;
+    transform: translate(-50%, 140%); transition: transform 560ms cubic-bezier(.2,.8,.2,1);
+    box-shadow: 0 24px 60px -24px rgba(0,0,0,.55);
+  }
+  .tour.in { transform: translate(-50%, 0); }
+  .tour.out { transform: translate(-50%, 140%); }
+  .tour-top { display: flex; align-items: baseline; gap: 14px; }
+  .tour-k { font-family: var(--f-mono); font-size: 11px; letter-spacing: .14em; color: rgba(255,255,255,.55); white-space: nowrap; }
+  .tour-name { font-size: 15px; font-weight: 600; letter-spacing: -.01em; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tour-ctrl { display: flex; gap: 6px; }
+  .tour-ctrl button {
+    font-family: var(--f-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+    color: #fff; background: none; border: 1px solid rgba(255,255,255,.28); padding: 5px 9px; cursor: pointer;
+  }
+  .tour-ctrl button:hover { background: #fff; color: var(--ink); }
+  .tour-why { margin: 10px 0 0; font-size: clamp(16px, 1.35vw, 19px); line-height: 1.45; color: rgba(255,255,255,.92); }
+  .tour.swap .tour-name, .tour.swap .tour-why { animation: turnIn 520ms cubic-bezier(.2,.7,.2,1) both; }
+  .tour-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(255,255,255,.14); }
+  .tour-bar b { display: block; height: 100%; width: 0; background: #fff; }
+  @media (max-width: 520px) { .tour { bottom: 12px; padding: 14px 14px 16px; } .tour-ctrl button[data-a="pause"] { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .tour { transition: none; } .tour.swap .tour-name, .tour.swap .tour-why { animation: none; } }
   .ask-files { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
   .ask-files a {
     font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
@@ -2372,7 +2397,12 @@
         const i = ROLES.findIndex((r) => y >= Math.floor(r.from) && y <= Math.floor(end(r)));
         return i >= 0 ? i : y < START ? 0 : ROLES.length - 1;
       }
-      return ROLES.findIndex((r) => [...r.en, ...r.zh].some((s) => { const t = s.toLowerCase(); return q && (t.includes(q) || (q.length > 2 && q.includes(t.split(/[\s(（]/)[0]))); }));
+      // Company names only (full and short, both languages), never role or caption words.
+      if (q.length < 2) return -1;
+      return ROLES.findIndex((r) => [r.en[0], r.en[3], r.zh[0], r.zh[3]].some((name) => {
+        const t = name.toLowerCase(), head = t.split(/[\s(（]/)[0];
+        return t.includes(q) || q.includes(t) || (head.length >= 3 && q.includes(head));
+      }));
     },
     go(i) { jump(i); },
     label(i) { const r = ROLES[i]; return `${r.en[0]} · ${r.en[1]} · ${r.yrs}`; },
@@ -2686,6 +2716,25 @@
       box.append(link); turn.mail = box;
       return "Shown: a button that opens the visitor's mail app with the draft. Nothing was sent.";
     },
+    // Validate the stops now (the model gets the truth back), play them once the answer is on screen.
+    startTour(list) {
+      const cs = window.careerStage;
+      const stops = [], bad = [];
+      for (const st of list) {
+        if (st.kind === "project") {
+          const n = parseInt(st.ref, 10);
+          if (n >= 1 && n <= P.length) stops.push({ label: `${pad(n)} ${P[n - 1].t}`, why: st.why, go: () => cite(n) });
+          else bad.push(st.ref);
+        } else {
+          const i = cs ? cs.find(st.ref) : -1;
+          if (i >= 0) stops.push({ label: cs.label(i).split(" · ").filter((_, k) => k !== 1).join(" · "), why: st.why, go: () => cs.go(i) });
+          else bad.push(st.ref);
+        }
+      }
+      if (stops.length < 2) return `FAILED: only ${stops.length} valid stop(s); unknown: ${bad.join(", ") || "none"}.`;
+      if (turn) { turn.tour = stops; turn.filtered = true; } else tour.play(stops);
+      return `Tour ready, ${stops.length} stops: ${stops.map((s) => s.label).join(" → ")}. It starts as soon as your answer is on screen.${bad.length ? ` Skipped unknown: ${bad.join(", ")}.` : ""}`;
+    },
     pageState() {
       const sections = [["the ASK conversation", ".ask-window"], ["the work index", "#work"], ["the career timeline", "#career"], ["the about section", "#about"]];
       const filter = document.querySelector("[data-f].on")?.dataset.f;
@@ -2699,11 +2748,83 @@
     },
   };
 
+  // ── Guided tour: the page moves through the agent's stops, one reason per stop ──
+  const tour = (() => {
+    const STOP_MS = reduce ? 9000 : 6500;
+    let el = null, stops = [], i = 0, timer = null, left = 0, startedAt = 0, paused = false;
+    const $t = (sel) => el.querySelector(sel);
+    function build() {
+      el = document.createElement("div");
+      el.className = "tour"; el.setAttribute("role", "region"); el.setAttribute("aria-live", "polite");
+      el.innerHTML = `<div class="tour-top"><span class="tour-k"></span><span class="tour-name"></span>
+        <span class="tour-ctrl"><button type="button" data-a="pause"></button><button type="button" data-a="next"></button><button type="button" data-a="end"></button></span></div>
+        <p class="tour-why"></p><i class="tour-bar"><b></b></i>`;
+      el.addEventListener("click", (e) => { const a = e.target.closest("button")?.dataset.a; if (a === "pause") toggle(); if (a === "next") advance(); if (a === "end") end(); });
+      document.body.append(el);
+    }
+    function labels() {
+      const zh = isZh();
+      $t('[data-a="pause"]').textContent = paused ? (zh ? "继续" : "Resume") : (zh ? "暂停" : "Pause");
+      $t('[data-a="next"]').textContent = i < stops.length - 1 ? (zh ? "下一站 →" : "Next →") : (zh ? "结束" : "Finish");
+      $t('[data-a="end"]').setAttribute("aria-label", zh ? "结束导览" : "End tour");
+      $t('[data-a="end"]').textContent = "×";
+    }
+    function bar(ms, full) {
+      const b = $t(".tour-bar b");
+      b.style.transition = "none"; b.style.width = `${full}%`; void b.offsetWidth;
+      if (ms > 0) { b.style.transition = `width ${ms}ms linear`; b.style.width = "100%"; }
+    }
+    function show() {
+      const s = stops[i];
+      $t(".tour-k").textContent = `${isZh() ? "导览" : "TOUR"} · ${pad(i + 1)} / ${pad(stops.length)}`;
+      $t(".tour-name").textContent = s.label;
+      $t(".tour-why").textContent = s.why;
+      el.classList.remove("swap"); void el.offsetWidth; el.classList.add("swap");
+      s.go();
+      paused = false; labels();
+      run(STOP_MS, 0);
+    }
+    function run(ms, from) { clearTimeout(timer); left = ms; startedAt = Date.now(); bar(ms, from); timer = setTimeout(advance, ms); }
+    function toggle() {
+      if (!el) return;
+      paused = !paused; labels();
+      if (paused) { clearTimeout(timer); left -= Date.now() - startedAt; const b = $t(".tour-bar b"); b.style.width = getComputedStyle(b).width; b.style.transition = "none"; }
+      else run(left, (1 - left / STOP_MS) * 100);
+    }
+    function advance() { if (!el) return; if (i < stops.length - 1) { i++; show(); } else end(); }
+    function end() {
+      if (!el) return;
+      clearTimeout(timer);
+      el.classList.add("out");
+      const gone = el; el = null;
+      setTimeout(() => gone.remove(), 400);
+      removeEventListener("wheel", userScroll); removeEventListener("touchmove", userScroll); removeEventListener("keydown", key);
+      back.classList.remove("show");
+      win.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+    }
+    // The visitor scrolling on their own takes over: pause, don't fight them.
+    function userScroll() { if (el && !paused) toggle(); }
+    function key(e) { if (e.key === "Escape") end(); }
+    return {
+      play(list) {
+        if (el) end();
+        // Every stop must be reachable: drop any filter before the tour moves the page.
+        const f = document.querySelector("[data-f].on")?.dataset.f;
+        if (f && f !== "all") document.querySelector('[data-f="all"]')?.click();
+        stops = list; i = 0; build();
+        addEventListener("wheel", userScroll, { passive: true }); addEventListener("touchmove", userScroll, { passive: true }); addEventListener("keydown", key);
+        requestAnimationFrame(() => { el.classList.add("in"); show(); });
+      },
+    };
+  })();
+
   // One trace line per page action, in mono, above the answer: the visitor sees what the agent did.
   function traceLine(name, args) {
     if (!turn) return;
     if (!turn.trace) { turn.trace = document.createElement("div"); turn.trace.className = "ask-trace"; turn.a.prepend(turn.trace); }
-    const vals = Object.values(args || {}).map((v) => (typeof v === "string" ? JSON.stringify(v.length > 28 ? v.slice(0, 26) + "…" : v) : String(v)));
+    const vals = Object.values(args || {}).map((v) => Array.isArray(v)
+      ? `[${v.map((x) => (x && typeof x === "object" ? (x.kind === "project" ? `#${x.ref}` : x.ref) : String(x))).join(" → ")}]`
+      : typeof v === "string" ? JSON.stringify(v.length > 28 ? v.slice(0, 26) + "…" : v) : String(v));
     const line = document.createElement("div");
     line.textContent = `↳ ${name}(${vals.join(", ")})`;
     turn.trace.append(line);
@@ -2843,6 +2964,8 @@
     // Local CV intent, or a model answer that points at the CV, gets the files (once).
     if (!turn.cv && (local?.files || /\bCV\b|resume|简历/i.test(text))) cvFiles(a);
     if (turn.mail) { a.append(turn.mail); setTimeout(() => stick(), 60); }
+    // A tour starts once its framing answer has been read in.
+    if (turn.tour) { const stops = turn.tour; setTimeout(() => tour.play(stops), reduce ? 300 : 1100); }
     history.push({ q, text });
     turn = null;
     setBusy(false);

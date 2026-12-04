@@ -31,7 +31,7 @@ You can also act on the page the visitor is reading, through the tools provided.
 - When the answer is about a role, an employer or a period of Bob's career, call jumpToCareer with the company name or a year.
 - When the visitor asks for the CV or resume, call showCV.
 - When the visitor wants to contact, hire or work with Bob, call draftEmail with a short subject and a two-sentence body in the visitor's language, written from the visitor to Bob. It only shows a button; nothing is sent.
-Call at most two tools per question, and never the same tool twice. Call tools first; after their results come back, write the answer under the same format rules. A tool result that starts with "FAILED" means the page did not change: do not claim it did. Never name the tools in your reply.`;
+Call at most two tools per question, and never the same tool twice. Write your answer and make the tool calls in the same response: the answer text first, under the same format rules, then the calls. The tools act at once, so describe what the visitor will see, not that you are about to do it. You only get another turn if a tool result starts with "FAILED": that means the page did not change, so say so plainly and do not claim it did. Never name the tools in your reply.`;
 
 const SYSTEM = `${INSTRUCTIONS}\n${TOOLS_GUIDE}\n\n${CORPUS}`;
 
@@ -48,6 +48,17 @@ function deepseekFetch(url, options) {
   }
   return fetch(url, options);
 }
+
+// Guidance for tools only some clients register. It follows the corpus, so the
+// cached prefix above stays identical whichever client is asking.
+const TOUR_GUIDE = `
+<guided_tour>
+A startTour tool is available. Call it, instead of the other tools, when the visitor says who they are or what they are looking for (a role they are hiring for, an industry, a kind of problem), or asks for a tour, an overview, the highlights, or "the best of" Bob's work.
+- Pick three stops, four at most, that best fit what this visitor said. Mix projects from the work index with roles from the career history when both are relevant; order them so they build a story.
+- A project stop uses its entry number; a career stop uses the company name as the CV gives it.
+- Each stop's "why" is one sentence in the visitor's language, at most 18 English words or 30 Chinese characters, and says why this stop matters for this visitor, not what it is.
+- Your answer text, written in the same response, is one or two sentences that frame the tour for this visitor. Do not list the stops in the text; the tour shows them.
+</guided_tour>`;
 
 // Page state from the browser (addContext) goes after the cached prefix.
 function contextBlock(context) {
@@ -81,7 +92,7 @@ function makeRuntime(env) {
     factory: ({ input, abortSignal }) => {
       const result = streamText({
         model: deepseek.chat(MODEL),
-        system: SYSTEM + contextBlock(input.context),
+        system: SYSTEM + ((input.tools || []).some((t) => t?.name === "startTour") ? TOUR_GUIDE : "") + contextBlock(input.context),
         messages: convertMessagesToVercelAISDKMessages((input.messages || []).slice(-MAX_MESSAGES)),
         tools: convertToolsToVercelAITools(input.tools),
         temperature: 0.4,
