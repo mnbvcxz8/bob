@@ -1959,7 +1959,14 @@
     if (e.isIntersecting && e.intersectionRatio > 0.55) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); }
     else if (!v.paused) v.pause();
   }), { threshold: [0, 0.55, 1] });
-  document.querySelectorAll("video.wk-img").forEach((v) => io.observe(v));
+  // start fetching a card's clip about half a screen before it scrolls in
+  const ahead = new IntersectionObserver((entries) => entries.forEach((e) => {
+    const v = e.target, c = navigator.connection;
+    if (!e.isIntersecting || !narrow.matches || reduce || (c && c.saveData)) return;
+    if (!v.src) { v.preload = "auto"; v.src = v.dataset.src; }
+    ahead.unobserve(v);
+  }), { rootMargin: "0px 0px 60% 0px" });
+  document.querySelectorAll("video.wk-img").forEach((v) => { io.observe(v); ahead.observe(v); });
 })();
 </script>
 <script>
@@ -2086,7 +2093,18 @@
   }
 
   const media = (k) => clips[k].querySelector("video, img");
-  function play(k) { const m = media(k); if (m.tagName !== "VIDEO" || reduce) return; if (!m.src) m.src = m.dataset.src; m.currentTime = 0; m.play().catch(() => {}); }
+  function play(k) { const m = media(k); if (m.tagName !== "VIDEO" || reduce) return; if (!m.src) m.src = m.dataset.src; m.currentTime = 0; m.play().catch(() => {}); warm(k); }
+  // fetch the clips either side of the current one, so the next scroll step starts playing at once
+  const slow = () => { const c = navigator.connection; return c && (c.saveData || /2g/.test(c.effectiveType || "")); };
+  function warm(k) {
+    if (slow()) return;
+    const j = vis.indexOf(k);
+    [vis[j + 1], vis[j - 1]].forEach((n) => {
+      if (n == null) return; const m = media(n);
+      if (m.tagName !== "VIDEO" || m.src) return;
+      m.preload = "auto"; m.src = m.dataset.src;
+    });
+  }
   const pauseAll = (keep) => clips.forEach((c, k) => { const m = media(k); if (k !== keep && m.tagName === "VIDEO" && !m.paused) m.pause(); });
 
   // entries in the current filter (all of them unless a filter chip or an ASK citation narrows the list)
