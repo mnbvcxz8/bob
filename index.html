@@ -2544,6 +2544,26 @@
     return box;
   }
 
+  // After a tour: a printable one-page brief for the role the visitor described.
+  // brief.html reads the request from localStorage and asks the Worker's /brief.
+  function briefButton(q, stops) {
+    const box = document.createElement("div"); box.className = "ask-files";
+    const a = document.createElement("a");
+    a.href = "./brief.html"; a.target = "_blank"; a.rel = "noopener";
+    a.textContent = isZh() ? "一页简报 · 可打印 ↗" : "One-page brief · printable ↗";
+    a.addEventListener("click", () => {
+      const seed = {
+        // The brief is written in the language the visitor typed, as the answers are.
+        request: q.slice(0, 400), lang: /[㐀-鿿]/.test(q) || (isZh() && !/[a-z]{3,}/i.test(q)) ? "zh" : "en",
+        url: (endpoint || "").replace(/\/ask\/?$/, "/brief"),
+        stops: (stops || []).slice(0, 4).map((s) => ({ kind: s.kind, ref: String(s.ref), why: s.why })),
+      };
+      try { localStorage.setItem("brief-request", JSON.stringify(seed)); } catch { /* storage blocked */ }
+    });
+    box.append(a);
+    return box;
+  }
+
   function cvFiles(target) {
     const box = document.createElement("div");
     box.className = "ask-files";
@@ -2764,7 +2784,7 @@
         }
       }
       if (stops.length < 2) return `FAILED: only ${stops.length} valid stop(s); unknown: ${bad.join(", ") || "none"}.`;
-      if (turn) { turn.tour = stops; turn.filtered = true; } else tour.play(stops);
+      if (turn) { turn.tour = stops; turn.tourStops = list; turn.filtered = true; } else tour.play(stops);
       return `Tour ready, ${stops.length} stops: ${stops.map((s) => s.label).join(" → ")}. It starts as soon as your answer is on screen.${bad.length ? ` Skipped unknown: ${bad.join(", ")}.` : ""}`;
     },
     pageState() {
@@ -3001,6 +3021,7 @@
     if (demo) { a.append(demo); setTimeout(() => stick(), 60); }
     // A tour starts once its framing answer has been read in.
     if (turn.tour) { const stops = turn.tour; setTimeout(() => tour.play(stops), reduce ? 300 : 1100); }
+    if (turn.tourStops && endpoint) { a.append(briefButton(q, turn.tourStops)); setTimeout(() => stick(), 60); }
     history.push({ q, text });
     // A quick ask shows its stored answer at once; then the agent acts on the
     // page for it (opens, filters, offers buttons) and adds one line.

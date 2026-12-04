@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bob Wang — Brief</title>
+<link rel="stylesheet" href="./index_files/css2">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :root {
+    --ink: #0a0a0a; --ink-2: #1a1a1a; --mute: #8a8a8a; --hair: #e6e6e6; --paper: #fff; --paper-2: #f4f4f2;
+    --f-sans: "Geist", "Noto Sans SC", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --f-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  html, body { margin: 0; background: var(--paper-2); color: var(--ink); font-family: var(--f-sans); -webkit-font-smoothing: antialiased; }
+
+  .bar { max-width: 210mm; margin: 28px auto 14px; padding: 0 4px; display: flex; gap: 10px; align-items: center; font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+  .bar span { flex: 1; color: var(--mute); }
+  .bar button, .bar a { font: inherit; letter-spacing: inherit; text-transform: inherit; color: #fff; background: var(--ink); border: 0; padding: 10px 14px; cursor: pointer; text-decoration: none; }
+  .bar a { color: var(--ink); background: transparent; border: 1px solid var(--ink); }
+
+  .sheet { width: 210mm; min-height: 297mm; margin: 0 auto 40px; background: var(--paper); padding: 15mm 18mm 12mm; display: flex; flex-direction: column; box-shadow: 0 1px 0 var(--hair), 0 18px 50px rgba(0,0,0,.06); }
+
+  header { display: grid; grid-template-columns: 1fr auto; gap: 6mm; align-items: end; padding-bottom: 6mm; border-bottom: 2px solid var(--ink); }
+  .name { font-size: 26pt; font-weight: 600; letter-spacing: -.03em; line-height: 1; margin: 0; }
+  .name small { display: block; font-size: 10pt; font-weight: 400; letter-spacing: 0; color: var(--mute); margin-top: 3mm; }
+  .contact { font-family: var(--f-mono); font-size: 8pt; line-height: 1.7; text-align: right; color: var(--ink-2); }
+  .contact a { color: inherit; text-decoration: none; }
+
+  .k { font-family: var(--f-mono); font-size: 7.5pt; letter-spacing: .16em; text-transform: uppercase; color: var(--mute); margin: 0 0 3mm; }
+  .for { margin: 6mm 0 0; }
+  .for .role { font-size: 11pt; font-weight: 600; margin: 0; }
+  .headline { font-size: 15pt; line-height: 1.3; letter-spacing: -.015em; font-weight: 500; margin: 3mm 0 0; max-width: 160mm; }
+
+  section { margin-top: 6mm; }
+  .fit { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; }
+  .fit div { border-top: 1px solid var(--ink); padding-top: 3mm; }
+  .fit b { display: block; font-size: 10pt; font-weight: 600; line-height: 1.3; }
+  .fit p { margin: 2mm 0 0; font-size: 8.8pt; line-height: 1.5; color: var(--ink-2); }
+
+  .projects { display: grid; gap: 0; }
+  .proj { display: grid; grid-template-columns: 12mm 1fr; gap: 4mm; padding: 3mm 0; border-top: 1px solid var(--hair); }
+  .proj:last-child { border-bottom: 1px solid var(--hair); }
+  .proj .n { font-family: var(--f-mono); font-size: 9pt; padding-top: .5mm; }
+  .proj a { font-size: 10.5pt; font-weight: 600; color: var(--ink); text-decoration: none; }
+  .proj em { font-style: normal; font-family: var(--f-mono); font-size: 7.5pt; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); margin-left: 2mm; }
+  .proj p { margin: 1mm 0 0; font-size: 9pt; line-height: 1.5; color: var(--ink-2); }
+
+  .career { width: 100%; border-collapse: collapse; font-size: 9pt; }
+  .career td { padding: 2.4mm 0; border-top: 1px solid var(--hair); vertical-align: top; line-height: 1.45; }
+  .career tr:last-child td { border-bottom: 1px solid var(--hair); }
+  .career .y { font-family: var(--f-mono); font-size: 7.5pt; width: 30mm; padding-right: 4mm; color: var(--mute); padding-top: 2.7mm; }
+  .career .c { width: 52mm; padding-right: 4mm; }
+  .career .c b { display: block; font-weight: 600; }
+  .career .c span { color: var(--mute); }
+
+  .closing { margin-top: auto; padding-top: 8mm; display: grid; grid-template-columns: 1fr 58mm; gap: 8mm; align-items: end; }
+  .closing p { margin: 0; font-size: 11pt; line-height: 1.45; max-width: 120mm; }
+  .closing p a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
+  .closing .src { font-family: var(--f-mono); font-size: 7pt; color: var(--mute); text-align: right; line-height: 1.6; }
+
+  .wait { font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); padding: 40mm 0; text-align: center; }
+  .wait i { display: inline-block; width: 6px; height: 6px; background: var(--ink); margin-right: 10px; animation: blink 1s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  html[lang="zh"] .headline { letter-spacing: 0; }
+
+  @media screen and (max-width: 820px) {
+    .sheet { width: auto; min-height: 0; margin: 0 0 24px; padding: 24px 20px; }
+    .bar { margin: 16px 12px 10px; }
+    header, .fit, .closing { grid-template-columns: 1fr; }
+    .contact, .closing .src { text-align: left; }
+  }
+  @page { size: A4; margin: 0; }
+  @media print {
+    html, body { background: var(--paper); }
+    .bar { display: none; }
+    .sheet { margin: 0; box-shadow: none; }
+    a { color: inherit; }
+  }
+</style>
+</head>
+<body>
+<div class="bar"><span id="bar-k"></span><a id="back" href="./"></a><button type="button" id="print"></button></div>
+<main class="sheet" id="sheet"><div class="wait"><i></i><span id="wait"></span></div></main>
+
+<script>
+(() => {
+  const KEY = "brief-request";
+  const seed = (() => { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch { return null; } })();
+  const zh = seed?.lang === "zh";
+  const T = zh
+    ? { k: "一页简报 · 由站内 AI 根据你的需求生成", back: "回到作品集", print: "打印 / 存为 PDF", wait: "正在根据你的需求写简报…", none: "没有找到需求。请回到作品集，在“问问 Bob”里说说你在找什么样的人，导览结束后再点“一页简报”。", fail: "简报没有生成成功，请回到作品集重试。", for: "关于这个职位", fit: "为什么合适", proj: "相关作品", career: "相关经历", close: "想进一步聊聊，请写信给 Bob：", src: "依据 bob.vehicledesign.studio 上的材料生成，数字与经历以原文为准。" }
+    : { k: "One-page brief · written by the site's AI for your role", back: "Back to portfolio", print: "Print / save as PDF", wait: "Writing the brief for your role…", none: "No request found. Go back to the portfolio, tell “Ask Bob” what kind of person you're looking for, and press “One-page brief” after the tour.", fail: "The brief could not be written. Go back to the portfolio and try again.", for: "For", fit: "Why he fits", proj: "Work to look at", career: "Relevant roles", close: "To talk with Bob about the role, write to ", src: "Written from the material on bob.vehicledesign.studio; figures and roles as stated there." };
+  document.documentElement.lang = zh ? "zh" : "en";
+  const $ = (id) => document.getElementById(id);
+  $("bar-k").textContent = T.k; $("back").textContent = T.back; $("print").textContent = T.print; $("wait").textContent = T.wait;
+  $("print").addEventListener("click", () => print());
+  const sheet = $("sheet");
+  const say = (msg) => { sheet.innerHTML = ""; const d = document.createElement("div"); d.className = "wait"; d.textContent = msg; sheet.append(d); };
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+
+  function render(b) {
+    sheet.innerHTML = "";
+    const head = el("header");
+    const name = el("h1", "name", zh ? "王波 Bob Wang" : "Bob Wang");
+    name.append(el("small", "", zh ? "产品与 AI 负责人 · 曾任 CTO、集团副总裁" : "Product & AI leader · former CTO and group VP"));
+    const contact = el("div", "contact");
+    contact.innerHTML = '<a href="mailto:wangbo77@hotmail.com">wangbo77@hotmail.com</a><br><a href="https://bob.vehicledesign.studio/">bob.vehicledesign.studio</a>';
+    head.append(name, contact);
+
+    const intro = el("div", "for");
+    intro.append(el("p", "k", T.for), el("p", "role", b.role), el("p", "headline", b.headline));
+
+    const fit = el("section");
+    fit.append(el("p", "k", T.fit));
+    const grid = el("div", "fit");
+    for (const f of b.fit || []) { const d = el("div"); d.append(el("b", "", f.point), el("p", "", f.evidence)); grid.append(d); }
+    fit.append(grid);
+
+    const proj = el("section");
+    proj.append(el("p", "k", T.proj));
+    const list = el("div", "projects");
+    for (const p of b.projects || []) {
+      const row = el("div", "proj");
+      const body = el("div");
+      const a = el("a", "", p.title); a.href = new URL(p.url, "https://bob.vehicledesign.studio/").href;
+      body.append(a);
+      if (p.status) body.append(el("em", "", p.status));
+      body.append(el("p", "", p.why));
+      row.append(el("span", "n", p.number), body);
+      list.append(row);
+    }
+    proj.append(list);
+
+    const car = el("section");
+    car.append(el("p", "k", T.career));
+    const table = el("table", "career");
+    for (const c of b.career || []) {
+      const tr = el("tr");
+      const co = el("td", "c"); co.append(el("b", "", c.company), el("span", "", c.role));
+      tr.append(el("td", "y", c.years), co, el("td", "", c.line));
+      table.append(tr);
+    }
+    car.append(table);
+
+    const close = el("div", "closing");
+    const ask = el("p", "", T.close);
+    const mail = el("a", "", "wangbo77@hotmail.com"); mail.href = "mailto:wangbo77@hotmail.com";
+    ask.append(mail);
+    close.append(ask, el("div", "src", T.src));
+
+    sheet.append(head, intro, fit);
+    if (b.projects?.length) sheet.append(proj);
+    if (b.career?.length) sheet.append(car);
+    sheet.append(close);
+    document.title = `${zh ? "王波 Bob Wang" : "Bob Wang"} — ${b.role}`;
+  }
+
+  async function load() {
+    if (!seed?.request || !seed?.url) return say(T.none);
+    // A brief already written for this exact request is shown again, not paid for twice.
+    if (seed.result) return render(seed.result);
+    try {
+      const res = await fetch(seed.url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ request: seed.request, stops: seed.stops, lang: seed.lang }) });
+      if (!res.ok) throw new Error(String(res.status));
+      const brief = await res.json();
+      if (!brief?.headline) throw new Error("empty");
+      render(brief);
+      try { localStorage.setItem(KEY, JSON.stringify({ ...seed, result: brief })); } catch { /* fine */ }
+    } catch (error) {
+      console.error("brief failed", error);
+      say(T.fail);
+    }
+  }
+  load();
+})();
+</script>
+</body>
+</html>

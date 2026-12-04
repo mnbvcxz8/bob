@@ -6,6 +6,7 @@ import { CORPUS, ENTRY_COUNT } from "./corpus.js";
 import { INSTRUCTIONS } from "./prompt.js";
 import { handleAgent } from "./agent.js";
 import { claudeText } from "./claude.js";
+import { handleBrief } from "./brief.js";
 
 // DeepSeek, OpenAI-compatible chat completions. Prefix caching is automatic,
 // so keeping SYSTEM byte-identical across requests is what makes it cheap.
@@ -66,16 +67,18 @@ export default {
 
     const cors = corsHeaders(request, env);
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
-    if (url.pathname !== "/ask") return json({ error: "Not found" }, 404, cors);
+    if (url.pathname !== "/ask" && url.pathname !== "/brief") return json({ error: "Not found" }, 404, cors);
     if (request.method !== "POST") return json({ error: "Use POST" }, 405, { ...cors, Allow: "POST, OPTIONS" });
     if (!cors["Access-Control-Allow-Origin"]) return json({ error: "Origin not allowed" }, 403, cors);
     if (!env.DEEPSEEK_API_KEY) return json({ error: "Not configured" }, 503, cors);
 
     if (env.ASK_RATE_LIMIT) {
       const visitor = request.headers.get("CF-Connecting-IP") || "unknown";
-      const { success } = await env.ASK_RATE_LIMIT.limit({ key: `ask:${visitor}` });
+      const { success } = await env.ASK_RATE_LIMIT.limit({ key: `${url.pathname.slice(1)}:${visitor}` });
       if (!success) return json({ error: "rate_limited" }, 429, cors);
     }
+    // /brief — a one-page brief for the role the visitor described (brief.js).
+    if (url.pathname === "/brief") return handleBrief(request, env, cors);
 
     const raw = await request.text();
     if (raw.length > 12000) return json({ error: "Request too large" }, 413, cors);
