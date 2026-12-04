@@ -1,6 +1,6 @@
 // Browser side of the § 00 ASK agent.
 // CopilotKit core (no React) talks to the runtime on the bob-ask Worker
-// (/agent). The model can call five page tools; their handlers run here, in
+// (/agent). The model can call seven page tools; their handlers run here, in
 // the visitor's browser, through a `bridge` the page passes in. The page keeps
 // its own UI: this module only returns the final text and reports tool calls.
 import { CopilotKitCore } from "@copilotkit/core";
@@ -57,6 +57,14 @@ function tools(bridge) {
         body: z.string().describe("Two sentences, written from the visitor to Bob"),
       }),
       handler: safe(({ subject, body }) => bridge.draftEmail(String(subject || "").slice(0, 120), String(body || "").slice(0, 800))),
+    },
+    {
+      name: "openDemo",
+      description: "Show a button under the answer that opens [02] Product Design Studio, live, already signed in to a public demo account, on its New Scene page. Optionally prefill a scene idea that fits this visitor.",
+      parameters: z.object({
+        idea: z.string().optional().describe("Optional. One sentence in the visitor's language: an in-car moment that fits what the visitor described"),
+      }),
+      handler: safe(({ idea }) => bridge.openDemo(String(idea || "").trim().slice(0, 300))),
     },
     {
       name: "startTour",

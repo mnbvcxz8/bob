@@ -2464,6 +2464,9 @@
   // Fixed asks are routed in the browser, as songhai.site does; only the
   // rest would ever reach a model.
   const INTENTS = [
+    { re: /\btry\b|\bdemo\b|hands.?on|play with|试用|演示|体验一下|上手|能玩/i, demo: true,
+      en: "Yes: [02] Product Design Studio is live and open to try, *no sign-up*.\nDescribe a moment in a car, and it writes the scene blueprint, the step-by-step interaction flow and the product functions behind it, about a minute in all. The button below opens it with a ready-made example; the demo data resets every night.",
+      zh: "可以：[02] Product Design Studio 已经上线，*不用注册就能试*。\n描述一个用车场景，它会写出场景蓝图、逐步的交互流程和背后的产品功能，全程大约一分钟。点下面的按钮直接进入，里面有现成的示例；演示数据每晚自动重置。" },
     { re: /\bcrm\b|\berp\b|legacy|oracle|\bapex\b|\bmcp\b|老系统|传统系统|业务系统|企业系统/i,
       en: "[01] ERP/CRM Agent gives a decade-old Oracle APEX CRM an AI entry *without rebuilding it*.\n«Unchanged»: pages, table structures and triggers stay as they are; the layer stores no business data.\n«Native»: every write opens an APEX session as the real user, so the old triggers record the real operator; permissions, button conditions and amounts come from the CRM's own functions.\n«Structure»: 8 business lines with their own endpoints, 36 tools that each match a page button or view, 17 skills; anything involving money is confirmed by the person in the CRM, never by the model.",
       zh: "[01] ERP/CRM Agent 给一套十年前的 Oracle APEX CRM 接上了 AI，*没有重建*。\n«不改原系统»：页面、表结构、触发器原样不动，命令层不存业务数据。\n«复用原生能力»：每次写入都以真人身份开 APEX 会话，原有触发器照常记下操作人；权限、按钮条件、金额口径都调 CRM 自己的函数。\n«结构»：8 条业务线各有端点，36 个工具各对应页面上一个按钮或视图，17 个技能；涉及钱的写入由本人在 CRM 里确认，模型代替不了。" },
@@ -2515,8 +2518,8 @@
   };
 
   const QUICK = {
-    en: [["AI work", "What has he built with AI?"], ["Model training", "Has he trained his own models?"], ["Industries", "Which industries has he worked in?"], ["Career", "What's his career path?"], ["Built solo", "What did he build by himself?"], ["CV", "Can I see his CV?"], ["Contact", "How do I contact him?"]],
-    zh: [["AI 作品", "他用 AI 做过什么？"], ["训练模型", "他自己训练过模型吗？"], ["从业行业", "他做过哪些行业？"], ["职业经历", "他的职业经历是怎样的？"], ["独立作品", "哪些是他一个人做的？"], ["简历", "有简历吗？"], ["联系方式", "怎么联系他？"]],
+    en: [["AI work", "What has he built with AI?"], ["Try it live", "Can I try one of his products?"], ["Model training", "Has he trained his own models?"], ["Industries", "Which industries has he worked in?"], ["Career", "What's his career path?"], ["Built solo", "What did he build by himself?"], ["CV", "Can I see his CV?"], ["Contact", "How do I contact him?"]],
+    zh: [["AI 作品", "他用 AI 做过什么？"], ["上手试试", "有能直接试用的作品吗？"], ["训练模型", "他自己训练过模型吗？"], ["从业行业", "他做过哪些行业？"], ["职业经历", "他的职业经历是怎样的？"], ["独立作品", "哪些是他一个人做的？"], ["简历", "有简历吗？"], ["联系方式", "怎么联系他？"]],
   };
 
   // Quick asks and obvious intents are answered here for free.
@@ -2524,6 +2527,20 @@
   function localAnswer(q) {
     lastHit = INTENTS.find((i) => i.re.test(q)) || null;
     return lastHit ? (isZh() ? lastHit.zh : lastHit.en) : null;
+  }
+
+  // [02] Product Design Studio, signed in to its public demo account, on New Scene.
+  function demoButton(idea) {
+    const url = new URL("https://app.vehicledesign.studio/");
+    url.searchParams.set("try", "1");
+    if (idea) url.searchParams.set("idea", idea);
+    url.hash = "new-scene";
+    const box = document.createElement("div"); box.className = "ask-files";
+    const a = document.createElement("a");
+    a.href = url.toString(); a.target = "_blank"; a.rel = "noopener";
+    a.textContent = isZh() ? "打开试用 · 无需注册 ↗" : "Try it live · no sign-up ↗";
+    box.append(a);
+    return box;
   }
 
   function cvFiles(target) {
@@ -2724,6 +2741,11 @@
       link.textContent = isZh() ? "写信给 Bob ↗" : "Write to Bob ↗";
       box.append(link); turn.mail = box;
       return "Shown: a button that opens the visitor's mail app with the draft. Nothing was sent.";
+    },
+    openDemo(idea) {
+      if (!turn) return "FAILED: no answer to attach the button to.";
+      turn.demo = demoButton(idea);
+      return `Shown: a button that opens [02] Product Design Studio, signed in to the demo account, on New Scene${idea ? `, with the idea prefilled: "${idea}"` : ", with its own example ready"}.`;
     },
     // Validate the stops now (the model gets the truth back), play them once the answer is on screen.
     startTour(list) {
@@ -2933,7 +2955,7 @@
     qnum.textContent = `Q.${pad(count + 1)}`;
 
     const scanning = scan(a);
-    turn = { a, trace: null, cv: false, mail: null };
+    turn = { a, trace: null, cv: false, mail: null, demo: null };
     let text, local = null, failed = null;
     try {
       // The quick-ask chips are answered here, instantly. Anything typed goes to the
@@ -2973,6 +2995,9 @@
     // Local CV intent, or a model answer that points at the CV, gets the files (once).
     if (!turn.cv && (local?.files || /\bCV\b|resume|简历/i.test(text))) cvFiles(a);
     if (turn.mail) { a.append(turn.mail); setTimeout(() => stick(), 60); }
+    // The live demo: the model's button, or the local "try it" answer's.
+    const demo = turn.demo || (local?.demo ? demoButton("") : null);
+    if (demo) { a.append(demo); setTimeout(() => stick(), 60); }
     // A tour starts once its framing answer has been read in.
     if (turn.tour) { const stops = turn.tour; setTimeout(() => tour.play(stops), reduce ? 300 : 1100); }
     history.push({ q, text });

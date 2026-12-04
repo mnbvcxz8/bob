@@ -61,6 +61,15 @@ A startTour tool is available. Call it, instead of the other tools, when the vis
 - Your answer text, written in the same response, is one or two short sentences, at most 40 English words or 60 Chinese characters, that say why this tour fits this visitor. Do not summarise his career or list the stops: the tour shows them.
 </guided_tour>`;
 
+const DEMO_GUIDE = `
+<live_demo>
+An openDemo tool is available. [02] Product Design Studio is live at app.vehicledesign.studio with a public demo account: the button signs the visitor in and opens New Scene, where they describe an in-car situation and get a scene blueprint, a step-by-step interaction flow and the product functions behind it, in about a minute. Demo data resets every night.
+- Call openDemo whenever your answer is about [02] Product Design Studio, scene design or vehicle product definition (together with openProject 2 when you open that entry), and when the visitor asks to try, test or play with something, or asks for a demo or what they can use themselves.
+- Pass idea only when the visitor described their own users, product or situation (families, ride-hailing, long commutes, a brand): one sentence in the visitor's language describing an in-car moment for that, at most 25 English words or 40 Chinese characters. Otherwise leave it out; the app offers its own example.
+- Your answer says in one sentence what they can try and that it takes about a minute. Do not explain the button or mention any login details.
+- When you call startTour for someone hiring for automotive product, cabin experience or AI product roles, you may also call openDemo.
+</live_demo>`;
+
 // Page state from the browser (addContext) goes after the cached prefix.
 function contextBlock(context) {
   if (!Array.isArray(context) || !context.length) return "";
@@ -110,7 +119,8 @@ function makeRuntime(env) {
   const agent = new BuiltInAgent({
     type: "aisdk",
     factory: ({ input, abortSignal }) => {
-      const stable = SYSTEM + ((input.tools || []).some((t) => t?.name === "startTour") ? TOUR_GUIDE : "");
+      const has = (name) => (input.tools || []).some((t) => t?.name === name);
+      const stable = SYSTEM + (has("startTour") ? TOUR_GUIDE : "") + (has("openDemo") ? DEMO_GUIDE : "");
       const volatile = contextBlock(input.context);
       const messages = (input.messages || []).slice(-MAX_MESSAGES);
       return {
