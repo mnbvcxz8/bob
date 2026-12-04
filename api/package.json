@@ -12,5 +12,10 @@
   },
   "allowScripts": {
     "workerd@1.20261127.1": true
+  },
+  "dependencies": {
+    "@ai-sdk/openai": "^3.0.147",
+    "@copilotkit/runtime": "1.90.2",
+    "ai": "^6.0.342"
   }
 }

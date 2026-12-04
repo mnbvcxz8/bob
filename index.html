@@ -2,6 +2,7 @@
 <html lang="zh"><head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta name="ask-endpoint" content="https://ask.vehicledesign.studio/ask">
+<meta name="ask-agent" content="https://ask.vehicledesign.studio/agent">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>王波 Bob Wang｜AI 作品集</title>
 
@@ -1137,6 +1138,9 @@
   .ask-cv a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--mute-2); margin-left: 6px; }
   .ask-cv a:hover { border-color: var(--ink); }
   .ask-cv i { font-style: normal; color: var(--mute-2); margin-left: 6px; }
+  /* page actions the agent took for this answer, set like a log line */
+  .ask-trace { margin: 2px 0 12px; font-family: var(--f-mono); font-size: 12px; letter-spacing: .02em; color: var(--mute); }
+  .ask-trace div { animation: turnIn 420ms cubic-bezier(.2,.7,.2,1) both; }
   .ask-files { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
   .ask-files a {
     font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
@@ -2359,6 +2363,22 @@
     if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); jump(Math.max(0, cur - 1)); }
   });
 
+  // For the § 00 ASK agent: find a role by company (either language) or by a year, and move there.
+  window.careerStage = {
+    find(query) {
+      const q = String(query || "").toLowerCase();
+      const y = Number((q.match(/\b(19|20)\d{2}\b/) || [])[0]);
+      if (y) {
+        const i = ROLES.findIndex((r) => y >= Math.floor(r.from) && y <= Math.floor(end(r)));
+        return i >= 0 ? i : y < START ? 0 : ROLES.length - 1;
+      }
+      return ROLES.findIndex((r) => [...r.en, ...r.zh].some((s) => { const t = s.toLowerCase(); return q && (t.includes(q) || (q.length > 2 && q.includes(t.split(/[\s(（]/)[0]))); }));
+    },
+    go(i) { jump(i); },
+    label(i) { const r = ROLES[i]; return `${r.en[0]} · ${r.en[1]} · ${r.yrs}`; },
+    current() { return cur >= 0 ? `${ROLES[cur].en[0]} (${ROLES[cur].yrs})` : null; },
+  };
+
   document.getElementById("lang").addEventListener("click", () => { staticBits(); fill(cur); count.textContent = `${pad(cur + 1)} / ${pad(ROLES.length)}`; });
   staticBits();
   update();
@@ -2619,6 +2639,84 @@
     }
   }
 
+  // ── The page-acting agent (CopilotKit on the same Worker, /agent) ──
+  // Loaded on the first free-form question only. Its tools act on this page
+  // through the bridge below; any failure falls back to the plain /ask answer.
+  const agentUrl = document.querySelector('meta[name="ask-agent"]')?.content.trim();
+  let agentPromise = null, turn = null;   // turn = { a, trace, cv } for the question being answered
+  const loadAgent = () => (agentPromise ??= import("./assets/ask-agent.js")
+    .then(({ createAskAgent }) => createAskAgent({ runtimeUrl: agentUrl, bridge }))
+    .catch((e) => { agentPromise = null; throw e; }));
+
+  const inView = (el) => { if (!el) return false; const r = el.getBoundingClientRect(); return r.top < innerHeight * 0.6 && r.bottom > innerHeight * 0.4; };
+  const bridge = {
+    openProject(n) {
+      if (!Number.isInteger(n) || n < 1 || n > P.length) return `FAILED: there is no entry ${n}; entries run from 1 to ${P.length}.`;
+      cite(n);
+      return `Opened [${pad(n)}] ${P[n - 1].t}; its video is playing.`;
+    },
+    filterWork(tag) {
+      const b = document.querySelector(`[data-f="${tag}"]`);
+      if (!b) return `FAILED: no "${tag}" filter on this page.`;
+      b.click(); turn && (turn.filtered = true);
+      document.getElementById("work-head")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      back.textContent = `↑ ${isZh() ? "回到提问" : "Back to"} Q.${pad(count)}`; back.classList.add("show");
+      const shown = document.querySelectorAll(".work-row:not(.out):not([hidden])").length;
+      return `Filtered the work index to "${tag}" (${shown || "some"} entries).`;
+    },
+    jumpToCareer(query) {
+      const cs = window.careerStage;
+      const i = cs ? cs.find(query) : -1;
+      if (i < 0) return `FAILED: no role matches "${query}".`;
+      cs.go(i);
+      back.textContent = `↑ ${isZh() ? "回到提问" : "Back to"} Q.${pad(count)}`; back.classList.add("show");
+      return `Moved the career timeline to ${cs.label(i)}.`;
+    },
+    showCV() {
+      if (!turn) return "FAILED: no answer to attach the CV to.";
+      if (!turn.cv) { cvFiles(turn.a); turn.cv = true; }
+      return "Shown: CV download links (English and Chinese PDF) under the answer.";
+    },
+    draftEmail(subject, body) {
+      if (!turn) return "FAILED: no answer to attach the draft to.";
+      const box = document.createElement("div"); box.className = "ask-files";
+      const link = document.createElement("a");
+      link.href = `mailto:wangbo77@hotmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      link.textContent = isZh() ? "写信给 Bob ↗" : "Write to Bob ↗";
+      box.append(link); turn.mail = box;
+      return "Shown: a button that opens the visitor's mail app with the draft. Nothing was sent.";
+    },
+    pageState() {
+      const sections = [["the ASK conversation", ".ask-window"], ["the work index", "#work"], ["the career timeline", "#career"], ["the about section", "#about"]];
+      const filter = document.querySelector("[data-f].on")?.dataset.f;
+      return {
+        language: isZh() ? "Simplified Chinese" : "English",
+        looking_at: (sections.find(([, s]) => inView(document.querySelector(s))) || ["the top of the page"])[0],
+        work_entry_on_screen: document.getElementById("sw-count")?.textContent || null,
+        work_filter: filter && filter !== "all" ? filter : null,
+        career_role_on_screen: window.careerStage?.current() || null,
+      };
+    },
+  };
+
+  // One trace line per page action, in mono, above the answer: the visitor sees what the agent did.
+  function traceLine(name, args) {
+    if (!turn) return;
+    if (!turn.trace) { turn.trace = document.createElement("div"); turn.trace.className = "ask-trace"; turn.a.prepend(turn.trace); }
+    const vals = Object.values(args || {}).map((v) => (typeof v === "string" ? JSON.stringify(v.length > 28 ? v.slice(0, 26) + "…" : v) : String(v)));
+    const line = document.createElement("div");
+    line.textContent = `↳ ${name}(${vals.join(", ")})`;
+    turn.trace.append(line);
+    stick();
+  }
+
+  async function agentAnswer(q) {
+    const agent = await loadAgent();
+    // Answer in the language the visitor typed, whatever the page is set to.
+    const zh = /[㐀-鿿]/.test(q) || (isZh() && !/[a-z]{3,}/i.test(q));
+    return agent.ask(`${q}\n\n(${zh ? "Reply in Simplified Chinese." : "Reply in English."})`, { onToolCall: traceLine });
+  }
+
   function failure(error) {
     const zh = isZh();
     if (error?.name === "AbortError") return zh ? "等太久了，这次没有回答。" : "That took too long and no answer came back.";
@@ -2705,10 +2803,17 @@
     qnum.textContent = `Q.${pad(count + 1)}`;
 
     const scanning = scan(a);
+    turn = { a, trace: null, cv: false, mail: null };
     let text, local = null, failed = null;
     try {
-      text = localAnswer(q);
-      local = lastHit;
+      // The quick-ask chips are answered here, instantly. Anything typed goes to the
+      // page-acting agent; if it can't answer, the local intents, then plain /ask.
+      const chip = Object.values(QUICK).flat().some(([, prompt]) => prompt === q);
+      if (chip || !agentUrl) { text = localAnswer(q); local = lastHit; }
+      if (text == null && agentUrl) {
+        try { text = await agentAnswer(q); }
+        catch (error) { console.warn("agent fell back", error?.code || error); text = localAnswer(q); local = lastHit; }
+      }
       text ??= endpoint ? await remoteAnswer(q) : offlineAnswer(q);
     } catch (error) {
       failed = error;
@@ -2725,6 +2830,7 @@
       retry.addEventListener("click", () => { if (busy) return; li.remove(); count--; qnum.textContent = `Q.${pad(count + 1)}`; ask(q); });
       a.append(p, retry);
       stick();
+      turn = null;
       setBusy(false);
       return;
     }
@@ -2733,10 +2839,12 @@
     a.append(p);
     await type(p, text);
     refs(a, nums);
-    window.workFilter?.cite(nums, `Q.${pad(count)}`);
-    // Local CV intent, or a model answer that points at the CV, gets the files.
-    if (local?.files || /\bCV\b|resume|简历/i.test(text)) cvFiles(a);
+    if (!turn.filtered) window.workFilter?.cite(nums, `Q.${pad(count)}`);
+    // Local CV intent, or a model answer that points at the CV, gets the files (once).
+    if (!turn.cv && (local?.files || /\bCV\b|resume|简历/i.test(text))) cvFiles(a);
+    if (turn.mail) { a.append(turn.mail); setTimeout(() => stick(), 60); }
     history.push({ q, text });
+    turn = null;
     setBusy(false);
   }
 

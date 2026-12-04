@@ -1,0 +1,134 @@
+// /agent/* — a CopilotKit runtime (AG-UI) for the § 00 ASK section.
+// The browser registers page tools (open a project, filter the index, move the
+// career timeline, CV, email draft); the model calls them, the browser runs
+// them, and the result comes back here for the reply. /ask stays as the plain
+// text fallback.
+//
+// Built from CopilotKit 1.90 guidance:
+//  - the runtime is created inside the request, never at module scope
+//    (Workers disallow that work in global scope);
+//  - factory mode, so BuiltInAgent does not inject its state-editing tools
+//    (AGUISendStateSnapshot/Delta), which the model misused on Guru;
+//  - DeepSeek through `provider.chat()` (Chat Completions, not Responses);
+//  - upstream error text never reaches the browser.
+import { BuiltInAgent, CopilotRuntime, convertMessagesToVercelAISDKMessages, convertToolsToVercelAITools, createCopilotRuntimeHandler } from "@copilotkit/runtime/v2";
+import { createOpenAI } from "@ai-sdk/openai";
+import { streamText } from "ai";
+import { CORPUS } from "./corpus.js";
+import { INSTRUCTIONS } from "./prompt.js";
+
+const MODEL = "deepseek-flash";
+const BASE_PATH = "/agent";
+const MAX_MESSAGES = 16;          // keep the conversation short; the corpus carries the knowledge
+const MAX_BODY = 60_000;
+
+// Tool guidance sits after the shared rules and before the corpus, so the whole
+// prefix is still identical on every request and stays in DeepSeek's cache.
+const TOOLS_GUIDE = `
+You can also act on the page the visitor is reading, through the tools provided. Use them when they help the visitor see what you are talking about:
+- When your answer is about one specific project, call openProject with its entry number, so the page scrolls to it and plays its video. Call it for the single most relevant project only.
+- When the visitor asks for a kind of work (live products, mobility, travel, Germany, reasoning), call filterWork with that tag.
+- When the answer is about a role, an employer or a period of Bob's career, call jumpToCareer with the company name or a year.
+- When the visitor asks for the CV or resume, call showCV.
+- When the visitor wants to contact, hire or work with Bob, call draftEmail with a short subject and a two-sentence body in the visitor's language, written from the visitor to Bob. It only shows a button; nothing is sent.
+Call at most two tools per question, and never the same tool twice. Call tools first; after their results come back, write the answer under the same format rules. A tool result that starts with "FAILED" means the page did not change: do not claim it did. Never name the tools in your reply.`;
+
+const SYSTEM = `${INSTRUCTIONS}\n${TOOLS_GUIDE}\n\n${CORPUS}`;
+
+// DeepSeek reasons by default; for a short answer, time to first token matters
+// more. The OpenAI provider does not forward `thinking`, so add it on the wire.
+function deepseekFetch(url, options) {
+  if (typeof options?.body === "string" && String(url).includes("/chat/completions")) {
+    try {
+      const body = JSON.parse(options.body);
+      body.thinking = { type: "disabled" };
+      delete body.reasoning_effort;
+      options = { ...options, body: JSON.stringify(body) };
+    } catch { /* not JSON: leave it */ }
+  }
+  return fetch(url, options);
+}
+
+// Page state from the browser (addContext) goes after the cached prefix.
+function contextBlock(context) {
+  if (!Array.isArray(context) || !context.length) return "";
+  const lines = context.slice(0, 6).map((c) => `- ${String(c?.description ?? "").slice(0, 120)}: ${String(c?.value ?? "").slice(0, 600)}`);
+  return `\n\n<page_state>\n${lines.join("\n")}\n</page_state>`;
+}
+
+// Pass stream parts through, but swap any upstream error for a plain one, so
+// provider messages (keys, quotas, request ids) stay in the Worker logs.
+async function* sanitized(stream) {
+  try {
+    for await (const part of stream) {
+      if (part?.type === "error") {
+        console.error("agent stream error", part.error);
+        yield { type: "error", error: new Error("upstream") };
+        continue;
+      }
+      yield part;
+    }
+  } catch (error) {
+    console.error("agent stream threw", error);
+    throw new Error("upstream");
+  }
+}
+
+function makeRuntime(env) {
+  const deepseek = createOpenAI({ apiKey: env.DEEPSEEK_API_KEY, baseURL: "https://api.deepseek.com/v1", fetch: deepseekFetch });
+  const agent = new BuiltInAgent({
+    type: "aisdk",
+    factory: ({ input, abortSignal }) => {
+      const result = streamText({
+        model: deepseek.chat(MODEL),
+        system: SYSTEM + contextBlock(input.context),
+        messages: convertMessagesToVercelAISDKMessages((input.messages || []).slice(-MAX_MESSAGES)),
+        tools: convertToolsToVercelAITools(input.tools),
+        temperature: 0.4,
+        maxOutputTokens: 600,
+        abortSignal,
+      });
+      return { fullStream: sanitized(result.fullStream) };
+    },
+  });
+  return new CopilotRuntime({ agents: { default: agent } });
+}
+
+function allowedOrigins(env) {
+  const list = (env.ALLOWED_ORIGINS || "").split(",").map((s) => s.trim()).filter(Boolean);
+  return (origin) => {
+    if (list.includes(origin)) return origin;
+    if (env.ALLOW_LOCAL === "1" && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) return origin;
+    return null;
+  };
+}
+
+export async function handleAgent(request, env) {
+  const originOk = allowedOrigins(env);
+  const origin = request.headers.get("Origin") || "";
+  const deny = (status, error) => new Response(JSON.stringify({ error }), {
+    status,
+    headers: { "Content-Type": "application/json", "Cache-Control": "no-store", Vary: "Origin", ...(originOk(origin) ? { "Access-Control-Allow-Origin": origin } : {}) },
+  });
+
+  // Same allow-list as /ask; preflights are answered by the runtime's CORS.
+  if (request.method !== "OPTIONS" && !originOk(origin)) return deny(403, "Origin not allowed");
+  if (!env.DEEPSEEK_API_KEY) return deny(503, "Not configured");
+
+  if (request.method === "POST") {
+    if (Number(request.headers.get("Content-Length") || 0) > MAX_BODY) return deny(413, "Request too large");
+    // Only runs cost money; /info and preflights are free.
+    if (env.AGENT_RATE_LIMIT && new URL(request.url).pathname.endsWith("/run")) {
+      const visitor = request.headers.get("CF-Connecting-IP") || "unknown";
+      const { success } = await env.AGENT_RATE_LIMIT.limit({ key: `agent:${visitor}` });
+      if (!success) return deny(429, "rate_limited");
+    }
+  }
+
+  const handler = createCopilotRuntimeHandler({
+    runtime: makeRuntime(env),
+    basePath: BASE_PATH,
+    cors: { origin: (o) => originOk(o), allowHeaders: ["Content-Type", "Authorization", "X-CopilotKit-Runtime-Client-GQL-Version"], maxAge: 86400 },
+  });
+  return handler(request);
+}
