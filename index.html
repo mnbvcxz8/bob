@@ -420,6 +420,7 @@
     }
     .wk-go i { font-style: normal; }
     .work-row:active .wk-go { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .wk-go + .wk-site { margin-left: 8px; }
   }
   /* phones: the clip runs edge to edge */
   @media (max-width: 700px) {
@@ -508,6 +509,9 @@
       transition: background .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease), transform .45s var(--spring), translate .7s var(--ease);
     }
     .sw-go:hover { background: var(--ink); color: #fff; border-color: var(--ink); transform: translateY(-2px); }
+    .sw-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .sw-card.land .sw-acts { grid-area: go; margin: 12px 0 0; justify-self: start; }
+    .sw-card .sw-acts .sw-go { margin: 0; }
 
     /* middle: the clip */
     .sw-clip {
@@ -1369,6 +1373,11 @@
     background: rgba(255,255,255,.16); font-style: normal; font-size: 14px;
     transition: background .3s var(--ease), color .3s var(--ease), transform .5s var(--spring);
   }
+  /* the secondary link beside it (a product's own site): outlined, same size */
+  .sw-go.sw-site { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(10,10,10,.22); border-style: none; }
+  .sw-go.sw-site i { background: rgba(10,10,10,.06); }
+  .sw-go.sw-site:hover { background: var(--ink); color: #fff; }
+  .sw-go.sw-site:hover i { background: rgba(255,255,255,.16); }
   .sw-go:hover, .cv-ask:hover { background: #000; color: #fff; transform: translateY(-2px); box-shadow: 0 16px 28px -14px rgba(10,10,10,.6); }
   .sw-go:hover i, .cv-ask:hover i { background: #fff; color: var(--ink); transform: translate(2px, -2px); }
   .sw-go:active, .cv-ask:active { transform: scale(.97); }
@@ -1572,7 +1581,7 @@
         <div class="desc" data-i18n="p13_desc">A decade-old Oracle APEX CRM gets an AI entry without a rebuild. A command layer lets chat agents do only what a page button can do, as the real person; money moves wait for that person to confirm. Pages, tables and triggers untouched.</div>
         <div class="tags"><span class="st proto" data-i18n="st_pilot">Pilot</span><span data-i18n="dom_13">Enterprise systems · Agents</span><span data-i18n="team_solo">Solo · AI-assisted</span></div>
       </li>
-      <li class="work-row" data-slot="1" data-tags="live mobility" data-href="./product-design-studio.html" data-img="./work/01.webp" data-video="./work/v/01d.mp4" data-poster="./work/v/01d.webp">
+      <li class="work-row" data-slot="1" data-tags="live mobility" data-href="./product-design-studio.html" data-site="https://www.vehicledesign.studio/" data-img="./work/01.webp" data-video="./work/v/01d.mp4" data-poster="./work/v/01d.webp">
         <video class="wk-img" muted loop playsinline webkit-playsinline x5-playsinline preload="none" data-poster="./work/v/01d.webp" data-src="./work/v/01d.mp4" aria-hidden="true"></video>
         <div class="wk-head"><span class="num">02</span><span class="title">Product Design Studio</span><span class="year">2025</span></div>
         <div class="desc" data-i18n="p1_desc">A new language for defining cars. I designed an AI framework that turns 3,400 scattered engineering requirements into ~250 clear product capabilities — so teams design around people, not documents.</div>
@@ -1955,6 +1964,14 @@
       go.append(lbl, Object.assign(document.createElement("i"), { textContent: "↗" }));
       go.addEventListener("click", (e) => e.stopPropagation());   // the row's own click would open it twice
       row.append(go);
+      if (row.dataset.site) {
+        const site = document.createElement("a");
+        site.className = "wk-go wk-site"; site.href = row.dataset.site; site.target = "_blank"; site.rel = "noopener";
+        const sl = document.createElement("span"); sl.dataset.i18n = "wk_site"; sl.textContent = zh ? "访问官网" : "Official site";
+        site.append(sl, Object.assign(document.createElement("i"), { textContent: "↗" }));
+        site.addEventListener("click", (e) => e.stopPropagation());
+        row.append(site);
+      }
     }
     if (row.dataset.href) {
       const isExternal = /^https?:/i.test(row.dataset.href);
@@ -1997,13 +2014,13 @@
    the § 00 ASK answers drive through window.workFilter.cite(). */
 (() => {
   Object.assign(I18N.en, {
-    wk_open: "Open case study", wk_visit: "Visit the site", wf_all: "All", wf_live: "Live", wf_mobility: "Mobility", wf_travel: "Travel", wf_germany: "Germany", wf_reasoning: "Reasoning",
+    wk_open: "Open case study", wk_visit: "Visit the site", wk_site: "Official site", wf_all: "All", wf_live: "Live", wf_mobility: "Mobility", wf_travel: "Travel", wf_germany: "Germany", wf_reasoning: "Reasoning",
     st_live: "Live", st_proto: "Prototype", team_solo: "Solo · AI-assisted",
     dom_1: "Intelligent vehicles", dom_2: "Automotive · Agentic", dom_3: "iOS · Translation", dom_4: "AI travel planning",
     dom_5: "Germany job aggregation", dom_6: "Divination · Agentic", dom_7: "Civic · Locale", dom_8: "Agentic UI · Travel", dom_9: "Reasoning · Divination", dom_10: "Speech · Translation", dom_11: "Forecasting · Model training", dom_12: "macOS · Developer tools", dom_13: "Enterprise systems · Agents", st_beta: "Private beta", st_pilot: "Pilot", st_internal: "Internal tool",
   });
   Object.assign(I18N.zh, {
-    wk_open: "查看案例", wk_visit: "访问网站", wf_all: "全部", wf_live: "已上线", wf_mobility: "出行", wf_travel: "旅行", wf_germany: "德国", wf_reasoning: "推理",
+    wk_open: "查看案例", wk_visit: "访问网站", wk_site: "访问官网", wf_all: "全部", wf_live: "已上线", wf_mobility: "出行", wf_travel: "旅行", wf_germany: "德国", wf_reasoning: "推理",
     st_live: "已上线", st_proto: "原型", team_solo: "独立 · AI 辅助",
     dom_1: "智能整车", dom_2: "汽车 · 智能体", dom_3: "iOS · 翻译", dom_4: "AI 行程定制",
     dom_5: "德国招聘信息聚合", dom_6: "易学 · 智能体", dom_7: "民生 · 本地", dom_8: "智能体界面 · 旅行", dom_9: "推理 · 占卜", dom_10: "语音 · 翻译", dom_11: "预测 · 模型训练", dom_12: "macOS · 开发者工具", dom_13: "企业系统 · 智能体", st_beta: "内测中", st_pilot: "试运行", st_internal: "内部工具",
@@ -2185,7 +2202,13 @@
     card.append(phase, mk("h3", "sw-name", r.querySelector(".title").textContent), role, mk("p", "sw-desc", r.querySelector(".desc").textContent));
     const fig = r.querySelector(".wk-fig");
     if (fig) { const f = fig.cloneNode(true); f.className = "sw-fig"; card.append(f); }
-    card.append(a);
+    if (r.dataset.site) {
+      // a product with its own public site: the case study and the site, side by side
+      const site = mk("a", "sw-go sw-site", zh() ? "访问官网" : "Official site");
+      site.append(mk("i", "", "↗"));
+      site.href = r.dataset.site; site.target = "_blank"; site.rel = "noopener"; site.dataset.magnetic = "";
+      const acts = mk("div", "sw-acts"); acts.append(a, site); card.append(acts);
+    } else card.append(a);
   }
 
   const media = (k) => clips[k].querySelector("video, img");
