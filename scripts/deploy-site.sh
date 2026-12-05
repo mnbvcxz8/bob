@@ -1,0 +1,11 @@
+#!/bin/zsh
+# Copy the tracked site files into .site-dist and deploy them to Cloudflare
+# (Worker bob-site, served at bob.vehicledesign.studio). Uncommitted files are
+# not included: commit first.
+set -eu
+cd "${0:A:h}/.."
+rm -rf .site-dist && mkdir .site-dist
+git ls-files | grep -vE '^(api|scripts|agent|\.github|\.claude)/|^BobW_CNT2\.docx$|^vercel\.json$|^site\.wrangler\.jsonc$|^\.gitignore$|^\.vercelignore$' \
+  | rsync -a --files-from=- . .site-dist
+cp scripts/site-headers .site-dist/_headers
+api/node_modules/.bin/wrangler deploy -c site.wrangler.jsonc "$@"

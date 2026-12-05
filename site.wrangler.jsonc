@@ -1,0 +1,8 @@
+// Static site on Cloudflare Workers (assets only, no script).
+// Deploy with: scripts/deploy-site.sh
+{
+  "name": "bob-site",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./.site-dist" },
+  "routes": [{ "pattern": "bob.vehicledesign.studio", "custom_domain": true }]
+}
