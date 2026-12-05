@@ -16,7 +16,7 @@ ATOM Automotive
 Oct 2024 - Present
 Head of Product
 Lead global vehicle product definition, coordinating product, AI, design and engineering contributors to translate user needs into vehicle features, system scenarios and development priorities.
-Lead PixelForge / Artifex development for AI-assisted requirements artifacts and HMI prototypes.
+Designed and built PixelForge / Artifex for AI-assisted requirements artifacts and HMI prototypes.
 Designed Slot Grammar reasoning and Resolver-based layout mechanisms to improve consistency and control of generated interfaces.
 Built a four-stage AI pipeline with dynamic multi-LLM routing, reducing the PRD-to-prototype cycle from weeks to hours and accelerating design iteration.
 Created Product Design Studio (PDS), linking user research, features, scenes, Product Functions and
