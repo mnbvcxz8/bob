@@ -1,0 +1,68 @@
+Additional detail from an earlier, longer CV of Bob's
+The job titles and dates above are the current ones. This part adds detail per employer; some earlier CVs called the GLP Robotics and Chunxiao Capital roles CIO.
+
+Profile detail
+More than 20 years in IT, from technical consultant to CIO/CTO, across enterprise IT, the internet era and intelligent products: from a Big Four consultancy to Panasonic China, GE with AVIC, Tesla and GLP Robotics. Core roles at Fortune 500, listed and group companies.
+Enterprise IT: implementation and rollout of ERP, CRM and other group-wide systems. Digital: connected-vehicle and IoT architecture, with integration experience from the customer side through marketing and the intelligent product to manufacturing. Intelligence: machine learning for recommendation and in-vehicle driver-fatigue alerts, connected-vehicle big data, and bringing AIGC into a RaaS system.
+Familiar with neural networks and vision algorithms. In generative AI: model fine-tuning, prompt engineering, and agentic applications in robotics and knowledge bases; frameworks include PyTorch, LangChain and LangGraph.
+Led a team of 150 that delivered 100+ applications. Experienced in cross-cultural communication and coordinating teams across countries on global programs.
+
+ATOM Automotive (Oct 2024 - Present)
+Product definition for the next generation of global vehicle models.
+Integration, architecture and R&D of advanced software and hardware solutions.
+AI-driven design and R&D of the intelligent cockpit, E&E and the vehicle ecosystem products.
+
+GLP Robotics (Feb 2022 - Oct 2024)
+Built the product, R&D and project management teams; led technology selection, key technical roadmap, architecture, and delivery of an end-to-end digital platform.
+Built and delivered the robot control center platform (WCS) from 0 to 1, integrating cameras and other sensors (IoT), so one platform controls several kinds of robots.
+Brought the RaaS model into robotics, described in his CV as a first in China: a Robotics-as-a-Service asset-management platform with advanced pricing, serving customers in different industries worldwide.
+Built an operations platform that cut the operations staff from 6 people to 1 while supporting 40 projects.
+Built a low-code deployment system for bringing robots into a customer's business, cutting project time from 4 weeks to 1 week.
+Used robot operations and diagnostics data to improve product design and operating efficiency.
+Brought AI into the RaaS system: generative AI for customer knowledge-base Q&A, and AIGC for robot scheduling.
+
+Yadea (Oct 2020 - Feb 2022)
+Built and led teams for connected vehicles, E&E, consumer (To C), dealer (To B) and big data; delivered the end-to-end software and hardware architecture: connected-vehicle platform, business digital middle platform and digital applications, from manufacturing to the vehicle to dealers to end users.
+Delivered the dealer management system (DMS) for two-wheeler dealers, the consumer Mega APP, and a Customer Data Platform (CDP).
+Built the smart-manufacturing platform.
+Built the first connected-vehicle platform for two-wheelers, applying automotive connected-vehicle technology to them; designed and delivered 30+ smart functions from 0 to 1.
+In under 2 years, completed the function design and development of 3 smart models; new-product sales passed 500,000 vehicles.
+Built a big-data platform for vehicle operation and diagnostics data, giving sales and aftersales trend insight.
+
+Tesla (Jan 2020 - Oct 2020)
+Led a team of 40+ responsible for the business solutions and digital products around user experience, including aftersales technology, sales and delivery, and charging; worked with nearly 10 departments across the China and U.S. teams to design and manage all software tied to customer experience.
+Used Tesla's big-data platform to improve business and user experience, such as dynamic placement of sales locations, charging-station deployment planning and HMI product improvements.
+
+BYTON (Sep 2018 - Jan 2020)
+Built from 0 to 1 the app, marketing platform, aftersales, subscription, charging and user-experience products supporting the end-to-end system, combining new-energy-vehicle best practice with the company's business.
+Vehicle business: designed and built the charging platform and a vehicle diagnostics application; took part in connected-vehicle architecture design.
+Platform business: planned and built the BYTON digital platform, an e-commerce platform, and the business and connected-vehicle big-data platforms.
+Built in-vehicle driver-fatigue recognition and other safety and recommendation functions on a machine-learning framework.
+Implemented Salesforce.com for digital marketing; designed and built the BYTON app and WeChat mini-program; mapped the sales process with the sales team and built the BYTON sales management platform and a member platform (CDP); built the website and CMS; integrated traditional IT (SAP) with new digital technology to create B2B2C and V2C business.
+
+Chunxiao Capital (Apr 2016 - Aug 2018)
+Owned business model and process design, overall solution and architecture: business applications, client experience and social-media applications, internet marketing and cloud foundations.
+Business applications: applied SaaS to the travel industry, described in his CV as an industry first: a custom-travel SaaS ERP and an agent and distributor management platform; used big-data analysis and algorithms to build user profiles and tags for recommending trips, airport transfers and other services.
+Client experience: planned from 0 to 1 a Chinese-language SaaS solution for overseas hotels, with the hotel as the entry point to a service platform for Chinese travellers abroad (language, hotel services); built a mall platform, SaaS CRM and the rest of the chain on a WeChat service account and mini-program.
+Internet marketing: set the internet marketing plan and designed the mini-program app; 1.5 months after launch, 78 five-star hotels in Bali had signed as platform partners.
+Enterprise knowledge base: built from 0 to 1, covering fragmented product information, knowledge management and a company policy publishing platform.
+Cloud: planned and built the cloud infrastructure for the SaaS and mobile applications on AWS and Alibaba Cloud.
+
+GE Aviation and AVIC (Jul 2012 - Apr 2016)
+Built the team; delivered IT systems for the business side and the engineering applications for C919 aircraft R&D.
+IT applications: completed the GE Aviation Oracle EBS implementation; set up the IT service SLA, operations system and standards, and a supplier capability assessment model.
+Engineering applications: defined and implemented from 0 to 1 the international security policy required for aircraft R&D, with different policies for staff from 25 countries; led the go-live of Dimension, Deltek and Windchill.
+
+Panasonic (Nov 2007 - Jul 2012)
+Section manager for system development and operations, then for finance-center solutions, then for manufacturing solutions; promoted in 2010 to head of the IT Solution department, responsible for business consulting and project delivery across manufacturing, sales and finance.
+Sales solutions: business and IT consulting and project delivery for sales; led development of the pana-shop project, a sales management system for 500+ shops; led the team supporting the service business (national call center) on Oracle Siebel.
+Manufacturing solutions: business management consulting and IT application architecture for 80+ factories; supply-chain solutions for the energy division and part of its global supply-chain rollout; consulting on Panasonic Energy's manufacturing process optimization and high-inventory problem.
+Finance-center solutions: IT solutions for the finance center; led the project that changed 30+ sales branches from legal entities into business entities.
+System development and operations: managed project delivery and operations for all business systems; owned the development process, quality and schedule; set up R&D standards and processes; led the team through ITIL certification.
+
+BearingPoint, formerly KPMG Consulting (Oct 1999 - Nov 2007)
+Project management: understood and guided client business requirements, set the technical approach, advised on solutions, managed cost and delivered.
+Team management: built project management processes, development standards and documentation standards, and ran stage reviews against them; developed people through one-to-one mentoring, training sessions and performance reviews.
+In 2005, led the team through CMMI Level 5 certification as one of BearingPoint's global showcase projects.
+As technical lead, led the team that delivered the Cendant Mobility (Cartus) Oracle EBS implementation, a USD 200M program.
+Projects led or joined, covering business consulting, functional design, environment deployment and custom development: a semiconductor manufacturer (中纬半导体), 台升家具 (furniture) (described as Asia's largest furniture company), Oracle China's China-standard finance localization, China Eastern Airlines, 新进电子 (electronics), Daphne (footwear and apparel retail), Zhujiang Beer, UTStarcom (telecom), the national finance authority (国家财政局), and Guangzhou Airport.

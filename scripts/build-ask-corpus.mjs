@@ -105,7 +105,9 @@ const blocks = PROJECTS.map(([num, title, file]) => {
 
 // Career history, extracted once from cv/Bob_Wang_Resume_EN.pdf (phone left out).
 // Re-extract when the CV changes.
-const career = readFileSync(path.join(root, "scripts/ask-career.txt"), "utf8").trim();
+const career = readFileSync(path.join(root, "scripts/ask-career.txt"), "utf8").trim()
+  // Per-employer detail from an earlier, longer CV (BW_CNi.docx), phone left out.
+  + "\n\n" + readFileSync(path.join(root, "scripts/ask-career-detail.txt"), "utf8").trim();
 
 // Bob's own LinkedIn posts and articles, curated from linkedin.com/in/imbob, so
 // visitors who cannot reach LinkedIn still get the substance. Re-curate when he posts.
