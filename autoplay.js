@@ -25,5 +25,6 @@
   ["touchstart", "touchend", "click"].forEach((ev) => document.addEventListener(ev, kick, { passive: true }));
   let t = 0;
   addEventListener("scroll", () => { if (t) return; t = setTimeout(() => { t = 0; viaBridge(); }, 350); }, { passive: true });
-  addEventListener("load", () => setTimeout(viaBridge, 600));
+  if (document.readyState === "complete") setTimeout(viaBridge, 600);
+  else addEventListener("load", () => setTimeout(viaBridge, 600));
 })();
