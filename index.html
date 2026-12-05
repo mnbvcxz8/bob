@@ -1628,7 +1628,7 @@
         <div class="desc" data-i18n="p10_desc">A family of apps for iPhone, iPad, Apple Watch and Mac. They write down what you hear with the translation under each line, and caption your calls in your language — on the device, with no account.</div>
         <div class="tags"><span class="st live" data-i18n="st_live">Live</span><span data-i18n="dom_10">Speech · Translation</span><span data-i18n="team_solo">Solo · AI-assisted</span></div>
       </li>
-      <li class="work-row" data-slot="6" data-tags="live auto reasoning" data-href="./forecastru.html" data-img="./work/11c.webp" data-video="./work/v/11c.mp4" data-poster="./work/v/11c.webp">
+      <li class="work-row" data-slot="6" data-tags="live auto reasoning" data-href="./forecastru.html" data-links="monitor:https://mota.vehicledesign.studio/" data-img="./work/11c.webp" data-video="./work/v/11c.mp4" data-poster="./work/v/11c.webp">
         <video class="wk-img" muted loop playsinline webkit-playsinline x5-playsinline preload="none" data-poster="./work/v/11c.webp" data-src="./work/v/11c.mp4" aria-hidden="true"></video>
         <div class="wk-head"><span class="num">07</span><span class="title">ForecastRU</span><span class="year">2026</span></div>
         <div class="desc" data-i18n="p11_desc">Four models trained separately for Russia's new-car market, one per powertrain, each held to a rolling backtest before it ships. 136 experiments, including TimesFM and Chronos-2; total-market error one month ahead: 6.0%.</div>
@@ -1973,6 +1973,7 @@
   // site, its App Store pages. Shown beside the case-study / site button.
   const LINK_LABELS = {
     site: ["Official site", "访问官网"],
+    monitor: ["Live dashboard", "打开预测看板"],
     appstore: ["App Store", "App Store 下载"],
     iphone: ["App Store · iPhone", "iPhone 版下载"],
     mac: ["Mac App Store", "Mac 版下载"],
@@ -2043,13 +2044,13 @@
    the § 00 ASK answers drive through window.workFilter.cite(). */
 (() => {
   Object.assign(I18N.en, {
-    wk_open: "Open case study", wk_visit: "Visit the site", wl_site: "Official site", wl_appstore: "App Store", wl_iphone: "App Store · iPhone", wl_mac: "Mac App Store", wf_all: "All", wf_live: "Try it now", wf_auto: "Automotive", wf_enterprise: "Enterprise AI", wf_agents: "Talk to act", wf_translation: "Translation", wf_reasoning: "Models & reasoning", wf_tools: "Everyday tools",
+    wk_open: "Open case study", wk_visit: "Visit the site", wl_site: "Official site", wl_monitor: "Live dashboard", wl_appstore: "App Store", wl_iphone: "App Store · iPhone", wl_mac: "Mac App Store", wf_all: "All", wf_live: "Try it now", wf_auto: "Automotive", wf_enterprise: "Enterprise AI", wf_agents: "Talk to act", wf_translation: "Translation", wf_reasoning: "Models & reasoning", wf_tools: "Everyday tools",
     st_live: "Live", st_proto: "Prototype", team_solo: "Solo · AI-assisted",
     dom_1: "Intelligent vehicles", dom_2: "Automotive · Agentic", dom_3: "iOS · Translation", dom_4: "AI travel planning",
     dom_5: "Germany job aggregation", dom_6: "Divination · Agentic", dom_7: "Civic · Locale", dom_8: "Agentic UI · Travel", dom_9: "Reasoning · Divination", dom_10: "Speech · Translation", dom_11: "Forecasting · Model training", dom_12: "macOS · Developer tools", dom_13: "Enterprise systems · Agents", st_beta: "Private beta", st_pilot: "Pilot", st_internal: "Internal tool",
   });
   Object.assign(I18N.zh, {
-    wk_open: "查看案例", wk_visit: "访问网站", wl_site: "访问官网", wl_appstore: "App Store 下载", wl_iphone: "iPhone 版下载", wl_mac: "Mac 版下载", wf_all: "全部", wf_live: "可试用", wf_auto: "汽车", wf_enterprise: "企业 AI", wf_agents: "对话即操作", wf_translation: "翻译", wf_reasoning: "模型与推理", wf_tools: "效率工具",
+    wk_open: "查看案例", wk_visit: "访问网站", wl_site: "访问官网", wl_monitor: "打开预测看板", wl_appstore: "App Store 下载", wl_iphone: "iPhone 版下载", wl_mac: "Mac 版下载", wf_all: "全部", wf_live: "可试用", wf_auto: "汽车", wf_enterprise: "企业 AI", wf_agents: "对话即操作", wf_translation: "翻译", wf_reasoning: "模型与推理", wf_tools: "效率工具",
     st_live: "已上线", st_proto: "原型", team_solo: "独立 · AI 辅助",
     dom_1: "智能整车", dom_2: "汽车 · 智能体", dom_3: "iOS · 翻译", dom_4: "AI 行程定制",
     dom_5: "德国招聘信息聚合", dom_6: "易学 · 智能体", dom_7: "民生 · 本地", dom_8: "智能体界面 · 旅行", dom_9: "推理 · 占卜", dom_10: "语音 · 翻译", dom_11: "预测 · 模型训练", dom_12: "macOS · 开发者工具", dom_13: "企业系统 · 智能体", st_beta: "内测中", st_pilot: "试运行", st_internal: "内部工具",
