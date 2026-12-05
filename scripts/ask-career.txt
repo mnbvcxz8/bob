@@ -3,7 +3,7 @@ AI Engineering and Innovation
 Electric Mobility and Robotics | Digital Transformation
 Based in Shanghai, China. Email: wangbo77@hotmail.com
 Professional Summary
-AI engineering and product innovation executive with experience at Tesla, KPMG Consulting and GE, combining 20+ years in technology with 3.5 years of hands-on Generative AI (AIGC) work. Experience includes CTO, Group Vice President and product leadership roles.
+AI engineering and product innovation executive with experience at Tesla, KPMG Consulting and GE, combining 20+ years in technology with 4 years of hands-on Generative AI (AIGC) work. Experience includes CTO, Group Vice President and product leadership roles.
 Builds LLM applications, multi-model AI workflows and engineering platforms across electric mobility and robotics. System expertise spans E&E, TSP, OTA, HMI and WCS. Built cross-functional engineering organizations of more than 150 people and aligned China and international teams on product priorities and delivery.
 Core Competencies
 Generative AI and LLM Applications: Knowledge assistants, AIGC-enabled robot scheduling and in-vehicle virtual-assistant concepts.
