@@ -351,7 +351,7 @@
   .work-row:first-child { border-top: 0; }
   .wk-img { display: none; }
   video.wk-img { background: #111; }
-  .wk-head { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: baseline; column-gap: 10px; }
+  .wk-head { display: grid; grid-template-columns: 26px minmax(0, 1fr); align-items: baseline; column-gap: 10px; }
   .work-row .num { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .06em; color: var(--mute-2); transition: color .5s var(--ease); }
   .work-row .title {
     position: relative; justify-self: start;
@@ -362,8 +362,7 @@
     content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; border-radius: 2px;
     background: var(--chroma); transform: scaleX(0); transform-origin: left; transition: transform .9s var(--ease);
   }
-  .work-row .year { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .06em; color: var(--mute-2); transition: color .5s var(--ease); }
-  .work-row.on .num, .work-row.on .year { color: var(--ink); }
+  .work-row.on .num { color: var(--ink); }
   .work-row.on .title { color: var(--ink); transform: translateX(4px); }
   .work-row.on .title::after { transform: scaleX(1); }
   .work-row:hover .title { color: #9a9a9a; }
@@ -391,7 +390,7 @@
     }
     .work-row:active .wk-img { transform: scale(.98); }
     .work-row .title { color: var(--ink); font-size: clamp(24px, 6vw, 32px); }
-    .work-row .num, .work-row .year { color: var(--mute); }
+    .work-row .num { color: var(--mute); }
     .work-row .title::after { display: none; }
     .work-row .desc { display: block; margin-top: 12px; font-size: 14.5px; line-height: 1.55; color: #4d4d4d; }
     .work-row .tags {
@@ -1659,79 +1658,79 @@
       <ul class="work-list" id="work">
       <li class="work-row" data-slot="0" data-tags="enterprise" data-href="./crm-agent.html" data-img="./work/13.webp" data-video="./work/v/13.mp4" data-poster="./work/v/13.webp">
         <video class="wk-img" muted loop playsinline webkit-playsinline x5-playsinline preload="none" data-poster="./work/v/13.webp" data-src="./work/v/13.mp4" aria-hidden="true"></video>
-        <div class="wk-head"><span class="num">01</span><span class="title">ERP/CRM Agent</span><span class="year">2026</span></div>
+        <div class="wk-head"><span class="num">01</span><span class="title">ERP/CRM Agent</span></div>
         <div class="desc" data-i18n="p13_desc">Bringing AI agents into legacy enterprise systems without rebuilding them. A controlled execution layer enables agents to interact with existing CRM workflows while preserving human approval for sensitive operations.</div>
         <div class="tags"><span class="st proto" data-i18n="st_pilot">Pilot</span><span data-i18n="dom_13">Enterprise systems · Agents</span><span data-i18n="role_p13">Architecture · Engineering</span></div>
       </li>
       <li class="work-row" data-slot="1" data-tags="live auto enterprise" data-href="./product-design-studio.html" data-links="site:https://www.vehicledesign.studio/" data-img="./work/01.webp" data-video="./work/v/01d.mp4" data-poster="./work/v/01d.webp">
         <video class="wk-img" muted loop playsinline webkit-playsinline x5-playsinline preload="none" data-poster="./work/v/01d.webp" data-src="./work/v/01d.mp4" aria-hidden="true"></video>
-        <div class="wk-head"><span class="num">02</span><span class="title">Product Design Studio</span><span class="year">2025</span></div>
+        <div class="wk-head"><span class="num">02</span><span class="title">Product Design Studio</span></div>
         <div class="desc" data-i18n="p1_desc">Turning human intent into engineering reality. A structured product-definition framework that connects user needs, scenarios, product capabilities and technical requirements — transforming 3,400+ engineering requirements into approximately 250 reusable product functions.</div>
         <div class="tags"><span class="st live" data-i18n="st_live">Live</span><span data-i18n="dom_1">Intelligent vehicles</span><span data-i18n="role_p1">Product definition · Architecture · Engineering</span></div>
       </li>
       <li class="work-row" data-slot="2" data-tags="auto enterprise" data-href="./pixelforge-artifax.html" data-img="./work/02.webp" data-video="./work/v/02c.mp4" data-poster="./work/v/02c.webp">
         <video class="wk-img" muted loop playsinline webkit-playsinline x5-playsinline preload="none" data-poster="./work/v/02c.webp" data-src="./work/v/02c.mp4" aria-hidden="true"></video>
-        <div class="wk-head"><span class="num">03</span><span class="title">PixelForge/Artifex</span><span class="year">2024</span></div>
+        <div class="wk-head"><span class="num">03</span><span class="title">PixelForge/Artifex</span></div>
         <div class="desc" data-i18n="p2_desc">An AI-powered product design engine that transforms feature descriptions into structured requirements, HMX specifications, UI designs and interactive prototypes through a multi-stage, multi-model workflow.</div>
         <div class="tags"><span class="st proto" data-i18n="st_proto">Prototype</span><span data-i18n="dom_2">Automotive · Agentic</span><span data-i18n="role_p2">Architecture · Engineering</span></div>
       </li>
       <li class="work-row" data-slot="3" data-tags="live translation" data-href="https://www.gistory.work/sublay/" data-links="appstore:https://apps.apple.com/app/id6758927997" data-img="./work/03.webp" data-shape="portrait" data-ratio="0.5618" data-pposter="./work/v/03pb.webp" data-pvideo="./work/v/03pb.mp4" data-video="./work/v/03.mp4" data-poster="./work/v/03.webp">
         <video class="wk-img" muted loop playsinline webkit-playsinline x5-playsinline preload="none" data-poster="./work/v/03.webp" data-src="./work/v/03.mp4" aria-hidden="true"></video>
-        <div class="wk-head"><span class="num">04</span><span class="title">Sublay</span><span class="year">2025</span></div>
+        <div class="wk-head"><span class="num">04</span><span class="title">Sublay</span></div>
         <div class="desc" data-i18n="p3_desc">An on-device translation experience for iOS. Translate any screen while preserving its original layout, combining screen recognition, text extraction and contextual translation.</div>
         <div class="tags"><span class="st live" data-i18n="st_live">Live</span><span data-i18n="dom_3">iOS · Translation</span><span data-i18n="role_p3">Product definition · Engineering</span></div>
       </li>
       <li class="work-row" data-slot="4" data-tags="live agents" data-href="./waycraft.html" data-img="./work/04.webp" data-video="./work/v/04b.mp4" data-poster="./work/v/04b.webp">
         <video class="wk-img" muted loop playsinline webkit-playsinline x5-playsinline preload="none" data-poster="./work/v/04b.webp" data-src="./work/v/04b.mp4" aria-hidden="true"></video>
-        <div class="wk-head"><span class="num">05</span><span class="title">Waycraft</span><span class="year">2025</span></div>
+        <div class="wk-head"><span class="num">05</span><span class="title">Waycraft</span></div>
         <div class="desc" data-i18n="p4_desc">A conversational AI travel planner that turns natural-language requests into structured itineraries and interactive map-based journeys.</div>
         <div class="tags"><span class="st live" data-i18n="st_live">Live</span><span data-i18n="dom_4">AI travel planning</span><span data-i18n="role_p4">Product definition · Engineering</span></div>
       </li>
       <li class="work-row" data-slot="5" data-tags="live translation" data-href="https://www.gistory.work/" data-links="iphone:https://apps.apple.com/app/id6836165709|mac:https://apps.apple.com/app/id6836200505" data-img="./work/10c.webp" data-video="./work/v/10d.mp4" data-poster="./work/v/10d.webp">
         <video class="wk-img" muted loop playsinline webkit-playsinline x5-playsinline preload="none" data-poster="./work/v/10d.webp" data-src="./work/v/10d.mp4" aria-hidden="true"></video>
-        <div class="wk-head"><span class="num">06</span><span class="title">Gistory</span><span class="year">2026</span></div>
+        <div class="wk-head"><span class="num">06</span><span class="title">Gistory</span></div>
         <div class="desc" data-i18n="p10_desc">A cross-device speech and translation ecosystem for iPhone, iPad, Apple Watch and Mac, designed for real-time understanding with on-device processing.</div>
         <div class="tags"><span class="st live" data-i18n="st_live">Live</span><span data-i18n="dom_10">Speech · Translation</span><span data-i18n="role_p10">Product definition · Engineering</span></div>
       </li>
       <li class="work-row" data-slot="6" data-tags="live auto reasoning" data-href="./forecastru.html" data-links="monitor:https://mota.vehicledesign.studio/" data-img="./work/11c.webp" data-video="./work/v/11c.mp4" data-poster="./work/v/11c.webp">
         <video class="wk-img" muted loop playsinline webkit-playsinline x5-playsinline preload="none" data-poster="./work/v/11c.webp" data-src="./work/v/11c.mp4" aria-hidden="true"></video>
-        <div class="wk-head"><span class="num">07</span><span class="title">ForecastRU</span><span class="year">2026</span></div>
+        <div class="wk-head"><span class="num">07</span><span class="title">ForecastRU</span></div>
         <div class="desc" data-i18n="p11_desc">A powertrain-specific forecasting system for Russia's automotive market. Four independently trained models, validated through 136 experiments and rolling backtests, achieving 6.0% one-month-ahead total-market error.</div>
         <div class="tags"><span class="st live" data-i18n="st_live">Live</span><span data-i18n="dom_11">Forecasting · Model training</span><span data-i18n="role_p11">Model training · Engineering</span></div>
       </li>
       <li class="work-row" data-slot="7" data-tags="tools" data-href="./shelr.html" data-img="./work/12.webp" data-shape="portrait" data-ratio="0.5625" data-pposter="./work/v/12p.webp" data-pvideo="./work/v/12p.mp4" data-video="./work/v/12.mp4" data-poster="./work/v/12.webp">
         <video class="wk-img" muted loop playsinline webkit-playsinline x5-playsinline preload="none" data-poster="./work/v/12.webp" data-src="./work/v/12.mp4" aria-hidden="true"></video>
-        <div class="wk-head"><span class="num">08</span><span class="title">Shelr</span><span class="year">2026</span></div>
+        <div class="wk-head"><span class="num">08</span><span class="title">Shelr</span></div>
         <div class="desc" data-i18n="p12_desc">A lightweight native macOS terminal combining local and SSH sessions with an integrated browser, designed for developers working with AI coding agents.</div>
         <div class="tags"><span class="st proto" data-i18n="st_beta">Private beta</span><span data-i18n="dom_12">macOS · Developer tools</span><span data-i18n="role_p12">Engineering</span></div>
       </li>
       <li class="work-row" data-slot="8" data-tags="live translation tools" data-href="./dejob.html" data-img="./work/05.webp" data-video="./work/v/05b.mp4" data-poster="./work/v/05b.webp">
         <video class="wk-img" muted loop playsinline webkit-playsinline x5-playsinline preload="none" data-poster="./work/v/05b.webp" data-src="./work/v/05b.mp4" aria-hidden="true"></video>
-        <div class="wk-head"><span class="num">09</span><span class="title">DEjob</span><span class="year">2025</span></div>
+        <div class="wk-head"><span class="num">09</span><span class="title">DEjob</span></div>
         <div class="desc" data-i18n="p5_desc">Making Germany's job market more accessible to Chinese-speaking users through a unified job discovery and translation experience.</div>
         <div class="tags"><span class="st live" data-i18n="st_live">Live</span><span data-i18n="dom_5">Germany job aggregation</span><span data-i18n="role_p5">Product definition · Engineering</span></div>
       </li>
       <li class="work-row" data-slot="9" data-tags="reasoning" data-href="./foresee.html" data-img="./work/06.webp" data-video="./work/v/06b.mp4" data-poster="./work/v/06b.webp">
         <video class="wk-img" muted loop playsinline webkit-playsinline x5-playsinline preload="none" data-poster="./work/v/06b.webp" data-src="./work/v/06b.mp4" aria-hidden="true"></video>
-        <div class="wk-head"><span class="num">10</span><span class="title">Foresee / 境见</span><span class="year">2025</span></div>
+        <div class="wk-head"><span class="num">10</span><span class="title">Foresee / 境见</span></div>
         <div class="desc" data-i18n="p6_desc">An AI reasoning system built around classical Chinese philosophy, combining a curated knowledge base with structured reasoning and case-based retrieval.</div>
         <div class="tags"><span class="st proto" data-i18n="st_proto">Prototype</span><span data-i18n="dom_6">Divination · Agentic</span><span data-i18n="role_p6">Reasoning design · Engineering</span></div>
       </li>
       <li class="work-row" data-slot="10" data-tags="tools" data-href="./notisa.html" data-img="./work/07.webp" data-video="./work/v/07b.mp4" data-poster="./work/v/07b.webp">
         <video class="wk-img" muted loop playsinline webkit-playsinline x5-playsinline preload="none" data-poster="./work/v/07b.webp" data-src="./work/v/07b.mp4" aria-hidden="true"></video>
-        <div class="wk-head"><span class="num">11</span><span class="title">Notisa</span><span class="year">2025</span></div>
+        <div class="wk-head"><span class="num">11</span><span class="title">Notisa</span></div>
         <div class="desc" data-i18n="p7_desc">A location-aware personal assistant for German administrative deadlines, local holidays and public benefit schedules.</div>
         <div class="tags"><span class="st proto" data-i18n="st_proto">Prototype</span><span data-i18n="dom_7">Civic · Locale</span><span data-i18n="role_p7">Product definition · Engineering</span></div>
       </li>
       <li class="work-row" data-slot="11" data-tags="live agents" data-href="./guru.html" data-img="./work/08.webp" data-video="./work/v/08c.mp4" data-poster="./work/v/08c.webp">
         <video class="wk-img" muted loop playsinline webkit-playsinline x5-playsinline preload="none" data-poster="./work/v/08c.webp" data-src="./work/v/08c.mp4" aria-hidden="true"></video>
-        <div class="wk-head"><span class="num">12</span><span class="title">Guru</span><span class="year">2026</span></div>
+        <div class="wk-head"><span class="num">12</span><span class="title">Guru</span></div>
         <div class="desc" data-i18n="p8_desc">An agentic travel discovery interface that transforms natural-language requests into dynamic exploration of real-world destinations and travel content.</div>
         <div class="tags"><span class="st live" data-i18n="st_live">Live</span><span data-i18n="dom_8">Agentic UI · Travel</span><span data-i18n="role_p8">Product definition · Engineering</span></div>
       </li>
       <li class="work-row" data-slot="12" data-tags="reasoning" data-href="./yinian.html" data-img="./work/09.webp" data-shape="portrait" data-ratio="0.4609" data-pposter="./work/v/09p.webp" data-trio="./Yinian/screens/home.webp|./Yinian/screens/result.webp|./Yinian/screens/detail.webp">
         <img class="wk-img" src="./work/09.webp" alt="" loading="lazy" decoding="async">
-        <div class="wk-head"><span class="num">13</span><span class="title">一念 / One Thought</span><span class="year">2026</span></div>
+        <div class="wk-head"><span class="num">13</span><span class="title">一念 / One Thought</span></div>
         <div class="desc" data-i18n="p9_desc">A multi-model reasoning framework combining domain-specific knowledge, supervised fine-tuning and reinforcement learning to improve structured decision-making and self-evaluation.</div>
         <a class="wk-fig" href="./yinian.html#training"><img src="./Yinian/sft-rl-thumb.webp" alt="" width="720" height="480" loading="lazy" decoding="async"><span data-i18n="fig_train">Training pipeline · SFT → RL ↗</span></a>
         <div class="tags"><span class="st proto" data-i18n="st_proto">Prototype</span><span data-i18n="dom_9">Reasoning · Divination</span><span data-i18n="role_p9">Model training · Reasoning design · Engineering</span></div>
@@ -2306,7 +2305,7 @@
     const mk = (tag, cls, text) => { const e = document.createElement(tag); e.className = cls; if (text != null) e.textContent = text; return e; };
     const phase = mk("div", "sw-phase"); const dot = mk("i", st.classList.contains("live") ? "live" : "");
     phase.append(dot, `${st.textContent} · ${spans[1].textContent}`);
-    const role = mk("div", "sw-role"); role.append(mk("b", "", spans[2].textContent), `  ·  ${r.querySelector(".year").textContent}`);
+    const role = mk("div", "sw-role"); role.append(mk("b", "", spans[2].textContent));
     const a = mk("a", "sw-go", ext ? (zh() ? "访问网站" : "Visit the site") : (zh() ? "查看案例" : "Open case study"));
     a.append(mk("i", "", "↗"));
     a.href = r.dataset.href; a.dataset.magnetic = ""; if (ext) { a.target = "_blank"; a.rel = "noopener"; }
