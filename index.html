@@ -1055,6 +1055,7 @@
   .ask-id .nm, .ask-id .tg { font-family: "Fraunces", Georgia, serif; font-style: italic; font-weight: 500; letter-spacing: -0.01em; }
   html[lang="zh"] .ask-id .nm, html[lang="zh"] .ask-id .tg { font-family: "Songti SC", "STSong", "Source Han Serif SC", "Noto Serif SC", "SimSun", serif; font-style: normal; font-weight: 600; }
   .ask-intro .a-text { font-size: clamp(19px, 1.7vw, 25px); line-height: 1.5; color: var(--ink); letter-spacing: -0.014em; }
+  .ask-turn.ask-intro .a-text .a-para { font-size: 1em; line-height: 1.5; color: var(--ink); max-width: 40em; }
   .ask-turn .a-text {
     font-size: clamp(17px, 1.45vw, 21px); line-height: 1.6; letter-spacing: -0.008em;
     color: var(--ink-2); margin: 0;
@@ -2715,8 +2716,8 @@
       tagline: "Turning AI into Real-World Products and Engineering Systems.",
       text: "20+ years of technology and product leadership across *AI, automotive, robotics and enterprise platforms*. From building engineering organizations and defining complex products to architecting and shipping AI-powered solutions." },
     zh: { name: "王波", title: "AI 与技术创新",
-      tagline: "把 AI 变成真正落地的产品与工程系统。",
-      text: "20 多年技术与产品领导经验，横跨 *AI、汽车、机器人与企业平台*。从组建工程团队、定义复杂产品，到设计架构并交付 AI 驱动的解决方案。" },
+      tagline: "让 AI 从技术能力走向真实产品与工程落地。",
+      text: "拥有 20 余年技术与产品管理经验，历任 CTO、集团副总裁及产品负责人。职业经历横跨*人工智能、汽车、电动出行、机器人及企业数字化*。\n具备从技术战略、产品定义、系统架构到研发交付的端到端能力。近年来持续深耕生成式 AI 与大模型工程化，探索 AI 在产品研发、智能交互、企业系统及工业场景中的实际应用。" },
   };
 
   const QUICK = {
@@ -2844,9 +2845,14 @@
     intro.replaceChildren();
     if (!typed) {
       intro.classList.remove("typing");
-      text.split(/(\*[^*]+\*)/).filter(Boolean).forEach((part) => {
-        const em = part.startsWith("*");
-        intro.append(em ? Object.assign(document.createElement("em"), { textContent: part.slice(1, -1) }) : part);
+      // Same shape as type(): first paragraph in .a-lead, each later one in .a-para.
+      text.split("\n").forEach((para, k) => {
+        const line = Object.assign(document.createElement("span"), { className: k ? "a-para" : "a-lead" });
+        para.split(/(\*[^*]+\*)/).filter(Boolean).forEach((part) => {
+          const em = part.startsWith("*");
+          line.append(em ? Object.assign(document.createElement("em"), { textContent: part.slice(1, -1) }) : part);
+        });
+        intro.append(line);
       });
       return;
     }
