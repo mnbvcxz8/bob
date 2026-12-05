@@ -718,9 +718,29 @@
     background: var(--chroma); -webkit-background-clip: text; background-clip: text; color: transparent;
   }
   .cv-cap { font-size: clamp(15px, 1.25vw, 19px); color: var(--ink-2); max-width: 30ch; line-height: 1.4; }
-  .cv-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; max-width: 56ch; }
-  .cv-list li { display: grid; gap: 3px; font-size: clamp(15px, 1.25vw, 19px); line-height: 1.4; color: var(--ink-2); }
-  .cv-list b { color: var(--ink); font-weight: 600; letter-spacing: -0.01em; }
+  .cv-fig.is-list { display: block; }
+  .cv-list {
+    list-style: none; margin: 0; padding: 0; max-width: 980px;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(20px, 3vw, 48px);
+  }
+  .cv-list li { border-top: 1px solid rgba(10,10,10,.16); padding-top: 14px; }
+  .cv-li-head { display: flex; flex-direction: column; gap: 10px; color: inherit; text-decoration: none; }
+  .cv-li-n {
+    font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute);
+  }
+  .cv-li-name {
+    font-size: clamp(28px, 3.1vw, 52px); font-weight: 600; letter-spacing: -0.045em; line-height: 1;
+    background: var(--chroma); -webkit-background-clip: text; background-clip: text; color: transparent;
+    width: fit-content;
+  }
+  .cv-li-head:hover .cv-li-n, .cv-li-head:focus-visible .cv-li-n { color: var(--ink); }
+  .cv-li-text { margin: 12px 0 0; font-size: clamp(14px, 1.1vw, 17px); line-height: 1.5; color: var(--ink-2); }
+  @media (max-width: 760px) {
+    .cv-list { grid-template-columns: 1fr; gap: 16px; }
+    .cv-li-head { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 12px; }
+    .cv-li-name { order: -1; font-size: 26px; }
+    .cv-li-text { margin-top: 6px; font-size: 14px; }
+  }
   .cv-ask {
     margin-top: 30px; display: inline-flex; align-items: center; gap: 10px;
     font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
@@ -2405,13 +2425,13 @@
       zh: ["普洛斯机器人", "CTO 兼集团副总裁", "从零搭建、统一调度异构机器人的中央控制系统", "普洛斯"] },
     { p: 4, from: 2024.75, to: null, yrs: "2024–", kpi: null,
       en: ["ATOM Automotive", "Head of Product & AI", [
-        ["PDS (Product Design Studio)", "Defining vehicles around real user scenarios — From Human Intent to Engineering Reality."],
-        ["Artifex", "Turning product features into interactive HMX prototypes in just 10 minutes."],
-        ["ForecastRU", "Trained an ensemble of four models, achieving a 6.0% sales forecast error rate."]], "ATOM"],
+        ["PDS", "Product Design Studio", "Defining vehicles around real user scenarios — From Human Intent to Engineering Reality.", "./product-design-studio.html"],
+        ["Artifex", "PixelForge", "Turning product features into interactive HMX prototypes in just 10 minutes.", "./pixelforge-artifax.html"],
+        ["ForecastRU", "Sales forecasting", "Trained an ensemble of four models, achieving a 6.0% sales forecast error rate.", "./forecastru.html"]], "ATOM"],
       zh: ["ATOM 汽车", "产品与 AI 负责人", [
-        ["PDS（Product Design Studio）", "以用户场景定义汽车——打通从人类意图到工程现实的完整链路（From Human Intent to Engineering Reality）。"],
-        ["Artifex", "10 分钟内将产品功能转化为可交互的 HMX 原型。"],
-        ["ForecastRU", "融合训练四大预测模型，将销售预测误差率收敛至 6.0%"]], "ATOM"] },
+        ["PDS", "Product Design Studio", "以用户场景定义汽车——打通从人类意图到工程现实的完整链路（From Human Intent to Engineering Reality）。", "./product-design-studio.html"],
+        ["Artifex", "PixelForge", "10 分钟内将产品功能转化为可交互的 HMX 原型。", "./pixelforge-artifax.html"],
+        ["ForecastRU", "销量预测", "融合训练四大预测模型，将销售预测误差率收敛至 6.0%", "./forecastru.html"]], "ATOM"] },
   ];
 
   const $ = (id) => document.getElementById(id);
@@ -2465,11 +2485,17 @@
     const role = mk("div", "cv-ro"); role.append(mk("b", "", ro), `  ·  ${yrs}`);
     const fig = mk("div", "cv-fig");
     if (Array.isArray(cap)) {
-      // A role told through its products: one line per product, name first.
-      const list = mk("ul", "cv-list");
-      for (const [name, text] of cap) {
-        const li = mk("li", ""); li.append(mk("b", "", name), mk("span", "", text)); list.append(li);
-      }
+      // A role told through its products: one column each, numbered, the name
+      // set like the other roles' figures and linked to its case study.
+      fig.classList.add("is-list");
+      const list = mk("ol", "cv-list");
+      cap.forEach(([name, sub, text, href], k) => {
+        const li = mk("li", "");
+        const head = mk("a", "cv-li-head"); head.href = href;
+        head.append(mk("span", "cv-li-n", `0${k + 1} · ${sub}`), mk("b", "cv-li-name", name));
+        li.append(head, mk("p", "cv-li-text", text));
+        list.append(li);
+      });
       fig.append(list);
     } else {
       fig.append(mk("span", "cv-kpi", r.kpi[L === "zh" ? 1 : 0]), mk("span", "cv-cap", cap));
