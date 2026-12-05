@@ -1044,6 +1044,16 @@
   }
   .ask-turn .a { grid-column: 2; margin-top: 14px; max-width: min(100%, 1240px); }
   .ask-intro .a { margin-top: 0; }
+  .ask-id { margin-bottom: clamp(16px, 2.2vw, 26px); }
+  .ask-id .nm { font-size: clamp(36px, 4.4vw, 68px); font-weight: 600; letter-spacing: -0.045em; line-height: 1; color: var(--ink); }
+  .ask-id .ti {
+    margin-top: 14px; font-family: var(--f-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute);
+  }
+  .ask-id .tg {
+    margin-top: clamp(14px, 1.8vw, 22px); font-size: clamp(22px, 2.3vw, 34px); line-height: 1.25; color: var(--ink);
+    font-family: "Fraunces", Georgia, serif; font-style: italic; letter-spacing: -0.01em;
+  }
+  html[lang="zh"] .ask-id .tg { font-family: "Songti SC", "STSong", "Source Han Serif SC", "Noto Serif SC", "SimSun", serif; font-style: normal; font-weight: 600; }
   .ask-intro .a-text { font-size: clamp(19px, 1.7vw, 25px); line-height: 1.5; color: var(--ink); letter-spacing: -0.014em; }
   .ask-turn .a-text {
     font-size: clamp(17px, 1.45vw, 21px); line-height: 1.6; letter-spacing: -0.008em;
@@ -1557,7 +1567,7 @@
       <ol class="ask-log" id="ask-log" aria-live="polite">
         <li class="ask-turn ask-intro">
           <span class="tag" aria-hidden="true">A.00</span>
-          <div class="a"><p class="a-text" id="ask-intro"></p></div>
+          <div class="a"><div class="ask-id" id="ask-id"></div><p class="a-text" id="ask-intro"></p></div>
         </li>
       </ol>
 
@@ -2699,10 +2709,14 @@
       sectionNote: { en: "The page is now on the About section, where the three parts sit side by side.", zh: "页面已移到「关于」，三段经历在这里并排列出。" } },
   ];
 
-  // A.00 — the old hero line, now said by the index itself.
+  // A.00 — who he is: name, title and tagline set as a heading, then the line typed out.
   const INTRO = {
-    en: "Bob Wang has spent twenty-plus years in technology, as CTO, group vice president and head of product, across enterprise software, *electric mobility and robotics*; the last four in hands-on AI engineering. Thirteen of his projects are indexed here. Ask about any of them, or start with a question below.",
-    zh: "Bob Wang 做了二十多年技术，当过 CTO、集团副总裁和产品负责人，经历过企业软件、*智能出行和机器人*几个领域，最近四年专注 AI 工程。这里收录了他近期的十三个作品，想了解什么直接问，或者从下面的问题开始。",
+    en: { name: "Bob Wang", title: "AI & Technology Executive",
+      tagline: "Turning AI into Real-World Products and Engineering Systems.",
+      text: "20+ years of technology and product leadership across AI, automotive, robotics and enterprise platforms. From building engineering organizations and defining complex products to architecting and shipping AI-powered solutions." },
+    zh: { name: "Bob Wang", title: "AI 与技术高管",
+      tagline: "把 AI 变成真正落地的产品与工程系统。",
+      text: "20 多年技术与产品领导经验，横跨 AI、汽车、机器人与企业平台。从组建工程团队、定义复杂产品，到设计架构并交付 AI 驱动的解决方案。" },
   };
 
   const QUICK = {
@@ -2822,8 +2836,11 @@
 
   const intro = $("#ask-intro");
   let introDone = false;
+  const introId = $("#ask-id");
   function renderIntro(typed) {
-    const text = INTRO[isZh() ? "zh" : "en"];
+    const it = INTRO[isZh() ? "zh" : "en"], text = it.text;
+    const line = (cls, t) => Object.assign(document.createElement("div"), { className: cls, textContent: t });
+    introId.replaceChildren(line("nm", it.name), line("ti", it.title), line("tg", it.tagline));
     intro.replaceChildren();
     if (!typed) {
       intro.classList.remove("typing");
