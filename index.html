@@ -1121,6 +1121,7 @@
     border-radius: 50%; background: #6fa07e; animation: live-ping 1.8s ease-out infinite;
   }
   .ask-quick button.is-live::after { content: " ↗"; color: var(--mute); }
+  .ask-quick button.is-live:hover { background: var(--ink); color: #fff; }   /* same specificity as the base rule: restate it */
   .ask-quick button.is-live:hover::after { color: rgba(255,255,255,.6); }
   .ask-quick button.is-live:hover::before { color: inherit; }
   @keyframes live-ping {
