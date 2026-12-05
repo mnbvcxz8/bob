@@ -12,7 +12,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PROJECTS = [
   ["01", "ERP/CRM Agent", "crm-agent.html"],
   ["02", "Product Design Studio", "product-design-studio.html"],
-  ["03", "PixelForge/Artifax", "pixelforge-artifax.html"],
+  ["03", "PixelForge/Artifex", "pixelforge-artifax.html"],
   ["04", "Sublay", "sublay.html"],
   ["05", "Waycraft", "waycraft.html"],
   ["06", "Gistory", "gistory.html"],

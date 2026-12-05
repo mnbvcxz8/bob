@@ -51,7 +51,7 @@ PAGES = [
      "产品与 AI 负责人，曾任 CTO、集团副总裁。13 个 AI 作品：智能汽车产品定义、AI 原型、翻译与语音 App、预测模型、终端工具、老系统的 AI 入口，多数独立完成并已上线。"),
     ("product-design-studio.html", "pds", "pds", "Product Design Studio", "Product Design Studio｜王波 AI 作品集",
      "从人的意图，到工程的现实。一套 AI 框架把 3,400 条工程需求变成约 250 个产品能力，场景设计从一句话推到规格。"),
-    ("pixelforge-artifax.html", "artifax", "artifax", "PixelForge/Artifax", "PixelForge/Artifax｜王波 AI 作品集",
+    ("pixelforge-artifax.html", "artifax", "artifax", "PixelForge/Artifex", "PixelForge/Artifex｜王波 AI 作品集",
      "一句话描述功能，几分钟变成可点击的座舱界面原型。带领 4 名工程师搭建的 AI 工作流。"),
     ("sublay.html", "sublay", "sublay", "Sublay", "Sublay｜王波 AI 作品集",
      "轻点 iPhone 背面两下，任何屏幕换成你的语言，每一行留在原位。识别和翻译都在手机上完成。"),

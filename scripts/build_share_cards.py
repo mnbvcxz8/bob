@@ -5,7 +5,7 @@ Layout: 3×3 work-grid (8 project tiles + 'Bob · 王波 / PORTFOLIO' brand tile
 the bottom-right slot). The project page being shared gets its tile boosted
 with its accent colour outline + glow; on the index card no tile is focal,
 and the three "weak" tiles (PDS / Waycraft / DEjob) sit at low saturation
-so the visually-strong logos (Artifax, Translay, Foresee, Notisa) carry the
+so the visually-strong logos (Artifex, Translay, Foresee, Notisa) carry the
 card.
 
 Usage:
@@ -67,10 +67,10 @@ PROJECTS = [
          html="product-design-studio.html",
          title="产品设计工作室｜王波 作品集",
          desc ="从人的意图，到工程的现实。"),
-    dict(slot=2, slug="artifax",  code="02", short="ARTIFAX",  logo="artifax",
+    dict(slot=2, slug="artifax",  code="02", short="ARTIFEX",  logo="artifax",
          accent=(194, 104, 44), style="branded",
          html="pixelforge-artifax.html",
-         title="PixelForge/Artifax｜王波 作品集",
+         title="PixelForge/Artifex｜王波 作品集",
          desc ="一个会读你的座舱。"),
     dict(slot=3, slug="translay", code="03", short="TRANSLAY", logo="translay",
          accent=(54, 105, 213), style="branded",

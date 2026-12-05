@@ -41,7 +41,7 @@ function tools(bridge) {
     },
     {
       name: "filterWork",
-      description: "Filter the work index to one kind of work. Tags, with the Chinese button label: all (全部); live (可试用) = products anyone can open and use now; auto (汽车) = vehicle product definition, in-car interfaces, car-market forecasting; enterprise (企业 AI) = AI inside business systems and product work (ERP/CRM Agent, Product Design Studio, PixelForge/Artifax); agents (对话即操作) = talk, and the AI builds or operates the page (Waycraft, Guru); translation (翻译) = translation and speech (Sublay, Gistory, DEjob); reasoning (模型与推理) = trained models and reasoning systems (ForecastRU, Foresee, 一念); tools (效率工具) = everyday tools (Shelr, DEjob, Notisa).",
+      description: "Filter the work index to one kind of work. Tags, with the Chinese button label: all (全部); live (可试用) = products anyone can open and use now; auto (汽车) = vehicle product definition, in-car interfaces, car-market forecasting; enterprise (企业 AI) = AI inside business systems and product work (ERP/CRM Agent, Product Design Studio, PixelForge/Artifex); agents (对话即操作) = talk, and the AI builds or operates the page (Waycraft, Guru); translation (翻译) = translation and speech (Sublay, Gistory, DEjob); reasoning (模型与推理) = trained models and reasoning systems (ForecastRU, Foresee, 一念); tools (效率工具) = everyday tools (Shelr, DEjob, Notisa).",
       parameters: z.object({ tag: z.string().describe(TAGS.join(" | ")) }),
       handler: safe(({ tag }) => {
         const raw = String(tag || "").toLowerCase().trim();
