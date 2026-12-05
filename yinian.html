@@ -567,7 +567,7 @@
     </div>
     <div class="stat">
       <div class="num">1,000</div>
-      <div class="lbl" data-i18n="s3_lbl">SFT CASES · POLICY TRAINED</div>
+      <div class="lbl" data-i18n="s3_lbl">CURATED CASES · 100K+ CHARS OF CLASSICS</div>
     </div>
   </div>
 </section>
@@ -593,13 +593,13 @@
   <div class="chapter reveal">
     <div class="eyebrow" data-i18n="tr_eye">CHAPTER 04 · TRAINING</div>
     <h2 data-i18n-html="tr_h">From SFT to RL, <span class="mute">a policy that learns from outcomes.</span></h2>
-    <p class="lede" data-i18n="tr_lede">The reasoning is trained as well as prompted. Worked hexagram cases teach a policy model which strategies to combine; the LLM reasons with them; every verdict is checked against what actually happened, and the gap comes back as reward.</p>
+    <p class="lede" data-i18n="tr_lede">The reasoning is trained as well as prompted. More than 100,000 characters of classical texts are turned into logic, and 1,000 curated hexagram cases teach a policy model which strategies to combine; the LLM reasons with them; every verdict is checked against what actually happened, and the gap comes back as reward.</p>
   </div>
   <figure class="train-fig reveal">
     <img src="./Yinian/sft-rl.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Training pipeline of 一念: SFT data, an XGBoost policy model, multi-task scoring and LLM inference, policy optimization with rewards" data-i18n-alt="tr_alt">
   </figure>
   <ol class="train-steps reveal">
-      <li data-i18n-html="tr_s1"><b>SFT</b><span>1,000 hexagram cases, each written as question, hexagram, reasoning and verdict.</span></li>
+      <li data-i18n-html="tr_s1"><b>SFT</b><span>1,000 curated hexagram cases, each written as question, hexagram, reasoning and verdict, on top of 100,000+ characters of classical texts.</span></li>
       <li data-i18n-html="tr_s2"><b>Policy model</b><span>XGBoost trained on those cases. An XGBRanker weighs rule importance and the six-line features, and scores which strategies to combine.</span></li>
       <li data-i18n-html="tr_s3"><b>LLM inference</b><span>The chosen strategies, the context and the features go to the LLM, which reasons to a verdict and shows its steps.</span></li>
       <li data-i18n-html="tr_s4"><b>RL reward</b><span>Each verdict is compared with the real outcome. Task performance, user feedback, quality metrics and business rules form the reward that updates the policy.</span></li>
@@ -610,7 +610,7 @@
       <div class="eyebrow" data-i18n="sk_eye">THE ORIGINAL SKETCH</div>
       <p data-i18n="sk_p1">The pipeline started on this whiteboard. The top half is training: 1,000 hexagram cases become SFT samples, XGBoost turns them into a policy model, and the arrow on the right carries the RL reward back into that policy after every verdict is checked against what really happened.</p>
       <p data-i18n="sk_p2">On the side, XGBRanker weighs how much each rule matters and reads the six-line features of the hexagram, so strategies are scored by classification and meaning rather than picked by hand.</p>
-      <p data-i18n="sk_p3">The bottom line is the path a live question takes: features from the data, XGBoost weights, a ranked combination of strategies, then the LLM writes the reasoning and the verdict.</p>
+      <p data-i18n="sk_p3">The bottom line is the data path. More than 100,000 characters of classical texts are broken into a fact pocket of 27 million combinations, then into a feature view and tables; XGBoost learns the weights, ranks a combination of strategies, and the LLM writes the reasoning and the verdict.</p>
     </figcaption>
   </figure>
 </section>
@@ -674,19 +674,19 @@
 
       stats_eye: "BY THE NUMBERS",
       stats_h: "Numbers that <span class='mute'>moved.</span>",
-      s1_lbl: "FEW-SHOT ACCURACY · UP FROM 85", s2_lbl: "ANSWER CONSISTENCY", s3_lbl: "SFT CASES · POLICY TRAINED",
+      s1_lbl: "FEW-SHOT ACCURACY · UP FROM 85", s2_lbl: "ANSWER CONSISTENCY", s3_lbl: "CURATED CASES · 100K+ CHARS OF CLASSICS",
       tr_eye: "CHAPTER 04 · TRAINING",
       tr_h: "From SFT to RL, <span class='mute'>a policy that learns from outcomes.</span>",
-      tr_lede: "The reasoning is trained as well as prompted. Worked hexagram cases teach a policy model which strategies to combine; the LLM reasons with them; every verdict is checked against what actually happened, and the gap comes back as reward.",
+      tr_lede: "The reasoning is trained as well as prompted. More than 100,000 characters of classical texts are turned into logic, and 1,000 curated hexagram cases teach a policy model which strategies to combine; the LLM reasons with them; every verdict is checked against what actually happened, and the gap comes back as reward.",
       tr_alt: "Training pipeline of 一念: SFT data, an XGBoost policy model, multi-task scoring and LLM inference, policy optimization with rewards",
-      tr_s1: "<b>SFT</b><span>1,000 hexagram cases, each written as question, hexagram, reasoning and verdict.</span>",
+      tr_s1: "<b>SFT</b><span>1,000 curated hexagram cases, each written as question, hexagram, reasoning and verdict, on top of 100,000+ characters of classical texts.</span>",
       tr_s2: "<b>Policy model</b><span>XGBoost trained on those cases. An XGBRanker weighs rule importance and the six-line features, and scores which strategies to combine.</span>",
       tr_s3: "<b>LLM inference</b><span>The chosen strategies, the context and the features go to the LLM, which reasons to a verdict and shows its steps.</span>",
       sk_alt: "Whiteboard sketch of the 一念 training loop",
       sk_eye: "THE ORIGINAL SKETCH",
       sk_p1: "The pipeline started on this whiteboard. The top half is training: 1,000 hexagram cases become SFT samples, XGBoost turns them into a policy model, and the arrow on the right carries the RL reward back into that policy after every verdict is checked against what really happened.",
       sk_p2: "On the side, XGBRanker weighs how much each rule matters and reads the six-line features of the hexagram, so strategies are scored by classification and meaning rather than picked by hand.",
-      sk_p3: "The bottom line is the path a live question takes: features from the data, XGBoost weights, a ranked combination of strategies, then the LLM writes the reasoning and the verdict.",
+      sk_p3: "The bottom line is the data path. More than 100,000 characters of classical texts are broken into a fact pocket of 27 million combinations, then into a feature view and tables; XGBoost learns the weights, ranks a combination of strategies, and the LLM writes the reasoning and the verdict.",
       tr_s4: "<b>RL reward</b><span>Each verdict is compared with the real outcome. Task performance, user feedback, quality metrics and business rules form the reward that updates the policy.</span>",
 
       opt_eye: "CHAPTER 03 · 一念",
@@ -724,19 +724,19 @@
 
       stats_eye: "用数字说话",
       stats_h: "被推动的<span class='mute'>那几个数字。</span>",
-      s1_lbl: "少样本推理正确率 · 自 85 起", s2_lbl: "结论一致性", s3_lbl: "SFT 卦例 · 训练策略模型",
+      s1_lbl: "少样本推理正确率 · 自 85 起", s2_lbl: "结论一致性", s3_lbl: "精选卦例 · 十万字以上古籍",
       tr_eye: "第四章 · 训练",
       tr_h: "从 SFT 到 RL，<span class='mute'>让策略向真实结果学习。</span>",
-      tr_lede: "一念的推理不只靠提示词，也经过训练。卦例教会策略模型该组合哪些断卦策略；大模型据此推理；每个结论都拿去和真实结果比对，差距作为奖励回流。",
+      tr_lede: "一念的推理不只靠提示词，也经过训练。十万多字的古籍被拆成逻辑，一千个精选卦例教会策略模型该组合哪些断卦策略；大模型据此推理；每个结论都拿去和真实结果比对，差距作为奖励回流。",
       tr_alt: "一念的训练流程：SFT 数据、XGBoost 策略模型、多任务评分与大模型推理、按奖励优化策略",
-      tr_s1: "<b>SFT</b><span>一千个卦例，每例写成「问题 + 卦象 + 推理过程 + 结论」。</span>",
+      tr_s1: "<b>SFT</b><span>一千个精选卦例，每例写成「问题 + 卦象 + 推理过程 + 结论」，底下是十万多字的古籍。</span>",
       tr_s2: "<b>策略模型</b><span>用这些卦例训练 XGBoost。XGBRanker 衡量规则重要度和六爻特征，为动态组卦策略打分。</span>",
       tr_s3: "<b>LLM 推理</b><span>选出的策略、上下文和特征一起交给大模型，推理出结论并给出过程。</span>",
       sk_alt: "一念训练闭环的白板手稿",
       sk_eye: "最初的白板手稿",
       sk_p1: "这套流程最早画在这块白板上。上半部分是训练：一千个卦例整理成 SFT 样本，用 XGBoost 训练出策略模型；右边那条回流箭头，是每次结论和真实结果比对后，把 RL 奖励送回策略模型。",
       sk_p2: "旁边写的是 XGBRanker：衡量每条断卦规则的重要度，读取六爻特征，按分类和语义给策略打分，不靠人工挑选。",
-      sk_p3: "最下面一行是一个真实问题走过的路径：从数据提取特征，XGBoost 给出权重，排出策略组合，再由大模型写出推理和结论。",
+      sk_p3: "最下面一行是数据的路径：十万多字的古籍先拆成 fact pocket，展开后是 2,700 万种组合，再整理成 feature view 和特征表；XGBoost 学出权重、排出策略组合，最后由大模型写出推理和结论。",
       tr_s4: "<b>RL 奖励</b><span>结论与真实结果比对；任务表现、用户反馈、质量指标和业务规则构成奖励，回流更新策略模型。</span>",
 
       opt_eye: "第三章 · 一念",
