@@ -718,6 +718,9 @@
     background: var(--chroma); -webkit-background-clip: text; background-clip: text; color: transparent;
   }
   .cv-cap { font-size: clamp(15px, 1.25vw, 19px); color: var(--ink-2); max-width: 30ch; line-height: 1.4; }
+  .cv-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; max-width: 56ch; }
+  .cv-list li { display: grid; gap: 3px; font-size: clamp(15px, 1.25vw, 19px); line-height: 1.4; color: var(--ink-2); }
+  .cv-list b { color: var(--ink); font-weight: 600; letter-spacing: -0.01em; }
   .cv-ask {
     margin-top: 30px; display: inline-flex; align-items: center; gap: 10px;
     font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
@@ -1721,7 +1724,7 @@
       <div class="meta">
         <div>
           <div class="k" data-i18n="m_role">CURRENT</div>
-          <div class="v" data-i18n="m_role_v">Head of Product · ATOM Automotive</div>
+          <div class="v" data-i18n="m_role_v">Head of Product &amp; AI · ATOM Automotive</div>
         </div>
         <div>
           <div class="k" data-i18n="m_base">BASED IN</div>
@@ -1798,7 +1801,7 @@
       about_it: "<span class=\"ap-n\">02</span><b class=\"ap-t\">Digital &amp; Enterprise IT</b><span class=\"ap-l\">ERP, CRM, SaaS and engineering platforms</span>",
       about_iot: "<span class=\"ap-n\">03</span><b class=\"ap-t\">IoT</b><span class=\"ap-l\">Connected vehicles, electric mobility, robotics</span>",
       about_ask: "Ask for the details ↗",
-      m_role: "CURRENT",   m_role_v: "Head of Product · ATOM Automotive",
+      m_role: "CURRENT",   m_role_v: "Head of Product & AI · ATOM Automotive",
       m_base: "BASED IN",  m_base_v: "Shanghai",
       m_focus: "FOCUS",    m_focus_v: "Engineering · AI · Product",
       m_avail: "AVAILABLE",m_avail_v: "Open to roles & collaborations",
@@ -2400,9 +2403,15 @@
     { p: 3, from: 2022.08, to: 2024.75, yrs: "2022–2024", kpi: ["WCS", "WCS"],
       en: ["GLP Robotics", "CTO & Group Vice President", "a central control system for mixed robot fleets, built from zero", "GLP Robotics"],
       zh: ["普洛斯机器人", "CTO 兼集团副总裁", "从零搭建、统一调度异构机器人的中央控制系统", "普洛斯"] },
-    { p: 4, from: 2024.75, to: null, yrs: "2024–", kpi: ["3,400 → 250", "3,400 → 250"],
-      en: ["ATOM Automotive", "Head of Product", "engineering requirements, rewritten as product functions", "ATOM"],
-      zh: ["ATOM 汽车", "产品与 AI 负责人", "条工程需求，重写为产品功能", "ATOM"] },
+    { p: 4, from: 2024.75, to: null, yrs: "2024–", kpi: null,
+      en: ["ATOM Automotive", "Head of Product & AI", [
+        ["PDS (Product Design Studio)", "Defining vehicles around real user scenarios — From Human Intent to Engineering Reality."],
+        ["Artifex", "Turning product features into interactive HMX prototypes in just 10 minutes."],
+        ["ForecastRU", "Trained an ensemble of four models, achieving a 6.0% sales forecast error rate."]], "ATOM"],
+      zh: ["ATOM 汽车", "产品与 AI 负责人", [
+        ["PDS（Product Design Studio）", "以用户场景定义汽车——打通从人类意图到工程现实的完整链路（From Human Intent to Engineering Reality）。"],
+        ["Artifex", "10 分钟内将产品功能转化为可交互的 HMX 原型。"],
+        ["ForecastRU", "融合训练四大预测模型，将销售预测误差率收敛至 6.0%"]], "ATOM"] },
   ];
 
   const $ = (id) => document.getElementById(id);
@@ -2454,7 +2463,17 @@
     const phase = mk("div", "cv-phase"); phase.append(mk("i", ""), zh() ? ph.zh : ph.en);
     const h = mk("h3", "cv-co", co);
     const role = mk("div", "cv-ro"); role.append(mk("b", "", ro), `  ·  ${yrs}`);
-    const fig = mk("div", "cv-fig"); fig.append(mk("span", "cv-kpi", r.kpi[L === "zh" ? 1 : 0]), mk("span", "cv-cap", cap));
+    const fig = mk("div", "cv-fig");
+    if (Array.isArray(cap)) {
+      // A role told through its products: one line per product, name first.
+      const list = mk("ul", "cv-list");
+      for (const [name, text] of cap) {
+        const li = mk("li", ""); li.append(mk("b", "", name), mk("span", "", text)); list.append(li);
+      }
+      fig.append(list);
+    } else {
+      fig.append(mk("span", "cv-kpi", r.kpi[L === "zh" ? 1 : 0]), mk("span", "cv-cap", cap));
+    }
     const btn = mk("button", "cv-ask", zh() ? `问问他在${short}做了什么` : `Ask what he did at ${short}`);
     btn.append(mk("i", "", "↗"));
     btn.type = "button"; btn.dataset.magnetic = "";
