@@ -79,7 +79,14 @@ const index = readFileSync(path.join(root, "index.html"), "utf8");
 const aboutSection = pageText(index.match(/<section class="about[\s\S]*?<\/section>/)?.[0] ?? "");
 // The lede above the work index: the AI explorations beyond his main job.
 const workLede = pageText(index.match(/<p class="work-lede[\s\S]*?<\/p>/)?.[0] ?? "");
-const about = workLede ? `${aboutSection}\n${workLede}` : aboutSection;
+// The full three-part career lives in the chat's Career answer (index.html,
+// INTENTS id "career"); the About section shows only its headings.
+const careerParts = (() => {
+  const m = index.match(/\{ id: "career",[\s\S]*?\n\s*en: ("(?:[^"\\]|\\.)*")/);
+  return m ? JSON.parse(m[1]).replace(/[«»*]/g, "") : "";
+})();
+if (!careerParts) throw new Error("career answer not found in index.html");
+const about = [aboutSection, workLede, careerParts].filter(Boolean).join("\n");
 
 // Status as the work index shows it (Live / Pilot / Prototype / Private beta), so
 // "which are live" is answered from the same labels a visitor sees.
