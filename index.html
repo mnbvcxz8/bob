@@ -287,6 +287,7 @@
     transition: transform 1100ms cubic-bezier(.2,.7,.2,1) 80ms;
   }
   .section-head.in::before { transform: scaleX(1); }
+  .work-lede { margin: 0 0 clamp(28px, 4vh, 44px); max-width: 64ch; font-size: clamp(16px, 1.3vw, 20px); line-height: 1.5; font-weight: 300; letter-spacing: -0.01em; color: var(--ink-2); text-wrap: pretty; }
   .section-head .label {
     font-family: var(--f-mono);
     font-size: 12px;
@@ -829,6 +830,18 @@
     margin: 0;
   }
   .about .body + .body { margin-top: 1.4em; }
+  .about-parts { list-style: none; margin: 44px 0 0; padding: 0; max-width: 760px; counter-reset: none; }
+  .about-parts > li { display: grid; grid-template-columns: 44px 1fr; column-gap: 12px; padding: 26px 0 28px; border-top: 1px solid var(--hair); }
+  .about-parts > li:last-child { border-bottom: 1px solid var(--hair); }
+  .about-parts .ap-n { grid-row: 1 / span 3; font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; color: var(--mute); padding-top: 6px; }
+  .about-parts h3 { margin: 0; font-size: clamp(19px, 1.6vw, 24px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+  .about-parts h3 span { display: block; margin-top: 6px; font-family: var(--f-mono); font-size: 11px; font-weight: 400; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
+  .about-parts .ap-focus { margin: 14px 0 0; font-size: 15px; line-height: 1.55; color: var(--ink-2); max-width: 62ch; }
+  .about-parts ul { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
+  .about-parts ul li { font-size: 14px; line-height: 1.55; color: var(--ink-2); padding-left: 16px; position: relative; max-width: 66ch; }
+  .about-parts ul li::before { content: ""; position: absolute; left: 0; top: .75em; width: 7px; height: 1px; background: var(--ink); }
+  .about-parts ul li b { font-weight: 600; color: var(--ink); margin-right: .55em; }
+  @media (max-width: 760px) { .about-parts > li { grid-template-columns: 1fr; } .about-parts .ap-n { grid-row: auto; padding: 0 0 8px; } }
   .about .body .mute { color: var(--mute); }
   .about .body .term {
     font-family: var(--f-mono);
@@ -1506,6 +1519,7 @@
 
   <!-- WORK INDEX -->
   <section class="work" style="margin-top: 10vh">
+    <p class="work-lede reveal" data-i18n="work_lede">Over the past three and a half years, on top of my main work, I have gone hands-on with deeper AI explorations: fine-tuning models, training predictive models, quantitative trading, Ontology-based AI modernization of legacy enterprise IT, and training translation models. Here are some of the products I have built.</p>
     <div class="section-head reveal" id="work-head">
       <div class="label">
         <span class="idx">§ 01</span>
@@ -1652,7 +1666,12 @@
       <div class="portrait"><img src="./me-halftone.png" alt="Bob Wang — portrait" width="600" height="600" loading="lazy" decoding="async"></div>
     </div>
     <div>
-      <p class="body" data-i18n-html="about_p1">Twenty-plus years at the intersection of technology cycles — enterprise software, SaaS, the connected car, electric two-wheelers, warehouse robots, and now AI-native products. For the last three and a half years I have built with generative AI, LLMs and agents, turning product intent into HMI and working prototypes. <span class="mute">The wager: AI becomes the production engine of the next generation of industrial products.</span></p>
+      <p class="body" data-i18n-html="about_p1">Over 20+ years in technology and product leadership, my career has three parts: AI, Digital &amp; Enterprise IT, and IoT across vehicle connectivity and robotics. <span class="mute">The wager: AI becomes the production engine of the next generation of industrial products.</span></p>
+      <ol class="about-parts">
+        <li data-i18n-html="about_ai"><span class="ap-n">01</span><h3>AI <span>AI engineering · smart cockpit · faster R&amp;D</span></h3><p class="ap-focus">Generative AI in production, multi-model orchestration and routing, AI-driven product definition and HMI prototyping, in-vehicle LLM assistants, and CV/ML in vehicles and operations.</p><ul><li><b>ATOM</b>Product Design Studio folds about 3,400 FLreq engineering requirements into around 250 product functions.</li><li><b>ATOM</b>PixelForge / Artifex: a four-stage AI workflow with dynamic multi-model routing cuts PRD-to-prototype from weeks to hours; Slot Grammar and Resolver keep generated interfaces consistent.</li><li><b>GLP Robotics</b>AIGC in robot knowledge-base assistants and scheduling workflows.</li><li><b>BYTON</b>ML/CV for driver-fatigue detection and personalised recommendations.</li></ul></li>
+        <li data-i18n-html="about_it"><span class="ap-n">02</span><h3>Digital &amp; Enterprise IT <span>enterprise systems · SaaS · engineering platforms</span></h3><p class="ap-focus">Large-scale ERP, CRM, PLM and supply-chain transformation, SaaS architecture, international security and IT governance, and customer-facing digital experience.</p><ul><li><b>KPMG Consulting / BearingPoint</b>Oracle EBS programs from 1999, including a USD 200M implementation.</li><li><b>Panasonic</b>ERP, CRM and supply chain across 80+ factories and 30+ sales subsidiaries.</li><li><b>GE Aviation &amp; AVIC</b>Engineering software for the C919 program, and a security framework for teams from 25 countries.</li><li><b>Chunxiao Capital</b>Travel and hotel SaaS ERP, distribution and CRM.</li><li><b>Tesla</b>Led a 40+ person team on charging, delivery, aftersales and service software, working across China and U.S. teams.</li></ul></li>
+        <li data-i18n-html="about_iot"><span class="ap-n">03</span><h3>IoT <span>vehicle connectivity · electric mobility · robotics</span></h3><p class="ap-focus">Vehicle software and hardware together: E&amp;E architecture, VCU/SoC, charging and battery swap, TSP/OTA and cockpit HMI. In robotics: WCS, multi-robot scheduling, multi-sensor IoT and RaaS.</p><ul><li><b>Yadea</b>CTO over E&amp;E, VCU/SoC, charging and swap, TSP/OTA, cluster and app HMI and smart manufacturing. Three smart models and 30+ functions in under two years; over 500,000 vehicles sold.</li><li><b>BYTON</b>Connected-car ecosystem, TSP/OTA, the connected-vehicle data platform and the 48-inch shared-display HMI.</li><li><b>GLP Robotics</b>CTO and Group VP. Built from zero a WCS fusing cameras and multi-sensor IoT, a unified multi-robot scheduling platform, and a RaaS platform for global customers.</li></ul></li>
+      </ol>
       <div class="meta">
         <div>
           <div class="k" data-i18n="m_role">CURRENT</div>
@@ -1710,6 +1729,7 @@
       hero_h1: "At the intersection<br/><em>of every</em><br/>technology cycle.",
       hero_tagline: "<span class='role'>Tech Pragmatist</span><span class='desc'>A deep-dive journey from global architecture to AI-native transformation.</span>",
       work_title: "AI WORK",
+      work_lede: "Over the past three and a half years, on top of my main work, I have gone hands-on with deeper AI explorations: fine-tuning models, training predictive models, quantitative trading, Ontology-based AI modernization of legacy enterprise IT, and training translation models. Here are some of the products I have built.",
       work_count: "13 ENTRIES · 2024 — 2026",
       p1_desc: "A new language for defining cars. I designed an AI framework that turns 3,400 scattered engineering requirements into ~250 clear product capabilities — so teams design around people, not documents.",
       p2_desc: "Describe a feature in plain words, watch it become a working in-car interface. I built the AI workflow that takes an idea to a clickable prototype — in minutes, not months.",
@@ -1726,7 +1746,10 @@
       p10_desc: "A family of apps for iPhone, iPad, Apple Watch and Mac. They write down what you hear with the translation under each line, and caption your calls in your language — on the device, with no account.",
       about_title: "ABOUT",
       fig_years: "years in technology", fig_cto: "CTO, plus group VP", fig_team: "people in teams he built", fig_ai: "years hands-on with generative AI", fig_work: "projects / live in production",
-      about_p1: "Twenty-plus years at the intersection of technology cycles — enterprise software, SaaS, the connected car, electric two-wheelers, warehouse robots, and now AI-native products. For the last three and a half years I have built with generative AI, LLMs and agents, turning product intent into HMI and working prototypes. <span class='mute'>The wager: AI becomes the production engine of the next generation of industrial products.</span>",
+      about_p1: "Over 20+ years in technology and product leadership, my career has three parts: AI, Digital &amp; Enterprise IT, and IoT across vehicle connectivity and robotics. <span class='mute'>The wager: AI becomes the production engine of the next generation of industrial products.</span>",
+      about_ai: "<span class=\"ap-n\">01</span><h3>AI <span>AI engineering · smart cockpit · faster R&amp;D</span></h3><p class=\"ap-focus\">Generative AI in production, multi-model orchestration and routing, AI-driven product definition and HMI prototyping, in-vehicle LLM assistants, and CV/ML in vehicles and operations.</p><ul><li><b>ATOM</b>Product Design Studio folds about 3,400 FLreq engineering requirements into around 250 product functions.</li><li><b>ATOM</b>PixelForge / Artifex: a four-stage AI workflow with dynamic multi-model routing cuts PRD-to-prototype from weeks to hours; Slot Grammar and Resolver keep generated interfaces consistent.</li><li><b>GLP Robotics</b>AIGC in robot knowledge-base assistants and scheduling workflows.</li><li><b>BYTON</b>ML/CV for driver-fatigue detection and personalised recommendations.</li></ul>",
+      about_it: "<span class=\"ap-n\">02</span><h3>Digital &amp; Enterprise IT <span>enterprise systems · SaaS · engineering platforms</span></h3><p class=\"ap-focus\">Large-scale ERP, CRM, PLM and supply-chain transformation, SaaS architecture, international security and IT governance, and customer-facing digital experience.</p><ul><li><b>KPMG Consulting / BearingPoint</b>Oracle EBS programs from 1999, including a USD 200M implementation.</li><li><b>Panasonic</b>ERP, CRM and supply chain across 80+ factories and 30+ sales subsidiaries.</li><li><b>GE Aviation &amp; AVIC</b>Engineering software for the C919 program, and a security framework for teams from 25 countries.</li><li><b>Chunxiao Capital</b>Travel and hotel SaaS ERP, distribution and CRM.</li><li><b>Tesla</b>Led a 40+ person team on charging, delivery, aftersales and service software, working across China and U.S. teams.</li></ul>",
+      about_iot: "<span class=\"ap-n\">03</span><h3>IoT <span>vehicle connectivity · electric mobility · robotics</span></h3><p class=\"ap-focus\">Vehicle software and hardware together: E&amp;E architecture, VCU/SoC, charging and battery swap, TSP/OTA and cockpit HMI. In robotics: WCS, multi-robot scheduling, multi-sensor IoT and RaaS.</p><ul><li><b>Yadea</b>CTO over E&amp;E, VCU/SoC, charging and swap, TSP/OTA, cluster and app HMI and smart manufacturing. Three smart models and 30+ functions in under two years; over 500,000 vehicles sold.</li><li><b>BYTON</b>Connected-car ecosystem, TSP/OTA, the connected-vehicle data platform and the 48-inch shared-display HMI.</li><li><b>GLP Robotics</b>CTO and Group VP. Built from zero a WCS fusing cameras and multi-sensor IoT, a unified multi-robot scheduling platform, and a RaaS platform for global customers.</li></ul>",
       m_role: "CURRENT",   m_role_v: "Head of Product · ATOM Automotive",
       m_base: "BASED IN",  m_base_v: "Shanghai",
       m_focus: "FOCUS",    m_focus_v: "Engineering · AI · Product",
@@ -1744,6 +1767,7 @@
       hero_h1: "站在每一轮技术变革的<br/><em>交汇处。</em>",
       hero_tagline: "<span class='role'>Tech Pragmatist</span><span class='desc'>从全局架构到 AI 原生转型的纵深穿越。</span>",
       work_title: "AI 作品",
+      work_lede: "过去三年半，在本职工作之外，我也亲手做了一些更深入的 AI 探索：微调模型、训练预测模型、量化交易、用 Ontology 给老旧企业 IT 做 AI 化改造、训练翻译模型。下面是我做出的一些产品。",
       work_count: "13 项 · 2024 — 2026",
       p1_desc: "为造车换一种定义语言。我设计了一套 AI 框架，把 3,400 条零散的工程需求变成约 250 个清晰的产品能力 —— 让团队围绕人来设计，而不是围绕文档。",
       p2_desc: "用一句话描述功能，看着它变成可以上手的座舱界面。我搭建的 AI 工作流，把一个想法直接送到可点击的原型 —— 以分钟计，而不是以月计。",
@@ -1760,7 +1784,10 @@
       p10_desc: "一组 iPhone、iPad、Apple Watch 和 Mac 上的 App：把听到的话逐句记下、配上译文，也给通话加上你的语言的字幕 —— 全在设备上完成，不用注册账号。",
       about_title: "关于",
       fig_years: "年技术生涯", fig_cto: "任 CTO，一任集团副总裁", fig_team: "人的跨职能团队", fig_ai: "年生成式 AI 实战", fig_work: "个作品 / 已上线",
-      about_p1: "二十多年，处在技术周期与产业变革的交汇点 —— 从企业软件、SaaS、车联网、智能电动两轮车、仓储机器人，到 AI-Native 产品。过去三年半，我用生成式 AI、大模型和智能体，把产品意图直接变成 HMI 和可运行的原型。<span class='mute'>我所坚信的是：AI 会成为下一代工业产品的核心生产引擎。</span>",
+      about_p1: "二十多年的技术与产品管理经历，可以分成三段：AI、企业数字化与 IT、IoT（车联网与机器人）。<span class='mute'>我所坚信的是：AI 会成为下一代工业产品的核心生产引擎。</span>",
+      about_ai: "<span class=\"ap-n\">01</span><h3>AI <span>AI 工程化 · 智能座舱 · 研发提效</span></h3><p class=\"ap-focus\">生成式 AI 应用落地，多模型编排与路由，用 AI 做产品定义和 HMI 原型，车载大模型与虚拟助手，CV/ML 在车端和运营中的应用。</p><ul><li><b>ATOM</b>打造 Product Design Studio（PDS），把约 3,400 条 FLreq 工程需求归并为约 250 项产品功能。</li><li><b>ATOM</b>打造 PixelForge / Artifex：四阶段 AI 工作流加多模型动态路由，PRD 到原型的周期从数周缩短到数小时；用 Slot Grammar 与 Resolver 让生成的界面一致、可控。</li><li><b>GLP Robotics</b>把 AIGC 用进机器人知识库助手和调度流程。</li><li><b>BYTON</b>落地驾驶员疲劳检测、个性化推荐等 ML/CV 应用。</li></ul>",
+      about_it: "<span class=\"ap-n\">02</span><h3>企业数字化与 IT <span>企业系统 · SaaS · 工程平台</span></h3><p class=\"ap-focus\">大型企业 ERP / CRM / PLM / 供应链转型，SaaS 平台架构，跨国信息安全与 IT 治理，面向用户的数字体验和运营平台。</p><ul><li><b>KPMG Consulting / BearingPoint</b>1999 年起牵头 Oracle EBS 实施，包括 2 亿美元级项目。</li><li><b>Panasonic</b>负责覆盖 80 多家工厂、30 多家销售公司的 ERP、CRM 和供应链项目。</li><li><b>GE Aviation &amp; AVIC</b>负责 C919 相关工程软件，以及 25 国团队协作的安全体系。</li><li><b>Chunxiao Capital</b>搭建旅游与酒店 SaaS ERP、分销和 CRM 体系。</li><li><b>Tesla</b>带领 40 余人团队，做充电、交付、售后服务的数字体验，协调中美两地团队。</li></ul>",
+      about_iot: "<span class=\"ap-n\">03</span><h3>IoT <span>车联网 · 智能电动出行 · 机器人</span></h3><p class=\"ap-focus\">整车与电动两轮车的软硬件协同：E&amp;E 架构、VCU/SoC、充换电、TSP/OTA、智能座舱 HMI；机器人方向：WCS、多机调度、多传感器 IoT 集成与 RaaS 平台。</p><ul><li><b>Yadea</b>任 CTO，统筹 E&amp;E、VCU/SoC、充换电、TSP/OTA、仪表与 App HMI 以及智能制造；不到两年推出 3 款智能车型、30 多项智能功能，销量超过 50 万辆。</li><li><b>BYTON</b>参与车联网生态、TSP/OTA、车联网数据平台和 48 英寸共享屏 HMI。</li><li><b>GLP Robotics</b>任 CTO 兼集团副总裁，从零打造融合摄像头和多传感器的 WCS、多机器人统一调度平台，以及面向全球客户的 RaaS 平台。</li></ul>",
       m_role: "现任",   m_role_v: "ATOM 汽车 · 产品与 AI 负责人",
       m_base: "所在地",  m_base_v: "上海",
       m_focus: "专注于",    m_focus_v: "技术 · AI · 产品",

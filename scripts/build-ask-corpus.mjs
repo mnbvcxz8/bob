@@ -76,7 +76,10 @@ function pageText(html) {
 
 // The About section of the homepage, for questions about Bob himself.
 const index = readFileSync(path.join(root, "index.html"), "utf8");
-const about = pageText(index.match(/<section class="about[\s\S]*?<\/section>/)?.[0] ?? "");
+const aboutSection = pageText(index.match(/<section class="about[\s\S]*?<\/section>/)?.[0] ?? "");
+// The lede above the work index: the AI explorations beyond his main job.
+const workLede = pageText(index.match(/<p class="work-lede[\s\S]*?<\/p>/)?.[0] ?? "");
+const about = workLede ? `${aboutSection}\n${workLede}` : aboutSection;
 
 // Status as the work index shows it (Live / Pilot / Prototype / Private beta), so
 // "which are live" is answered from the same labels a visitor sees.
