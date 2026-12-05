@@ -2621,6 +2621,16 @@
     return box;
   }
 
+  // Tour stops for a stored answer: each entry with the first sentence of its card.
+  function quickTour(nums) {
+    return nums.slice(0, 5).map((n) => {
+      const row = document.querySelector(`.work-row[data-slot="${n - 1}"]`);
+      const desc = (row?.querySelector(".desc")?.textContent || "").trim();
+      const first = (desc.match(/^.+?(?:[.!?](?=\s|$)|[。！？])/) || [desc])[0];
+      return { label: `${pad(n)} ${P[n - 1].t}`, why: first.length > 140 ? first.slice(0, 138) + "…" : first, go: () => cite(n) };
+    });
+  }
+
   function cvFiles(target) {
     const box = document.createElement("div");
     box.className = "ask-files";
@@ -3107,6 +3117,10 @@
     a.append(p);
     await type(p, text);
     refs(a, nums);
+    // A quick ask whose stored answer walks through several entries tours them
+    // right here, in the answer's order; no model round-trip needed.
+    const localTour = chip && local && !local.id && nums.length >= 3 ? quickTour(nums) : null;
+    if (localTour) turn.filtered = true;
     if (!turn.filtered) window.workFilter?.cite(nums, `Q.${pad(count)}`);
     // Local CV intent, or a model answer that points at the CV, gets the files (once).
     if (!turn.cv && (local?.files || /\bCV\b|resume|简历/i.test(text))) cvFiles(a);
@@ -3116,13 +3130,14 @@
     if (demo) { a.append(demo); setTimeout(() => stick(), 60); }
     // A tour starts once its framing answer has been read in.
     if (turn.tour) { const stops = turn.tour; setTimeout(() => tour.play(stops), reduce ? 300 : 1100); }
+    else if (localTour) setTimeout(() => tour.play(localTour), reduce ? 300 : 1100);
     if (turn.tourStops && endpoint) { a.append(briefButton(q, turn.tourStops)); setTimeout(() => stick(), 60); }
     history.push({ q, text });
     // A quick ask shows its stored answer at once; then the agent acts on the
     // page for it (opens, filters, offers buttons) and adds one line.
     // The follow-up is extra: it never holds the chips for long. If the agent
     // is not loaded yet it is skipped (and loading starts for next time).
-    if (chip && local && agentUrl && !STATIC_ASKS.has(q)) {
+    if (chip && local && agentUrl && !STATIC_ASKS.has(q) && !localTour) {
       if (agentReady) await Promise.race([chipFollowUp(q, text), new Promise((r) => setTimeout(r, 12000))]);
       else loadAgent().catch(() => {});
     }
