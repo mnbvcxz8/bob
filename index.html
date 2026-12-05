@@ -1178,7 +1178,7 @@
   .ask-quick button:hover { border-color: var(--ink); background: var(--ink); color: #fff; }
   .ask-quick button:hover::before { color: #fff; }
   .ask-quick button[disabled] { opacity: .35; cursor: default; }
-  /* "Try it live": the one chip that leads to working products, so it stands out */
+  /* "Try PDS": the one chip that leads to working products, so it stands out */
   .ask-quick button.is-live { border-color: var(--ink); color: var(--ink); padding-left: 12px; }
   .ask-quick button.is-live::before {
     content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 9px; vertical-align: 1px;
@@ -2710,8 +2710,8 @@
   // rest would ever reach a model.
   const INTENTS = [
     { re: /\btry\b|\bdemo\b|hands.?on|play with|试用|演示|体验一下|上手|能玩/i, demo: true, filter: "live",
-      en: "Seven of the entries are live now, and the list below is filtered to them.\n[02] Product Design Studio opens in the browser with *no sign-up*: describe a moment in a car and it writes the scene blueprint, the interaction flow and the product functions behind it. [07] ForecastRU has a live dashboard, [04] Sublay and [06] Gistory are on the App Store, and [05] Waycraft, [09] DEjob and [12] Guru are open to use as well.\nThe button below opens Product Design Studio with a ready-made example; its demo data resets every night.",
-      zh: "现在有 7 个作品可以直接体验，下面的作品列表已经筛到这 7 个。\n[02] Product Design Studio 在浏览器里打开，*不用注册*：描述一个用车场景，它会写出场景蓝图、交互流程和背后的产品功能。[07] ForecastRU 有在线的预测看板，[04] Sublay 和 [06] Gistory 在 App Store 上架，[05] Waycraft、[09] DEjob 和 [12] Guru 也都可以直接用。\n点下面的按钮进入 Product Design Studio，里面有现成的示例；演示数据每晚自动重置。" },
+      en: "Seven of the entries are live now; the work list further down is filtered to them.\n[02] Product Design Studio opens in the browser with *no sign-up*: describe a moment in a car and it writes the scene blueprint, the interaction flow and the product functions behind it. [07] ForecastRU has a live dashboard, [04] Sublay and [06] Gistory are on the App Store, and [05] Waycraft, [09] DEjob and [12] Guru are open to use as well.\nThe button below opens Product Design Studio with a ready-made example; its demo data resets every night.",
+      zh: "现在有 7 个作品可以直接体验，页面下方的作品列表已经筛到这 7 个。\n[02] Product Design Studio 在浏览器里打开，*不用注册*：描述一个用车场景，它会写出场景蓝图、交互流程和背后的产品功能。[07] ForecastRU 有在线的预测看板，[04] Sublay 和 [06] Gistory 在 App Store 上架，[05] Waycraft、[09] DEjob 和 [12] Guru 也都可以直接用。\n点下面的按钮进入 Product Design Studio，里面有现成的示例；演示数据每晚自动重置。" },
     { re: /\bcrm\b|\berp\b|legacy|oracle|\bapex\b|\bmcp\b|老系统|传统系统|业务系统|企业系统/i,
       en: "[01] ERP/CRM Agent gives a decade-old Oracle APEX CRM an AI entry *without rebuilding it*.\n«Unchanged»: pages, table structures and triggers stay as they are; the layer stores no business data.\n«Native»: every write opens an APEX session as the real user, so the old triggers record the real operator; permissions, button conditions and amounts come from the CRM's own functions.\n«Structure»: 8 business lines with their own endpoints, 36 tools that each match a page button or view, 17 skills; anything involving money is confirmed by the person in the CRM, never by the model.",
       zh: "[01] ERP/CRM Agent 给一套十年前的 Oracle APEX CRM 接上了 AI，*没有重建*。\n«不改原系统»：页面、表结构、触发器原样不动，命令层不存业务数据。\n«复用原生能力»：每次写入都以真人身份开 APEX 会话，原有触发器照常记下操作人；权限、按钮条件、金额口径都调 CRM 自己的函数。\n«结构»：8 条业务线各有端点，36 个工具各对应页面上一个按钮或视图，17 个技能；涉及钱的写入由本人在 CRM 里确认，模型代替不了。" },
@@ -2775,8 +2775,8 @@
   };
 
   const QUICK = {
-    en: [["Try it live", "Can I try one of his products?", "live"], ["AI work", "What has he built with AI?"], ["Model training", "Has he trained his own models?"], ["Industries", "Which industries has he worked in?"], ["Career", "How does his career break down?"], ["His role", "What was his role in these projects?"], ["CV", "Can I see his CV?"], ["Contact", "How do I contact him?"]],
-    zh: [["上手试试", "有能直接试用的作品吗？", "live"], ["AI 作品", "他用 AI 做过什么？"], ["训练模型", "他自己训练过模型吗？"], ["从业行业", "他做过哪些行业？"], ["职业经历", "他的职业经历分哪几块？"], ["他的角色", "他在这些作品里负责什么？"], ["简历", "有简历吗？"], ["联系方式", "怎么联系他？"]],
+    en: [["Try PDS", "Can I try one of his products?", "live"], ["AI work", "What has he built with AI?"], ["Model training", "Has he trained his own models?"], ["Industries", "Which industries has he worked in?"], ["Career", "How does his career break down?"], ["His role", "What was his role in these projects?"], ["CV", "Can I see his CV?"], ["Contact", "How do I contact him?"]],
+    zh: [["试用 PDS", "有能直接试用的作品吗？", "live"], ["AI 作品", "他用 AI 做过什么？"], ["训练模型", "他自己训练过模型吗？"], ["从业行业", "他做过哪些行业？"], ["职业经历", "他的职业经历分哪几块？"], ["他的角色", "他在这些作品里负责什么？"], ["简历", "有简历吗？"], ["联系方式", "怎么联系他？"]],
   };
 
   // Quick asks and obvious intents are answered here for free.
@@ -2795,7 +2795,7 @@
     const box = document.createElement("div"); box.className = "ask-files";
     const a = document.createElement("a");
     a.href = url.toString(); a.target = "_blank"; a.rel = "noopener";
-    a.textContent = isZh() ? "打开试用 · 无需注册 ↗" : "Try it live · no sign-up ↗";
+    a.textContent = isZh() ? "试用 PDS · 无需注册 ↗" : "Try PDS · no sign-up ↗";
     box.append(a);
     return box;
   }
@@ -3360,11 +3360,9 @@
     // The live demo: the model's button, or the local "try it" answer's.
     const demo = turn.demo || (local?.demo ? demoButton("") : null);
     if (demo) { a.append(demo); setTimeout(() => stick(), 60); }
-    // "Try it live" stays on the page: the work list narrows to the live entries.
+    // "Try PDS" stays on the page: the work list narrows to the live entries.
     if (local?.filter) setTimeout(() => {
-      document.querySelector(`[data-f="${local.filter}"]`)?.click();
-      document.getElementById("work-head")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-      back.textContent = `↑ ${isZh() ? "回到提问" : "Back to"} Q.${pad(count)}`; back.classList.add("show");
+      document.querySelector(`[data-f="${local.filter}"]`)?.click();   // no scrolling: the visitor stays at the answer
     }, reduce ? 300 : 1600);
     // A tour starts once its framing answer has been read in.
     if (turn.tour) { const stops = turn.tour; setTimeout(() => tour.play(stops), reduce ? 300 : 1100); }
