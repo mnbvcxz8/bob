@@ -5,6 +5,7 @@ Based in Shanghai, China. Email: wangbo77@hotmail.com
 Executive Profile
 Technology and product executive with 20+ years of experience and 4 years of hands-on Generative AI work. Former CTO, Group Vice President and product leader, with experience across Tesla, BYTON, Yadea, GLP Robotics, GE, Panasonic and KPMG Consulting.
 Combines executive leadership with practical AI engineering, building LLM applications, multi-model workflows and engineering platforms for electric mobility, robotics and enterprise systems. Experienced in leading cross-functional organizations of 150+ people and aligning China-based and international teams from product definition through engineering delivery.
+15 years in enterprise software and digital transformation across aviation, semiconductors, appliances, apparel, services, automotive, electric mobility and robotics, covering ERP/CRM systems for manufacturing, sales and finance.
 Core Competencies
 AI Engineering & LLM Applications: LLM application architecture, model training, AI integration into engineering and business scenarios, and on-device AI.
 Product Strategy & Engineering: Product definition, requirements architecture, HMI prototyping, technical roadmaps, system architecture and product-to-engineering traceability.
