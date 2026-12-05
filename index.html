@@ -903,24 +903,27 @@
   .about-left { display: flex; flex-direction: column; gap: 36px; }
   .about-figs {
     grid-column: 1 / -1;
-    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 30px;
     margin: 28px 0 0; border-top: 1px solid var(--ink);
   }
   .about-figs > div { padding: 22px 20px 0 0; border-right: 1px solid var(--hair); margin-right: 20px; }
-  .about-figs > div:last-child { border-right: 0; }
+  .about-figs > div:nth-child(3n) { border-right: 0; margin-right: 0; }
+  .about-figs > div:nth-child(n+4) { border-top: 1px solid var(--hair); }
   .about-figs dt {
     font-size: clamp(36px, 4vw, 64px); font-weight: 600; letter-spacing: -0.045em; line-height: 1;
     font-variant-numeric: tabular-nums;
   }
   .about-figs dt small { font-size: .45em; letter-spacing: -0.02em; color: #6fa07e; margin-left: 2px; vertical-align: .9em; }
-  .about-figs dd {
-    margin: 12px 0 0; font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+  .about-figs dd { margin: 14px 0 0; }
+  .about-figs dd b { display: block; font-size: clamp(16px, 1.3vw, 19px); font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
+  .about-figs dd span {
+    display: block; margin-top: 6px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
     color: var(--mute); line-height: 1.5;
   }
   @media (max-width: 760px) {
     .about-figs { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 26px; }
-    .about-figs > div { border-right: 0; margin-right: 0; }
-    .about-figs > div:last-child { grid-column: 1 / -1; }
+    .about-figs > div, .about-figs > div:nth-child(3n) { border-right: 0; margin-right: 0; border-top: 0; }
+    .about-figs > div:nth-child(n+3) { border-top: 1px solid var(--hair); }
   }
   .about-left .portrait {
     width: clamp(150px, 15vw, 230px);
@@ -1572,7 +1575,7 @@
       <div class="ask-bar">
         <div class="label">
           <span class="idx">§ 00</span>
-          <span id="ask-title" data-i18n="ask_title">ASK THE INDEX</span>
+          <span id="ask-title" data-i18n="ask_title">EXPLORE MY WORK</span>
         </div>
         <div class="right"><span data-i18n="ask_right">13 ENTRIES INDEXED</span></div>
       </div>
@@ -1784,11 +1787,12 @@
       </div>
     </div>
     <dl class="about-figs">
-      <div><dt>20+</dt><dd data-i18n="fig_years">years in technology</dd></div>
-      <div><dt>3×</dt><dd data-i18n="fig_cto">CTO, plus group VP</dd></div>
-      <div><dt>150+</dt><dd data-i18n="fig_team">people in teams he built</dd></div>
-      <div><dt>4</dt><dd data-i18n="fig_ai">years hands-on with generative AI</dd></div>
-      <div><dt>13<small>/7</small></dt><dd data-i18n="fig_work">projects / live in production</dd></div>
+      <div><dt>20+</dt><dd><b data-i18n="fig_years_t">Years in Technology</b><span data-i18n="fig_years">Technology &amp; product leadership</span></dd></div>
+      <div><dt>3×</dt><dd><b data-i18n="fig_cto_t">CTO / Group VP</b><span data-i18n="fig_cto">Executive leadership roles</span></dd></div>
+      <div><dt>150+</dt><dd><b data-i18n="fig_team_t">People</b><span data-i18n="fig_team">Engineering organizations built and led</span></dd></div>
+      <div><dt>4</dt><dd><b data-i18n="fig_ai_t">Years in AI</b><span data-i18n="fig_ai">Hands-on generative AI practice</span></dd></div>
+      <div><dt>13</dt><dd><b data-i18n="fig_work_t">AI Projects</b><span data-i18n="fig_work">Independent and applied projects</span></dd></div>
+      <div><dt>500K+</dt><dd><b data-i18n="fig_cars_t">Vehicles</b><span data-i18n="fig_cars">Sales of intelligent vehicle products</span></dd></div>
     </dl>
   </section>
 
@@ -1838,7 +1842,12 @@
       p11_desc: "Four models trained separately for Russia's new-car market, one per powertrain, each held to a rolling backtest before it ships. 136 experiments, including TimesFM and Chronos-2; total-market error one month ahead: 6.0%.",
       p10_desc: "A family of apps for iPhone, iPad, Apple Watch and Mac. They write down what you hear with the translation under each line, and caption your calls in your language — on the device, with no account.",
       about_title: "ABOUT",
-      fig_years: "years in technology", fig_cto: "CTO, plus group VP", fig_team: "people in teams he built", fig_ai: "years hands-on with generative AI", fig_work: "projects / live in production",
+      fig_years_t: "Years in Technology", fig_years: "Technology & product leadership",
+      fig_cto_t: "CTO / Group VP", fig_cto: "Executive leadership roles",
+      fig_team_t: "People", fig_team: "Engineering organizations built and led",
+      fig_ai_t: "Years in AI", fig_ai: "Hands-on generative AI practice",
+      fig_work_t: "AI Projects", fig_work: "Independent and applied projects",
+      fig_cars_t: "Vehicles", fig_cars: "Sales of intelligent vehicle products",
       about_p1: "Over 20+ years in technology and product leadership, my career has three parts. <span class='mute'>The wager: AI becomes the production engine of the next generation of industrial products.</span>",
       about_ai: "<span class=\"ap-n\">01</span><b class=\"ap-t\">AI</b><span class=\"ap-l\">Fine-tuning and training, AI Engineering, Applied Intelligence</span>",
       about_it: "<span class=\"ap-n\">02</span><b class=\"ap-t\">Digital &amp; Enterprise IT</b><span class=\"ap-l\">ERP, CRM, SaaS and engineering platforms</span>",
@@ -1878,7 +1887,12 @@
       p11_desc: "为俄罗斯新车市场分别训练的四个模型：燃油、纯电、插电混动、增程各一个，每个都要通过滚动回测才能上线。136 次实验，对手包括 TimesFM 和 Chronos-2；整体市场提前一个月的误差 6.0%。",
       p10_desc: "一组 iPhone、iPad、Apple Watch 和 Mac 上的 App：把听到的话逐句记下、配上译文，也给通话加上你的语言的字幕 —— 全在设备上完成，不用注册账号。",
       about_title: "关于",
-      fig_years: "年技术生涯", fig_cto: "任 CTO，一任集团副总裁", fig_team: "人的跨职能团队", fig_ai: "年生成式 AI 实战", fig_work: "个作品 / 已上线",
+      fig_years_t: "年技术生涯", fig_years: "技术与产品领导",
+      fig_cto_t: "CTO / 集团副总裁", fig_cto: "高管领导职位",
+      fig_team_t: "人", fig_team: "组建并带领的工程团队",
+      fig_ai_t: "年 AI 实战", fig_ai: "生成式 AI 一线实践",
+      fig_work_t: "个 AI 作品", fig_work: "独立完成与落地应用",
+      fig_cars_t: "辆", fig_cars: "智能车型销量",
       about_p1: "二十多年的技术与产品管理经历，分成三段。<span class='mute'>我所坚信的是：AI 会成为下一代工业产品的核心生产引擎。</span>",
       about_ai: "<span class=\"ap-n\">01</span><b class=\"ap-t\">AI</b><span class=\"ap-l\">模型微调与训练、AI 工程化、智能应用</span>",
       about_it: "<span class=\"ap-n\">02</span><b class=\"ap-t\">企业数字化与 IT</b><span class=\"ap-l\">ERP、CRM、SaaS 与工程平台</span>",
@@ -2636,12 +2650,12 @@
   const isZh = () => document.documentElement.lang.startsWith("zh");
 
   Object.assign(I18N.en, {
-    ask_title: "ASK THE INDEX", ask_right: "13 ENTRIES INDEXED", ask_label: "Ask Bob",
+    ask_title: "EXPLORE MY WORK", ask_right: "13 ENTRIES INDEXED", ask_label: "Ask Bob",
     ask_who: "Bob Wang · AI & Technology Executive", ask_down: "13 AI works below", ask_cv: "CV",
     ask_send: "Return ↵", ask_note: "Answered by Bob's stand-in, from the project pages below · numbers open the matching entry",
   });
   Object.assign(I18N.zh, {
-    ask_title: "向索引提问", ask_right: "已收录 13 条", ask_label: "问问 Bob",
+    ask_title: "探索我的作品", ask_right: "已收录 13 条", ask_label: "问问 Bob",
     ask_who: "王波 · AI 与技术创新", ask_down: "下面还有 13 个 AI 作品", ask_cv: "简历",
     ask_send: "回车 ↵", ask_note: "由 Bob 的替身作答，依据下方的作品页 · 点编号打开对应条目",
   });
