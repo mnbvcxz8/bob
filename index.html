@@ -1059,13 +1059,11 @@
   /* Chinese intro: shorter measure, looser leading, no orphaned characters. */
   html[lang="zh"] .ask-id .ti { font-size: 13px; letter-spacing: .1em; }
   html[lang="zh"] .ask-id .tg { font-size: clamp(22px, 2.1vw, 31px); letter-spacing: .02em; line-height: 1.4; }
-  html[lang="zh"] .ask-intro .a-text { font-size: clamp(17px, 1.35vw, 20px); line-height: 1.85; letter-spacing: .02em; }
+  html[lang="zh"] .ask-intro .a-text { font-size: clamp(18px, 1.55vw, 23px); line-height: 1.85; letter-spacing: .02em; }
   html[lang="zh"] .ask-turn.ask-intro .a-text .a-lead,
-  html[lang="zh"] .ask-turn.ask-intro .a-text .a-para { max-width: 36em; line-height: 1.85; text-wrap: pretty; line-break: strict; }
+  html[lang="zh"] .ask-turn.ask-intro .a-text .a-para { max-width: none; line-height: 1.85; text-wrap: pretty; line-break: strict; }
   html[lang="zh"] .ask-turn.ask-intro .a-text .a-para { margin-top: .9em; color: var(--ink-2); }
-  html[lang="zh"] .ask-intro .a-text em { white-space: nowrap; }
   @media (max-width: 760px) {
-    html[lang="zh"] .ask-intro .a-text em { white-space: normal; }
     html[lang="zh"] .ask-id .tg { font-size: 20px; }
     html[lang="zh"] .ask-intro .a-text { font-size: 15.5px; line-height: 1.75; letter-spacing: .01em; }
     html[lang="zh"] .ask-turn.ask-intro .a-text .a-lead, html[lang="zh"] .ask-turn.ask-intro .a-text .a-para { line-height: 1.75; }
@@ -2729,9 +2727,7 @@
     en: { name: "Bob Wang", title: "AI & Technology Executive",
       tagline: "Turning AI into Real-World Products and Engineering Systems.",
       text: "20+ years of technology and product leadership across *AI, automotive, robotics and enterprise platforms*. From building engineering organizations and defining complex products to architecting and shipping AI-powered solutions." },
-    zh: { name: "王波", title: "AI 与技术创新",
-      tagline: "让 AI 从技术能力走向真实产品与工程落地。",
-      text: "拥有 20 余年技术与产品管理经验，历任 CTO、集团副总裁及产品负责人。职业经历横跨*人工智能、汽车、电动出行、机器人及企业数字化*。\n具备从技术战略、产品定义、系统架构到研发交付的端到端能力。近年来持续深耕生成式 AI 与大模型工程化，探索 AI 在产品研发、智能交互、企业系统及工业场景中的实际应用。" },
+    zh: { text: "拥有 20 余年技术与产品管理经验，历任 CTO、集团副总裁及产品负责人。职业经历横跨*人工智能、汽车、电动出行、机器人及企业数字化*。\n具备从技术战略、产品定义、系统架构到研发交付的端到端能力。近年来持续深耕生成式 AI 与大模型工程化，探索 AI 在产品研发、智能交互、企业系统及工业场景中的实际应用。" },
   };
 
   const QUICK = {
@@ -2855,7 +2851,9 @@
   function renderIntro(typed) {
     const it = INTRO[isZh() ? "zh" : "en"], text = it.text;
     const line = (cls, t) => Object.assign(document.createElement("div"), { className: cls, textContent: t });
-    introId.replaceChildren(line("nm", it.name), line("ti", it.title), line("tg", it.tagline));
+    // The Chinese intro goes straight to the text; name, title and tagline are English-only.
+    introId.replaceChildren(...(it.name ? [line("nm", it.name), line("ti", it.title), line("tg", it.tagline)] : []));
+    introId.hidden = !it.name;
     intro.replaceChildren();
     if (!typed) {
       intro.classList.remove("typing");
