@@ -2129,7 +2129,7 @@
     dom_5: "Germany job aggregation", dom_6: "Divination · Agentic", dom_7: "Civic · Locale", dom_8: "Agentic UI · Travel", dom_9: "Reasoning · Divination", dom_10: "Speech · Translation", dom_11: "Forecasting · Model training", dom_12: "macOS · Developer tools", dom_13: "Enterprise systems · Agents", st_beta: "Private beta", st_pilot: "Pilot", st_internal: "Internal tool",
   });
   Object.assign(I18N.zh, {
-    wk_open: "查看案例", wk_visit: "访问网站", wl_site: "访问官网", wl_monitor: "打开预测看板", wl_appstore: "App Store 下载", wl_iphone: "iPhone 版下载", wl_mac: "Mac 版下载", wf_all: "全部", wf_live: "可试用", wf_auto: "汽车", wf_enterprise: "企业 AI", wf_agents: "对话即操作", wf_translation: "翻译", wf_reasoning: "模型与推理", wf_tools: "效率工具",
+    wk_open: "查看案例", wk_visit: "访问网站", wl_site: "访问官网", wl_monitor: "打开预测看板", wl_appstore: "App Store 下载", wl_iphone: "iPhone 版下载", wl_mac: "Mac 版下载", wf_all: "全部", wf_live: "可体验", wf_auto: "汽车", wf_enterprise: "企业 AI", wf_agents: "对话即操作", wf_translation: "翻译", wf_reasoning: "模型与推理", wf_tools: "效率工具",
     st_live: "已上线", st_proto: "原型", team_solo: "独立 · AI 辅助",
     role_p13: "架构设计 · 工程实现", role_p1: "产品定义 · 架构设计 · 工程实现", role_p2: "架构设计 · 工程实现", role_p3: "产品定义 · 工程实现", role_p4: "产品定义 · 工程实现", role_p10: "产品定义 · 工程实现", role_p11: "模型训练 · 工程实现", role_p12: "工程实现", role_p5: "产品定义 · 工程实现", role_p6: "推理设计 · 工程实现", role_p7: "产品定义 · 工程实现", role_p8: "产品定义 · 工程实现", role_p9: "模型训练 · 推理设计 · 工程实现",
     dom_1: "智能整车", dom_2: "汽车 · 智能体", dom_3: "iOS · 翻译", dom_4: "AI 行程定制",
@@ -3009,7 +3009,7 @@
   const agentUrl = document.querySelector('meta[name="ask-agent"]')?.content.trim();
   let agentPromise = null, turn = null;   // turn = { a, trace, cv } for the question being answered
   let agentReady = false;
-  const loadAgent = () => (agentPromise ??= import("./assets/ask-agent.js?v=e211926be5")
+  const loadAgent = () => (agentPromise ??= import("./assets/ask-agent.js?v=18940b72dd")
     .then(({ createAskAgent }) => createAskAgent({ runtimeUrl: agentUrl, bridge }))
     .then((agent) => agent.ready.then(() => { agentReady = true; return agent; }))
     .catch((e) => { agentPromise = null; throw e; }));
