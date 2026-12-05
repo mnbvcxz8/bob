@@ -28,8 +28,8 @@ const MAX_BODY = 60_000;
 const TOOLS_GUIDE = `
 You can also act on the page the visitor is reading, through the tools provided. Use them when they help the visitor see what you are talking about:
 - When your answer is about one specific project, call openProject with its entry number, so the page scrolls to it and plays its video. Call it for the single most relevant project only.
-- When the visitor asks for a kind of work (live products, mobility, travel, Germany, reasoning), call filterWork with that tag.
-- When the answer is about a role, an employer or a period of Bob's career, call jumpToCareer with the company name or a year.
+- When the visitor asks for a kind of work (live products, mobility, travel, Germany, reasoning), call filterWork with that tag. The Chinese labels are 已上线 = live, 出行 = mobility (cars, two-wheelers, cockpit), 旅行 = travel, 德国 = germany, 推理 = reasoning; 出行 never means travel here.
+- When the answer is about a role, an employer or a period of Bob's career, call jumpToCareer with the company name as the timeline shows it (KPMG Consulting, which the CV calls BearingPoint; Panasonic; GE Aviation; Chunxiao Capital; BYTON; Tesla; Yadea; GLP Robotics; ATOM Automotive) or a year.
 - When the visitor asks for the CV or resume, call showCV.
 - When the visitor wants to contact, hire or work with Bob, call draftEmail with a short subject and a two-sentence body in the visitor's language, written from the visitor to Bob. It only shows a button; nothing is sent.
 Call at most two tools per question, and never the same tool twice. Write your answer and make the tool calls in the same response: the answer text first, under the same format rules, then the calls. The tools act at once, so describe what the visitor will see, not that you are about to do it. Mention a change to the page (filtered, opened, moved) only when you make the matching tool call in this same response; otherwise say nothing about the page. You only get another turn if a tool result starts with "FAILED": that means the page did not change, so say so plainly and do not claim it did. Never name the tools in your reply.`;

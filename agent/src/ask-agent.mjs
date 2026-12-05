@@ -10,6 +10,14 @@ const RUN_TIMEOUT = 45_000;
 const READY_TIMEOUT = 6_000;
 
 const TAGS = ["all", "live", "mobility", "travel", "germany", "reasoning"];
+// Names the model may use for a tag, mostly the Chinese button labels.
+const TAG_ALIAS = {
+  "全部": "all", "上线": "live", "已上线": "live", "可试用": "live", "在线": "live",
+  "出行": "mobility", "汽车": "mobility", "智能出行": "mobility", "car": "mobility", "cars": "mobility", "automotive": "mobility",
+  "旅行": "travel", "旅游": "travel", "trip": "travel", "trips": "travel",
+  "德国": "germany", "german": "germany",
+  "推理": "reasoning", "易学": "reasoning", "reason": "reasoning",
+};
 
 // Each handler validates its own arguments (CopilotKit does not), runs the page
 // action, and returns what really happened. "FAILED: …" tells the model the
@@ -30,10 +38,11 @@ function tools(bridge) {
     },
     {
       name: "filterWork",
-      description: `Filter the work index to one kind of work. Tag is one of: ${TAGS.join(", ")}.`,
+      description: "Filter the work index to one kind of work. Tags, with the Chinese button label: all (全部); live (已上线) = products anyone can use now; mobility (出行) = cars, two-wheelers, cockpit and HMI work; travel (旅行) = trips and journeys; germany (德国); reasoning (推理). In Chinese, 出行 means mobility, not travel.",
       parameters: z.object({ tag: z.string().describe(TAGS.join(" | ")) }),
       handler: safe(({ tag }) => {
-        const t = String(tag || "").toLowerCase().trim();
+        const raw = String(tag || "").toLowerCase().trim();
+        const t = TAG_ALIAS[raw] || raw;
         return TAGS.includes(t) ? bridge.filterWork(t) : `FAILED: unknown tag "${tag}". Valid tags: ${TAGS.join(", ")}.`;
       }),
     },

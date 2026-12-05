@@ -2526,7 +2526,10 @@
   // For the § 00 ASK agent: find a role by company (either language) or by a year, and move there.
   window.careerStage = {
     find(query) {
-      const q = String(query || "").toLowerCase();
+      // Names the CV uses that the timeline doesn't (KPMG Consulting became BearingPoint).
+      const ALIAS = { bearingpoint: "kpmg consulting", kpmg: "kpmg consulting", "general electric": "ge aviation" };
+      let q = String(query || "").toLowerCase().trim();
+      for (const [k, v] of Object.entries(ALIAS)) if (q.includes(k)) { q = v; break; }
       const y = Number((q.match(/\b(19|20)\d{2}\b/) || [])[0]);
       if (y) {
         const i = ROLES.findIndex((r) => y >= Math.floor(r.from) && y <= Math.floor(end(r)));
@@ -2541,6 +2544,7 @@
     },
     go(i) { jump(i); },
     label(i) { const r = ROLES[i]; return `${r.en[0]} · ${r.en[1]} · ${r.yrs}`; },
+    names() { return ROLES.map((r) => r.en[0]); },
     current() { return cur >= 0 ? `${ROLES[cur].en[0]} (${ROLES[cur].yrs})` : null; },
   };
 
@@ -2607,7 +2611,10 @@
       zh: "他做生成式 AI 有四年，*从业务流程做到产品界面，再做到推理本身*。\n«工作中»：在普洛斯把 AIGC 用进机器人知识助手和调度；在 ATOM 搭建四阶段 AI 工作流和多模型动态路由，把 PRD 到原型从几周压到几小时，成果是 [02] Product Design Studio 和 [03] Artifax。\n«个人作品»：从 [12] Guru、[05] Waycraft 这类对话式产品，到 [06] Gistory 的端侧语音与翻译，再到 [13] 一念的多模型推理；他也*自己训练模型*：[07] ForecastRU 里为汽车市场预测训练了四个，[13] 一念用 SFT 和 RL 训练了策略模型。\n«更早的积累»：拜腾时期的驾驶疲劳识别等机器学习与视觉应用。\n«探索实践»：模型微调、预测模型、量化交易、用 Ontology 改造老旧企业 IT、训练翻译模型。" },
     { re: /industr|sector|行业|领域/i,
       en: "His career has *followed each technology cycle into a new industry*.\n«Enterprise»: aviation, manufacturing, semiconductor, retail, telecom and public-sector clients at KPMG Consulting; systems for 80+ Panasonic factories and 30+ sales subsidiaries; engineering software for the C919 airliner at GE Aviation.\n«Travel and hospitality»: travel-industry SaaS and overseas hotel services at Chunxiao Capital.\n«Mobility»: connected cars at BYTON and Tesla, smart electric two-wheelers at Yadea (500,000+ sold), and now vehicle product definition at ATOM Automotive.\n«Robotics and logistics»: a warehouse control system and Robotics-as-a-Service platform built from zero at GLP.\nOutside work, his own projects reach into hiring, local services, translation and classical Chinese reasoning, most of them AI-driven.",
-      zh: "他的二十多年，几乎是*跟着每一轮技术周期换一次赛道*。\n«企业数字化»：在毕博服务航空、制造、半导体、零售、通信和公共部门客户；在松下统管 80 多家工厂、30 多家销售公司的系统；在 GE 航空支撑 C919 大飞机研发。\n«旅游与酒店»：在春晓资本搭建旅游业 SaaS 和海外酒店服务平台。\n«智能出行»：拜腾、特斯拉的车联网与数字体验，雅迪的智能电动两轮车（销量超过 50 万辆），到现在 ATOM 的整车产品定义。\n«机器人与物流»：在普洛斯从零搭起仓储控制系统和机器人即服务平台。\n工作之外，他的个人作品又延伸到招聘、本地生活、翻译和易学推理，大多由 AI 驱动。" },
+      zh: "他的二十多年，几乎是*跟着每一轮技术周期换一次赛道*。\n«企业数字化»：在毕博服务航空、制造、半导体、零售、通信和公共部门客户；在松下统管 80 多家工厂、30 多家销售公司的系统；在 GE 航空支撑 C919 大飞机研发。\n«旅游与酒店»：在春晓资本搭建旅游业 SaaS 和海外酒店服务平台。\n«智能出行»：拜腾、特斯拉的车联网与数字体验，雅迪的智能电动两轮车（销量超过 50 万辆），到现在 ATOM 的整车产品定义。\n«机器人与物流»：在普洛斯从零搭起仓储控制系统和机器人即服务平台。\n工作之外，他的个人作品又延伸到招聘、本地生活、翻译和易学推理，大多由 AI 驱动。" ,
+      // If the agent's follow-up moves nothing, the page goes here itself.
+      career: "KPMG Consulting",
+      careerNote: { en: "The career timeline now shows KPMG Consulting (1999–2007), where his cross-industry work began.", zh: "职业时间线已移到毕博（1999–2007），他跨行业的经历从这里开始。" } },
     { re: /translat|caption|subtitle|transcri|sublay|gistory|翻译|字幕|转写|录音/i,
       en: "Two of the thirteen are about reading and hearing other languages, and both run on the device. [04] Sublay translates any iPhone screen with two taps on the back, drawing each line where the original was. [06] Gistory writes down what you hear with the translation under each line, on iPhone, iPad, Apple Watch and Mac. *Product site: www.gistory.work.*",
       zh: "十三个作品里有两个关于读懂、听懂另一种语言，都在设备上运行。[04] Sublay 轻点 iPhone 背面两下就翻译整块屏幕，译文画在原文的位置；[06] Gistory 把听到的话逐句记下、配上译文，覆盖 iPhone、iPad、Apple Watch 和 Mac。*产品网站：www.gistory.work。*" },
@@ -2888,7 +2895,7 @@
     jumpToCareer(query) {
       const cs = window.careerStage;
       const i = cs ? cs.find(query) : -1;
-      if (i < 0) return `FAILED: no role matches "${query}".`;
+      if (i < 0) return `FAILED: no role matches "${query}". Use one of: ${cs ? cs.names().join(", ") : "none"}.`;
       cs.go(i);
       back.textContent = `↑ ${isZh() ? "回到提问" : "Back to"} Q.${pad(count)}`; back.classList.add("show");
       return `Moved the career timeline to ${cs.label(i)}.`;
@@ -3214,8 +3221,15 @@
     // The follow-up is extra: it never holds the chips for long. If the agent
     // is not loaded yet it is skipped (and loading starts for next time).
     if (chip && local && agentUrl && !STATIC_ASKS.has(q) && !localTour) {
-      if (agentReady) await Promise.race([chipFollowUp(q, text), new Promise((r) => setTimeout(r, 12000))]);
-      else loadAgent().catch(() => {});
+      if (agentReady) await Promise.race([chipFollowUp(q, text, local), new Promise((r) => setTimeout(r, 12000))]);
+      else {
+        loadAgent().catch(() => {});
+        // No agent yet: the intent's own page move still happens.
+        if (local.career && !bridge.jumpToCareer(local.career).startsWith("FAILED")) {
+          const p2 = document.createElement("p"); p2.className = "a-text a-follow";
+          a.append(p2); await type(p2, local.careerNote[isZh() ? "zh" : "en"]); setTimeout(() => stick(), 60);
+        }
+      }
     }
     turn = null;
     setBusy(false);
@@ -3224,16 +3238,20 @@
   // Quick asks that only hand over links: nothing for the agent to show.
   const STATIC_ASKS = new Set(["Can I see his CV?", "How do I contact him?", "有简历吗？", "怎么联系他？"]);
 
-  async function chipFollowUp(q, shown) {
+  async function chipFollowUp(q, shown, local) {
     const t = turn, a = t.a;
     const hadDemo = !!a.querySelector('.ask-files a[href*="app.vehicledesign.studio"]');
     Object.assign(t, { mail: null, demo: null, tour: null, filtered: false, acted: false });
     const note = "The visitor already sees the answer below on screen; do not repeat it. Now show on the page what it talks about, using your tools, and reply with one short sentence (at most 20 English words or 30 Chinese characters) saying what the page now shows.";
     let text;
     try { text = await agentAnswer(`${q}\n\n[${note}]\n\"\"\"${shown.slice(0, 1500)}\"\"\"`); }
-    catch (error) { console.warn("quick-ask follow-up skipped", error?.code || error); return; }
-    // The follow-up line only describes what the tools did; no tool, no line.
-    if (!t.acted) { console.warn("quick-ask follow-up dropped: no page action"); return; }
+    catch (error) { console.warn("quick-ask follow-up failed", error?.code || error); t.acted = false; }
+    // The follow-up line only describes what the tools did. No tool call: the
+    // intent's own page move, if it has one, with its own line; else no line.
+    if (!t.acted) {
+      if (!local?.career || bridge.jumpToCareer(local.career).startsWith("FAILED")) { console.warn("quick-ask follow-up dropped: no page action"); return; }
+      text = local.careerNote[isZh() ? "zh" : "en"];
+    }
     const p = document.createElement("p"); p.className = "a-text a-follow";
     a.append(p);
     await type(p, text);
