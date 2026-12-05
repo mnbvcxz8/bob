@@ -2,9 +2,9 @@
   "name": "bob-ask-agent",
   "private": true,
   "type": "module",
-  "description": "Browser side of the § 00 ASK agent: CopilotKit core + the page tools. Built into ../assets/ask-agent.js.",
+  "description": "Browser side of the \u00a7 00 ASK agent: CopilotKit core + the page tools. Built into ../assets/ask-agent.js.",
   "scripts": {
-    "build": "esbuild src/ask-agent.mjs --bundle --format=esm --minify --target=es2020 --legal-comments=none --outfile=../assets/ask-agent.js"
+    "build": "esbuild src/ask-agent.mjs --bundle --format=esm --minify --target=es2020 --legal-comments=none --outfile=../assets/ask-agent.js && node scripts/stamp.mjs"
   },
   "dependencies": {
     "@copilotkit/core": "1.91.0",

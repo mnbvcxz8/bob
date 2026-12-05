@@ -2866,7 +2866,7 @@
   const agentUrl = document.querySelector('meta[name="ask-agent"]')?.content.trim();
   let agentPromise = null, turn = null;   // turn = { a, trace, cv } for the question being answered
   let agentReady = false;
-  const loadAgent = () => (agentPromise ??= import("./assets/ask-agent.js")
+  const loadAgent = () => (agentPromise ??= import("./assets/ask-agent.js?v=a62a9d6c93")
     .then(({ createAskAgent }) => createAskAgent({ runtimeUrl: agentUrl, bridge }))
     .then((agent) => agent.ready.then(() => { agentReady = true; return agent; }))
     .catch((e) => { agentPromise = null; throw e; }));
