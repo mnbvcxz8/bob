@@ -19,3 +19,4 @@ api/.wrangler/
 
 # Cloudflare site build output
 .site-dist/
+.site-sizes.json
