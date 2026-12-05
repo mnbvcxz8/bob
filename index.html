@@ -1016,6 +1016,23 @@
     color: var(--ink-2); margin: 0;
   }
   .ask-turn .a-text b { font-weight: 600; color: var(--ink); }
+  .ask-turn .a-text .a-row, .ask-turn .a-text .a-para { display: block; font-size: .8em; line-height: 1.7; color: var(--ink-2); }
+  .ask-turn .a-text .a-row {
+    display: grid; grid-template-columns: 8em minmax(0, 1fr); column-gap: 18px;
+    margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--hair);
+  }
+  .ask-turn .a-text > .a-row:first-of-type { margin-top: 20px; }
+  .ask-turn .a-text .a-para { margin-top: 12px; }
+  .ask-turn .a-text .a-lbl {
+    font-family: var(--f-mono); font-size: 11px; font-weight: 500; letter-spacing: .08em; line-height: 1.5;
+    text-transform: uppercase; color: var(--ink); padding-top: .4em;
+  }
+  html[lang="zh"] .ask-turn .a-text .a-lbl { font-family: var(--f-sans); font-size: 13px; letter-spacing: .02em; font-weight: 600; padding-top: .2em; }
+  .ask-turn .a-text.a-follow .a-row, .ask-turn .a-text.a-follow .a-para { font-size: 1em; }
+  @media (max-width: 640px) {
+    .ask-turn .a-text .a-row { grid-template-columns: 1fr; row-gap: 4px; }
+    .ask-turn .a-text .a-lbl { padding-top: 0; }
+  }
   .ask-turn .a-text.a-follow { margin-top: 14px; font-size: clamp(14px, 1.1vw, 16px); color: var(--mute); }
   .ask-turn .a-text em {
     font-family: "Fraunces", Georgia, "Songti SC", serif; font-style: italic;
@@ -2928,20 +2945,39 @@
   // Answers stream in word by word (character by character for CJK), each
   // token rising out of a blur; [NN], *em* and «label» keep their own nodes.
   const TOKENS = /[\u3000-\u303f\u3400-\u9fff\uff00-\uffef]|[^\s\u3000-\u303f\u3400-\u9fff\uff00-\uffef]+\s*|\s+/g;
+  // Layout: the first line is the lead, at full size. A later line that opens
+  // with «label» becomes a row (label in the margin, text beside it); any other
+  // later line is a plain smaller paragraph.
   async function type(p, text) {
     const parts = text.split(/(\[\d{2}\]|\*[^*]+\*|«[^»]+»|\n)/).filter(Boolean);
     const speed = isZh() ? 16 : 30;
-    let n = 0;
-    for (const part of parts) {
+    let n = 0, line = p, rowOpen = false;
+    for (let i = 0; i < parts.length; i++) {
+      let part = parts[i];
       if (p._stop) return;
-      if (part === "\n") { p.append(document.createElement("br")); continue; }
+      if (part === "\n") {
+        rowOpen = /^«[^»]+»$/.test(parts[i + 1] || "");
+        line = document.createElement("span");
+        line.className = rowOpen ? "a-row" : "a-para";
+        p.append(line);
+        continue;
+      }
       const c = part.match(/^\[(\d{2})\]$/);
-      if (c) { const b = citeButton(Number(c[1])); b.classList.add("wi"); p.append(b); continue; }
+      if (c) { const b = citeButton(Number(c[1])); b.classList.add("wi"); line.append(b); continue; }
       const em = part.startsWith("*") && part.endsWith("*");
       const label = part.startsWith("«") && part.endsWith("»");
-      const box = em ? document.createElement("em") : label ? document.createElement("b") : p;
-      if (box !== p) p.append(box);
+      if (label && rowOpen) {
+        // Row label in the margin; the rest of the line goes beside it.
+        const lbl = document.createElement("b"); lbl.className = "a-lbl"; lbl.textContent = part.slice(1, -1);
+        const body = document.createElement("span"); body.className = "a-body";
+        line.append(lbl, body); line = body; rowOpen = false;
+        if (parts[i + 1]) parts[i + 1] = parts[i + 1].replace(/^\s*[:：]\s*/, "");
+        continue;
+      }
+      const box = em ? document.createElement("em") : label ? document.createElement("b") : line;
+      if (box !== line) line.append(box);
       const str = em || label ? part.slice(1, -1) : part;
+      if (!str) continue;
       if (reduce) { box.append(str); continue; }
       for (const tok of str.match(TOKENS) || []) {
         if (p._stop) return;
