@@ -697,6 +697,7 @@
   .cv-card > * { transition: opacity .7s var(--ease), transform .9s var(--ease), filter .7s var(--ease); }
   .cv-card > :nth-child(2) { transition-delay: .04s; } .cv-card > :nth-child(3) { transition-delay: .08s; }
   .cv-card > :nth-child(4) { transition-delay: .12s; } .cv-card > :nth-child(5) { transition-delay: .16s; }
+  .cv-card > :nth-child(6) { transition-delay: .2s; }
   .cv-card.out > * { opacity: 0; transform: translateY(-28px); filter: blur(8px); transition-delay: 0s; transition-duration: .45s; }
   .cv-card.pre > * { opacity: 0; transform: translateY(34px); filter: blur(8px); transition: none; }
 
@@ -711,7 +712,9 @@
   }
   .cv-ro { margin-top: 18px; font-size: clamp(16px, 1.4vw, 21px); color: var(--mute); letter-spacing: -0.01em; }
   .cv-ro b { color: var(--ink); font-weight: 500; }
-  .cv-fig { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 22px; margin-top: clamp(28px, 5svh, 56px); }
+  .cv-desc { margin: clamp(14px, 2.2svh, 22px) 0 0; max-width: 62ch; font-size: clamp(16px, 1.35vw, 20px); line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+  html[lang="zh"] .cv-desc { max-width: 42em; line-height: 1.75; }
+  .cv-fig { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 22px; margin-top: clamp(22px, 4svh, 48px); }
   .cv-kpi {
     font-size: clamp(40px, 5.4vw, 92px); font-weight: 600; letter-spacing: -0.05em; line-height: 1;
     font-variant-numeric: tabular-nums;
@@ -739,7 +742,13 @@
     .cv-list { grid-template-columns: 1fr; gap: 16px; }
     .cv-li-head { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 12px; }
     .cv-li-name { order: -1; font-size: 26px; }
-    .cv-li-text { margin-top: 6px; font-size: 14px; }
+    .cv-li-text { margin-top: 4px; font-size: 13.5px; line-height: 1.45; }
+    .cv-list { gap: 12px; }
+    .cv-li-name { font-size: 23px; }
+    .cv-desc { font-size: 15px; margin-top: 12px; }
+    html[lang="zh"] .cv-desc { line-height: 1.65; }
+    .cv-fig { margin-top: 18px; }
+    .cv-card .cv-ask { margin-top: 20px; }
   }
   .cv-ask {
     margin-top: 30px; display: inline-flex; align-items: center; gap: 10px;
@@ -2447,30 +2456,39 @@
   ];
   const ROLES = [
     { p: 0, from: 1999.75, to: 2007.83, yrs: "1999–2007", kpi: ["USD 200M", "2 亿美元"],
+      d: { en: "Delivered large-scale enterprise architecture and Oracle EBS transformation programs.", zh: "交付大型企业架构与 Oracle EBS 转型项目。" },
       en: ["KPMG Consulting", "Technical Lead", "Oracle EBS program, one of the large international rollouts he led teams on", "KPMG Consulting"],
       zh: ["毕博（原毕马威咨询）", "技术负责人", "Oracle EBS 实施项目，他带队交付的大型国际项目之一", "毕博"] },
     { p: 0, from: 2007.83, to: 2012.5, yrs: "2007–2012", kpi: ["80+", "80+"],
+      d: { en: "Led enterprise digital transformation across 80+ manufacturing facilities and 30+ sales subsidiaries.", zh: "主导 80 多家工厂、30 多家销售公司的企业数字化转型。" },
       en: ["Panasonic", "IT Director", "factories and 30+ sales subsidiaries on ERP, CRM and supply chain", "Panasonic"],
       zh: ["松下电器", "IT 总监", "家工厂、30 多家销售公司的 ERP、CRM 与供应链", "松下"] },
     { p: 0, from: 2012.5, to: 2016.25, yrs: "2012–2016", kpi: ["C919", "C919"],
+      d: { en: "Led enterprise and engineering platforms supporting the C919 development program.", zh: "主导支撑 C919 大飞机研发的企业与工程平台。" },
       en: ["GE Aviation", "Head of Business & Engineering Applications", "engineering software for the airliner program, teams from 25 countries", "GE Aviation"],
       zh: ["通用电气航空", "业务及工程应用负责人", "大飞机研发的工程软件，25 个国家的团队协作", "GE 航空"] },
     { p: 1, from: 2016.25, to: 2018.6, yrs: "2016–2018", kpi: ["SaaS", "SaaS"],
+      d: { en: "Led SaaS architecture, enterprise platforms and digital business transformation.", zh: "主导 SaaS 架构、企业平台与业务数字化转型。" },
       en: ["Chunxiao Capital", "CTO", "travel-industry ERP, distribution, CRM and overseas hotel services", "Chunxiao Capital"],
       zh: ["春晓资本", "CTO", "旅游业 ERP、分销、CRM 与海外酒店服务", "春晓资本"] },
     { p: 2, from: 2018.67, to: 2020.0, yrs: "2018–2020", kpi: ["0 → 1", "0 → 1"],
+      d: { en: "Developed connected-vehicle ecosystems, digital services and intelligent cockpit experiences.", zh: "打造车联网生态、数字化服务与智能座舱体验。" },
       en: ["BYTON", "Director of Digitalization", "the connected-vehicle ecosystem: app, charging, services, subscriptions", "BYTON"],
       zh: ["拜腾汽车", "数字化总监", "车联网服务生态：APP、充电、联网服务与订阅", "拜腾"] },
     { p: 2, from: 2020.0, to: 2020.75, yrs: "2020", kpi: ["40+", "40+"],
+      d: { en: "Led a 40+ person team across customer-facing digital products, charging, delivery and aftersales experiences.", zh: "带领 40 余人团队，负责面向用户的数字产品，以及充电、交付和售后体验。" },
       en: ["Tesla", "Head of Digital Experience", "people across sales, charging, delivery, aftersales and service software", "Tesla"],
       zh: ["特斯拉", "数字化体验负责人", "人团队，覆盖销售、充电、交付、售后与服务软件", "特斯拉"] },
     { p: 2, from: 2020.75, to: 2022.08, yrs: "2020–2022", kpi: ["500K+", "50 万+"],
+      d: { en: "Built intelligent electric mobility technology platforms, delivering 3 smart vehicle lines and 30+ intelligent features.", zh: "搭建智能电动出行技术平台，交付 3 条智能车型线和 30 多项智能功能。" },
       en: ["Yadea", "CTO", "sold, redefining smart two-wheelers with an automotive technology architecture", "Yadea"],
       zh: ["雅迪", "CTO", "辆，以汽车技术架构重新定义两轮车智能", "雅迪"] },
     { p: 3, from: 2022.08, to: 2024.75, yrs: "2022–2024", kpi: ["WCS", "WCS"],
+      d: { en: "Built robotics engineering organizations and platforms, covering WCS, multi-robot orchestration, IoT and RaaS.", zh: "组建机器人工程团队与平台，覆盖中央控制系统、多机器人协同调度、IoT 与 RaaS。" },
       en: ["GLP Robotics", "CTO & Group Vice President", "a central control system for mixed robot fleets, built from zero", "GLP Robotics"],
       zh: ["普洛斯机器人", "CTO 兼集团副总裁", "从零搭建、统一调度异构机器人的中央控制系统", "普洛斯"] },
     { p: 4, from: 2024.75, to: null, yrs: "2024–", kpi: null,
+      d: { en: "Leading AI-driven product definition and intelligent vehicle development, connecting human intent with engineering systems.", zh: "主导 AI 驱动的产品定义与智能汽车研发，把人的意图与工程系统连接起来。" },
       en: ["ATOM Automotive", "Head of Product & AI", [
         ["PDS", "Product Design Studio", "Defining vehicles around real user scenarios — From Human Intent to Engineering Reality.", "./product-design-studio.html"],
         ["Artifex", "PixelForge", "Turning product features into interactive HMX prototypes in just 10 minutes.", "./pixelforge-artifax.html"],
@@ -2530,6 +2548,7 @@
     const phase = mk("div", "cv-phase"); phase.append(mk("i", ""), zh() ? ph.zh : ph.en);
     const h = mk("h3", "cv-co", co);
     const role = mk("div", "cv-ro"); role.append(mk("b", "", ro), `  ·  ${yrs}`);
+    const desc = r.d ? mk("p", "cv-desc", r.d[L]) : null;
     const fig = mk("div", "cv-fig");
     if (Array.isArray(cap)) {
       // A role told through its products: one column each, numbered, the name
@@ -2551,7 +2570,7 @@
     btn.append(mk("i", "", "↗"));
     btn.type = "button"; btn.dataset.magnetic = "";
     btn.addEventListener("click", () => window.askIndex?.(zh() ? `他在${short}做了什么？` : `What did he do at ${short}?`));
-    card.append(phase, h, role, fig, btn);
+    card.append(...[phase, h, role, desc, fig, btn].filter(Boolean));
   }
 
   let cur = -1, swapping = null;
