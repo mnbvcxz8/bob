@@ -2709,9 +2709,9 @@
   // Fixed asks are routed in the browser, as songhai.site does; only the
   // rest would ever reach a model.
   const INTENTS = [
-    { re: /\btry\b|\bdemo\b|hands.?on|play with|试用|演示|体验一下|上手|能玩/i, demo: true,
-      en: "Yes: [02] Product Design Studio is live and open to try, *no sign-up*.\nDescribe a moment in a car, and it writes the scene blueprint, the step-by-step interaction flow and the product functions behind it, about a minute in all. The button below opens it with a ready-made example; the demo data resets every night.",
-      zh: "可以：[02] Product Design Studio 已经上线，*不用注册就能试*。\n描述一个用车场景，它会写出场景蓝图、逐步的交互流程和背后的产品功能，全程大约一分钟。点下面的按钮直接进入，里面有现成的示例；演示数据每晚自动重置。" },
+    { re: /\btry\b|\bdemo\b|hands.?on|play with|试用|演示|体验一下|上手|能玩/i, demo: true, filter: "live",
+      en: "Seven of the entries are live now, and the list below is filtered to them.\n[02] Product Design Studio opens in the browser with *no sign-up*: describe a moment in a car and it writes the scene blueprint, the interaction flow and the product functions behind it. [07] ForecastRU has a live dashboard, [04] Sublay and [06] Gistory are on the App Store, and [05] Waycraft, [09] DEjob and [12] Guru are open to use as well.\nThe button below opens Product Design Studio with a ready-made example; its demo data resets every night.",
+      zh: "现在有 7 个作品可以直接体验，下面的作品列表已经筛到这 7 个。\n[02] Product Design Studio 在浏览器里打开，*不用注册*：描述一个用车场景，它会写出场景蓝图、交互流程和背后的产品功能。[07] ForecastRU 有在线的预测看板，[04] Sublay 和 [06] Gistory 在 App Store 上架，[05] Waycraft、[09] DEjob 和 [12] Guru 也都可以直接用。\n点下面的按钮进入 Product Design Studio，里面有现成的示例；演示数据每晚自动重置。" },
     { re: /\bcrm\b|\berp\b|legacy|oracle|\bapex\b|\bmcp\b|老系统|传统系统|业务系统|企业系统/i,
       en: "[01] ERP/CRM Agent gives a decade-old Oracle APEX CRM an AI entry *without rebuilding it*.\n«Unchanged»: pages, table structures and triggers stay as they are; the layer stores no business data.\n«Native»: every write opens an APEX session as the real user, so the old triggers record the real operator; permissions, button conditions and amounts come from the CRM's own functions.\n«Structure»: 8 business lines with their own endpoints, 36 tools that each match a page button or view, 17 skills; anything involving money is confirmed by the person in the CRM, never by the model.",
       zh: "[01] ERP/CRM Agent 给一套十年前的 Oracle APEX CRM 接上了 AI，*没有重建*。\n«不改原系统»：页面、表结构、触发器原样不动，命令层不存业务数据。\n«复用原生能力»：每次写入都以真人身份开 APEX 会话，原有触发器照常记下操作人；权限、按钮条件、金额口径都调 CRM 自己的函数。\n«结构»：8 条业务线各有端点，36 个工具各对应页面上一个按钮或视图，17 个技能；涉及钱的写入由本人在 CRM 里确认，模型代替不了。" },
@@ -3348,10 +3348,10 @@
     // A quick ask whose stored answer names two or more entries tours them
     // right here, in the answer's order; no model round-trip needed.
     // Some quick asks have their own place to go: a career tour, or a section.
-    const placed = chip && local && (local.careerTour || local.section);
+    const placed = local && (local.filter || (chip && (local.careerTour || local.section)));
     const localTour = !chip || !local ? null
       : local.careerTour ? careerTour(local.careerTour)
-      : !local.section && nums.length >= 2 ? quickTour(nums) : null;
+      : !local.section && !local.filter && nums.length >= 2 ? quickTour(nums) : null;
     if (localTour || placed) turn.filtered = true;
     if (!turn.filtered) window.workFilter?.cite(nums, `Q.${pad(count)}`);
     // Local CV intent, or a model answer that points at the CV, gets the files (once).
@@ -3360,6 +3360,12 @@
     // The live demo: the model's button, or the local "try it" answer's.
     const demo = turn.demo || (local?.demo ? demoButton("") : null);
     if (demo) { a.append(demo); setTimeout(() => stick(), 60); }
+    // "Try it live" stays on the page: the work list narrows to the live entries.
+    if (local?.filter) setTimeout(() => {
+      document.querySelector(`[data-f="${local.filter}"]`)?.click();
+      document.getElementById("work-head")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      back.textContent = `↑ ${isZh() ? "回到提问" : "Back to"} Q.${pad(count)}`; back.classList.add("show");
+    }, reduce ? 300 : 1600);
     // A tour starts once its framing answer has been read in.
     if (turn.tour) { const stops = turn.tour; setTimeout(() => tour.play(stops), reduce ? 300 : 1100); }
     else if (localTour) setTimeout(() => tour.play(localTour), reduce ? 300 : 1100);
