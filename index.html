@@ -2943,6 +2943,13 @@
       };
     },
   };
+  // Record which turns really changed the page, so a reply that only claims a
+  // change ("the page has jumped to…") without a tool call is not shown.
+  for (const k of Object.keys(bridge)) {
+    if (k === "pageState") continue;
+    const f = bridge[k];
+    bridge[k] = (...args) => { const r = f(...args); if (turn && !String(r).startsWith("FAILED")) turn.acted = true; return r; };
+  }
 
   // ── Guided tour: the page moves through the agent's stops, one reason per stop ──
   const tour = (() => {
@@ -3220,11 +3227,13 @@
   async function chipFollowUp(q, shown) {
     const t = turn, a = t.a;
     const hadDemo = !!a.querySelector('.ask-files a[href*="app.vehicledesign.studio"]');
-    Object.assign(t, { mail: null, demo: null, tour: null, filtered: false });
+    Object.assign(t, { mail: null, demo: null, tour: null, filtered: false, acted: false });
     const note = "The visitor already sees the answer below on screen; do not repeat it. Now show on the page what it talks about, using your tools, and reply with one short sentence (at most 20 English words or 30 Chinese characters) saying what the page now shows.";
     let text;
     try { text = await agentAnswer(`${q}\n\n[${note}]\n\"\"\"${shown.slice(0, 1500)}\"\"\"`); }
     catch (error) { console.warn("quick-ask follow-up skipped", error?.code || error); return; }
+    // The follow-up line only describes what the tools did; no tool, no line.
+    if (!t.acted) { console.warn("quick-ask follow-up dropped: no page action"); return; }
     const p = document.createElement("p"); p.className = "a-text a-follow";
     a.append(p);
     await type(p, text);
