@@ -411,8 +411,8 @@
     .work-row .num { order: -1; flex-basis: 100%; margin-bottom: 8px; font-size: 12px; letter-spacing: .18em; color: var(--ink); }
     .work-row .num::after { content: " —"; color: var(--mute-2); }
     .work-row .title { flex: 1; min-width: 0; }
-    /* two lines of description, the rest on the case page */
-    .work-row .desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; font-size: 15px; }
+    /* a few lines of description, the rest on the case page */
+    .work-row .desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; font-size: 15px; }
     .wk-go {
       display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; text-decoration: none;
       font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
@@ -485,8 +485,8 @@
     .sw-card.land .sw-name { grid-area: name; margin-top: 10px; font-size: clamp(26px, min(3vw, 5.4svh), 54px); line-height: 1; }
     .sw-card.land .sw-role { grid-area: role; margin-top: 8px; font-size: clamp(13px, 1.05vw, 17px); }
     .sw-card.land .sw-desc {
-      grid-area: desc; margin: 0; font-size: clamp(13px, 1.02vw, 15px); line-height: 1.5; max-width: 52ch;
-      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+      grid-area: desc; margin: 0; font-size: clamp(13px, 1.02vw, 15px); line-height: 1.5; max-width: 60ch;
+      display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;
     }
     .sw-card.land .sw-go { grid-area: go; margin: 12px 0 0; justify-self: start; }
     .sw-card.measure { visibility: hidden; pointer-events: none; }
@@ -1660,81 +1660,81 @@
       <li class="work-row" data-slot="0" data-tags="enterprise" data-href="./crm-agent.html" data-img="./work/13.webp" data-video="./work/v/13.mp4" data-poster="./work/v/13.webp">
         <video class="wk-img" muted loop playsinline webkit-playsinline x5-playsinline preload="none" data-poster="./work/v/13.webp" data-src="./work/v/13.mp4" aria-hidden="true"></video>
         <div class="wk-head"><span class="num">01</span><span class="title">ERP/CRM Agent</span><span class="year">2026</span></div>
-        <div class="desc" data-i18n="p13_desc">A decade-old Oracle APEX CRM gets an AI entry without a rebuild. A command layer lets chat agents do only what a page button can do, as the real person; money moves wait for that person to confirm. Pages, tables and triggers untouched.</div>
-        <div class="tags"><span class="st proto" data-i18n="st_pilot">Pilot</span><span data-i18n="dom_13">Enterprise systems · Agents</span><span data-i18n="team_solo">Solo · AI-assisted</span></div>
+        <div class="desc" data-i18n="p13_desc">Bringing AI agents into legacy enterprise systems without rebuilding them. A controlled execution layer enables agents to interact with existing CRM workflows while preserving human approval for sensitive operations.</div>
+        <div class="tags"><span class="st proto" data-i18n="st_pilot">Pilot</span><span data-i18n="dom_13">Enterprise systems · Agents</span><span data-i18n="role_p13">Architecture · Engineering</span></div>
       </li>
       <li class="work-row" data-slot="1" data-tags="live auto enterprise" data-href="./product-design-studio.html" data-links="site:https://www.vehicledesign.studio/" data-img="./work/01.webp" data-video="./work/v/01d.mp4" data-poster="./work/v/01d.webp">
         <video class="wk-img" muted loop playsinline webkit-playsinline x5-playsinline preload="none" data-poster="./work/v/01d.webp" data-src="./work/v/01d.mp4" aria-hidden="true"></video>
         <div class="wk-head"><span class="num">02</span><span class="title">Product Design Studio</span><span class="year">2025</span></div>
-        <div class="desc" data-i18n="p1_desc">A new language for defining cars. I designed an AI framework that turns 3,400 scattered engineering requirements into ~250 clear product capabilities — so teams design around people, not documents.</div>
-        <div class="tags"><span class="st live" data-i18n="st_live">Live</span><span data-i18n="dom_1">Intelligent vehicles</span><span data-i18n="team_solo">Solo · AI-assisted</span></div>
+        <div class="desc" data-i18n="p1_desc">Turning human intent into engineering reality. A structured product-definition framework that connects user needs, scenarios, product capabilities and technical requirements — transforming 3,400+ engineering requirements into approximately 250 reusable product functions.</div>
+        <div class="tags"><span class="st live" data-i18n="st_live">Live</span><span data-i18n="dom_1">Intelligent vehicles</span><span data-i18n="role_p1">Product definition · Architecture</span></div>
       </li>
       <li class="work-row" data-slot="2" data-tags="auto enterprise" data-href="./pixelforge-artifax.html" data-img="./work/02.webp" data-video="./work/v/02c.mp4" data-poster="./work/v/02c.webp">
         <video class="wk-img" muted loop playsinline webkit-playsinline x5-playsinline preload="none" data-poster="./work/v/02c.webp" data-src="./work/v/02c.mp4" aria-hidden="true"></video>
         <div class="wk-head"><span class="num">03</span><span class="title">PixelForge/Artifex</span><span class="year">2024</span></div>
-        <div class="desc" data-i18n="p2_desc">Describe a feature in plain words, watch it become a working in-car interface. I built the AI workflow that takes an idea to a clickable prototype — in minutes, not months.</div>
-        <div class="tags"><span class="st proto" data-i18n="st_proto">Prototype</span><span data-i18n="dom_2">Automotive · Agentic</span><span data-i18n="team_solo">Solo · AI-assisted</span></div>
+        <div class="desc" data-i18n="p2_desc">An AI-powered product design engine that transforms feature descriptions into structured requirements, HMX specifications, UI designs and interactive prototypes through a multi-stage, multi-model workflow.</div>
+        <div class="tags"><span class="st proto" data-i18n="st_proto">Prototype</span><span data-i18n="dom_2">Automotive · Agentic</span><span data-i18n="role_p2">Architecture · Led a team of 4</span></div>
       </li>
       <li class="work-row" data-slot="3" data-tags="live translation" data-href="https://www.gistory.work/sublay/" data-links="appstore:https://apps.apple.com/app/id6758927997" data-img="./work/03.webp" data-shape="portrait" data-ratio="0.5618" data-pposter="./work/v/03pb.webp" data-pvideo="./work/v/03pb.mp4" data-video="./work/v/03.mp4" data-poster="./work/v/03.webp">
         <video class="wk-img" muted loop playsinline webkit-playsinline x5-playsinline preload="none" data-poster="./work/v/03.webp" data-src="./work/v/03.mp4" aria-hidden="true"></video>
         <div class="wk-head"><span class="num">04</span><span class="title">Sublay</span><span class="year">2025</span></div>
-        <div class="desc" data-i18n="p3_desc">Two taps on the back of your iPhone, and any screen comes back in your language, every line where it was. Recognition and translation stay on the phone. Designed, built and shipped on my own.</div>
-        <div class="tags"><span class="st live" data-i18n="st_live">Live</span><span data-i18n="dom_3">iOS · Translation</span><span data-i18n="team_solo">Solo · AI-assisted</span></div>
+        <div class="desc" data-i18n="p3_desc">An on-device translation experience for iOS. Translate any screen while preserving its original layout, combining screen recognition, text extraction and contextual translation.</div>
+        <div class="tags"><span class="st live" data-i18n="st_live">Live</span><span data-i18n="dom_3">iOS · Translation</span><span data-i18n="role_p3">Product definition · Engineering</span></div>
       </li>
       <li class="work-row" data-slot="4" data-tags="live agents" data-href="./waycraft.html" data-img="./work/04.webp" data-video="./work/v/04b.mp4" data-poster="./work/v/04b.webp">
         <video class="wk-img" muted loop playsinline webkit-playsinline x5-playsinline preload="none" data-poster="./work/v/04b.webp" data-src="./work/v/04b.mp4" aria-hidden="true"></video>
         <div class="wk-head"><span class="num">05</span><span class="title">Waycraft</span><span class="year">2025</span></div>
-        <div class="desc" data-i18n="p4_desc">Plan an entire trip just by talking. Waycraft turns a conversation into a visual itinerary on a live map — a product I took from idea to working app, solo.</div>
-        <div class="tags"><span class="st live" data-i18n="st_live">Live</span><span data-i18n="dom_4">AI travel planning</span><span data-i18n="team_solo">Solo · AI-assisted</span></div>
+        <div class="desc" data-i18n="p4_desc">A conversational AI travel planner that turns natural-language requests into structured itineraries and interactive map-based journeys.</div>
+        <div class="tags"><span class="st live" data-i18n="st_live">Live</span><span data-i18n="dom_4">AI travel planning</span><span data-i18n="role_p4">Product definition · Engineering</span></div>
       </li>
       <li class="work-row" data-slot="5" data-tags="live translation" data-href="https://www.gistory.work/" data-links="iphone:https://apps.apple.com/app/id6836165709|mac:https://apps.apple.com/app/id6836200505" data-img="./work/10c.webp" data-video="./work/v/10d.mp4" data-poster="./work/v/10d.webp">
         <video class="wk-img" muted loop playsinline webkit-playsinline x5-playsinline preload="none" data-poster="./work/v/10d.webp" data-src="./work/v/10d.mp4" aria-hidden="true"></video>
         <div class="wk-head"><span class="num">06</span><span class="title">Gistory</span><span class="year">2026</span></div>
-        <div class="desc" data-i18n="p10_desc">A family of apps for iPhone, iPad, Apple Watch and Mac. They write down what you hear with the translation under each line, and caption your calls in your language — on the device, with no account.</div>
-        <div class="tags"><span class="st live" data-i18n="st_live">Live</span><span data-i18n="dom_10">Speech · Translation</span><span data-i18n="team_solo">Solo · AI-assisted</span></div>
+        <div class="desc" data-i18n="p10_desc">A cross-device speech and translation ecosystem for iPhone, iPad, Apple Watch and Mac, designed for real-time understanding with on-device processing.</div>
+        <div class="tags"><span class="st live" data-i18n="st_live">Live</span><span data-i18n="dom_10">Speech · Translation</span><span data-i18n="role_p10">Product definition · Engineering</span></div>
       </li>
       <li class="work-row" data-slot="6" data-tags="live auto reasoning" data-href="./forecastru.html" data-links="monitor:https://mota.vehicledesign.studio/" data-img="./work/11c.webp" data-video="./work/v/11c.mp4" data-poster="./work/v/11c.webp">
         <video class="wk-img" muted loop playsinline webkit-playsinline x5-playsinline preload="none" data-poster="./work/v/11c.webp" data-src="./work/v/11c.mp4" aria-hidden="true"></video>
         <div class="wk-head"><span class="num">07</span><span class="title">ForecastRU</span><span class="year">2026</span></div>
-        <div class="desc" data-i18n="p11_desc">Four models trained separately for Russia's new-car market, one per powertrain, each held to a rolling backtest before it ships. 136 experiments, including TimesFM and Chronos-2; total-market error one month ahead: 6.0%.</div>
-        <div class="tags"><span class="st live" data-i18n="st_live">Live</span><span data-i18n="dom_11">Forecasting · Model training</span><span data-i18n="team_solo">Solo · AI-assisted</span></div>
+        <div class="desc" data-i18n="p11_desc">A powertrain-specific forecasting system for Russia's automotive market. Four independently trained models, validated through 136 experiments and rolling backtests, achieving 6.0% one-month-ahead total-market error.</div>
+        <div class="tags"><span class="st live" data-i18n="st_live">Live</span><span data-i18n="dom_11">Forecasting · Model training</span><span data-i18n="role_p11">Model training · Engineering</span></div>
       </li>
       <li class="work-row" data-slot="7" data-tags="tools" data-href="./shelr.html" data-img="./work/12.webp" data-shape="portrait" data-ratio="0.5625" data-pposter="./work/v/12p.webp" data-pvideo="./work/v/12p.mp4" data-video="./work/v/12.mp4" data-poster="./work/v/12.webp">
         <video class="wk-img" muted loop playsinline webkit-playsinline x5-playsinline preload="none" data-poster="./work/v/12.webp" data-src="./work/v/12.mp4" aria-hidden="true"></video>
         <div class="wk-head"><span class="num">08</span><span class="title">Shelr</span><span class="year">2026</span></div>
-        <div class="desc" data-i18n="p12_desc">A terminal for macOS, written in Swift and about 12 MB. Up to sixteen local and SSH terminals in one window, servers one keystroke away, and a built-in browser the AI in your terminal can open to show its work.</div>
-        <div class="tags"><span class="st proto" data-i18n="st_beta">Private beta</span><span data-i18n="dom_12">macOS · Developer tools</span><span data-i18n="team_solo">Solo · AI-assisted</span></div>
+        <div class="desc" data-i18n="p12_desc">A lightweight native macOS terminal combining local and SSH sessions with an integrated browser, designed for developers working with AI coding agents.</div>
+        <div class="tags"><span class="st proto" data-i18n="st_beta">Private beta</span><span data-i18n="dom_12">macOS · Developer tools</span><span data-i18n="role_p12">Engineering</span></div>
       </li>
       <li class="work-row" data-slot="8" data-tags="live translation tools" data-href="./dejob.html" data-img="./work/05.webp" data-video="./work/v/05b.mp4" data-poster="./work/v/05b.webp">
         <video class="wk-img" muted loop playsinline webkit-playsinline x5-playsinline preload="none" data-poster="./work/v/05b.webp" data-src="./work/v/05b.mp4" aria-hidden="true"></video>
         <div class="wk-head"><span class="num">09</span><span class="title">DEjob</span><span class="year">2025</span></div>
-        <div class="desc" data-i18n="p5_desc">Job-hunting in Germany without reading German. DEjob gathers openings across the country and serves them in Chinese, in one clean feed — built to solve a problem I lived myself.</div>
-        <div class="tags"><span class="st live" data-i18n="st_live">Live</span><span data-i18n="dom_5">Germany job aggregation</span><span data-i18n="team_solo">Solo · AI-assisted</span></div>
+        <div class="desc" data-i18n="p5_desc">Making Germany's job market more accessible to Chinese-speaking users through a unified job discovery and translation experience.</div>
+        <div class="tags"><span class="st live" data-i18n="st_live">Live</span><span data-i18n="dom_5">Germany job aggregation</span><span data-i18n="role_p5">Product definition · Engineering</span></div>
       </li>
       <li class="work-row" data-slot="9" data-tags="reasoning" data-href="./foresee.html" data-img="./work/06.webp" data-video="./work/v/06b.mp4" data-poster="./work/v/06b.webp">
         <video class="wk-img" muted loop playsinline webkit-playsinline x5-playsinline preload="none" data-poster="./work/v/06b.webp" data-src="./work/v/06b.mp4" aria-hidden="true"></video>
         <div class="wk-head"><span class="num">10</span><span class="title">Foresee / 境见</span><span class="year">2025</span></div>
-        <div class="desc" data-i18n="p6_desc">Ask an ancient question, get a considered answer. I distilled a 100,000-word I Ching classic into a living case library and taught AI to reason with it like a seasoned master.</div>
-        <div class="tags"><span class="st proto" data-i18n="st_proto">Prototype</span><span data-i18n="dom_6">Divination · Agentic</span><span data-i18n="team_solo">Solo · AI-assisted</span></div>
+        <div class="desc" data-i18n="p6_desc">An AI reasoning system built around classical Chinese philosophy, combining a curated knowledge base with structured reasoning and case-based retrieval.</div>
+        <div class="tags"><span class="st proto" data-i18n="st_proto">Prototype</span><span data-i18n="dom_6">Divination · Agentic</span><span data-i18n="role_p6">Reasoning design · Engineering</span></div>
       </li>
       <li class="work-row" data-slot="10" data-tags="tools" data-href="./notisa.html" data-img="./work/07.webp" data-video="./work/v/07b.mp4" data-poster="./work/v/07b.webp">
         <video class="wk-img" muted loop playsinline webkit-playsinline x5-playsinline preload="none" data-poster="./work/v/07b.webp" data-src="./work/v/07b.mp4" aria-hidden="true"></video>
         <div class="wk-head"><span class="num">11</span><span class="title">Notisa</span><span class="year">2025</span></div>
-        <div class="desc" data-i18n="p7_desc">Never miss a German deadline again. Notisa knows your neighbourhood and quietly places local tax dates, holidays and benefit windows on your calendar — an everyday safety net I built end to end.</div>
-        <div class="tags"><span class="st proto" data-i18n="st_proto">Prototype</span><span data-i18n="dom_7">Civic · Locale</span><span data-i18n="team_solo">Solo · AI-assisted</span></div>
+        <div class="desc" data-i18n="p7_desc">A location-aware personal assistant for German administrative deadlines, local holidays and public benefit schedules.</div>
+        <div class="tags"><span class="st proto" data-i18n="st_proto">Prototype</span><span data-i18n="dom_7">Civic · Locale</span><span data-i18n="role_p7">Product definition · Engineering</span></div>
       </li>
       <li class="work-row" data-slot="11" data-tags="live agents" data-href="./guru.html" data-img="./work/08.webp" data-video="./work/v/08c.mp4" data-poster="./work/v/08c.webp">
         <video class="wk-img" muted loop playsinline webkit-playsinline x5-playsinline preload="none" data-poster="./work/v/08c.webp" data-src="./work/v/08c.mp4" aria-hidden="true"></video>
         <div class="wk-head"><span class="num">12</span><span class="title">Guru</span><span class="year">2026</span></div>
-        <div class="desc" data-i18n="p8_desc">Waycraft in reverse: the content comes first. Browse real China journeys, then just say what you want — the AI highlights, opens and recomposes the page as you speak. Live in production.</div>
-        <div class="tags"><span class="st live" data-i18n="st_live">Live</span><span data-i18n="dom_8">Agentic UI · Travel</span><span data-i18n="team_solo">Solo · AI-assisted</span></div>
+        <div class="desc" data-i18n="p8_desc">An agentic travel discovery interface that transforms natural-language requests into dynamic exploration of real-world destinations and travel content.</div>
+        <div class="tags"><span class="st live" data-i18n="st_live">Live</span><span data-i18n="dom_8">Agentic UI · Travel</span><span data-i18n="role_p8">Product definition · Engineering</span></div>
       </li>
       <li class="work-row" data-slot="12" data-tags="reasoning" data-href="./yinian.html" data-img="./work/09.webp" data-shape="portrait" data-ratio="0.4609" data-pposter="./work/v/09p.webp" data-trio="./Yinian/screens/home.webp|./Yinian/screens/result.webp|./Yinian/screens/detail.webp">
         <img class="wk-img" src="./work/09.webp" alt="" loading="lazy" decoding="async">
         <div class="wk-head"><span class="num">13</span><span class="title">一念 / One Thought</span><span class="year">2026</span></div>
-        <div class="desc" data-i18n="p9_desc">A reasoning layer above the model. A policy trained on 100,000+ characters of classical texts and 1,000 curated cases (SFT, then RL against real outcomes) picks the strategies; several models in distinct roles reason and audit each other, stress-tested on 六爻. Few-shot accuracy 85% → 100%.</div>
+        <div class="desc" data-i18n="p9_desc">A multi-model reasoning framework combining domain-specific knowledge, supervised fine-tuning and reinforcement learning to improve structured decision-making and self-evaluation.</div>
         <a class="wk-fig" href="./yinian.html#training"><img src="./Yinian/sft-rl-thumb.webp" alt="" width="720" height="480" loading="lazy" decoding="async"><span data-i18n="fig_train">Training pipeline · SFT → RL ↗</span></a>
-        <div class="tags"><span class="st proto" data-i18n="st_proto">Prototype</span><span data-i18n="dom_9">Reasoning · Divination</span><span data-i18n="team_solo">Solo · AI-assisted</span></div>
+        <div class="tags"><span class="st proto" data-i18n="st_proto">Prototype</span><span data-i18n="dom_9">Reasoning · Divination</span><span data-i18n="role_p9">Model training · Reasoning design</span></div>
       </li>
       </ul>
     </div>
@@ -1845,19 +1845,19 @@
       fig_train: "Training pipeline · SFT → RL ↗",
       work_lede: "Explorations: 4 years of hands-on AI, from fine-tuning and predictive models to quant trading, Ontology for legacy IT and translation models.",
       work_count: "13 ENTRIES · 2024 — 2026",
-      p1_desc: "A new language for defining cars. I designed an AI framework that turns 3,400 scattered engineering requirements into ~250 clear product capabilities — so teams design around people, not documents.",
-      p2_desc: "Describe a feature in plain words, watch it become a working in-car interface. I built the AI workflow that takes an idea to a clickable prototype — in minutes, not months.",
-      p3_desc: "Two taps on the back of your iPhone, and any screen comes back in your language, every line where it was. Recognition and translation stay on the phone. Designed, built and shipped on my own.",
-      p4_desc: "Plan an entire trip just by talking. Waycraft turns a conversation into a visual itinerary on a live map — a product I took from idea to working app, solo.",
-      p5_desc: "Job-hunting in Germany without reading German. DEjob gathers openings across the country and serves them in Chinese, in one clean feed — built to solve a problem I lived myself.",
-      p6_desc: "Ask an ancient question, get a considered answer. I distilled a 100,000-word I Ching classic into a living case library and taught AI to reason with it like a seasoned master.",
-      p7_desc: "Never miss a German deadline again. Notisa knows your neighbourhood and quietly places local tax dates, holidays and benefit windows on your calendar — an everyday safety net I built end to end.",
-      p8_desc: "Waycraft in reverse: the content comes first. Browse real China journeys, then just say what you want — the AI highlights, opens and recomposes the page as you speak. Live in production.",
-      p9_desc: "A reasoning layer above the model. A policy trained on 100,000+ characters of classical texts and 1,000 curated cases (SFT, then RL against real outcomes) picks the strategies; several models in distinct roles reason and audit each other, stress-tested on 六爻. Few-shot accuracy 85% → 100%.",
-      p13_desc: "A decade-old Oracle APEX CRM gets an AI entry without a rebuild. A command layer lets chat agents do only what a page button can do, as the real person; money moves wait for that person to confirm. Pages, tables and triggers untouched.",
-      p12_desc: "A terminal for macOS, written in Swift and about 12 MB. Up to sixteen local and SSH terminals in one window, servers one keystroke away, and a built-in browser the AI in your terminal can open to show its work.",
-      p11_desc: "Four models trained separately for Russia's new-car market, one per powertrain, each held to a rolling backtest before it ships. 136 experiments, including TimesFM and Chronos-2; total-market error one month ahead: 6.0%.",
-      p10_desc: "A family of apps for iPhone, iPad, Apple Watch and Mac. They write down what you hear with the translation under each line, and caption your calls in your language — on the device, with no account.",
+      p1_desc: "Turning human intent into engineering reality. A structured product-definition framework that connects user needs, scenarios, product capabilities and technical requirements — transforming 3,400+ engineering requirements into approximately 250 reusable product functions.",
+      p2_desc: "An AI-powered product design engine that transforms feature descriptions into structured requirements, HMX specifications, UI designs and interactive prototypes through a multi-stage, multi-model workflow.",
+      p3_desc: "An on-device translation experience for iOS. Translate any screen while preserving its original layout, combining screen recognition, text extraction and contextual translation.",
+      p4_desc: "A conversational AI travel planner that turns natural-language requests into structured itineraries and interactive map-based journeys.",
+      p5_desc: "Making Germany's job market more accessible to Chinese-speaking users through a unified job discovery and translation experience.",
+      p6_desc: "An AI reasoning system built around classical Chinese philosophy, combining a curated knowledge base with structured reasoning and case-based retrieval.",
+      p7_desc: "A location-aware personal assistant for German administrative deadlines, local holidays and public benefit schedules.",
+      p8_desc: "An agentic travel discovery interface that transforms natural-language requests into dynamic exploration of real-world destinations and travel content.",
+      p9_desc: "A multi-model reasoning framework combining domain-specific knowledge, supervised fine-tuning and reinforcement learning to improve structured decision-making and self-evaluation.",
+      p13_desc: "Bringing AI agents into legacy enterprise systems without rebuilding them. A controlled execution layer enables agents to interact with existing CRM workflows while preserving human approval for sensitive operations.",
+      p12_desc: "A lightweight native macOS terminal combining local and SSH sessions with an integrated browser, designed for developers working with AI coding agents.",
+      p11_desc: "A powertrain-specific forecasting system for Russia's automotive market. Four independently trained models, validated through 136 experiments and rolling backtests, achieving 6.0% one-month-ahead total-market error.",
+      p10_desc: "A cross-device speech and translation ecosystem for iPhone, iPad, Apple Watch and Mac, designed for real-time understanding with on-device processing.",
       about_title: "ABOUT",
       fig_years_t: "Years in Technology", fig_years: "Technology & product leadership",
       fig_cto_t: "CTO / Group VP", fig_cto: "Executive leadership roles",
@@ -1891,19 +1891,19 @@
       fig_train: "训练流程 · SFT → RL ↗",
       work_lede: "探索实践：四年里亲手做的模型微调、预测模型、量化交易、用 Ontology 改造老旧企业 IT、翻译模型。",
       work_count: "13 项 · 2024 — 2026",
-      p1_desc: "为造车换一种定义语言。我设计了一套 AI 框架，把 3,400 条零散的工程需求变成约 250 个清晰的产品能力 —— 让团队围绕人来设计，而不是围绕文档。",
-      p2_desc: "用一句话描述功能，看着它变成可以上手的座舱界面。我搭建的 AI 工作流，把一个想法直接送到可点击的原型 —— 以分钟计，而不是以月计。",
-      p3_desc: "轻点 iPhone 背面两下，任何屏幕都换成你的语言，每一行都在原来的位置。识别和翻译都留在手机上。从设计到上架，全部独立完成。",
-      p4_desc: "聊着天，就把整趟旅行安排妥当。Waycraft 把对话变成地图上直观的行程 —— 一个我从想法独立做到可用 App 的产品。",
-      p5_desc: "不懂德语，也能在德国找工作。DEjob 汇集全德职位，用中文呈现在一条干净的信息流里 —— 为我自己亲历的难题而做。",
-      p6_desc: "把古老的问题，交给一个认真思考的回答者。我把 10 万字的易学典籍提炼成持续生长的案例库，并让 AI 像一位老练的解卦人那样推理。",
-      p7_desc: "在德国，不再错过任何关键期限。Notisa 懂你住的街区，悄悄把当地的税务日、假期与福利窗口写进你的日历 —— 一张我从头到尾亲手做的日常安全网。",
-      p8_desc: "把 Waycraft 倒过来：内容在前，对话在后。先看到真实的中国行程，再说出想法 —— AI 当场在页面上高亮、打开、重组。已上线运营。即见，即说。",
-      p9_desc: "一层架在模型之上的推理。以十万多字古籍和一千个精选卦例做 SFT、再按真实结果做 RL，训练出挑选断卦策略的策略模型；几个模型各司其职，推理并互相审核，拿「六爻」反复检验。少样本正确率 85% → 100%。",
-      p13_desc: "一套十年前的 Oracle APEX CRM，不重建也接上了 AI。命令层只让聊天里的 AI 做页面上本来就有的动作，以真人身份执行；涉及钱的写入等本人确认。页面、表、触发器一处没改。",
-      p12_desc: "一个用 Swift 写的 macOS 终端，整个应用约 12 MB。一个窗口里最多 16 个本地或 SSH 终端，服务器一键直连，还内置浏览器，终端里的 AI 改完代码能直接打开给你看。",
-      p11_desc: "为俄罗斯新车市场分别训练的四个模型：燃油、纯电、插电混动、增程各一个，每个都要通过滚动回测才能上线。136 次实验，对手包括 TimesFM 和 Chronos-2；整体市场提前一个月的误差 6.0%。",
-      p10_desc: "一组 iPhone、iPad、Apple Watch 和 Mac 上的 App：把听到的话逐句记下、配上译文，也给通话加上你的语言的字幕 —— 全在设备上完成，不用注册账号。",
+      p1_desc: "把人的意图变成工程现实。一套结构化的产品定义框架，连接用户需求、场景、产品能力与技术需求，把 3,400 多条工程需求转化为约 250 项可复用的产品功能。",
+      p2_desc: "AI 驱动的产品设计引擎。通过多阶段、多模型工作流，把功能描述转化为结构化需求、HMX 规格、UI 设计和可交互原型。",
+      p3_desc: "iOS 上的端侧翻译体验。翻译任意屏幕并保留原有版式，结合屏幕识别、文字提取与上下文翻译。",
+      p4_desc: "对话式 AI 旅行规划。把自然语言需求转化为结构化行程和可交互的地图路线。",
+      p5_desc: "通过统一的职位发现与翻译体验，让中文用户更容易进入德国就业市场。",
+      p6_desc: "以中国古典哲学为核心的 AI 推理系统，结合精选知识库、结构化推理与案例检索。",
+      p7_desc: "基于所在地的个人助理，提醒德国行政期限、当地假日和公共福利发放日程。",
+      p8_desc: "Agent 式旅行探索界面，把自然语言需求转化为对真实目的地和旅行内容的动态探索。",
+      p9_desc: "多模型推理框架，结合领域知识、监督微调和强化学习，提升结构化决策与自我评估能力。",
+      p13_desc: "不重建老系统，也能让 AI Agent 进入企业系统。一层受控的执行层让 Agent 直接操作现有 CRM 流程，敏感操作仍保留人工审批。",
+      p12_desc: "轻量的原生 macOS 终端，把本地与 SSH 会话和内置浏览器整合在一起，为使用 AI 编程 Agent 的开发者设计。",
+      p11_desc: "面向俄罗斯汽车市场、按动力类型拆分的销量预测系统。四个独立训练的模型，经过 136 组实验和滚动回测验证，提前一个月的全市场误差为 6.0%。",
+      p10_desc: "跨 iPhone、iPad、Apple Watch 和 Mac 的语音与翻译生态，以端侧处理实现实时理解。",
       about_title: "关于",
       fig_years_t: "年技术生涯", fig_years: "技术与产品领导",
       fig_cto_t: "CTO / 集团副总裁", fig_cto: "高管领导职位",
@@ -2125,12 +2125,14 @@
   Object.assign(I18N.en, {
     wk_open: "Open case study", wk_visit: "Visit the site", wl_site: "Official site", wl_monitor: "Live dashboard", wl_appstore: "App Store", wl_iphone: "App Store · iPhone", wl_mac: "Mac App Store", wf_all: "All", wf_live: "Try it now", wf_auto: "Automotive", wf_enterprise: "Enterprise AI", wf_agents: "Talk to act", wf_translation: "Translation", wf_reasoning: "Models & reasoning", wf_tools: "Everyday tools",
     st_live: "Live", st_proto: "Prototype", team_solo: "Solo · AI-assisted",
+    role_p13: "Architecture \u00b7 Engineering", role_p1: "Product definition \u00b7 Architecture", role_p2: "Architecture \u00b7 Led a team of 4", role_p3: "Product definition \u00b7 Engineering", role_p4: "Product definition \u00b7 Engineering", role_p10: "Product definition \u00b7 Engineering", role_p11: "Model training \u00b7 Engineering", role_p12: "Engineering", role_p5: "Product definition \u00b7 Engineering", role_p6: "Reasoning design \u00b7 Engineering", role_p7: "Product definition \u00b7 Engineering", role_p8: "Product definition \u00b7 Engineering", role_p9: "Model training \u00b7 Reasoning design",
     dom_1: "Intelligent vehicles", dom_2: "Automotive · Agentic", dom_3: "iOS · Translation", dom_4: "AI travel planning",
     dom_5: "Germany job aggregation", dom_6: "Divination · Agentic", dom_7: "Civic · Locale", dom_8: "Agentic UI · Travel", dom_9: "Reasoning · Divination", dom_10: "Speech · Translation", dom_11: "Forecasting · Model training", dom_12: "macOS · Developer tools", dom_13: "Enterprise systems · Agents", st_beta: "Private beta", st_pilot: "Pilot", st_internal: "Internal tool",
   });
   Object.assign(I18N.zh, {
     wk_open: "查看案例", wk_visit: "访问网站", wl_site: "访问官网", wl_monitor: "打开预测看板", wl_appstore: "App Store 下载", wl_iphone: "iPhone 版下载", wl_mac: "Mac 版下载", wf_all: "全部", wf_live: "可试用", wf_auto: "汽车", wf_enterprise: "企业 AI", wf_agents: "对话即操作", wf_translation: "翻译", wf_reasoning: "模型与推理", wf_tools: "效率工具",
     st_live: "已上线", st_proto: "原型", team_solo: "独立 · AI 辅助",
+    role_p13: "架构设计 · 工程实现", role_p1: "产品定义 · 架构设计", role_p2: "架构设计 · 带领 4 人团队", role_p3: "产品定义 · 工程实现", role_p4: "产品定义 · 工程实现", role_p10: "产品定义 · 工程实现", role_p11: "模型训练 · 工程实现", role_p12: "工程实现", role_p5: "产品定义 · 工程实现", role_p6: "推理设计 · 工程实现", role_p7: "产品定义 · 工程实现", role_p8: "产品定义 · 工程实现", role_p9: "模型训练 · 推理设计",
     dom_1: "智能整车", dom_2: "汽车 · 智能体", dom_3: "iOS · 翻译", dom_4: "AI 行程定制",
     dom_5: "德国招聘信息聚合", dom_6: "易学 · 智能体", dom_7: "民生 · 本地", dom_8: "智能体界面 · 旅行", dom_9: "推理 · 占卜", dom_10: "语音 · 翻译", dom_11: "预测 · 模型训练", dom_12: "macOS · 开发者工具", dom_13: "企业系统 · 智能体", st_beta: "内测中", st_pilot: "试运行", st_internal: "内部工具",
   });
@@ -2739,9 +2741,9 @@
     { re: /\bcar\b|auto|vehicle|cockpit|hmi|汽车|座舱|造车|车企/i,
       en: "Mobility runs through the second half of his career: the connected-vehicle ecosystem and 48-inch Shared Experience Display HMI at BYTON, sales, charging, delivery and aftersales software at Tesla, E&E architecture, OTA and cluster HMI at Yadea, and now vehicle product definition and in-vehicle LLM planning at ATOM. In the work, [02] Product Design Studio turns about 3,400 engineering requirements into around 250 product functions, and [03] Artifex turns one sentence into *a clickable in-car interface*.",
       zh: "出行贯穿了他职业的后半段：拜腾的车联网生态和 48 英寸共享屏 HMI，特斯拉的销售、充电、交付和售后软件，雅迪的 E&E 架构、OTA 和仪表 HMI，现在在 ATOM 做整车产品定义和车载大模型规划。作品里，[02] Product Design Studio 把约 3,400 条工程需求整理成约 250 个产品功能，[03] Artifex 能从一句话生成*可以点的座舱界面*。" },
-    { re: /solo|alone|indie|by (him|your)self|独立|一个人|自己做/i,
-      en: "All thirteen were built by Bob on his own, AI-assisted from design to code, and seven are live, including [04] Sublay, [05] Waycraft and [06] Gistory.",
-      zh: "十三个作品都是他一个人做的，设计和开发都靠 AI 辅助；其中七个已经上线，包括 [04] Sublay、[05] Waycraft 和 [06] Gistory。" },
+    { re: /\brole\b|contribut|solo|alone|indie|by (him|your)self|角色|贡献|负责什么|独立|一个人|自己做/i,
+      en: "His part differs by project. *Product definition and architecture* drive [02] Product Design Studio and [03] Artifex, where he led a team of four engineers. *Model training* is the core of [07] ForecastRU and [13] One Thought. [01] ERP/CRM Agent is architecture and engineering, and apps such as [04] Sublay, [05] Waycraft and [06] Gistory he defined and built end to end. Seven of the thirteen are live.",
+      zh: "每个作品里他的角色不同。[02] Product Design Studio 和 [03] Artifex 以*产品定义和架构设计*为主，Artifex 由他带领 4 名工程师完成；[07] ForecastRU 和 [13] 一念的核心是*模型训练*；[01] ERP/CRM Agent 是架构设计与工程实现；[04] Sublay、[05] Waycraft、[06] Gistory 这类 App 由他从定义到开发完整做出来。十三个作品中有七个已经上线。" },
     { re: /german|德国|德语/i,
       en: "Two entries are about Germany. [09] DEjob pulls Bundesagentur für Arbeit listings in real time and translates them into Chinese; [11] Notisa gathers tax deadlines, holidays and benefit windows for your postcode and *writes them into your calendar*.",
       zh: "有两个和德国相关。[09] DEjob 实时抓取德国联邦就业局的职位并翻译成中文；[11] Notisa 按邮编收集当地的税务期限、假期和福利窗口，*直接写进你的日历*。" },
@@ -2774,8 +2776,8 @@
   };
 
   const QUICK = {
-    en: [["Try it live", "Can I try one of his products?", "live"], ["AI work", "What has he built with AI?"], ["Model training", "Has he trained his own models?"], ["Industries", "Which industries has he worked in?"], ["Career", "How does his career break down?"], ["Built solo", "What did he build by himself?"], ["CV", "Can I see his CV?"], ["Contact", "How do I contact him?"]],
-    zh: [["上手试试", "有能直接试用的作品吗？", "live"], ["AI 作品", "他用 AI 做过什么？"], ["训练模型", "他自己训练过模型吗？"], ["从业行业", "他做过哪些行业？"], ["职业经历", "他的职业经历分哪几块？"], ["独立作品", "哪些是他一个人做的？"], ["简历", "有简历吗？"], ["联系方式", "怎么联系他？"]],
+    en: [["Try it live", "Can I try one of his products?", "live"], ["AI work", "What has he built with AI?"], ["Model training", "Has he trained his own models?"], ["Industries", "Which industries has he worked in?"], ["Career", "How does his career break down?"], ["His role", "What was his role in these projects?"], ["CV", "Can I see his CV?"], ["Contact", "How do I contact him?"]],
+    zh: [["上手试试", "有能直接试用的作品吗？", "live"], ["AI 作品", "他用 AI 做过什么？"], ["训练模型", "他自己训练过模型吗？"], ["从业行业", "他做过哪些行业？"], ["职业经历", "他的职业经历分哪几块？"], ["他的角色", "他在这些作品里负责什么？"], ["简历", "有简历吗？"], ["联系方式", "怎么联系他？"]],
   };
 
   // Quick asks and obvious intents are answered here for free.
