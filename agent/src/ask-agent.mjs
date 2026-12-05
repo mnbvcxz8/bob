@@ -9,12 +9,13 @@ import { z } from "zod";
 const RUN_TIMEOUT = 45_000;
 const READY_TIMEOUT = 6_000;
 
-const TAGS = ["all", "live", "auto", "agents", "translation", "reasoning", "tools"];
+const TAGS = ["all", "live", "auto", "enterprise", "agents", "translation", "reasoning", "tools"];
 // Names the model may use for a tag: the Chinese button labels and close synonyms.
 const TAG_ALIAS = {
   "全部": "all",
   "可试用": "live", "已上线": "live", "上线": "live", "在线": "live", "try it now": "live", "try": "live",
   "汽车": "auto", "出行": "auto", "智能出行": "auto", "座舱": "auto", "automotive": "auto", "car": "auto", "cars": "auto", "vehicle": "auto", "mobility": "auto",
+  "企业 ai": "enterprise", "企业": "enterprise", "企业系统": "enterprise", "企业软件": "enterprise", "enterprise ai": "enterprise", "business": "enterprise", "erp": "enterprise", "crm": "enterprise",
   "对话即操作": "agents", "对话": "agents", "智能体": "agents", "代理": "agents", "talk to act": "agents", "agent": "agents", "conversational": "agents",
   "翻译": "translation", "语音": "translation", "字幕": "translation", "translate": "translation", "speech": "translation",
   "模型与推理": "reasoning", "推理": "reasoning", "模型": "reasoning", "训练": "reasoning", "models": "reasoning", "models & reasoning": "reasoning", "forecasting": "reasoning",
@@ -40,7 +41,7 @@ function tools(bridge) {
     },
     {
       name: "filterWork",
-      description: "Filter the work index to one kind of work. Tags, with the Chinese button label: all (全部); live (可试用) = products anyone can open and use now; auto (汽车) = vehicle product definition, in-car interfaces, car-market forecasting; agents (对话即操作) = talk, and the AI operates a system or page (ERP/CRM Agent, Waycraft, Guru); translation (翻译) = translation and speech (Sublay, Gistory, DEjob); reasoning (模型与推理) = trained models and reasoning systems (ForecastRU, Foresee, 一念); tools (效率工具) = everyday tools (Shelr, DEjob, Notisa).",
+      description: "Filter the work index to one kind of work. Tags, with the Chinese button label: all (全部); live (可试用) = products anyone can open and use now; auto (汽车) = vehicle product definition, in-car interfaces, car-market forecasting; enterprise (企业 AI) = AI inside business systems and product work (ERP/CRM Agent, Product Design Studio, PixelForge/Artifax); agents (对话即操作) = talk, and the AI builds or operates the page (Waycraft, Guru); translation (翻译) = translation and speech (Sublay, Gistory, DEjob); reasoning (模型与推理) = trained models and reasoning systems (ForecastRU, Foresee, 一念); tools (效率工具) = everyday tools (Shelr, DEjob, Notisa).",
       parameters: z.object({ tag: z.string().describe(TAGS.join(" | ")) }),
       handler: safe(({ tag }) => {
         const raw = String(tag || "").toLowerCase().trim();
