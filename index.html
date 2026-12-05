@@ -1056,6 +1056,20 @@
   html[lang="zh"] .ask-id .nm, html[lang="zh"] .ask-id .tg { font-family: "Songti SC", "STSong", "Source Han Serif SC", "Noto Serif SC", "SimSun", serif; font-style: normal; font-weight: 600; }
   .ask-intro .a-text { font-size: clamp(19px, 1.7vw, 25px); line-height: 1.5; color: var(--ink); letter-spacing: -0.014em; }
   .ask-turn.ask-intro .a-text .a-para { font-size: 1em; line-height: 1.5; color: var(--ink); max-width: 40em; }
+  /* Chinese intro: shorter measure, looser leading, no orphaned characters. */
+  html[lang="zh"] .ask-id .ti { font-size: 13px; letter-spacing: .1em; }
+  html[lang="zh"] .ask-id .tg { font-size: clamp(22px, 2.1vw, 31px); letter-spacing: .02em; line-height: 1.4; }
+  html[lang="zh"] .ask-intro .a-text { font-size: clamp(17px, 1.35vw, 20px); line-height: 1.85; letter-spacing: .02em; }
+  html[lang="zh"] .ask-turn.ask-intro .a-text .a-lead,
+  html[lang="zh"] .ask-turn.ask-intro .a-text .a-para { max-width: 36em; line-height: 1.85; text-wrap: pretty; line-break: strict; }
+  html[lang="zh"] .ask-turn.ask-intro .a-text .a-para { margin-top: .9em; color: var(--ink-2); }
+  html[lang="zh"] .ask-intro .a-text em { white-space: nowrap; }
+  @media (max-width: 760px) {
+    html[lang="zh"] .ask-intro .a-text em { white-space: normal; }
+    html[lang="zh"] .ask-id .tg { font-size: 20px; }
+    html[lang="zh"] .ask-intro .a-text { font-size: 15.5px; line-height: 1.75; letter-spacing: .01em; }
+    html[lang="zh"] .ask-turn.ask-intro .a-text .a-lead, html[lang="zh"] .ask-turn.ask-intro .a-text .a-para { line-height: 1.75; }
+  }
   .ask-turn .a-text {
     font-size: clamp(17px, 1.45vw, 21px); line-height: 1.6; letter-spacing: -0.008em;
     color: var(--ink-2); margin: 0;
@@ -1288,7 +1302,7 @@
     .ask { justify-content: flex-start; padding-top: 4vh; min-height: calc(100svh - 44px); }
     .ask-meta .who { display: none; }
     .ask-bar .right span:last-child { display: none; }
-    .ask-log { max-height: 50svh; }
+    .ask-log { max-height: 58svh; }
     .ask-form { grid-template-columns: 1fr auto; column-gap: 12px; }
     .ask-form .q-num { display: none; }
     .ask-input { font-size: 23px; }
@@ -3197,11 +3211,12 @@
         const w = document.createElement("span");
         w.className = "wi"; w.textContent = tok;
         box.append(w);
-        if (++n % 5 === 0) stick();
+        if (++n % 5 === 0 && p !== intro) stick();
         await new Promise((r) => setTimeout(r, /^\s+$/.test(tok) ? 0 : speed));
       }
     }
-    stick();
+    // The intro opens the log: keep its first line (the name) in view instead of following the text down.
+    if (p !== intro) stick();
   }
 
   function refs(target, nums) {
