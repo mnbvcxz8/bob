@@ -1114,6 +1114,20 @@
   .ask-quick button:hover { border-color: var(--ink); background: var(--ink); color: #fff; }
   .ask-quick button:hover::before { color: #fff; }
   .ask-quick button[disabled] { opacity: .35; cursor: default; }
+  /* "Try it live": the one chip that leads to working products, so it stands out */
+  .ask-quick button.is-live { background: var(--ink); border-color: var(--ink); color: #fff; padding-left: 12px; }
+  .ask-quick button.is-live::before {
+    content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 9px; vertical-align: 1px;
+    border-radius: 50%; background: #7fc496; animation: live-ping 1.8s ease-out infinite;
+  }
+  .ask-quick button.is-live::after { content: " ↗"; color: rgba(255,255,255,.6); }
+  .ask-quick button.is-live:hover { background: #2b2b2b; border-color: #2b2b2b; }
+  .ask-quick button.is-live:hover::before { color: inherit; }
+  @keyframes live-ping {
+    0% { box-shadow: 0 0 0 0 rgba(127,196,150,.6); }
+    75%, 100% { box-shadow: 0 0 0 7px rgba(127,196,150,0); }
+  }
+  @media (prefers-reduced-motion: reduce) { .ask-quick button.is-live::before { animation: none; } }
 
   /* citation: the row number, set as a mono stamp */
   .cite {
@@ -2629,8 +2643,8 @@
   };
 
   const QUICK = {
-    en: [["AI work", "What has he built with AI?"], ["Try it live", "Can I try one of his products?"], ["Model training", "Has he trained his own models?"], ["Industries", "Which industries has he worked in?"], ["Career", "How does his career break down?"], ["Built solo", "What did he build by himself?"], ["CV", "Can I see his CV?"], ["Contact", "How do I contact him?"]],
-    zh: [["AI 作品", "他用 AI 做过什么？"], ["上手试试", "有能直接试用的作品吗？"], ["训练模型", "他自己训练过模型吗？"], ["从业行业", "他做过哪些行业？"], ["职业经历", "他的职业经历分哪几块？"], ["独立作品", "哪些是他一个人做的？"], ["简历", "有简历吗？"], ["联系方式", "怎么联系他？"]],
+    en: [["Try it live", "Can I try one of his products?", "live"], ["AI work", "What has he built with AI?"], ["Model training", "Has he trained his own models?"], ["Industries", "Which industries has he worked in?"], ["Career", "How does his career break down?"], ["Built solo", "What did he build by himself?"], ["CV", "Can I see his CV?"], ["Contact", "How do I contact him?"]],
+    zh: [["上手试试", "有能直接试用的作品吗？", "live"], ["AI 作品", "他用 AI 做过什么？"], ["训练模型", "他自己训练过模型吗？"], ["从业行业", "他做过哪些行业？"], ["职业经历", "他的职业经历分哪几块？"], ["独立作品", "哪些是他一个人做的？"], ["简历", "有简历吗？"], ["联系方式", "怎么联系他？"]],
   };
 
   // Quick asks and obvious intents are answered here for free.
@@ -2755,9 +2769,10 @@
   function renderStatic() {
     const zh = isZh();
     input.placeholder = zh ? "问问 Bob…" : "Ask Bob…";
-    quick.replaceChildren(...QUICK[zh ? "zh" : "en"].map(([label, prompt], i) => {
+    quick.replaceChildren(...QUICK[zh ? "zh" : "en"].map(([label, prompt, kind], i) => {
       const b = document.createElement("button");
       b.type = "button"; b.textContent = label; b.disabled = busy;
+      if (kind === "live") b.className = "is-live";   // the one ask that leads to products you can use now
       b.style.setProperty("--i", i);
       b.addEventListener("click", () => ask(prompt));
       return b;
