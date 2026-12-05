@@ -2778,9 +2778,17 @@
   // through the bridge below; any failure falls back to the plain /ask answer.
   const agentUrl = document.querySelector('meta[name="ask-agent"]')?.content.trim();
   let agentPromise = null, turn = null;   // turn = { a, trace, cv } for the question being answered
+  let agentReady = false;
   const loadAgent = () => (agentPromise ??= import("./assets/ask-agent.js")
     .then(({ createAskAgent }) => createAskAgent({ runtimeUrl: agentUrl, bridge }))
+    .then((agent) => agent.ready.then(() => { agentReady = true; return agent; }))
     .catch((e) => { agentPromise = null; throw e; }));
+  // The agent bundle is large; fetch it once the page has settled, so the first
+  // quick ask can act on the page without a long wait.
+  if (agentUrl) {
+    const warm = () => setTimeout(() => (window.requestIdleCallback || setTimeout)(() => loadAgent().catch(() => {})), 2500);
+    if (document.readyState === "complete") warm(); else addEventListener("load", warm);
+  }
 
   const inView = (el) => { if (!el) return false; const r = el.getBoundingClientRect(); return r.top < innerHeight * 0.6 && r.bottom > innerHeight * 0.4; };
   const bridge = {
@@ -2940,7 +2948,14 @@
     stick();
   }
 
-  async function agentAnswer(q) {
+  // One agent run at a time: a late quick-ask follow-up and a new question queue.
+  let agentChain = Promise.resolve();
+  function agentAnswer(q) {
+    const run = agentChain.then(() => agentRun(q));
+    agentChain = run.catch(() => {});
+    return run;
+  }
+  async function agentRun(q) {
     const agent = await loadAgent();
     // Answer in the language the visitor typed, whatever the page is set to.
     const zh = /[㐀-鿿]/.test(q) || (isZh() && !/[a-z]{3,}/i.test(q));
@@ -3105,7 +3120,12 @@
     history.push({ q, text });
     // A quick ask shows its stored answer at once; then the agent acts on the
     // page for it (opens, filters, offers buttons) and adds one line.
-    if (chip && local && agentUrl && !STATIC_ASKS.has(q)) await chipFollowUp(q, text);
+    // The follow-up is extra: it never holds the chips for long. If the agent
+    // is not loaded yet it is skipped (and loading starts for next time).
+    if (chip && local && agentUrl && !STATIC_ASKS.has(q)) {
+      if (agentReady) await Promise.race([chipFollowUp(q, text), new Promise((r) => setTimeout(r, 12000))]);
+      else loadAgent().catch(() => {});
+    }
     turn = null;
     setBusy(false);
   }
@@ -3114,9 +3134,9 @@
   const STATIC_ASKS = new Set(["Can I see his CV?", "How do I contact him?", "有简历吗？", "怎么联系他？"]);
 
   async function chipFollowUp(q, shown) {
-    const a = turn.a;
+    const t = turn, a = t.a;
     const hadDemo = !!a.querySelector('.ask-files a[href*="app.vehicledesign.studio"]');
-    Object.assign(turn, { mail: null, demo: null, tour: null, filtered: false });
+    Object.assign(t, { mail: null, demo: null, tour: null, filtered: false });
     const note = "The visitor already sees the answer below on screen; do not repeat it. Now show on the page what it talks about, using your tools, and reply with one short sentence (at most 20 English words or 30 Chinese characters) saying what the page now shows.";
     let text;
     try { text = await agentAnswer(`${q}\n\n[${note}]\n\"\"\"${shown.slice(0, 1500)}\"\"\"`); }
@@ -3124,9 +3144,9 @@
     const p = document.createElement("p"); p.className = "a-text a-follow";
     a.append(p);
     await type(p, text);
-    if (turn.mail) a.append(turn.mail);
-    if (turn.demo && !hadDemo) a.append(turn.demo);
-    if (turn.tour) { const stops = turn.tour; setTimeout(() => tour.play(stops), reduce ? 300 : 1100); }
+    if (t.mail) a.append(t.mail);
+    if (t.demo && !hadDemo) a.append(t.demo);
+    if (t.tour) { const stops = t.tour; setTimeout(() => tour.play(stops), reduce ? 300 : 1100); }
     setTimeout(() => stick(), 60);
   }
 
