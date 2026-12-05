@@ -37,13 +37,13 @@ export default {
     if (!m || (m[1] === "" && m[2] === "")) return env.ASSETS.fetch(request);
     // The edge cache answers Range natively, so a video is put there once in full
     // and later ranges come straight from it. Only the first request slices.
-    const url = new URL(request.url); url.search = "";
+    const url = new URL(request.url); url.search = "?s=" + size;   // a new file gets a new cache entry
     const key = new Request(url.toString());
     const cache = caches.default;
     const hit = await cache.match(new Request(key.url, { headers: { Range: range } }));
     if (hit) return hit;
 
-    const res = await env.ASSETS.fetch(key);
+    const res = await env.ASSETS.fetch(new Request(new URL(request.url).origin + path));
     if (res.status !== 200 || !res.body) return res;
 
     const headers = new Headers(res.headers);
