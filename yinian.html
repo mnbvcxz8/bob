@@ -270,6 +270,18 @@
     text-wrap: pretty;
   }
   .chapter-cap p + p { margin-top: 1.1em; }
+  .train-fig { margin: 7vh auto 0; padding: 0 24px; max-width: 1120px; }
+  .train-fig img { display: block; width: 100%; height: auto; border-radius: 18px; box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 30px 80px -30px rgba(0,0,0,.25); }
+  .train-steps { list-style: none; counter-reset: st; margin: 6vh auto 0; padding: 0 24px; max-width: 1120px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+  .train-steps li { counter-increment: st; border-top: 1px solid var(--ink); padding-top: 14px; font-size: 15px; line-height: 1.55; color: var(--ink-2); text-wrap: pretty; }
+  .train-steps li::before { content: "0" counter(st); display: block; font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; color: var(--mute); margin-bottom: 8px; }
+  .train-steps li b { display: block; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .sketch { margin: 9vh auto 0; padding: 0 24px; max-width: 1120px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .sketch img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 24px 60px -30px rgba(0,0,0,.3); }
+  .sketch figcaption p { font-size: 16px; line-height: 1.65; color: var(--ink-2); margin: 14px 0 0; text-wrap: pretty; max-width: 34em; }
+  @media (max-width: 860px) { .sketch { grid-template-columns: 1fr; } }
+  @media (max-width: 860px) { .train-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .train-steps { grid-template-columns: 1fr; } }
   .chapter-cap .glyph {
     font-family: var(--f-serif);
     color: var(--sepia);
@@ -554,8 +566,8 @@
       <div class="lbl" data-i18n="s2_lbl">ANSWER CONSISTENCY</div>
     </div>
     <div class="stat">
-      <div class="num">0</div>
-      <div class="lbl" data-i18n="s3_lbl">FINE-TUNING · PURE REASONING</div>
+      <div class="num">1,000</div>
+      <div class="lbl" data-i18n="s3_lbl">SFT CASES · POLICY TRAINED</div>
     </div>
   </div>
 </section>
@@ -574,6 +586,33 @@
     <p data-i18n-html="opt_p1">Behind the calm, three models. <span class="glyph">L1</span> charts the hexagram in deterministic code — palace, six relatives, strength, moving lines — zero error. <span class="glyph">L2</span>, the main model, reasons to a direction and commits. <span class="glyph">L3</span> is a second, independent model, blind to L2's verdict — it audits the reasoning for self-consistency and argues its own.</p>
     <p data-i18n-html="opt_p2">Self-consistent isn't correct — the blind reviewer exists to break the first model's confident, consistent mistakes. Reconciling the two took few-shot accuracy from <span class="glyph">85% to 100%</span>, fully consistent. The answer that returns is calm and structured — a direction, a deciding factor, a timing, an independent review — never a vague oracle.</p>
   </div>
+</section>
+
+<!-- §5 — Training -->
+<section id="training">
+  <div class="chapter reveal">
+    <div class="eyebrow" data-i18n="tr_eye">CHAPTER 04 · TRAINING</div>
+    <h2 data-i18n-html="tr_h">From SFT to RL, <span class="mute">a policy that learns from outcomes.</span></h2>
+    <p class="lede" data-i18n="tr_lede">The reasoning is trained as well as prompted. Worked hexagram cases teach a policy model which strategies to combine; the LLM reasons with them; every verdict is checked against what actually happened, and the gap comes back as reward.</p>
+  </div>
+  <figure class="train-fig reveal">
+    <img src="./Yinian/sft-rl.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Training pipeline of 一念: SFT data, an XGBoost policy model, multi-task scoring and LLM inference, policy optimization with rewards" data-i18n-alt="tr_alt">
+  </figure>
+  <ol class="train-steps reveal">
+      <li data-i18n-html="tr_s1"><b>SFT</b><span>1,000 hexagram cases, each written as question, hexagram, reasoning and verdict.</span></li>
+      <li data-i18n-html="tr_s2"><b>Policy model</b><span>XGBoost trained on those cases. An XGBRanker weighs rule importance and the six-line features, and scores which strategies to combine.</span></li>
+      <li data-i18n-html="tr_s3"><b>LLM inference</b><span>The chosen strategies, the context and the features go to the LLM, which reasons to a verdict and shows its steps.</span></li>
+      <li data-i18n-html="tr_s4"><b>RL reward</b><span>Each verdict is compared with the real outcome. Task performance, user feedback, quality metrics and business rules form the reward that updates the policy.</span></li>
+  </ol>
+  <figure class="sketch reveal">
+    <img src="./Yinian/whiteboard.webp" width="1100" height="1155" loading="lazy" decoding="async" alt="Whiteboard sketch of the 一念 training loop" data-i18n-alt="sk_alt">
+    <figcaption>
+      <div class="eyebrow" data-i18n="sk_eye">THE ORIGINAL SKETCH</div>
+      <p data-i18n="sk_p1">The pipeline started on this whiteboard. The top half is training: 1,000 hexagram cases become SFT samples, XGBoost turns them into a policy model, and the arrow on the right carries the RL reward back into that policy after every verdict is checked against what really happened.</p>
+      <p data-i18n="sk_p2">On the side, XGBRanker weighs how much each rule matters and reads the six-line features of the hexagram, so strategies are scored by classification and meaning rather than picked by hand.</p>
+      <p data-i18n="sk_p3">The bottom line is the path a live question takes: features from the data, XGBoost weights, a ranked combination of strategies, then the LLM writes the reasoning and the verdict.</p>
+    </figcaption>
+  </figure>
 </section>
 
 <!-- META STRIP -->
@@ -635,7 +674,20 @@
 
       stats_eye: "BY THE NUMBERS",
       stats_h: "Numbers that <span class='mute'>moved.</span>",
-      s1_lbl: "FEW-SHOT ACCURACY · UP FROM 85", s2_lbl: "ANSWER CONSISTENCY", s3_lbl: "FINE-TUNING · PURE REASONING",
+      s1_lbl: "FEW-SHOT ACCURACY · UP FROM 85", s2_lbl: "ANSWER CONSISTENCY", s3_lbl: "SFT CASES · POLICY TRAINED",
+      tr_eye: "CHAPTER 04 · TRAINING",
+      tr_h: "From SFT to RL, <span class='mute'>a policy that learns from outcomes.</span>",
+      tr_lede: "The reasoning is trained as well as prompted. Worked hexagram cases teach a policy model which strategies to combine; the LLM reasons with them; every verdict is checked against what actually happened, and the gap comes back as reward.",
+      tr_alt: "Training pipeline of 一念: SFT data, an XGBoost policy model, multi-task scoring and LLM inference, policy optimization with rewards",
+      tr_s1: "<b>SFT</b><span>1,000 hexagram cases, each written as question, hexagram, reasoning and verdict.</span>",
+      tr_s2: "<b>Policy model</b><span>XGBoost trained on those cases. An XGBRanker weighs rule importance and the six-line features, and scores which strategies to combine.</span>",
+      tr_s3: "<b>LLM inference</b><span>The chosen strategies, the context and the features go to the LLM, which reasons to a verdict and shows its steps.</span>",
+      sk_alt: "Whiteboard sketch of the 一念 training loop",
+      sk_eye: "THE ORIGINAL SKETCH",
+      sk_p1: "The pipeline started on this whiteboard. The top half is training: 1,000 hexagram cases become SFT samples, XGBoost turns them into a policy model, and the arrow on the right carries the RL reward back into that policy after every verdict is checked against what really happened.",
+      sk_p2: "On the side, XGBRanker weighs how much each rule matters and reads the six-line features of the hexagram, so strategies are scored by classification and meaning rather than picked by hand.",
+      sk_p3: "The bottom line is the path a live question takes: features from the data, XGBoost weights, a ranked combination of strategies, then the LLM writes the reasoning and the verdict.",
+      tr_s4: "<b>RL reward</b><span>Each verdict is compared with the real outcome. Task performance, user feedback, quality metrics and business rules form the reward that updates the policy.</span>",
 
       opt_eye: "CHAPTER 03 · 一念",
       opt_h: "Hold one thought, <span class='mute'>reason out an answer.</span>",
@@ -672,7 +724,20 @@
 
       stats_eye: "用数字说话",
       stats_h: "被推动的<span class='mute'>那几个数字。</span>",
-      s1_lbl: "少样本推理正确率 · 自 85 起", s2_lbl: "结论一致性", s3_lbl: "微调 · 全靠推理",
+      s1_lbl: "少样本推理正确率 · 自 85 起", s2_lbl: "结论一致性", s3_lbl: "SFT 卦例 · 训练策略模型",
+      tr_eye: "第四章 · 训练",
+      tr_h: "从 SFT 到 RL，<span class='mute'>让策略向真实结果学习。</span>",
+      tr_lede: "一念的推理不只靠提示词，也经过训练。卦例教会策略模型该组合哪些断卦策略；大模型据此推理；每个结论都拿去和真实结果比对，差距作为奖励回流。",
+      tr_alt: "一念的训练流程：SFT 数据、XGBoost 策略模型、多任务评分与大模型推理、按奖励优化策略",
+      tr_s1: "<b>SFT</b><span>一千个卦例，每例写成「问题 + 卦象 + 推理过程 + 结论」。</span>",
+      tr_s2: "<b>策略模型</b><span>用这些卦例训练 XGBoost。XGBRanker 衡量规则重要度和六爻特征，为动态组卦策略打分。</span>",
+      tr_s3: "<b>LLM 推理</b><span>选出的策略、上下文和特征一起交给大模型，推理出结论并给出过程。</span>",
+      sk_alt: "一念训练闭环的白板手稿",
+      sk_eye: "最初的白板手稿",
+      sk_p1: "这套流程最早画在这块白板上。上半部分是训练：一千个卦例整理成 SFT 样本，用 XGBoost 训练出策略模型；右边那条回流箭头，是每次结论和真实结果比对后，把 RL 奖励送回策略模型。",
+      sk_p2: "旁边写的是 XGBRanker：衡量每条断卦规则的重要度，读取六爻特征，按分类和语义给策略打分，不靠人工挑选。",
+      sk_p3: "最下面一行是一个真实问题走过的路径：从数据提取特征，XGBoost 给出权重，排出策略组合，再由大模型写出推理和结论。",
+      tr_s4: "<b>RL 奖励</b><span>结论与真实结果比对；任务表现、用户反馈、质量指标和业务规则构成奖励，回流更新策略模型。</span>",
 
       opt_eye: "第三章 · 一念",
       opt_h: "心存一念，<span class='mute'>推出一个答复。</span>",
@@ -711,6 +776,10 @@
     document.querySelectorAll("[data-i18n-html]").forEach(el => {
       const k = el.getAttribute("data-i18n-html");
       if (I18N[lang][k] !== undefined) el.innerHTML = I18N[lang][k];
+    });
+    document.querySelectorAll("[data-i18n-alt]").forEach(el => {
+      const k = el.getAttribute("data-i18n-alt");
+      if (I18N[lang][k] !== undefined) el.alt = I18N[lang][k];
     });
     document.getElementById("lang-en").className = lang === "en" ? "on" : "off";
     document.getElementById("lang-zh").className = lang === "zh" ? "on" : "off";
