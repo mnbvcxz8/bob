@@ -903,9 +903,9 @@
     width: clamp(150px, 15vw, 230px);
     aspect-ratio: 1;
     border-radius: 0;
-    overflow: hidden;                                   /* cut-out portrait on a transparent ground: no frame */
+    overflow: hidden;                                   /* halftone on white; multiply lets the ground drop out */
   }
-  .about-left .portrait img { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .about-left .portrait img { width: 100%; height: 100%; display: block; object-fit: cover; mix-blend-mode: multiply; }
 
   /* ───────── FOOTER ───────── */
   .foot {
@@ -1706,7 +1706,7 @@
         <span style="color:var(--mute)">§ 03 &nbsp;</span>
         <span data-i18n="about_title">ABOUT</span>
       </div>
-      <div class="portrait"><img src="./me-2026.webp" alt="Bob Wang — portrait" width="600" height="600" loading="lazy" decoding="async"></div>
+      <div class="portrait"><img src="./me-halftone-2026.png" alt="Bob Wang — portrait" width="600" height="600" loading="lazy" decoding="async"></div>
     </div>
     <div>
       <p class="body" data-i18n-html="about_p1">Over 20+ years in technology and product leadership, my career has three parts. <span class="mute">The wager: AI becomes the production engine of the next generation of industrial products.</span></p>
