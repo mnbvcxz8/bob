@@ -1662,7 +1662,7 @@
         <div class="desc" data-i18n="p13_desc">Bringing AI agents into legacy enterprise systems without rebuilding them. A controlled execution layer enables agents to interact with existing CRM workflows while preserving human approval for sensitive operations.</div>
         <div class="tags"><span class="st proto" data-i18n="st_pilot">Pilot</span><span data-i18n="dom_13">Enterprise systems · Agents</span><span data-i18n="role_p13">Architecture · Engineering</span></div>
       </li>
-      <li class="work-row" data-slot="1" data-tags="live auto enterprise" data-href="./product-design-studio.html" data-links="site:https://www.vehicledesign.studio/" data-img="./work/01.webp" data-video="./work/v/01d.mp4" data-poster="./work/v/01d.webp">
+      <li class="work-row" data-slot="1" data-tags="live auto enterprise" data-href="./product-design-studio.html" data-links="app:https://app.vehicledesign.studio/?try=1#new-scene|site:https://www.vehicledesign.studio/" data-img="./work/01.webp" data-video="./work/v/01d.mp4" data-poster="./work/v/01d.webp">
         <video class="wk-img" muted loop playsinline webkit-playsinline x5-playsinline preload="none" data-poster="./work/v/01d.webp" data-src="./work/v/01d.mp4" aria-hidden="true"></video>
         <div class="wk-head"><span class="num">02</span><span class="title">Product Design Studio</span></div>
         <div class="desc" data-i18n="p1_desc">Turning human intent into engineering reality. A structured product-definition framework that connects user needs, scenarios, product capabilities and technical requirements — transforming 3,400+ engineering requirements into approximately 250 reusable product functions.</div>
@@ -2050,6 +2050,7 @@
   // Extra links on a work row (data-links="kind:url|kind:url"): a product's own
   // site, its App Store pages. Shown beside the case-study / site button.
   const LINK_LABELS = {
+    app: ["Try it · no sign-up", "在线试用 · 无需注册"],
     site: ["Official site", "访问官网"],
     monitor: ["Live dashboard", "打开预测看板"],
     appstore: ["App Store", "App Store 下载"],
@@ -2122,14 +2123,14 @@
    the § 00 ASK answers drive through window.workFilter.cite(). */
 (() => {
   Object.assign(I18N.en, {
-    wk_open: "Open case study", wk_visit: "Visit the site", wl_site: "Official site", wl_monitor: "Live dashboard", wl_appstore: "App Store", wl_iphone: "App Store · iPhone", wl_mac: "Mac App Store", wf_all: "All", wf_live: "Try it now", wf_auto: "Automotive", wf_enterprise: "Enterprise AI", wf_agents: "Talk to act", wf_translation: "Translation", wf_reasoning: "Models & reasoning", wf_tools: "Everyday tools",
+    wk_open: "Open case study", wk_visit: "Visit the site", wl_app: "Try it · no sign-up", wl_site: "Official site", wl_monitor: "Live dashboard", wl_appstore: "App Store", wl_iphone: "App Store · iPhone", wl_mac: "Mac App Store", wf_all: "All", wf_live: "Try it now", wf_auto: "Automotive", wf_enterprise: "Enterprise AI", wf_agents: "Talk to act", wf_translation: "Translation", wf_reasoning: "Models & reasoning", wf_tools: "Everyday tools",
     st_live: "Live", st_proto: "Prototype", team_solo: "Solo · AI-assisted",
     role_p13: "Architecture \u00b7 Engineering", role_p1: "Product definition \u00b7 Architecture \u00b7 Engineering", role_p2: "Architecture \u00b7 Engineering", role_p3: "Product definition \u00b7 Engineering", role_p4: "Product definition \u00b7 Engineering", role_p10: "Product definition \u00b7 Engineering", role_p11: "Model training \u00b7 Engineering", role_p12: "Engineering", role_p5: "Product definition \u00b7 Engineering", role_p6: "Reasoning design \u00b7 Engineering", role_p7: "Product definition \u00b7 Engineering", role_p8: "Product definition \u00b7 Engineering", role_p9: "Model training \u00b7 Reasoning design \u00b7 Engineering",
     dom_1: "Intelligent vehicles", dom_2: "Automotive · Agentic", dom_3: "iOS · Translation", dom_4: "AI travel planning",
     dom_5: "Germany job aggregation", dom_6: "Divination · Agentic", dom_7: "Civic · Locale", dom_8: "Agentic UI · Travel", dom_9: "Reasoning · Divination", dom_10: "Speech · Translation", dom_11: "Forecasting · Model training", dom_12: "macOS · Developer tools", dom_13: "Enterprise systems · Agents", st_beta: "Private beta", st_pilot: "Pilot", st_internal: "Internal tool",
   });
   Object.assign(I18N.zh, {
-    wk_open: "查看案例", wk_visit: "访问网站", wl_site: "访问官网", wl_monitor: "打开预测看板", wl_appstore: "App Store 下载", wl_iphone: "iPhone 版下载", wl_mac: "Mac 版下载", wf_all: "全部", wf_live: "可体验", wf_auto: "汽车", wf_enterprise: "企业 AI", wf_agents: "对话即操作", wf_translation: "翻译", wf_reasoning: "模型与推理", wf_tools: "效率工具",
+    wk_open: "查看案例", wk_visit: "访问网站", wl_app: "在线试用 · 无需注册", wl_site: "访问官网", wl_monitor: "打开预测看板", wl_appstore: "App Store 下载", wl_iphone: "iPhone 版下载", wl_mac: "Mac 版下载", wf_all: "全部", wf_live: "可体验", wf_auto: "汽车", wf_enterprise: "企业 AI", wf_agents: "对话即操作", wf_translation: "翻译", wf_reasoning: "模型与推理", wf_tools: "效率工具",
     st_live: "已上线", st_proto: "原型", team_solo: "独立 · AI 辅助",
     role_p13: "架构设计 · 工程实现", role_p1: "产品定义 · 架构设计 · 工程实现", role_p2: "架构设计 · 工程实现", role_p3: "产品定义 · 工程实现", role_p4: "产品定义 · 工程实现", role_p10: "产品定义 · 工程实现", role_p11: "模型训练 · 工程实现", role_p12: "工程实现", role_p5: "产品定义 · 工程实现", role_p6: "推理设计 · 工程实现", role_p7: "产品定义 · 工程实现", role_p8: "产品定义 · 工程实现", role_p9: "模型训练 · 推理设计 · 工程实现",
     dom_1: "智能整车", dom_2: "汽车 · 智能体", dom_3: "iOS · 翻译", dom_4: "AI 行程定制",
