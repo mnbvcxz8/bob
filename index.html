@@ -3117,9 +3117,9 @@
     a.append(p);
     await type(p, text);
     refs(a, nums);
-    // A quick ask whose stored answer walks through several entries tours them
+    // A quick ask whose stored answer names two or more entries tours them
     // right here, in the answer's order; no model round-trip needed.
-    const localTour = chip && local && !local.id && nums.length >= 3 ? quickTour(nums) : null;
+    const localTour = chip && local && nums.length >= 2 ? quickTour(nums) : null;
     if (localTour) turn.filtered = true;
     if (!turn.filtered) window.workFilter?.cite(nums, `Q.${pad(count)}`);
     // Local CV intent, or a model answer that points at the CV, gets the files (once).
