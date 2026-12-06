@@ -47,33 +47,33 @@ F_MONO = font(["/System/Library/Fonts/SFNSMono.ttf", "/System/Library/Fonts/Menl
 
 # page, card, icon, name on the card, og:title, description (WeChat shows about two lines)
 PAGES = [
-    ("index.html", "index", None, None, "王波 Bob Wang｜AI 作品集",
-     "产品与 AI 负责人，曾任 CTO、集团副总裁。13 个 AI 作品：智能汽车产品定义、AI 原型、翻译与语音 App、预测模型、终端工具、老系统的 AI 入口，多数独立完成并已上线。"),
-    ("product-design-studio.html", "pds", "pds", "Product Design Studio", "Product Design Studio｜王波 AI 作品集",
+    ("index.html", "index", None, None, "Bob｜AI & Technology Executive",
+     "产品与 AI 负责人，曾任 CTO、集团副总裁。13 个 AI 作品：智能汽车产品定义、AI 原型、翻译与语音 App、预测模型、终端工具、老系统的 AI 入口，均为独立完成并已上线。"),
+    ("product-design-studio.html", "pds", "pds", "Product Design Studio", "Product Design Studio｜Bob · AI & Technology Executive",
      "从人的意图，到工程的现实。一套 AI 框架把 3,400 条工程需求变成约 250 个产品能力，场景设计从一句话推到规格。"),
-    ("pixelforge-artifax.html", "artifax", "artifax", "PixelForge/Artifex", "PixelForge/Artifex｜王波 AI 作品集",
-     "一句话描述功能，几分钟变成可点击的座舱界面原型"),
-    ("sublay.html", "sublay", "sublay", "Sublay", "Sublay｜王波 AI 作品集",
+    ("pixelforge-artifax.html", "artifax", "artifax", "PixelForge/Artifex", "PixelForge/Artifex｜Bob · AI & Technology Executive",
+     "一句话描述功能，几分钟变成可点击的座舱界面原型。独立搭建的 AI 工作流。"),
+    ("sublay.html", "sublay", "sublay", "Sublay", "Sublay｜Bob · AI & Technology Executive",
      "轻点 iPhone 背面两下，任何屏幕换成你的语言，每一行留在原位。识别和翻译都在手机上完成。"),
-    ("waycraft.html", "waycraft", "waycraft", "Waycraft", "Waycraft｜王波 AI 作品集",
+    ("waycraft.html", "waycraft", "waycraft", "Waycraft", "Waycraft｜Bob · AI & Technology Executive",
      "聊着天把整趟旅行排好：对话变成地图上的行程。从想法到 App 独立完成。"),
-    ("gistory.html", "gistory", "gistory", "Gistory", "Gistory｜王波 AI 作品集",
+    ("gistory.html", "gistory", "gistory", "Gistory", "Gistory｜Bob · AI & Technology Executive",
      "每句话，都记下，都翻译。iPhone、iPad、Apple Watch 和 Mac 上的听写与翻译，通话实时字幕，全在设备上完成。"),
-    ("forecastru.html", "forecastru", "forecastru", "ForecastRU", "ForecastRU｜王波 AI 作品集",
+    ("forecastru.html", "forecastru", "forecastru", "ForecastRU", "ForecastRU｜Bob · AI & Technology Executive",
      "为俄罗斯新车市场训练的四个预测模型，136 次实验，提前一个月的整体误差 6.0%。"),
-    ("shelr.html", "shelr", "shelr", "Shelr", "Shelr｜王波 AI 作品集",
+    ("shelr.html", "shelr", "shelr", "Shelr", "Shelr｜Bob · AI & Technology Executive",
      "Swift 写的 macOS 终端，约 12 MB：一个窗口 16 个本地或 SSH 终端，内置浏览器给终端里的 AI 用。"),
-    ("dejob.html", "dejob", "dejob", "DEjob", "DEjob｜王波 AI 作品集",
+    ("dejob.html", "dejob", "dejob", "DEjob", "DEjob｜Bob · AI & Technology Executive",
      "不懂德语也能在德国找工作：汇集全德职位，用中文呈现在一条信息流里。"),
-    ("foresee.html", "foresee", "foresee", "境见 Foresee", "境见 Foresee｜王波 AI 作品集",
+    ("foresee.html", "foresee", "foresee", "境见 Foresee", "境见 Foresee｜Bob · AI & Technology Executive",
      "把 10 万字易学典籍提炼成案例库，让 AI 像老练的解卦人那样推理。"),
-    ("notisa.html", "notisa", "notisa", "Notisa", "Notisa｜王波 AI 作品集",
+    ("notisa.html", "notisa", "notisa", "Notisa", "Notisa｜Bob · AI & Technology Executive",
      "在德国不再错过关键期限：按街区把税务日、假期和福利窗口写进日历。"),
-    ("guru.html", "guru", "guru", "Guru", "Guru｜王波 AI 作品集",
+    ("guru.html", "guru", "guru", "Guru", "Guru｜Bob · AI & Technology Executive",
      "即见，即说。先看真实的中国行程，再开口，AI 当场在页面上高亮、打开、重组。已上线。"),
-    ("yinian.html", "yinian", "yinian", "一念 One Thought", "一念 One Thought｜王波 AI 作品集",
+    ("yinian.html", "yinian", "yinian", "一念 One Thought", "一念 One Thought｜Bob · AI & Technology Executive",
      "架在模型之上的推理层：多个模型各司其职，用六爻检验，少样本正确率 85% → 100%。"),
-    ("crm-agent.html", "crm", "crm", "ERP/CRM Agent", "ERP/CRM Agent｜王波 AI 作品集",
+    ("crm-agent.html", "crm", "crm", "ERP/CRM Agent", "ERP/CRM Agent｜Bob · AI & Technology Executive",
      "十年前的 Oracle APEX CRM 不重建，在前面加一层业务命令层：AI 只做页面上本来就有的动作，以真人身份执行，涉及钱的写入由本人确认。"),
 ]
 
@@ -135,58 +135,106 @@ def wrap(draw, text, f, maxw):
     if cur: lines.append(cur)
     return lines
 
+# One deep field per project, toned from its icon: (top, bottom, glow behind the icon)
+TONES = {
+    "pds":        ((22, 66, 52),  (8, 30, 24),   (70, 170, 130)),
+    "artifax":    ((24, 52, 58),  (8, 22, 26),   (90, 170, 180)),
+    "sublay":     ((30, 52, 86),  (11, 20, 38),  (110, 150, 220)),
+    "waycraft":   ((34, 48, 42),  (12, 18, 16),  (214, 162, 70)),
+    "gistory":    ((70, 50, 36),  (26, 18, 13),  (240, 190, 140)),
+    "forecastru": ((48, 34, 26),  (16, 12, 9),   (236, 98, 56)),
+    "shelr":      ((24, 56, 44),  (7, 20, 16),   (110, 210, 160)),
+    "dejob":      ((52, 44, 22),  (18, 15, 8),   (220, 170, 50)),
+    "foresee":    ((46, 28, 14),  (12, 8, 5),    (250, 150, 60)),
+    "notisa":     ((14, 72, 52),  (5, 28, 20),   (40, 200, 140)),
+    "guru":       ((28, 46, 72),  (9, 16, 28),   (200, 165, 100)),
+    "yinian":     ((78, 36, 24),  (28, 13, 9),   (240, 120, 70)),
+    "crm":        ((16, 52, 50),  (6, 18, 18),   (60, 220, 190)),
+}
+WHITE = (246, 244, 240)
+F_TITLE = font(["/System/Library/Fonts/SFNS.ttf"], 86)
+try: F_TITLE.set_variation_by_name("Semibold")
+except Exception: pass
+F_TITLE_ZH = font([PINGFANG, "/System/Library/Fonts/Hiragino Sans GB.ttc"], 84, 11)
+F_CAPS = font(["/System/Library/Fonts/SFNS.ttf"], 28)
+try: F_CAPS.set_variation_by_name("Medium")
+except Exception: pass
+F_HERO = font(["/System/Library/Fonts/SFNS.ttf"], 150)
+try: F_HERO.set_variation_by_name("Semibold")
+except Exception: pass
+TAGLINE = "AI & Technology Executive"
+
+def field(top, bottom, glow, cy, radius=470, strength=70):
+    """Vertical gradient, a soft glow behind the subject, a vignette and fine grain."""
+    import numpy as np
+    y = np.linspace(0, 1, H)[:, None, None]
+    g = np.array(top)[None, None, :] * (1 - y) + np.array(bottom)[None, None, :] * y
+    g = np.repeat(g, W, axis=1)
+    yy, xx = np.mgrid[0:H, 0:W]
+    d = np.sqrt((xx - W / 2) ** 2 + (yy - cy) ** 2) / radius
+    a = (np.exp(-d ** 2 * 1.1) * strength / 255.0)[..., None]
+    g = g * (1 - a) + np.array(glow)[None, None, :] * a
+    v = np.sqrt(((xx - W / 2) / (W * 0.75)) ** 2 + ((yy - H / 2) / (H * 0.75)) ** 2)
+    g = g * (1 - 0.28 * np.clip(v - 0.35, 0, 1)[..., None])
+    g = g + np.random.default_rng(7).normal(0, 2.2, (H, W, 1))
+    return Image.fromarray(np.clip(g, 0, 255).astype("uint8")).convert("RGBA")
+
+def tracked(d, xy, text, f, fill, track, anchor_center=True):
+    widths = [d.textlength(c, font=f) for c in text]
+    total = sum(widths) + track * (len(text) - 1)
+    x, y = xy
+    if anchor_center: x -= total / 2
+    for c, w in zip(text, widths):
+        d.text((x, y), c, font=f, fill=fill); x += w + track
+    return total
+
+def rim(tile, alpha=46):
+    """A hairline of light on the tile's edge, so a dark icon still separates from a dark field."""
+    a = tile.split()[3]
+    inner = a.filter(ImageFilter.MinFilter(5))
+    edge = Image.eval(Image.composite(Image.new("L", a.size, 0), a, inner), lambda v: alpha if v > 0 else 0)
+    ring = Image.new("RGBA", tile.size, (255, 255, 255, 0)); ring.putalpha(edge)
+    return ring
+
+def footer(d, color):
+    tracked(d, (W / 2, H - 96), "BOB  ·  " + TAGLINE.upper(), F_CAPS, color, 3.2)
+
 def card(slug, icon, name, desc):
-    im = Image.new("RGBA", (W, H), BG + (255,))
-    tile, acc = icon_tile(icon)
-    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(glow).ellipse([W / 2 - 430, 60, W / 2 + 430, 900], fill=acc + (46,))
-    im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(120)))
-    tx, ty = (W - tile.width) // 2, 150
-    im.alpha_composite(shadow_for(tile), (tx - 80, ty - 80))
+    top, bottom, glow = TONES[slug]
+    size = 540
+    tile, _ = icon_tile(icon, size)
+    tx, ty = (W - size) // 2, 214
+    im = field(top, bottom, glow, ty + size / 2)
+    im.alpha_composite(shadow_for(tile, blur=40, offset=28, alpha=120), (tx - 80, ty - 80))
     im.alpha_composite(tile, (tx, ty))
+    im.alpha_composite(rim(tile), (tx, ty))
     d = ImageDraw.Draw(im)
-    y = ty + tile.height + 64
-    fn = F_NAME_ZH if has_cjk(name) else F_NAME
+    fn = F_TITLE_ZH if has_cjk(name) else F_TITLE
     tw = d.textlength(name, font=fn)
-    d.text(((W - tw) / 2, y + (4 if fn is F_NAME_ZH else 0)), name, font=fn, fill=INK)
-    # first sentence of the description, at most two lines
-    first = re.split(r"(?<=[。！？])", desc)[0]
-    lines = wrap(d, first, F_ZH, 920)
-    if len(lines) > 2:
-        lines = lines[:2]
-        while d.textlength(lines[1] + "…", font=F_ZH) > 920: lines[1] = lines[1][:-1]
-        lines[1] = lines[1].rstrip("，、：；,") + "…"
-    y += 112
-    for ln in lines:
-        lw = d.textlength(ln, font=F_ZH); d.text(((W - lw) / 2, y), ln, font=F_ZH, fill=MUTE); y += 58
-    foot = "王波 · AI 作品集  ·  bob.vehicledesign.studio"
-    fw = d.textlength(foot, font=F_FOOT)
-    d.text(((W - fw) / 2, H - 80), foot, font=F_FOOT, fill=(150, 150, 156))
-    im.convert("RGB").save(os.path.join(OUT, slug + ".jpg"), quality=88, optimize=True, progressive=True)
+    d.text(((W - tw) / 2, ty + size + 70), name, font=fn, fill=WHITE)
+    footer(d, glow + (225,))
+    im.convert("RGB").save(os.path.join(OUT, slug + ".jpg"), quality=90, optimize=True, progressive=True)
 
 def index_card(desc):
-    im = Image.new("RGBA", (W, H), BG + (255,))
-    face = Image.open(os.path.join(ROOT, "me.jpg")).convert("RGBA").resize((520, 520), Image.LANCZOS)
-    m = Image.new("L", (520, 520), 0); ImageDraw.Draw(m).ellipse([0, 0, 519, 519], fill=255)
-    tile = Image.new("RGBA", (520, 520), (0, 0, 0, 0)); tile.paste(face, (0, 0), m)
-    tx, ty = (W - 520) // 2, 140
-    im.alpha_composite(shadow_for(tile, alpha=60), (tx - 80, ty - 80))
-    im.alpha_composite(tile, (tx, ty))
-    d = ImageDraw.Draw(im)
-    name = "王波 Bob Wang"
-    nw = d.textlength(name, font=F_ZH_BIG); d.text(((W - nw) / 2, ty + 560), name, font=F_ZH_BIG, fill=INK)
-    sub = "AI 作品集 · 12 个作品"
-    sw = d.textlength(sub, font=F_ZH); d.text(((W - sw) / 2, ty + 700), sub, font=F_ZH, fill=MUTE)
-    foot = "bob.vehicledesign.studio"
-    fw = d.textlength(foot, font=F_MONO); d.text(((W - fw) / 2, H - 78), foot, font=F_MONO, fill=(150, 150, 156))
-    im.convert("RGB").save(os.path.join(OUT, "index.jpg"), quality=88, optimize=True, progressive=True)
+    """The Ask Bob panel from the homepage (scripts/share-index.html), rendered by headless Chrome."""
+    from playwright.sync_api import sync_playwright
+    import io
+    with sync_playwright() as p:
+        br = p.chromium.launch(channel="chrome", headless=True, args=["--force-color-profile=srgb"])
+        pg = br.new_page(viewport={"width": W, "height": H}, device_scale_factor=1)
+        pg.goto("file://" + os.path.join(HERE, "share-index.html"))
+        pg.evaluate("document.fonts.ready")
+        pg.wait_for_timeout(400)
+        png = pg.screenshot()
+        br.close()
+    Image.open(io.BytesIO(png)).convert("RGB").save(os.path.join(OUT, "index.jpg"), quality=90, optimize=True, progressive=True)
 
 def esc(s): return s.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
 
 def patch(page, slug, title, desc):
     path = os.path.join(ROOT, page)
     s = open(path, encoding="utf-8").read()
-    img = f"{SITE}/share/v2/{slug}.jpg"
+    img = f"{SITE}/share/v2/{slug}.jpg?v=3"  # bump when the cards change: chat apps cache by URL
     url = f"{SITE}/" if page == "index.html" else f"{SITE}/{page}"
     t, dsc = esc(title), esc(desc)
     s = re.sub(r"<title>[^<]*</title>", f"<title>{t}</title>", s, count=1)
