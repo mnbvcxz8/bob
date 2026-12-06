@@ -48,7 +48,7 @@ F_MONO = font(["/System/Library/Fonts/SFNSMono.ttf", "/System/Library/Fonts/Menl
 # page, card, icon, name on the card, og:title, description (WeChat shows about two lines)
 PAGES = [
     ("index.html", "index", None, None, "Bob｜AI & Technology Executive",
-     "产品与 AI 负责人，曾任 CTO、集团副总裁。13 个 AI 作品：智能汽车产品定义、AI 原型、翻译与语音 App、预测模型、终端工具、老系统的 AI 入口，均为独立完成并已上线。"),
+     "AI Engineering and Innovation | Electric Mobility and Robotics | Digital Transformation"),
     ("product-design-studio.html", "pds", "pds", "Product Design Studio", "Product Design Studio｜Bob · AI & Technology Executive",
      "从人的意图，到工程的现实。一套 AI 框架把 3,400 条工程需求变成约 250 个产品能力，场景设计从一句话推到规格。"),
     ("pixelforge-artifax.html", "artifax", "artifax", "PixelForge/Artifex", "PixelForge/Artifex｜Bob · AI & Technology Executive",
@@ -234,7 +234,7 @@ def esc(s): return s.replace("&", "&amp;").replace('"', "&quot;").replace("<", "
 def patch(page, slug, title, desc):
     path = os.path.join(ROOT, page)
     s = open(path, encoding="utf-8").read()
-    img = f"{SITE}/share/v2/{slug}.jpg?v=5"  # bump when the cards change: chat apps cache by URL
+    img = f"{SITE}/share/v2/{slug}.jpg?v=6"  # bump when the cards change: chat apps cache by URL
     url = f"{SITE}/" if page == "index.html" else f"{SITE}/{page}"
     t, dsc = esc(title), esc(desc)
     s = re.sub(r"<title>[^<]*</title>", f"<title>{t}</title>", s, count=1)
