@@ -234,7 +234,7 @@ def esc(s): return s.replace("&", "&amp;").replace('"', "&quot;").replace("<", "
 def patch(page, slug, title, desc):
     path = os.path.join(ROOT, page)
     s = open(path, encoding="utf-8").read()
-    img = f"{SITE}/share/v2/{slug}.jpg?v=6"  # bump when the cards change: chat apps cache by URL
+    img = f"{SITE}/share/v2/{slug}.jpg?v=7"  # bump when the cards change: chat apps cache by URL
     url = f"{SITE}/" if page == "index.html" else f"{SITE}/{page}"
     t, dsc = esc(title), esc(desc)
     s = re.sub(r"<title>[^<]*</title>", f"<title>{t}</title>", s, count=1)
