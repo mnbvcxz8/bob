@@ -1,0 +1,214 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="1520" viewBox="0 0 920 1520" role="img"><title>Latest architecture and its Palantir counterparts</title><desc>Left: our latest architecture. Right: the Palantir Foundry and AIP counterpart for each layer. Skills map to AIP Logic, search to object search, preview and confirm to Action forms and submission criteria, objects.json to the Ontology, the operation catalog to HyperAuto, and the generic executor to webhook writeback into the source system's official API. The main difference: our CRM has no such API, so the executor builds one; page comparison is run automatically on the clone with Playwright, and the executor only runs operations it has marked open; it has no direct Palantir counterpart.</desc>
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", sans-serif; }
+  .th { font-size: 14px; font-weight: 600; fill: #1f2328; }
+  .ts { font-size: 12px; font-weight: 400; fill: #57606a; }
+  .box { fill: #ffffff; stroke: #8c959f; }
+  .arr { stroke: #8c959f; stroke-width: 1.2; fill: none; }
+  .c-gray > rect, rect.c-gray { fill: #f3f4f6; stroke: #c4c9d0; }
+  .c-teal > rect, rect.c-teal { fill: #e3f4f1; stroke: #2b8a7e; }
+  .c-purple > rect, rect.c-purple { fill: #efeafb; stroke: #7c5cc4; }
+  .c-amber > rect, rect.c-amber { fill: #fdf3dc; stroke: #c48a14; }
+  .c-coral > rect, rect.c-coral { fill: #fde8e3; stroke: #d0573b; }
+  .c-blue > rect, rect.c-blue { fill: #e6f0fb; stroke: #3b78c4; }
+</style>
+<rect x="0" y="0" width="920" height="1520" fill="#ffffff"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#8c959f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+
+<text class="th" x="340" y="22" text-anchor="middle" dominant-baseline="central">Ours (latest architecture)</text>
+<text class="th" x="800" y="16" text-anchor="middle" dominant-baseline="central">Palantir counterpart</text>
+<text class="ts" x="800" y="34" text-anchor="middle" dominant-baseline="central">From public docs, not verified item by item</text>
+<line x1="688" y1="44" x2="688" y2="1500" class="arr" stroke-dasharray="3 5" stroke-width="0.5"/>
+
+<g transform="translate(0,44)">
+
+<rect class="box" x="60" y="20" width="560" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="340" y="38" text-anchor="middle" dominant-baseline="central">User says in chat</text>
+<text class="ts" x="340" y="58" text-anchor="middle" dominant-baseline="central">e.g. "Approve the hotel on Mr. Wang's Tokyo order"</text>
+<line x1="340" y1="76" x2="340" y2="98" class="arr" marker-end="url(#arrow)"/>
+
+<rect class="box" x="60" y="100" width="560" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="340" y="118" text-anchor="middle" dominant-baseline="central">AI client + skills (one job for one person): exists</text>
+<text class="ts" x="340" y="138" text-anchor="middle" dominant-baseline="central">e.g. skill "Review": find product line → preview → confirm on web</text>
+<line x1="340" y1="156" x2="340" y2="178" class="arr" marker-end="url(#arrow)"/>
+
+<g class="c-gray">
+<rect x="40" y="180" width="600" height="300" rx="16" stroke-width="0.5"/>
+<text class="th" x="60" y="200" dominant-baseline="central">MCP server (Python): exists, unchanged</text>
+</g>
+<rect class="box" x="60" y="216" width="560" height="74" rx="8" stroke-width="0.5"/>
+<text class="th" x="340" y="234" text-anchor="middle" dominant-baseline="central">① Find: crm_find (by business object)</text>
+<text class="ts" x="340" y="254" text-anchor="middle" dominant-baseline="central">Clue rules from objects.json; returns an ID or candidates</text>
+<text class="ts" x="340" y="272" text-anchor="middle" dominant-baseline="central">e.g. customer=Wang, destination=Tokyo, product=hotel → that line</text>
+<line x1="340" y1="290" x2="340" y2="304" class="arr" marker-end="url(#arrow)"/>
+<rect class="box" x="60" y="306" width="560" height="74" rx="8" stroke-width="0.5"/>
+<text class="th" x="340" y="324" text-anchor="middle" dominant-baseline="central">② Preview: crm_prepare_action (saves a draft)</text>
+<text class="ts" x="340" y="344" text-anchor="middle" dominant-baseline="central">Inputs use business object and action names</text>
+<text class="ts" x="340" y="362" text-anchor="middle" dominant-baseline="central">e.g. object=product line, action=approve</text>
+<line x1="195" y1="380" x2="195" y2="394" class="arr" marker-end="url(#arrow)"/>
+<rect class="box" x="60" y="396" width="270" height="74" rx="8" stroke-width="0.5"/>
+<text class="th" x="195" y="414" text-anchor="middle" dominant-baseline="central">③ Confirm</text>
+<text class="ts" x="195" y="434" text-anchor="middle" dominant-baseline="central">In chat or on a web page</text>
+<text class="ts" x="195" y="452" text-anchor="middle" dominant-baseline="central">e.g. reviews need web confirm</text>
+<line x1="330" y1="433" x2="348" y2="433" class="arr" marker-end="url(#arrow)"/>
+<rect class="box" x="350" y="396" width="270" height="74" rx="8" stroke-width="0.5"/>
+<text class="th" x="485" y="414" text-anchor="middle" dominant-baseline="central">④ Commit: crm_commit_draft</text>
+<text class="ts" x="485" y="434" text-anchor="middle" dominant-baseline="central">Receipt, side panel, call log</text>
+<text class="ts" x="485" y="452" text-anchor="middle" dominant-baseline="central">e.g. "Done: purchase approved"</text>
+
+<line x1="340" y1="480" x2="340" y2="502" class="arr" marker-end="url(#arrow)"/>
+<rect class="box" x="60" y="504" width="560" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="340" y="522" text-anchor="middle" dominant-baseline="central">ORDS endpoint mcp/action/call: unchanged</text>
+<text class="ts" x="340" y="542" text-anchor="middle" dominant-baseline="central">e.g. {"op":"apply","object":"product line","action":"approve",…}</text>
+<line x1="340" y1="560" x2="340" y2="582" class="arr" marker-end="url(#arrow)"/>
+
+<g class="c-gray">
+<rect x="40" y="584" width="600" height="556" rx="16" stroke-width="0.5"/>
+<text class="th" x="60" y="604" dominant-baseline="central">Database</text>
+</g>
+<g class="c-teal">
+<rect x="60" y="622" width="270" height="150" rx="8" stroke-width="0.5"/>
+<text class="th" x="195" y="662" text-anchor="middle" dominant-baseline="central">Generic executor (to do)</text>
+<text class="ts" x="195" y="684" text-anchor="middle" dominant-baseline="central">Object action first, then catalog</text>
+<text class="ts" x="195" y="710" text-anchor="middle" dominant-baseline="central">e.g. product line · approve</text>
+<text class="ts" x="195" y="728" text-anchor="middle" dominant-baseline="central">→ page 263 "Pass" button</text>
+<text class="ts" x="195" y="754" text-anchor="middle" dominant-baseline="central">Runs only operations marked open</text>
+</g>
+<g class="c-purple">
+<rect x="350" y="622" width="270" height="70" rx="8" stroke-width="0.5"/>
+<text class="th" x="485" y="640" text-anchor="middle" dominant-baseline="central">Objects and actions (objects.json)</text>
+<text class="ts" x="485" y="660" text-anchor="middle" dominant-baseline="central">Objects exist; bindings to do</text>
+<text class="ts" x="485" y="678" text-anchor="middle" dominant-baseline="central">approve → p263.da.Deal_Product_Pass</text>
+</g>
+<line x1="350" y1="657" x2="332" y2="657" class="arr" marker-end="url(#arrow)"/>
+<g class="c-amber">
+<rect x="350" y="702" width="270" height="70" rx="8" stroke-width="0.5"/>
+<text class="th" x="485" y="720" text-anchor="middle" dominant-baseline="central">Operation catalog (from metadata)</text>
+<text class="ts" x="485" y="740" text-anchor="middle" dominant-baseline="central">→ process Pass_Eba_Order_Pro</text>
+<text class="ts" x="485" y="758" text-anchor="middle" dominant-baseline="central">x01 line · x02 remark · x03 version</text>
+</g>
+<line x1="350" y1="737" x2="332" y2="737" class="arr" marker-end="url(#arrow)"/>
+<line x1="340" y1="772" x2="340" y2="792" class="arr" marker-end="url(#arrow)"/>
+
+<g class="c-teal">
+<rect x="60" y="794" width="560" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="340" y="812" text-anchor="middle" dominant-baseline="central">1 Open an APEX session as the real user</text>
+<text class="ts" x="340" y="832" text-anchor="middle" dominant-baseline="central">e.g. BOB.WANG opens page 263; "updated by" is the user</text>
+</g>
+<line x1="340" y1="850" x2="340" y2="856" class="arr" marker-end="url(#arrow)"/>
+<g class="c-teal">
+<rect x="60" y="858" width="560" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="340" y="876" text-anchor="middle" dominant-baseline="central">2 Authorize: page auth + button condition + hand-added JS rules</text>
+<text class="ts" x="340" y="896" text-anchor="middle" dominant-baseline="central">e.g. user can open page 263; the line is "pending review"</text>
+</g>
+<line x1="340" y1="914" x2="340" y2="920" class="arr" marker-end="url(#arrow)"/>
+<g class="c-teal">
+<rect x="60" y="922" width="560" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="340" y="940" text-anchor="middle" dominant-baseline="central">3 Run the page's own cascades and validations</text>
+<text class="ts" x="340" y="960" text-anchor="middle" dominant-baseline="central">e.g. new vendor fills payment method; phone must be unique</text>
+</g>
+<line x1="340" y1="978" x2="340" y2="984" class="arr" marker-end="url(#arrow)"/>
+<g class="c-teal">
+<rect x="60" y="986" width="560" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="340" y="1004" text-anchor="middle" dominant-baseline="central">4 Run the CRM's original process (source fetched live, never copied)</text>
+<text class="ts" x="340" y="1024" text-anchor="middle" dominant-baseline="central">e.g. run Pass_Eba_Order_Pro, read back success or error</text>
+</g>
+<line x1="340" y1="1042" x2="340" y2="1062" class="arr" marker-end="url(#arrow)"/>
+<rect class="box" x="60" y="1064" width="560" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="340" y="1082" text-anchor="middle" dominant-baseline="central">CRM tables + original triggers: unchanged</text>
+<text class="ts" x="340" y="1102" text-anchor="middle" dominant-baseline="central">e.g. line stage 30 → 40; triggers log updater and change history</text>
+
+<g class="c-amber">
+<rect x="40" y="1170" width="600" height="236" rx="16" stroke-width="0.5"/>
+<text class="th" x="60" y="1190" dominant-baseline="central">Offline: inventory and verification (by program)</text>
+</g>
+<rect class="box" x="60" y="1206" width="560" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="340" y="1224" text-anchor="middle" dominant-baseline="central">Catalog generator catalog/build.py: done</text>
+<text class="ts" x="340" y="1244" text-anchor="middle" dominant-baseline="central">e.g. 948 write operations read from metadata, 82% fully resolved</text>
+<rect class="box" x="60" y="1272" width="560" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="340" y="1290" text-anchor="middle" dominant-baseline="central">Automated page comparison (Playwright, clone only): to do</text>
+<text class="ts" x="340" y="1310" text-anchor="middle" dominant-baseline="central">e.g. tool clicks "Pass", engine runs once too; same DB diff → marked open</text>
+<rect class="box" x="60" y="1338" width="560" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="340" y="1356" text-anchor="middle" dominant-baseline="central">Change detection (orig. design A.8): to do</text>
+<text class="ts" x="340" y="1376" text-anchor="middle" dominant-baseline="central">e.g. nightly checksum compare; page changed → action disabled until reviewed</text>
+<path d="M620 1234 L648 1234 L648 727 L622 727" fill="none" class="arr" marker-end="url(#arrow)"/>
+<path d="M620 1300 L666 1300 L666 757 L622 757" fill="none" class="arr" marker-end="url(#arrow)"/>
+<text class="ts" x="657" y="960" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 657 960)">generates</text>
+<text class="ts" x="675" y="1060" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 675 1060)">marks open if equal</text>
+
+
+<rect class="box" x="700" y="20" width="200" height="56" rx="8" stroke-width="0.5" stroke-dasharray="4 3"/>
+<text class="th" x="800" y="38" text-anchor="middle" dominant-baseline="central">Frontline user</text>
+<text class="ts" x="800" y="58" text-anchor="middle" dominant-baseline="central">Workshop app or AIP chat</text>
+<rect class="box" x="700" y="100" width="200" height="56" rx="8" stroke-width="0.5" stroke-dasharray="4 3"/>
+<text class="th" x="800" y="118" text-anchor="middle" dominant-baseline="central">AIP Logic / Agent</text>
+<text class="ts" x="800" y="138" text-anchor="middle" dominant-baseline="central">Scripts a job into steps</text>
+<rect class="box" x="700" y="216" width="200" height="74" rx="8" stroke-width="0.5" stroke-dasharray="4 3"/>
+<text class="th" x="800" y="234" text-anchor="middle" dominant-baseline="central">Object search</text>
+<text class="ts" x="800" y="254" text-anchor="middle" dominant-baseline="central">Object Explorer</text>
+<text class="ts" x="800" y="272" text-anchor="middle" dominant-baseline="central">By objects and links</text>
+<rect class="box" x="700" y="306" width="200" height="74" rx="8" stroke-width="0.5" stroke-dasharray="4 3"/>
+<text class="th" x="800" y="324" text-anchor="middle" dominant-baseline="central">Action form</text>
+<text class="ts" x="800" y="344" text-anchor="middle" dominant-baseline="central">Params in object terms</text>
+<text class="ts" x="800" y="362" text-anchor="middle" dominant-baseline="central">Can dry-run in Scenarios</text>
+<rect class="box" x="700" y="396" width="200" height="74" rx="8" stroke-width="0.5" stroke-dasharray="4 3"/>
+<text class="th" x="800" y="414" text-anchor="middle" dominant-baseline="central">Criteria and approval</text>
+<text class="ts" x="800" y="434" text-anchor="middle" dominant-baseline="central">Submission criteria</text>
+<text class="ts" x="800" y="452" text-anchor="middle" dominant-baseline="central">Every action is logged</text>
+<rect class="box" x="700" y="504" width="200" height="56" rx="8" stroke-width="0.5" stroke-dasharray="4 3"/>
+<text class="th" x="800" y="522" text-anchor="middle" dominant-baseline="central">Ontology API / OSDK</text>
+<text class="ts" x="800" y="542" text-anchor="middle" dominant-baseline="central">Apps call objects, actions</text>
+
+<g class="c-purple">
+<rect x="700" y="622" width="200" height="70" rx="8" stroke-width="0.5" stroke-dasharray="4 3"/>
+<text class="th" x="800" y="640" text-anchor="middle" dominant-baseline="central">Ontology</text>
+<text class="ts" x="800" y="660" text-anchor="middle" dominant-baseline="central">Object types, links,</text>
+<text class="ts" x="800" y="678" text-anchor="middle" dominant-baseline="central">action types</text>
+</g>
+<g class="c-amber">
+<rect x="700" y="702" width="200" height="70" rx="8" stroke-width="0.5" stroke-dasharray="4 3"/>
+<text class="th" x="800" y="720" text-anchor="middle" dominant-baseline="central">HyperAuto</text>
+<text class="ts" x="800" y="740" text-anchor="middle" dominant-baseline="central">Reads SAP data dictionary</text>
+<text class="ts" x="800" y="758" text-anchor="middle" dominant-baseline="central">Generates pipelines, objects</text>
+</g>
+
+<g class="c-coral">
+<rect x="700" y="794" width="200" height="248" rx="8" stroke-width="0.5" stroke-dasharray="4 3"/>
+<text class="th" x="800" y="840" text-anchor="middle" dominant-baseline="central">Webhook writeback</text>
+<text class="ts" x="800" y="866" text-anchor="middle" dominant-baseline="central">Calls the source system's</text>
+<text class="ts" x="800" y="884" text-anchor="middle" dominant-baseline="central">official API, e.g. SAP BAPI</text>
+<text class="ts" x="800" y="910" text-anchor="middle" dominant-baseline="central">Auth, validation, cascades</text>
+<text class="ts" x="800" y="928" text-anchor="middle" dominant-baseline="central">enforced by the source</text>
+<text class="th" x="800" y="968" text-anchor="middle" dominant-baseline="central">Main difference</text>
+<text class="ts" x="800" y="990" text-anchor="middle" dominant-baseline="central">Our CRM has no such API;</text>
+<text class="ts" x="800" y="1008" text-anchor="middle" dominant-baseline="central">the executor builds one</text>
+</g>
+
+<rect class="box" x="700" y="1064" width="200" height="56" rx="8" stroke-width="0.5" stroke-dasharray="4 3"/>
+<text class="th" x="800" y="1082" text-anchor="middle" dominant-baseline="central">Source = system of record</text>
+<text class="ts" x="800" y="1102" text-anchor="middle" dominant-baseline="central">Data synced into Foundry</text>
+
+<rect class="box" x="700" y="1206" width="200" height="56" rx="8" stroke-width="0.5" stroke-dasharray="4 3"/>
+<text class="th" x="800" y="1224" text-anchor="middle" dominant-baseline="central">HyperAuto (as above)</text>
+<text class="ts" x="800" y="1244" text-anchor="middle" dominant-baseline="central">Regenerates on change</text>
+<g class="c-coral">
+<rect x="700" y="1272" width="200" height="56" rx="8" stroke-width="0.5" stroke-dasharray="4 3"/>
+<text class="th" x="800" y="1290" text-anchor="middle" dominant-baseline="central">No direct equivalent</text>
+<text class="ts" x="800" y="1310" text-anchor="middle" dominant-baseline="central">Official API, nothing to compare</text>
+</g>
+<rect class="box" x="700" y="1338" width="200" height="56" rx="8" stroke-width="0.5" stroke-dasharray="4 3"/>
+<text class="th" x="800" y="1356" text-anchor="middle" dominant-baseline="central">Data health checks</text>
+<text class="ts" x="800" y="1376" text-anchor="middle" dominant-baseline="central">Alert on source changes</text>
+
+<rect class="c-purple" x="60" y="1430" width="14" height="14" rx="3" stroke-width="0.5"/>
+<text class="ts" x="82" y="1437" dominant-baseline="central">Object layer</text>
+<rect class="c-teal" x="175" y="1430" width="14" height="14" rx="3" stroke-width="0.5"/>
+<text class="ts" x="197" y="1437" dominant-baseline="central">Generic executor</text>
+<rect class="c-amber" x="315" y="1430" width="14" height="14" rx="3" stroke-width="0.5"/>
+<text class="ts" x="337" y="1437" dominant-baseline="central">From CRM metadata</text>
+<rect class="c-coral" x="470" y="1430" width="14" height="14" rx="3" stroke-width="0.5"/>
+<text class="ts" x="492" y="1437" dominant-baseline="central">Differs from Palantir</text>
+<rect class="box" x="700" y="1430" width="14" height="14" rx="3" stroke-width="0.5" stroke-dasharray="3 2"/>
+<text class="ts" x="722" y="1437" dominant-baseline="central">Dashed: Palantir</text>
+</g>
+</svg>

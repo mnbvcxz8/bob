@@ -506,6 +506,119 @@
   .film .snd i { width: 6px; height: 6px; border-radius: 50%; background: #C4A265; opacity: .35; }
   .film .snd[aria-pressed="true"] i { opacity: 1; }
   .film .cap { display: flex; justify-content: space-between; margin-top: 14px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+
+  /* ──────────────── ARCHITECTURE — ours, layer by layer, next to Palantir ──────────────── */
+  .arch { --gold: #8a6537; --gold-bg: rgba(138,101,55,.08); --ease: cubic-bezier(.22,.61,.36,1);
+    max-width: 1160px; margin: 7vh auto 0; padding: 0 24px; text-align: left; }
+  .arch-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+    padding-bottom: 18px; border-bottom: 1px solid var(--ink); }
+  .arch-seg { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+  .arch-seg button, .arch-sw { font: 500 11px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase;
+    color: var(--mute); background: none; border: 1px solid transparent; border-radius: 999px; padding: 9px 14px; cursor: pointer;
+    transition: color .2s ease, border-color .2s ease, background .2s ease; }
+  .arch-seg button:hover, .arch-sw:hover { color: var(--ink); }
+  .arch-seg button[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); }
+  .arch-seg button .n { color: var(--mute-2); margin-left: 6px; }
+  .arch-sw { display: inline-flex; align-items: center; gap: 10px; }
+  .arch-sw .k { width: 30px; height: 18px; border-radius: 999px; background: var(--hair); position: relative; transition: background .25s var(--ease); }
+  .arch-sw .k::after { content: ""; position: absolute; left: 2px; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff;
+    box-shadow: 0 1px 2px rgba(0,0,0,.2); transition: transform .25s var(--ease); }
+  .arch-sw[aria-pressed="true"] { color: var(--ink); }
+  .arch-sw[aria-pressed="true"] .k { background: var(--ink); }
+  .arch-sw[aria-pressed="true"] .k::after { transform: translateX(12px); }
+
+  .arch-grid { display: grid; grid-template-columns: 44px minmax(0, 1fr) minmax(0, .58fr); column-gap: 28px; position: relative;
+    transition: grid-template-columns .5s var(--ease); }
+  .arch.solo .arch-grid { grid-template-columns: 44px minmax(0, 1fr) 0fr; column-gap: 28px; }
+  .arch-head { font: 500 11px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); padding: 22px 0 6px; }
+  .arch-head.them { white-space: nowrap; overflow: hidden; }
+  .arch-head.them small { display: block; margin-top: 8px; letter-spacing: .04em; text-transform: none; color: var(--mute-2); font-size: 11px; }
+
+  /* spine: the path one sentence takes, top to bottom */
+  .arch-spine { grid-column: 1; position: relative; }
+  .arch-spine::before { content: ""; position: absolute; left: 21px; top: 0; bottom: 0; width: 1px; background: var(--hair); }
+  .arch-spine.off::before { background: repeating-linear-gradient(to bottom, var(--hair) 0 4px, transparent 4px 9px); }
+  .arch-spine .dot { position: absolute; left: 16px; top: 30px; width: 11px; height: 11px; border-radius: 50%; background: var(--paper);
+    border: 1px solid var(--mute-2); transition: background .25s ease, border-color .25s ease, transform .25s var(--ease); }
+  .arch-spine.first::before { top: 30px; }
+  .arch-spine.last::before { bottom: auto; height: 36px; }
+  .arch-pulse { position: absolute; left: 18px; top: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); opacity: 0;
+    box-shadow: 0 0 0 4px rgba(138,101,55,.15); pointer-events: none; }
+  .arch.in-view .arch-pulse { animation: archRun 4.2s var(--ease) .4s 1 forwards; }
+  @keyframes archRun { 0% { opacity: 0; transform: translateY(var(--from, 30px)); } 8% { opacity: 1; } 92% { opacity: 1; } 100% { opacity: 0; transform: translateY(var(--run, 600px)); } }
+
+  .arch-group { grid-column: 2 / -1; display: flex; align-items: baseline; gap: 12px; padding: 34px 0 10px;
+    font: 500 11px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); border-bottom: 1px solid var(--hair); }
+  .arch-group .gs { color: var(--mute); }
+  .arch-gspine { grid-column: 1; position: relative; }
+  .arch-gspine::before { content: ""; position: absolute; left: 21px; top: 0; bottom: 0; width: 1px; background: var(--hair); }
+  .arch-gspine.off::before { background: repeating-linear-gradient(to bottom, var(--hair) 0 4px, transparent 4px 9px); }
+  .arch-gspine.gap::before { display: none; }
+
+  .arch-row { display: contents; }
+  .arch-cell { padding: 20px 0 22px; border-bottom: 1px solid var(--hair); transition: opacity .3s ease; min-width: 0; }
+  .arch-cell.them { overflow: hidden; }
+  .arch.solo .arch-cell.them { opacity: 0; pointer-events: none; }
+  .arch-t { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; font-size: 17px; font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
+  .arch-t code { font: 500 13px/1 var(--f-mono); color: var(--gold); background: var(--gold-bg); padding: 4px 7px; border-radius: 2px; }
+  .arch-st { margin-left: auto; font: 500 10px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; padding: 5px 8px 4px; border-radius: 999px;
+    border: 1px solid var(--hair); color: var(--mute); white-space: nowrap; }
+  .arch-st.todo { border-style: dashed; border-color: var(--gold); color: var(--gold); }
+  .arch-st.part { border-color: var(--gold); color: var(--gold); }
+  .arch-st.done, .arch-st.have { color: var(--ink); border-color: var(--ink); }
+  .arch-d { margin-top: 8px; font-size: 15px; line-height: 1.55; color: var(--ink-2); max-width: 60ch; text-wrap: pretty; }
+  .arch-ex { margin-top: 10px; font: 400 12.5px/1.55 var(--f-mono); color: var(--mute); }
+  .arch-ex::before { content: attr(data-eg); color: var(--mute-2); margin-right: 8px; letter-spacing: .1em; text-transform: uppercase; font-size: 10.5px; }
+  .arch-link { margin-top: 12px; display: inline-flex; gap: 8px; font: 500 11px/1 var(--f-mono); letter-spacing: .08em; color: var(--gold); background: none;
+    border: 0; padding: 0; cursor: pointer; border-bottom: 1px solid transparent; padding-bottom: 3px; }
+  .arch-link:hover { border-color: var(--gold); }
+  .arch-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .arch-pair > div + div { border-left: 1px solid var(--hair); padding-left: 28px; }
+  .arch-steps { list-style: none; margin: 16px 0 0; padding: 0; counter-reset: s; }
+  .arch-steps li { counter-increment: s; display: grid; grid-template-columns: 30px 1fr; padding: 12px 0; border-top: 1px dashed var(--hair); }
+  .arch-steps li::before { content: counter(s); font: 500 12px/1.5 var(--f-mono); color: var(--gold); }
+  .arch-steps b { font-weight: 500; font-size: 15px; color: var(--ink); }
+  .arch-steps .arch-ex { margin-top: 4px; }
+
+  .arch-cell.them .arch-t { font-weight: 500; color: var(--ink-2); }
+  .arch-cell.them .arch-d { font-size: 14px; color: var(--mute); }
+  .arch-cell.them .arch-d i { font-style: normal; display: block; }
+  .arch-diff { margin-top: 14px; padding: 12px 14px; background: var(--gold-bg); color: var(--gold); font-size: 14px; line-height: 1.5; }
+  .arch-diff b { display: block; font: 500 10px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; margin-bottom: 7px; }
+
+  /* focus: one layer lit with its counterpart, everything else quiet */
+  .arch-grid.focus .arch-cell, .arch-grid.focus .arch-spine .dot { opacity: .28; }
+  .arch-grid.focus .arch-row.lit .arch-cell, .arch-grid.focus .arch-row.lit .arch-spine .dot { opacity: 1; }
+  .arch-row.lit .arch-spine .dot { background: var(--ink); border-color: var(--ink); transform: scale(1.15); }
+  .arch-row.lit .arch-cell.them { opacity: 1; }
+  .arch-row.dim .arch-cell { opacity: .22; }
+  .arch-row.dim .arch-spine .dot { opacity: .3; }
+  .arch-cell.ours { cursor: default; outline: none; }
+  .arch-cell.ours:focus-visible { box-shadow: inset 0 0 0 1px var(--ink); }
+
+  .arch-foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 18px;
+    font: 500 11px/1.6 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
+  .arch-foot a { color: var(--ink); border-bottom: 1px solid var(--hair); padding-bottom: 3px; transition: border-color .2s ease; }
+  .arch-foot a:hover { border-color: var(--ink); }
+
+  @media (max-width: 860px) {
+    .arch-grid, .arch.solo .arch-grid { grid-template-columns: 28px minmax(0, 1fr); column-gap: 14px; }
+    .arch-spine::before, .arch-gspine::before { left: 13px; }
+    .arch-spine .dot { left: 8px; }
+    .arch-pulse { left: 10px; }
+    .arch-head.them { display: none; }
+    .arch-cell.them { grid-column: 2; border-bottom: 1px solid var(--hair); padding: 0 0 20px; margin-top: -10px; border-top: 0; }
+    .arch-cell.ours { border-bottom: 0; }
+    .arch-cell.them::before { content: attr(data-pl); display: block; font: 500 10px/1 var(--f-mono); letter-spacing: .14em; color: var(--mute-2); margin-bottom: 10px; padding-top: 12px; border-top: 1px dashed var(--hair); }
+    .arch.solo .arch-cell.them { display: none; }
+    .arch.solo .arch-cell.ours { border-bottom: 1px solid var(--hair); }
+    .arch-spine { grid-row: span 2; }
+    .arch.solo .arch-spine { grid-row: auto; }
+    .arch-pair { grid-template-columns: 1fr; gap: 16px; }
+    .arch-pair > div + div { border-left: 0; padding-left: 0; border-top: 1px dashed var(--hair); padding-top: 16px; }
+    .arch-st { margin-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .arch.in-view .arch-pulse { animation: none; } .arch-grid { transition: none; } }
 </style>
 <script>/* language before first paint: the visitor's choice, else the browser's preference */try{var s=localStorage.getItem("lang"),p=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""]).filter(function(l){return /^(zh|en)\b/i.test(l)})[0]||"";document.documentElement.lang=(s==="zh"||s==="en")?s:(/^zh/i.test(p)?"zh":"en");}catch(e){}</script>
 </head>
@@ -625,6 +738,171 @@
   </div>
 </section>
 
+<!-- §5 — Architecture, next to Palantir -->
+<section id="architecture">
+  <div class="chapter reveal">
+    <div class="eyebrow" data-i18n="c5_eye">CHAPTER 05</div>
+    <h2 data-i18n-html="c5_h">One sentence, <span class='mute'>down to the trigger.</span></h2>
+    <p class="lede" data-i18n="c5_lede">The latest architecture, layer by layer, next to how Palantir Foundry and AIP do the same job. Most layers have a counterpart. The executor does not: our CRM has no official API to write back to, so the executor builds one.</p>
+  </div>
+  <div class="arch reveal" id="arch">
+    <div class="arch-bar">
+      <div class="arch-seg" role="group" aria-label="Filter" id="arch-seg"></div>
+      <button class="arch-sw" id="arch-sw" type="button" aria-pressed="true"><span class="k"></span><span id="arch-sw-l">Palantir</span></button>
+    </div>
+    <div class="arch-grid" id="arch-grid"></div>
+    <div class="arch-foot">
+      <span id="arch-note">Palantir column from public docs, not verified item by item</span>
+      <a id="arch-svg" href="./CRM/architecture-en.svg" target="_blank" rel="noopener">Full diagram (SVG) ↗</a>
+    </div>
+  </div>
+</section>
+<script>
+/* Architecture: one data list, drawn in the page's language; re-drawn when EN/中 is switched */
+(() => {
+  const L = (en, zh) => ({ en, zh });
+  const ST = { have: L("exists", "已有"), same: L("unchanged", "不变"), done: L("done", "已做"), todo: L("to do", "待做"), part: L("bindings to do", "绑定待做") };
+  const GROUPS = [
+    { id: "chat", t: L("In chat", "对话里"), rows: ["say", "skill"] },
+    { id: "mcp", t: L("MCP server · Python", "MCP 服务 · Python"), s: L("exists, unchanged", "已有，不变"), rows: ["find", "prep", "conf"] },
+    { id: "ords", t: L("Endpoint", "接口"), rows: ["ords"] },
+    { id: "db", t: L("Database", "数据库"), rows: ["obj", "cat", "exe", "crm"] },
+    { id: "off", t: L("Offline · inventory and checks, by program", "离线 · 清点和校对，程序做"), rows: ["gen", "cmp", "chg"], off: true },
+  ];
+  const R = {
+    say: { t: L("User says in chat", "用户在对话里说"), ex: L("“Approve the hotel on Mr. Wang's Tokyo order”", "“把王先生东京那单的酒店审核通过”"),
+      p: { t: L("Frontline user", "一线人员"), d: [L("Workshop app or AIP chat", "Workshop 应用或 AIP 对话")] } },
+    skill: { t: L("AI client + skills", "AI 客户端 + 技能"), st: "have", d: L("A skill is one job for one person.", "一个技能是一个人要办的一件事。"),
+      ex: L("Skill “Review”: find product line → preview → confirm on web", "技能“审核”：找到产品行 → 预览 → 网页确认"),
+      p: { t: L("AIP Logic / Agent", "AIP Logic / Agent"), d: [L("Scripts a job into steps", "把一件事编成步骤")] } },
+    find: { t: L("① Find", "① 检索"), code: "crm_find", d: L("Searches by business object, using the clue rules in objects.json. Returns an ID or candidates.", "按业务对象找，用 objects.json 里的线索规则，给编号或候选。"),
+      ex: L("customer=Wang, destination=Tokyo, product=hotel → that line", "客户=王、目的地=东京、产品=酒店 → 那一行产品"), link: "obj",
+      p: { t: L("Object search", "对象搜索"), d: [L("Object Explorer", "Object Explorer"), L("By objects and links", "按对象和关系找")] } },
+    prep: { t: L("② Preview", "② 预览"), code: "crm_prepare_action", d: L("Saves a draft. Inputs use business object and action names, not tables.", "存成草稿。入参用业务对象和动作的叫法，不用表名。"),
+      ex: L("object=product line, action=approve", "object=产品行，action=审核通过"),
+      p: { t: L("Action form", "Action 表单"), d: [L("Params in object terms", "参数用对象叫法"), L("Can dry-run in Scenarios", "可在 Scenarios 里试算")] } },
+    conf: { pair: [
+        { t: L("③ Confirm", "③ 确认"), d: L("In chat or on a web page.", "聊天里或网页上。"), ex: L("Reviews need web confirm", "审核要本人网页确认") },
+        { t: L("④ Commit", "④ 执行"), code: "crm_commit_draft", d: L("Receipt, side panel, call log.", "回执、面板、调用记录。"), ex: L("“Done: purchase approved”", "“已完成：采购审核通过”") } ],
+      p: { t: L("Criteria and approval", "提交条件和审批"), d: [L("Submission criteria", "Submission criteria"), L("Every action is logged", "每次 Action 都留痕")] } },
+    ords: { t: L("ORDS endpoint", "ORDS 接口"), code: "mcp/action/call", st: "same", ex: L('{"op":"apply","object":"product line","action":"approve",…}', '{"op":"apply","object":"产品行","action":"审核通过",…}'),
+      p: { t: L("Ontology API / OSDK", "Ontology API / OSDK"), d: [L("Apps call objects and actions", "外部程序调对象和动作")] } },
+    obj: { t: L("Objects and actions", "对象和动作"), code: "objects.json", st: "part", d: L("The objects exist; binding each action to its page button is still to do.", "对象已经有了；把每个动作绑到页面按钮上，还没做。"),
+      ex: L("approve → p263.da.Deal_Product_Pass", "审核通过 → p263.da.Deal_Product_Pass"),
+      p: { t: L("Ontology", "本体 Ontology"), d: [L("Object types, links, action types", "Object Type、Link、Action Type")] } },
+    cat: { t: L("Operation catalog", "操作目录"), d: L("Generated from CRM metadata: every write a page can do, with its parameters.", "从 CRM 元数据生成：页面能做的每个写操作，连同参数。"),
+      ex: L("→ process Pass_Eba_Order_Pro · x01 line · x02 remark · x03 version", "→ 进程 Pass_Eba_Order_Pro · x01 产品行 · x02 备注 · x03 版本号"),
+      p: { t: L("HyperAuto", "HyperAuto"), d: [L("Reads the SAP data dictionary", "读 SAP 数据字典"), L("Generates pipelines and objects", "自动生成管道和对象")] } },
+    exe: { t: L("Generic executor", "通用执行器"), st: "todo", d: L("Looks up the object action first, then the catalog. Runs only operations marked open.", "先查对象动作，再查目录。只执行标了“开放”的操作。"),
+      ex: L("product line · approve → page 263 “Pass” button", "产品行 · 审核通过 → 页 263「通过」按钮"),
+      steps: [
+        [L("Open an APEX session as the real user", "以本人身份开 APEX 会话"), L("BOB.WANG opens page 263; “updated by” is the user", "BOB.WANG 打开页 263，修改人记的是本人")],
+        [L("Authorize: page auth + button condition + hand-added JS rules", "判权：页面授权 + 按钮条件 + 人工补的前端规则"), L("User can open page 263; the line is “pending review”", "这个人能进页 263；这一行现在是“待审核”")],
+        [L("Run the page's own cascades and validations", "跑页面原有的联动和校验"), L("New vendor fills payment method; phone must be unique", "换供应商时带出付款方式；手机号不能重复")],
+        [L("Run the CRM's original process, source fetched live, never copied", "执行 CRM 原进程（源码现取，不抄）"), L("Run Pass_Eba_Order_Pro, read back success or error", "执行 Pass_Eba_Order_Pro，读回成功或报错")] ],
+      diff: true,
+      p: { t: L("Webhook writeback", "Webhook 写回"), d: [L("Calls the source system's official API, e.g. SAP BAPI. Auth, validation and cascades are enforced by the source.", "调老系统的正式接口，如 SAP 的 BAPI。权限、校验、联动都由老系统自己判。")],
+        diff: L("Our CRM has no such API; the executor builds one.", "我们的 CRM 没有这种接口，执行器就是在补它。") } },
+    crm: { t: L("CRM tables + original triggers", "CRM 业务表 + 原触发器"), st: "same", ex: L("Line stage 30 → 40; triggers log the updater and change history", "产品行阶段 30 → 40，触发器记修改人和变更记录"),
+      p: { t: L("Source = system of record", "老系统仍是记录系统"), d: [L("Data synced into Foundry", "数据另外同步进 Foundry")] } },
+    gen: { t: L("Catalog generator", "目录生成器"), code: "catalog/build.py", st: "done", ex: L("948 write operations read from metadata, 82% fully resolved", "从元数据读出 948 个写操作，82% 读全"),
+      link: "cat", linkT: L("generates → Operation catalog", "生成 → 操作目录"),
+      p: { t: L("HyperAuto (as above)", "HyperAuto（同上）"), d: [L("Regenerates on change", "源系统改了就重新生成")] } },
+    cmp: { t: L("Automated page comparison", "自动页面对照"), st: "todo", d: L("Playwright, on the clone only.", "用 Playwright，只在克隆机上跑。"),
+      ex: L("Tool clicks “Pass”, engine runs once too; same DB diff → marked open", "工具在页面上点「通过」、引擎再做一次，全库变化一样就标“开放”"),
+      link: "exe", linkT: L("marks open if equal → Generic executor", "一致后标“开放” → 通用执行器"), diff: true,
+      p: { t: L("No direct equivalent", "没有直接对应"), d: [L("Official API, nothing to compare", "调的是正式接口，不用比页面")], diffOnly: true } },
+    chg: { t: L("Change detection", "改动检测"), st: "todo", d: L("From the original design, A.8.", "原设计 A.8。"),
+      ex: L("Nightly checksum compare; page changed → action disabled until reviewed", "每晚比校验码，页面改了就停用对应动作，等复核"),
+      p: { t: L("Data health checks", "数据健康检查"), d: [L("Alert on source changes", "源结构变了就告警")] } },
+  };
+  const UI = {
+    eg: L("e.g.", "例"), them: L("Palantir counterpart", "Palantir 对应"), ours: L("Ours · latest", "我们 · 最新架构"),
+    pl: L("PALANTIR", "PALANTIR 对应"), note: L("Palantir column from public docs, not verified item by item", "Palantir 一栏按公开资料整理，未逐项核对"),
+    svg: L("Full diagram (SVG) ↗", "完整架构图（SVG）↗"), diff: L("Main difference", "最大差别"), sw: L("Palantir", "对照 Palantir"),
+    f: { all: L("All", "全部"), built: L("Built", "已有"), todo: L("To do", "待做"), diff: L("Differs", "不一样的地方") },
+  };
+  const FILTER = { all: () => true, built: (r) => ["have", "same", "done"].includes(r.st) || (!r.st && r.id !== "say"), todo: (r) => r.st === "todo" || r.st === "part", diff: (r) => !!r.diff };
+  Object.keys(R).forEach((k) => (R[k].id = k));
+
+  const grid = document.getElementById("arch-grid"), arch = document.getElementById("arch"), seg = document.getElementById("arch-seg"), sw = document.getElementById("arch-sw");
+  let filter = "all";
+
+  function ours(r, g) {
+    const head = (t, code, st) => `<div class="arch-t">${t[g]}${code ? `<code>${code}</code>` : ""}${st ? `<span class="arch-st ${st}">${ST[st][g]}</span>` : ""}</div>`;
+    const ex = (e) => (e ? `<div class="arch-ex" data-eg="${UI.eg[g]}">${e[g]}</div>` : "");
+    if (r.pair) return `<div class="arch-pair">${r.pair.map((x) => `<div>${head(x.t, x.code)}<div class="arch-d">${x.d[g]}</div>${ex(x.ex)}</div>`).join("")}</div>`;
+    let h = head(r.t, r.code, r.st) + (r.d ? `<div class="arch-d">${r.d[g]}</div>` : "") + ex(r.ex);
+    if (r.steps) h += `<ol class="arch-steps">${r.steps.map(([t, e]) => `<li><div><b>${t[g]}</b>${ex(e)}</div></li>`).join("")}</ol>`;
+    if (r.linkT) h += `<button class="arch-link" type="button" data-go="${r.link}">${r.linkT[g]}</button>`;
+    return h;
+  }
+  function them(p, g) {
+    if (p.diffOnly) return `<div class="arch-diff"><b>${p.t[g]}</b>${p.d.map((x) => x[g]).join("")}</div>`;
+    return `<div class="arch-t">${p.t[g]}</div><div class="arch-d">${p.d.map((x) => `<i>${x[g]}</i>`).join("")}</div>` +
+      (p.diff ? `<div class="arch-diff"><b>${UI.diff[g]}</b>${p.diff[g]}</div>` : "");
+  }
+  function render(g) {
+    g = g === "zh" ? "zh" : "en";
+    let h = `<div></div><div class="arch-head">${UI.ours[g]}</div><div class="arch-head them">${UI.them[g]}</div>`;
+    const online = GROUPS.filter((x) => !x.off).flatMap((x) => x.rows), lastOn = online[online.length - 1];
+    GROUPS.forEach((G, gi) => {
+      h += `<div class="arch-gspine${G.off ? " off" : ""}${gi === 0 || G.off ? " gap" : ""}"></div><div class="arch-group">${G.t[g]}${G.s ? `<span class="gs">${G.s[g]}</span>` : ""}</div>`;
+      G.rows.forEach((k, i) => {
+        const r = R[k], cls = [G.off ? "off" : "", k === online[0] ? "first" : "", k === lastOn || (G.off && i === G.rows.length - 1) ? "last" : ""].join(" ");
+        h += `<div class="arch-row" data-k="${k}"><div class="arch-spine ${cls}"><span class="dot"></span></div>` +
+          `<div class="arch-cell ours" tabindex="0">${ours(r, g)}</div>` +
+          `<div class="arch-cell them" data-pl="${UI.pl[g]}">${them(r.p, g)}</div></div>`;
+      });
+    });
+    grid.innerHTML = h + `<span class="arch-pulse" aria-hidden="true"></span>`;
+    seg.innerHTML = Object.keys(UI.f).map((f) => {
+      const n = f === "all" ? "" : `<span class="n">${Object.values(R).filter(FILTER[f]).length}</span>`;
+      return `<button type="button" data-f="${f}" aria-pressed="${f === filter}">${UI.f[f][g]}${n}</button>`;
+    }).join("");
+    document.getElementById("arch-sw-l").textContent = UI.sw[g];
+    document.getElementById("arch-note").textContent = UI.note[g];
+    const a = document.getElementById("arch-svg"); a.textContent = UI.svg[g]; a.href = `./CRM/architecture-${g}.svg`;
+    grid.classList.remove("focus"); applyFilter(); placePulse();
+  }
+  // the pulse runs from the first dot to the last online dot
+  function placePulse() {
+    const p = grid.querySelector(".arch-pulse"), a = grid.querySelector(`[data-k="say"] .dot`), b = grid.querySelector(`[data-k="crm"] .dot`);
+    if (!p || !a || !b) return;
+    const gt = grid.getBoundingClientRect().top;
+    p.style.top = "0px"; p.style.left = a.offsetLeft + 2 + "px";
+    p.style.setProperty("--run", b.getBoundingClientRect().top - gt + 2 + "px");
+    p.style.setProperty("--from", a.getBoundingClientRect().top - gt + 2 + "px");
+  }
+  function applyFilter() {
+    grid.querySelectorAll(".arch-row").forEach((el) => el.classList.toggle("dim", !FILTER[filter](R[el.dataset.k])));
+    seg.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.f === filter)));
+  }
+  function light(k) {
+    grid.classList.toggle("focus", !!k);
+    grid.querySelectorAll(".arch-row").forEach((el) => el.classList.toggle("lit", !!k && (el.dataset.k === k || R[k].link === el.dataset.k)));
+  }
+
+  seg.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; filter = b.dataset.f; applyFilter(); });
+  sw.addEventListener("click", () => { const on = sw.getAttribute("aria-pressed") !== "true"; sw.setAttribute("aria-pressed", String(on)); arch.classList.toggle("solo", !on); setTimeout(placePulse, 520); });
+  grid.addEventListener("pointerover", (e) => { const r = e.target.closest(".arch-row"); if (r && e.pointerType === "mouse") light(r.dataset.k); });
+  grid.addEventListener("pointerleave", () => light(null));
+  grid.addEventListener("focusin", (e) => { const r = e.target.closest(".arch-row"); if (r) light(r.dataset.k); });
+  grid.addEventListener("focusout", (e) => { if (!grid.contains(e.relatedTarget)) light(null); });
+  grid.addEventListener("click", (e) => {
+    const go = e.target.closest(".arch-link");
+    if (!go) return;
+    const t = grid.querySelector(`[data-k="${go.dataset.go}"] .arch-cell.ours`);
+    t.scrollIntoView({ behavior: "smooth", block: "center" });
+    light(go.dataset.go); setTimeout(() => { if (!grid.matches(":hover")) light(null); }, 1800);
+  });
+  if ("IntersectionObserver" in window) new IntersectionObserver(([en], o) => { if (en.isIntersecting) { placePulse(); arch.classList.add("in-view"); o.disconnect(); } }, { threshold: 0.25 }).observe(grid);
+  window.addEventListener("resize", placePulse, { passive: true });
+  window.renderArch = render;
+  render(document.documentElement.lang);
+})();
+</script>
+
 <!-- §5 — STATS -->
 <section class="stats reveal">
   <div class="eyebrow" data-i18n="stats_eye">BY THE NUMBERS</div>
@@ -710,6 +988,9 @@
       c4_h: "Chat on one side, <span class='mute'>the old CRM on the other.</span>",
       c4_lede: "A salesperson sends a payment screenshot and one sentence. Two independent readings must agree on the amount; the order is found, the allowed actions are worked out, a preview is drafted. Then the model stops: the person confirms in the CRM, and the old trigger writes the receipt under their name.",
       c4_p1: "On 217 real vouchers, 198 were filled automatically and none was filled wrong; the rest went to a person with the candidate amounts. Every call is logged, reads, writes and refusals alike, and the log can only grow.",
+      c5_eye: "CHAPTER 05",
+      c5_h: "One sentence, <span class='mute'>down to the trigger.</span>",
+      c5_lede: "The latest architecture, layer by layer, next to how Palantir Foundry and AIP do the same job. Most layers have a counterpart. The executor does not: our CRM has no official API to write back to, so the executor builds one.",
       stats_eye: "BY THE NUMBERS",
       stats_h: "Built on top, <span class='mute'>not instead.</span>",
       s1_lbl: "TOOLS",
@@ -764,6 +1045,9 @@
       c4_h: "一边是聊天，<span class='mute'>一边是老 CRM。</span>",
       c4_lede: "销售发来一张收款截图和一句话。两种识别方式必须读到同一个金额；接着找到订单、算出能做的动作、生成预览。然后模型停下：本人在 CRM 里确认，老系统的触发器以他的名字记下这笔收款。",
       c4_p1: "在 217 张真实凭证上实测：198 张自动填写，没有一张填错，其余带着候选金额转给人核对。每次调用都记，读、写、被拒都记，记录只增不改。",
+      c5_eye: "第五章",
+      c5_h: "一句话，<span class='mute'>一路走到触发器。</span>",
+      c5_lede: "最新架构逐层拆开，旁边对照 Palantir Foundry 和 AIP 的做法。大多数层都有对应，执行器没有：我们的 CRM 没有可以写回的正式接口，执行器就是在补它。",
       stats_eye: "数字",
       stats_h: "长在老系统之上，<span class='mute'>不替代它。</span>",
       s1_lbl: "个工具",
@@ -808,6 +1092,7 @@
     document.getElementById("lang-en").className = lang === "en" ? "on" : "off";
     document.getElementById("lang-zh").className = lang === "zh" ? "on" : "off";
     splitHeroWords();
+    if (window.renderArch) window.renderArch(lang);
     if (langChosen) { try { localStorage.setItem("lang", lang); } catch(e){} }
   }
   document.getElementById("lang").addEventListener("click", () => { lang = lang === "en" ? "zh" : "en"; applyLang(); });
