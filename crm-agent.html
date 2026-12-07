@@ -345,7 +345,7 @@
   .stat-row {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+    gap: 0;
     max-width: 1100px;
     margin: 0 auto;
     border-top: 1px solid var(--hair);
@@ -354,7 +354,9 @@
     padding: 56px 8px 24px;
     border-right: 1px solid var(--hair);
   }
-  .stat:last-child { border-right: 0; }
+  .stat:nth-child(3n) { border-right: 0; }
+  .stat:nth-child(n+4) { border-top: 1px solid var(--hair); }
+  .stat .num .of { color: var(--mute-2); font-weight: 400; font-size: .5em; letter-spacing: -.02em; margin-left: .08em; }
   .stat .num {
     font-weight: 500;
     font-size: clamp(48px, 6.8vw, 100px);
@@ -481,13 +483,15 @@
   /* small screens */
   @media (max-width: 1024px) {
     .stat-row { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(n) { border-right: 1px solid var(--hair); border-top: 0; }
     .stat:nth-child(2n) { border-right: 0; }
-    .stat:nth-child(3), .stat:nth-child(4) { border-top: 1px solid var(--hair); }
+    .stat:nth-child(n+3) { border-top: 1px solid var(--hair); }
   }
   @media (max-width: 760px) {
     .nav .right { gap: 14px; } .nav .right .clock { display: none; }
     .stat-row { grid-template-columns: 1fr; }
     .stat { border-right: 0; border-bottom: 1px solid var(--hair); padding: 36px 8px; border-top: 0 !important; }
+    .stat:nth-child(n) { border-right: 0; }
     .stat:last-child { border-bottom: 0; }
     .meta-strip .grid { grid-template-columns: 1fr 1fr; }
     .next { grid-template-columns: 1fr; }
@@ -713,7 +717,7 @@
   <div class="chapter reveal">
     <div class="eyebrow" data-i18n="c3_eye">CHAPTER 03</div>
     <h2 data-i18n-html="c3_h">Lines, tools, skills, <span class='mute'>journeys.</span></h2>
-    <p class="lede" data-i18n="c3_lede">8 business lines, each with its own endpoint. 36 tools, each a button or a view on a page. 17 skills, each one person's errand, ending where the next person takes over. A journey — an order from quote to close — is skills joined end to end.</p>
+    <p class="lede" data-i18n="c3_lede">8 business lines, each with its own endpoint. 37 tools, each a button or a view on a page. 19 skills, each one person's errand, ending where the next person takes over. A journey — an order from quote to close — is skills joined end to end.</p>
   </div>
   <div class="chapter-media">
     <div class="frame"><video data-src="./CRM/videos/spine.mp4" muted loop playsinline webkit-playsinline x5-playsinline preload="none" poster="./CRM/posters/spine.jpg"></video></div>
@@ -908,8 +912,11 @@
   <div class="eyebrow" data-i18n="stats_eye">BY THE NUMBERS</div>
   <h2 data-i18n-html="stats_h">Built on top, <span class='mute'>not instead.</span></h2>
   <div class="stat-row">
-    <div class="stat"><div class="num">36</div><div class="lbl" data-i18n="s1_lbl">TOOLS</div></div>
-    <div class="stat"><div class="num">17</div><div class="lbl" data-i18n="s2_lbl">SKILLS</div></div>
+    <div class="stat"><div class="num">37</div><div class="lbl" data-i18n="s1_lbl">TOOLS</div></div>
+    <div class="stat"><div class="num">19</div><div class="lbl" data-i18n="s2_lbl">SKILLS</div></div>
+    <div class="stat"><div class="num">13</div><div class="lbl" data-i18n="s4_lbl">BUSINESS OBJECTS</div></div>
+    <div class="stat"><div class="num">948</div><div class="lbl" data-i18n="s5_lbl">WRITE OPERATIONS CATALOGUED</div></div>
+    <div class="stat"><div class="num">198<span class="of">/217</span></div><div class="lbl" data-i18n="s6_lbl">VOUCHERS FILLED, NONE WRONG</div></div>
     <div class="stat"><div class="num">0</div><div class="lbl" data-i18n="s3_lbl">TABLE STRUCTURES CHANGED</div></div>
   </div>
 </section>
@@ -982,7 +989,7 @@
       c2_p1: "<span class='formula'>Unchanged</span> Pages, table structures and triggers are untouched; there is no copy of business data. <span class='formula'>Native</span> Each write opens an APEX session as the real user, so the existing triggers record the real operator; button conditions, page roles, amounts and close-out checks come from the CRM's own functions. <span class='formula'>Same permissions</span> Account and page roles, record ownership, data scope and tool visibility match the pages, so a salesperson never even sees the payment tools. <span class='formula'>Preview, then confirm</span> Preview and commit run the same database code; anything involving money is confirmed on a page under the person's own CRM login, which the model cannot reach.",
       c3_eye: "CHAPTER 03",
       c3_h: "Lines, tools, skills, <span class='mute'>journeys.</span>",
-      c3_lede: "8 business lines, each with its own endpoint. 36 tools, each a button or a view on a page. 17 skills, each one person's errand, ending where the next person takes over. A journey — an order from quote to close — is skills joined end to end.",
+      c3_lede: "8 business lines, each with its own endpoint. 37 tools, each a button or a view on a page. 19 skills, each one person's errand, ending where the next person takes over. A journey — an order from quote to close — is skills joined end to end.",
       c3_p1: "Routing narrows in three steps: find the record; work out what this person may do with it right now from its state and their role, usually three to six skills; then let the model choose. The same sentence from a salesperson and from finance lands on different skills.",
       c4_eye: "CHAPTER 04",
       c4_h: "Chat on one side, <span class='mute'>the old CRM on the other.</span>",
@@ -996,6 +1003,9 @@
       s1_lbl: "TOOLS",
       s2_lbl: "SKILLS",
       s3_lbl: "TABLE STRUCTURES CHANGED",
+      s4_lbl: "BUSINESS OBJECTS",
+      s5_lbl: "WRITE OPERATIONS CATALOGUED",
+      s6_lbl: "VOUCHERS FILLED, NONE WRONG",
       m_role: "ROLE",
       m_role_v: "ARCHITECT · BUILDER",
       m_year: "YEAR",
@@ -1039,7 +1049,7 @@
       c2_p1: "<span class='formula'>不改原系统</span> 页面、表结构、触发器都不动，也不复制业务数据。<span class='formula'>复用原生能力</span> 每次写入都以真人身份开 APEX 会话，原有触发器照常记下真实操作人；按钮条件、页面角色、金额口径、结单检查，都直接调 CRM 自己的函数。<span class='formula'>权限照搬页面</span> 账号和页面角色、记录归属、数据范围、工具可见性都和页面一致，销售连付款工具都看不到。<span class='formula'>先预览，再确认</span> 预览和执行走同一段数据库代码；涉及钱的写入，确认页在本人的 CRM 登录下，模型够不着。",
       c3_eye: "第三章",
       c3_h: "业务线、工具、技能、<span class='mute'>旅程。</span>",
-      c3_lede: "8 条业务线，各有自己的端点。36 个工具，每个是页面上的一个按钮或一个视图。17 个技能，每个是一个人要办的一件事，办到换人为止。一张订单从报价到结单的旅程，就是技能首尾相接。",
+      c3_lede: "8 条业务线，各有自己的端点。37 个工具，每个是页面上的一个按钮或一个视图。19 个技能，每个是一个人要办的一件事，办到换人为止。一张订单从报价到结单的旅程，就是技能首尾相接。",
       c3_p1: "路由分三步收窄：先定对象；再按记录状态和这个人的角色算出此刻能做什么，一般三到六个技能；最后让模型从里面选。同一句话，销售说和财务说，落到的技能不一样。",
       c4_eye: "第四章",
       c4_h: "一边是聊天，<span class='mute'>一边是老 CRM。</span>",
@@ -1053,6 +1063,9 @@
       s1_lbl: "个工具",
       s2_lbl: "个技能",
       s3_lbl: "张表的结构被修改",
+      s4_lbl: "个业务对象",
+      s5_lbl: "个写操作已清点",
+      s6_lbl: "张凭证自动填写，零填错",
       m_role: "角色",
       m_role_v: "架构 · 实现",
       m_year: "年份",
