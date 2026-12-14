@@ -91,8 +91,8 @@
   const seed = (() => { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch { return null; } })();
   const zh = seed?.lang === "zh";
   const T = zh
-    ? { k: "一页简报 · 由站内 AI 根据你的需求生成", back: "回到作品集", print: "打印 / 存为 PDF", wait: "正在根据你的需求写简报…", none: "没有找到需求。请回到作品集，在“问问 Bob”里说说你在找什么样的人，导览结束后再点“一页简报”。", fail: "简报没有生成成功，请回到作品集重试。", for: "关于这个职位", fit: "为什么合适", proj: "相关作品", career: "相关经历", close: "想进一步聊聊，请写信给 Bob：", src: "依据 bob.vehicledesign.studio 上的材料生成，数字与经历以原文为准。" }
-    : { k: "One-page brief · written by the site's AI for your role", back: "Back to portfolio", print: "Print / save as PDF", wait: "Writing the brief for your role…", none: "No request found. Go back to the portfolio, tell “Ask Bob” what kind of person you're looking for, and press “One-page brief” after the tour.", fail: "The brief could not be written. Go back to the portfolio and try again.", for: "For", fit: "Why he fits", proj: "Work to look at", career: "Relevant roles", close: "To talk with Bob about the role, write to ", src: "Written from the material on bob.vehicledesign.studio; figures and roles as stated there." };
+    ? { k: "一页简报 · 由站内 AI 根据你的需求生成", back: "回到作品集", print: "打印 / 存为 PDF", wait: "正在根据你的需求写简报…", none: "没有找到需求。请回到作品集，在“问问 Bob”里说说你在找什么样的人，导览结束后再点“一页简报”。", fail: "简报没有生成成功，请回到作品集重试。", for: "关于这个职位", fit: "为什么合适", proj: "相关作品", career: "相关经历", close: "想进一步聊聊，请写信给 Bob：", src: "依据 bob.gistory.work 上的材料生成，数字与经历以原文为准。" }
+    : { k: "One-page brief · written by the site's AI for your role", back: "Back to portfolio", print: "Print / save as PDF", wait: "Writing the brief for your role…", none: "No request found. Go back to the portfolio, tell “Ask Bob” what kind of person you're looking for, and press “One-page brief” after the tour.", fail: "The brief could not be written. Go back to the portfolio and try again.", for: "For", fit: "Why he fits", proj: "Work to look at", career: "Relevant roles", close: "To talk with Bob about the role, write to ", src: "Written from the material on bob.gistory.work; figures and roles as stated there." };
   document.documentElement.lang = zh ? "zh" : "en";
   const $ = (id) => document.getElementById(id);
   $("bar-k").textContent = T.k; $("back").textContent = T.back; $("print").textContent = T.print; $("wait").textContent = T.wait;
@@ -107,7 +107,7 @@
     const name = el("h1", "name", zh ? "王波 Bob Wang" : "Bob Wang");
     name.append(el("small", "", zh ? "产品与 AI 负责人 · 曾任 CTO、集团副总裁" : "Product & AI leader · former CTO and group VP"));
     const contact = el("div", "contact");
-    contact.innerHTML = '<a href="mailto:wangbo77@hotmail.com">wangbo77@hotmail.com</a><br><a href="https://bob.vehicledesign.studio/">bob.vehicledesign.studio</a>';
+    contact.innerHTML = '<a href="mailto:wangbo77@hotmail.com">wangbo77@hotmail.com</a><br><a href="https://bob.gistory.work/">bob.gistory.work</a>';
     head.append(name, contact);
 
     const intro = el("div", "for");
@@ -125,7 +125,7 @@
     for (const p of b.projects || []) {
       const row = el("div", "proj");
       const body = el("div");
-      const a = el("a", "", p.title); a.href = new URL(p.url, "https://bob.vehicledesign.studio/").href;
+      const a = el("a", "", p.title); a.href = new URL(p.url, "https://bob.gistory.work/").href;
       body.append(a);
       if (p.status) body.append(el("em", "", p.status));
       body.append(el("p", "", p.why));

@@ -8,7 +8,7 @@
   // faster than running it next to the visitor.
   "placement": { "mode": "smart" },
   "vars": {
-    "ALLOWED_ORIGINS": "https://bob.vehicledesign.studio",
+    "ALLOWED_ORIGINS": "https://bob.gistory.work,https://bob.vehicledesign.studio",
     "ALLOW_LOCAL": "1",
     // CopilotKit runtime telemetry is on unless this is set.
     "COPILOTKIT_TELEMETRY_DISABLED": "true"

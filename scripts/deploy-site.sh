@@ -1,6 +1,6 @@
 #!/bin/zsh
 # Copy the tracked site files into .site-dist and deploy them to Cloudflare
-# (Worker bob-site, served at bob.vehicledesign.studio). Uncommitted files are
+# (Worker bob-site, served at bob.gistory.work; bob.vehicledesign.studio redirects). Uncommitted files are
 # not included: commit first.
 set -eu
 cd "${0:A:h}/.."

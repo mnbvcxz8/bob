@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bob.vehicledesign.studio/sitemap.xml
+Sitemap: https://bob.gistory.work/sitemap.xml

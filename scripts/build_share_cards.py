@@ -288,7 +288,7 @@ def build(highlight_slug, out_path):
         sb = draw.textbbox((0, 0), sel, font=font_meta)
         draw.text(((W - (sb[2] - sb[0])) // 2, bot_hl_y + 24),
                   sel, font=font_meta, fill=MUTE)
-    domain = "bob.vehicledesign.studio"
+    domain = "bob.gistory.work"
     db = draw.textbbox((0, 0), domain, font=font_meta)
     draw.text(((W - (db[2] - db[0])) // 2, H - 70),
               domain, font=font_meta, fill=MUTE)

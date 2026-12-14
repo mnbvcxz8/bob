@@ -28,6 +28,12 @@ function slice(body, start, stop) {
 
 export default {
   async fetch(request, env, ctx) {
+    // The site moved to bob.gistory.work; keep old links and printed QR codes working.
+    const host = new URL(request.url).hostname;
+    if (host === "bob.vehicledesign.studio") {
+      const to = new URL(request.url); to.hostname = "bob.gistory.work"; to.protocol = "https:"; to.port = "";
+      return Response.redirect(to.href, 301);
+    }
     const path = decodeURIComponent(new URL(request.url).pathname);
     const size = SIZES[path];
     const range = request.headers.get("Range");
