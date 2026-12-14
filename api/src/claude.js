@@ -1,7 +1,7 @@
-// Claude as the fallback model, through the official Anthropic SDK.
-// DeepSeek answers first (faster, measured 1.4 s vs 3.4 s median on the same
-// prompt); when it errors or stalls before producing anything, the same
-// request goes to Claude Opus 5.5 instead, so the ASK section keeps answering.
+// Claude as the last-resort model, through the official Anthropic SDK.
+// Muse and then DeepSeek answer first (providers.js); when both error or stall
+// before producing anything, and ANTHROPIC_API_KEY is set, the same request
+// goes to Claude Opus 5.5, so the ASK section keeps answering.
 import Anthropic from "@anthropic-ai/sdk";
 
 const MODEL = "claude-opus-5-5";

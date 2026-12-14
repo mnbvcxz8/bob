@@ -7,11 +7,11 @@ import { INSTRUCTIONS } from "./prompt.js";
 import { handleAgent } from "./agent.js";
 import { claudeText } from "./claude.js";
 import { handleBrief } from "./brief.js";
+import { providers, chatCompletion } from "./providers.js";
 
-// DeepSeek, OpenAI-compatible chat completions. Prefix caching is automatic,
-// so keeping SYSTEM byte-identical across requests is what makes it cheap.
-const API_URL = "https://api.deepseek.com/chat/completions";
-const MODEL = "deepseek-flash";
+// Muse first, then DeepSeek (providers.js), both OpenAI-compatible chat
+// completions. Prefix caching is automatic on both, so keeping SYSTEM
+// byte-identical across requests is what makes it cheap.
 const MAX_QUESTION = 300;
 const MAX_HISTORY_TURNS = 4;
 const MAX_HISTORY_CHARS = 1200;
@@ -70,7 +70,7 @@ export default {
     if (url.pathname !== "/ask" && url.pathname !== "/brief") return json({ error: "Not found" }, 404, cors);
     if (request.method !== "POST") return json({ error: "Use POST" }, 405, { ...cors, Allow: "POST, OPTIONS" });
     if (!cors["Access-Control-Allow-Origin"]) return json({ error: "Origin not allowed" }, 403, cors);
-    if (!env.DEEPSEEK_API_KEY) return json({ error: "Not configured" }, 503, cors);
+    if (!providers(env).length) return json({ error: "Not configured" }, 503, cors);
 
     if (env.ASK_RATE_LIMIT) {
       const visitor = request.headers.get("CF-Connecting-IP") || "unknown";
@@ -90,62 +90,38 @@ export default {
     const history = Array.isArray(body?.history) ? body.history : [];
 
     const reply = (text) => json({ text }, 200, cors);
-    // DeepSeek first; Claude when it errors or times out (claude.js).
-    const fallbackText = async () => {
-      if (!env.ANTHROPIC_API_KEY) return "";
+    const messages = buildMessages(q, lang, history);
+    let lastError;
+    // Each model gets its own time budget; past it, the next one answers.
+    for (const p of providers(env)) {
       try {
-        const text = cleanCitations(await claudeText({ env, stable: SYSTEM, messages: buildMessages(q, lang, history), signal: AbortSignal.timeout(30_000) }));
-        return text;
+        const data = await chatCompletion(p, { messages, max_tokens: 600, temperature: 0.4 }, AbortSignal.timeout(p.timeoutMs));
+        const choice = data?.choices?.[0];
+        if (choice?.finish_reason === "content_filter") {
+          return reply(lang === "zh"
+            ? "这个问题我没法回答。可以问问他的作品，或者直接写信给 Bob：wangbo77@hotmail.com。"
+            : "I can't help with that one. Ask about the work, or write to Bob at wangbo77@hotmail.com.");
+        }
+        const text = cleanCitations(String(choice?.message?.content ?? ""));
+        if (!text) throw new Error(`Empty answer (finish_reason: ${choice?.finish_reason})`);
+        console.log(JSON.stringify({ model: p.name, usage: data.usage, finish: choice.finish_reason }));
+        return reply(text);
+      } catch (error) {
+        lastError = error;
+        console.error(`ask via ${p.name} failed`, error?.name === "TimeoutError" ? "timeout" : String(error?.message || error).slice(0, 300));
+      }
+    }
+    // Last resort: Claude, when its key is set (claude.js).
+    if (env.ANTHROPIC_API_KEY) {
+      try {
+        const text = cleanCitations(await claudeText({ env, stable: SYSTEM, messages, signal: AbortSignal.timeout(30_000) }));
+        if (text) return reply(text);
       } catch (error) {
         console.error("claude fallback failed", String(error?.message || error).slice(0, 300));
-        return "";
       }
-    };
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 15_000);   // past this, Claude answers instead
-    try {
-      const res = await fetch(env.DEEPSEEK_API_URL || API_URL, {
-        method: "POST",
-        headers: { Authorization: `Bearer ${env.DEEPSEEK_API_KEY}`, "Content-Type": "application/json" },
-        body: JSON.stringify({
-          model: MODEL,
-          messages: buildMessages(q, lang, history),
-          // Short factual answers: no thinking, so the first token comes fast.
-          thinking: { type: "disabled" },
-          max_tokens: 600,
-          temperature: 0.4,
-        }),
-        signal: ctrl.signal,
-      });
-
-      if (!res.ok) {
-        const detail = await res.text().catch(() => "");
-        console.error("DeepSeek error", res.status, detail.slice(0, 300));
-        // 429 = account concurrency, 402 = balance ran out, 5xx = overloaded. Claude answers instead.
-        const text = await fallbackText();
-        if (text) return reply(text);
-        return json({ error: res.status === 429 || res.status === 503 ? "busy" : "upstream" }, res.status === 429 || res.status === 503 ? 503 : 502, cors);
-      }
-
-      const data = await res.json();
-      const choice = data?.choices?.[0];
-      if (choice?.finish_reason === "content_filter") {
-        return reply(lang === "zh"
-          ? "这个问题我没法回答。可以问问他的作品，或者直接写信给 Bob：wangbo77@hotmail.com。"
-          : "I can't help with that one. Ask about the work, or write to Bob at wangbo77@hotmail.com.");
-      }
-      const text = cleanCitations(String(choice?.message?.content ?? ""));
-      if (!text) throw new Error(`Empty answer (finish_reason: ${choice?.finish_reason})`);
-
-      console.log(JSON.stringify({ usage: data.usage, finish: choice.finish_reason }));
-      return reply(text);
-    } catch (error) {
-      console.error("ask failed", error?.name === "AbortError" ? "timeout" : error);
-      const text = await fallbackText();
-      if (text) return reply(text);
-      return json({ error: error?.name === "AbortError" ? "timeout" : "failed" }, error?.name === "AbortError" ? 504 : 500, cors);
-    } finally {
-      clearTimeout(timer);
     }
+    if (lastError?.name === "TimeoutError") return json({ error: "timeout" }, 504, cors);
+    const busy = lastError?.status === 429 || lastError?.status === 503;
+    return json({ error: busy ? "busy" : "upstream" }, busy ? 503 : 502, cors);
   },
 };

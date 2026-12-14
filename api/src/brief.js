@@ -1,13 +1,14 @@
 // /brief — a one-page brief on Bob for the role a visitor described.
 // The tour already picked the stops; this turns them into a printable page a
-// recruiter can forward. DeepSeek writes it (JSON mode); Claude, through the
-// official SDK's structured outputs, takes over if DeepSeek fails or returns
-// something that does not fit the schema.
+// recruiter can forward. Muse writes it (JSON mode), DeepSeek takes over if
+// Muse fails or returns something that does not fit the schema, and Claude,
+// through the official SDK's structured outputs, is the last resort.
 import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { z } from "zod";
 import { CORPUS } from "./corpus.js";
 import { INSTRUCTIONS } from "./prompt.js";
+import { providers, chatCompletion } from "./providers.js";
 
 const Brief = z.object({
   role: z.string().describe("The role or need as the visitor described it, in a few words"),
@@ -67,25 +68,16 @@ function finish(raw, lang) {
   return { ...brief, fit: (brief.fit || []).slice(0, 3), career: (brief.career || []).slice(0, 4), projects, lang };
 }
 
-async function viaDeepSeek(env, text, signal) {
-  const res = await fetch(env.DEEPSEEK_API_URL || "https://api.deepseek.com/chat/completions", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${env.DEEPSEEK_API_KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      model: "deepseek-flash",
-      thinking: { type: "disabled" },
-      temperature: 0.3,
-      max_tokens: 1400,
-      response_format: { type: "json_object" },
-      messages: [
-        { role: "system", content: `${SYSTEM}\nReturn only a JSON object with these keys: role, headline, fit (3 items of {point, evidence}), projects (2-3 items of {number, why}), career (3-4 items of {company, role, years, line}). Keep to the word limits above.` },
-        { role: "user", content: text },
-      ],
-    }),
-    signal,
-  });
-  if (!res.ok) throw new Error(`deepseek ${res.status}`);
-  const data = await res.json();
+async function viaChat(provider, text, signal) {
+  const data = await chatCompletion(provider, {
+    temperature: 0.3,
+    max_tokens: 1400,
+    response_format: { type: "json_object" },
+    messages: [
+      { role: "system", content: `${SYSTEM}\nReturn only a JSON object with these keys: role, headline, fit (3 items of {point, evidence}), projects (2-3 items of {number, why}), career (3-4 items of {company, role, years, line}). Keep to the word limits above.` },
+      { role: "user", content: text },
+    ],
+  }, signal);
   return Brief.parse(JSON.parse(data?.choices?.[0]?.message?.content || "{}"));
 }
 
@@ -110,10 +102,13 @@ export async function handleBrief(request, env, cors) {
   try { body = JSON.parse((await request.text()).slice(0, 6000)); } catch { return json({ error: "Invalid JSON" }, 400); }
   const { lang, ask, text } = buildRequest(body);
   if (!ask) return json({ error: "Empty request" }, 400);
-  try {
-    return json(finish(await viaDeepSeek(env, text, AbortSignal.timeout(25_000)), lang));
-  } catch (error) {
-    console.error("brief via deepseek failed", String(error?.message || error).slice(0, 300));
+  // Muse, then DeepSeek (providers.js); a brief is longer, so each gets 25 s.
+  for (const p of providers(env)) {
+    try {
+      return json(finish(await viaChat(p, text, AbortSignal.timeout(25_000)), lang));
+    } catch (error) {
+      console.error(`brief via ${p.name} failed`, String(error?.message || error).slice(0, 300));
+    }
   }
   if (!env.ANTHROPIC_API_KEY) return json({ error: "failed" }, 502);
   try {

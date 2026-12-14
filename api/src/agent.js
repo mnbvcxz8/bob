@@ -9,7 +9,7 @@
 //    (Workers disallow that work in global scope);
 //  - factory mode, so BuiltInAgent does not inject its state-editing tools
 //    (AGUISendStateSnapshot/Delta), which the model misused on Guru;
-//  - DeepSeek through `provider.chat()` (Chat Completions, not Responses);
+//  - Muse and DeepSeek through `provider.chat()` (Chat Completions, not Responses);
 //  - upstream error text never reaches the browser.
 import { BuiltInAgent, CopilotRuntime, convertMessagesToVercelAISDKMessages, convertToolsToVercelAITools, createCopilotRuntimeHandler } from "@copilotkit/runtime/v2";
 import { createOpenAI } from "@ai-sdk/openai";
@@ -17,14 +17,14 @@ import { streamText } from "ai";
 import { CORPUS } from "./corpus.js";
 import { INSTRUCTIONS } from "./prompt.js";
 import { claudeAgentStream } from "./claude.js";
+import { providers, wireFetch } from "./providers.js";
 
-const MODEL = "deepseek-flash";
 const BASE_PATH = "/agent";
 const MAX_MESSAGES = 16;          // keep the conversation short; the corpus carries the knowledge
 const MAX_BODY = 60_000;
 
 // Tool guidance sits after the shared rules and before the corpus, so the whole
-// prefix is still identical on every request and stays in DeepSeek's cache.
+// prefix is still identical on every request and stays in the model's cache.
 const TOOLS_GUIDE = `
 You can also act on the page the visitor is reading, through the tools provided. Use them when they help the visitor see what you are talking about:
 - When your answer is about one specific project, call openProject with its entry number, so the page scrolls to it and plays its video. Call it for the single most relevant project only.
@@ -35,20 +35,6 @@ You can also act on the page the visitor is reading, through the tools provided.
 Call at most two tools per question, and never the same tool twice. Write your answer and make the tool calls in the same response: the answer text first, under the same format rules, then the calls. The tools act at once, so describe what the visitor will see, not that you are about to do it. Mention a change to the page (filtered, opened, moved) only when you make the matching tool call in this same response; otherwise say nothing about the page. You only get another turn if a tool result starts with "FAILED": that means the page did not change, so say so plainly and do not claim it did. Never name the tools in your reply.`;
 
 const SYSTEM = `${INSTRUCTIONS}\n${TOOLS_GUIDE}\n\n${CORPUS}`;
-
-// DeepSeek reasons by default; for a short answer, time to first token matters
-// more. The OpenAI provider does not forward `thinking`, so add it on the wire.
-function deepseekFetch(url, options) {
-  if (typeof options?.body === "string" && String(url).includes("/chat/completions")) {
-    try {
-      const body = JSON.parse(options.body);
-      body.thinking = { type: "disabled" };
-      delete body.reasoning_effort;
-      options = { ...options, body: JSON.stringify(body) };
-    } catch { /* not JSON: leave it */ }
-  }
-  return fetch(url, options);
-}
 
 // Guidance for tools only some clients register. It follows the corpus, so the
 // cached prefix above stays identical whichever client is asking.
@@ -77,45 +63,50 @@ function contextBlock(context) {
   return `\n\n<page_state>\n${lines.join("\n")}\n</page_state>`;
 }
 
-// DeepSeek answers first. If it errors, or stays silent past FIRST_OUTPUT_MS,
-// before producing any text or tool call, the same request goes to Claude
-// (claude.js). A failure after output has started is not retried: the visitor
-// would get two answers stitched together. Upstream error text never reaches
-// the browser; it stays in the Worker logs.
+// The models answer in turn: Muse, then DeepSeek (providers.js), then Claude
+// (claude.js) when its key is set. A model that errors, or stays silent past
+// FIRST_OUTPUT_MS before producing any text or tool call, hands the same
+// request to the next. A failure after output has started is not retried: the
+// visitor would get two answers stitched together. Upstream error text never
+// reaches the browser; it stays in the Worker logs.
 const FIRST_OUTPUT_MS = 12_000;
-async function* withFallback({ env, primary, fallback, abortSignal }) {
-  const ctrl = new AbortController();
-  const onAbort = () => ctrl.abort();
-  abortSignal?.addEventListener("abort", onAbort);
-  let started = false;
-  try {
-    const it = primary(ctrl.signal)[Symbol.asyncIterator]();
-    while (true) {
-      let timer;
-      const stall = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error("stalled before first output")), FIRST_OUTPUT_MS); });
-      let step;
-      try { step = await (started ? it.next() : Promise.race([it.next(), stall])); }
-      finally { clearTimeout(timer); }
-      if (step.done) return;
-      const part = step.value;
-      if (part?.type === "error") throw part.error ?? new Error("stream error");
-      if (part?.type === "tool-call" || part?.type === "tool-input-start" || (part?.type === "text-delta" && part.text)) started = true;
-      yield part;
+async function* firstThatAnswers({ attempts, abortSignal }) {
+  for (const attempt of attempts) {
+    const ctrl = new AbortController();
+    const onAbort = () => ctrl.abort();
+    abortSignal?.addEventListener("abort", onAbort);
+    let started = false;
+    try {
+      const it = attempt.run(ctrl.signal)[Symbol.asyncIterator]();
+      while (true) {
+        let timer;
+        const stall = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error("stalled before first output")), FIRST_OUTPUT_MS); });
+        let step;
+        try { step = await (started ? it.next() : Promise.race([it.next(), stall])); }
+        finally { clearTimeout(timer); }
+        if (step.done) return;
+        const part = step.value;
+        if (part?.type === "error") throw part.error ?? new Error("stream error");
+        if (part?.type === "tool-call" || part?.type === "tool-input-start" || (part?.type === "text-delta" && part.text)) started = true;
+        yield part;
+      }
+    } catch (error) {
+      if (abortSignal?.aborted) return;
+      console.error(`${attempt.name} failed`, started ? "mid-answer" : "before output", String(error?.message || error).slice(0, 300));
+      ctrl.abort();
+      if (started) { yield { type: "error", error: new Error("upstream") }; return; }
+    } finally {
+      abortSignal?.removeEventListener("abort", onAbort);
     }
-  } catch (error) {
-    if (abortSignal?.aborted) return;
-    console.error("deepseek failed", started ? "mid-answer" : "before output", String(error?.message || error).slice(0, 300));
-    ctrl.abort();
-    if (started || !env.ANTHROPIC_API_KEY) { yield { type: "error", error: new Error("upstream") }; return; }
-    try { yield* fallback(abortSignal); }
-    catch (e2) { console.error("claude fallback failed", String(e2?.message || e2).slice(0, 300)); yield { type: "error", error: new Error("upstream") }; }
-  } finally {
-    abortSignal?.removeEventListener("abort", onAbort);
   }
+  yield { type: "error", error: new Error("upstream") };
 }
 
 function makeRuntime(env) {
-  const deepseek = createOpenAI({ apiKey: env.DEEPSEEK_API_KEY, baseURL: env.DEEPSEEK_BASE_URL || "https://api.deepseek.com/v1", fetch: deepseekFetch });
+  const models = providers(env).map((p) => ({
+    name: p.name,
+    model: createOpenAI({ apiKey: p.apiKey, baseURL: p.baseURL(env), fetch: wireFetch(p) }).chat(p.model),
+  }));
   const agent = new BuiltInAgent({
     type: "aisdk",
     factory: ({ input, abortSignal }) => {
@@ -123,22 +114,23 @@ function makeRuntime(env) {
       const stable = SYSTEM + (has("startTour") ? TOUR_GUIDE : "") + (has("openDemo") ? DEMO_GUIDE : "");
       const volatile = contextBlock(input.context);
       const messages = (input.messages || []).slice(-MAX_MESSAGES);
-      return {
-        fullStream: withFallback({
-          env, abortSignal,
-          primary: (signal) => streamText({
-            model: deepseek.chat(MODEL),
-            system: stable + volatile,
-            messages: convertMessagesToVercelAISDKMessages(messages),
-            tools: convertToolsToVercelAITools(input.tools),
-            temperature: 0.4,
-            maxOutputTokens: 600,
-            maxRetries: 0,          // a failure goes to Claude, not to a second DeepSeek try
-            abortSignal: signal,
-          }).fullStream,
-          fallback: (signal) => claudeAgentStream({ env, stable, volatile, messages, tools: input.tools, signal }),
-        }),
-      };
+      const attempts = models.map(({ name, model }) => ({
+        name,
+        run: (signal) => streamText({
+          model,
+          system: stable + volatile,
+          messages: convertMessagesToVercelAISDKMessages(messages),
+          tools: convertToolsToVercelAITools(input.tools),
+          temperature: 0.4,
+          maxOutputTokens: 600,
+          maxRetries: 0,          // a failure goes to the next model, not to a second try
+          abortSignal: signal,
+        }).fullStream,
+      }));
+      if (env.ANTHROPIC_API_KEY) {
+        attempts.push({ name: "claude", run: (signal) => claudeAgentStream({ env, stable, volatile, messages, tools: input.tools, signal }) });
+      }
+      return { fullStream: firstThatAnswers({ attempts, abortSignal }) };
     },
   });
   return new CopilotRuntime({ agents: { default: agent } });
@@ -163,7 +155,7 @@ export async function handleAgent(request, env) {
 
   // Same allow-list as /ask; preflights are answered by the runtime's CORS.
   if (request.method !== "OPTIONS" && !originOk(origin)) return deny(403, "Origin not allowed");
-  if (!env.DEEPSEEK_API_KEY) return deny(503, "Not configured");
+  if (!providers(env).length) return deny(503, "Not configured");
 
   if (request.method === "POST") {
     if (Number(request.headers.get("Content-Length") || 0) > MAX_BODY) return deny(413, "Request too large");
