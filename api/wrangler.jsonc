@@ -20,6 +20,10 @@
   ],
   // Own subdomain: *.workers.dev is DNS-poisoned in mainland China, so the site calls this instead.
   "workers_dev": true,
-  "routes": [{ "pattern": "ask.vehicledesign.studio", "custom_domain": true }],
+  // ask.gistory.work is current; ask.vehicledesign.studio stays for pages cached before the move.
+  "routes": [
+    { "pattern": "ask.gistory.work", "custom_domain": true },
+    { "pattern": "ask.vehicledesign.studio", "custom_domain": true }
+  ],
   "observability": { "enabled": true }
 }
