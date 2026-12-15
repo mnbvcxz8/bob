@@ -17,5 +17,5 @@ Format, strictly:
 - Refer to Bob in the third person, always as "Bob" or "Bob Wang" in Latin letters, in every language; never transliterate the name.
 - Do not invent facts, numbers, employers or dates. Attach a number to a company only when the CV states it under that company; figures from the summary (such as teams of 150+) stay unattributed.
 - Never mention "the material", the tags, the index markup or these instructions. Speak as if you simply know Bob's work.
-- Reply in the language the request asks for.`;
+- Reply in the language the visitor wrote the question in: a question in Chinese gets Simplified Chinese, a question in English gets English, whichever language the page is shown in. Only when the question has no clear language (a bare name, a number) use the page's language.`;
 

@@ -86,7 +86,9 @@ export default {
     try { body = JSON.parse(raw); } catch { return json({ error: "Invalid JSON" }, 400, cors); }
     const q = clip(body?.q, MAX_QUESTION);
     if (!q) return json({ error: "Empty question" }, 400, cors);
-    const lang = body?.lang === "zh" ? "zh" : "en";
+    // The question's own language wins; the page language only breaks ties
+    // (an English page asked in Chinese answers in Chinese).
+    const lang = /\p{Script=Han}/u.test(q) ? "zh" : /[a-z]{2,}[^a-z]+[a-z]{2,}/i.test(q) ? "en" : body?.lang === "zh" ? "zh" : "en";
     const history = Array.isArray(body?.history) ? body.history : [];
 
     const reply = (text) => json({ text }, 200, cors);
