@@ -1,12 +1,16 @@
 #!/bin/zsh
-# Copy the tracked site files into .site-dist and deploy them to Cloudflare
-# (Worker bob-site, served at bob.gistory.work; bob.vehicledesign.studio redirects). Uncommitted files are
-# not included: commit first.
+# Export the site files as of the last commit (HEAD) into .site-dist and deploy
+# them to Cloudflare (Worker bob-site, served at bob.gistory.work;
+# bob.vehicledesign.studio redirects). Only committed content ships: edits in
+# the working tree, staged or not, and untracked files stay local.
 set -eu
 cd "${0:A:h}/.."
 rm -rf .site-dist && mkdir .site-dist
-git ls-files | grep -vE '^(api|scripts|agent|\.github|\.claude)/|^BobW_CNT2\.docx$|^vercel\.json$|^site\.wrangler\.jsonc$|^\.gitignore$|^\.vercelignore$' \
-  | rsync -a --files-from=- . .site-dist
+git archive --format=tar HEAD | tar -x -C .site-dist
+(cd .site-dist && rm -rf api scripts agent .github .claude BobW_CNT2.docx vercel.json site.wrangler.jsonc .gitignore .vercelignore)
+dirty=$(git status --porcelain --untracked-files=no | grep -vE '^.. (api|scripts|agent)/' || true)
+[[ -n $dirty ]] && print -r -- "Deploying HEAD $(git rev-parse --short HEAD); not shipped, uncommitted:
+$dirty"
 cp scripts/site-headers .site-dist/_headers
 # Video sizes for the Range handling in scripts/site-worker.js
 python3 -c '
