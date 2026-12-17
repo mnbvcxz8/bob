@@ -102,7 +102,7 @@ export async function handleBrief(request, env, cors) {
   try { body = JSON.parse((await request.text()).slice(0, 6000)); } catch { return json({ error: "Invalid JSON" }, 400); }
   const { lang, ask, text } = buildRequest(body);
   if (!ask) return json({ error: "Empty request" }, 400);
-  // Muse, then DeepSeek (providers.js); a brief is longer, so each gets 25 s.
+  // DeepSeek, then Muse (providers.js); a brief is longer, so each gets 25 s.
   for (const p of providers(env)) {
     try {
       return json(finish(await viaChat(p, text, AbortSignal.timeout(25_000)), lang));

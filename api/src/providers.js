@@ -1,20 +1,12 @@
-// The OpenAI-compatible models the API tries, in order. Muse Spark 1.3 through
-// OpenCode Console answers first; DeepSeek takes over when Muse errors or
-// stalls; Claude (claude.js) stays as the last resort when its key is set.
+// The OpenAI-compatible models the API tries, in order. DeepSeek answers first
+// ("deepseek-flash" is served by DeepSeek-V4.1-Flash-1214); Muse Spark 1.3
+// through OpenCode Console takes over when DeepSeek errors or stalls; Claude
+// (claude.js) stays as the last resort when its key is set.
 //
 // Each entry says how to reach the model and what to add on the wire to keep
 // the first token fast: Muse reasons with an effort level, DeepSeek thinks
 // unless told not to. Providers whose key is not set are skipped.
 const PROVIDERS = [
-  {
-    name: "muse",
-    keyVar: "OPENCODE_API_KEY",
-    baseURL: (env) => env.OPENCODE_BASE_URL || "https://opencode.ai/inference/openai/v1",
-    model: "muse-spark-1.3",
-    // Short chat answers: the lowest effort Muse offers.
-    wire: (body) => { body.reasoning_effort = "minimal"; delete body.thinking; },
-    timeoutMs: 12_000,
-  },
   {
     name: "deepseek",
     keyVar: "DEEPSEEK_API_KEY",
@@ -23,6 +15,15 @@ const PROVIDERS = [
     urlVar: "DEEPSEEK_API_URL",   // full chat/completions URL, if set
     wire: (body) => { body.thinking = { type: "disabled" }; delete body.reasoning_effort; },
     timeoutMs: 15_000,
+  },
+  {
+    name: "muse",
+    keyVar: "OPENCODE_API_KEY",
+    baseURL: (env) => env.OPENCODE_BASE_URL || "https://opencode.ai/inference/openai/v1",
+    model: "muse-spark-1.3",
+    // Short chat answers: the lowest effort Muse offers.
+    wire: (body) => { body.reasoning_effort = "minimal"; delete body.thinking; },
+    timeoutMs: 12_000,
   },
 ];
 

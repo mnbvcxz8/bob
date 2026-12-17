@@ -9,7 +9,7 @@ import { claudeText } from "./claude.js";
 import { handleBrief } from "./brief.js";
 import { providers, chatCompletion } from "./providers.js";
 
-// Muse first, then DeepSeek (providers.js), both OpenAI-compatible chat
+// DeepSeek first, then Muse (providers.js), both OpenAI-compatible chat
 // completions. Prefix caching is automatic on both, so keeping SYSTEM
 // byte-identical across requests is what makes it cheap.
 const MAX_QUESTION = 300;

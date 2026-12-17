@@ -63,7 +63,7 @@ function contextBlock(context) {
   return `\n\n<page_state>\n${lines.join("\n")}\n</page_state>`;
 }
 
-// The models answer in turn: Muse, then DeepSeek (providers.js), then Claude
+// The models answer in turn: DeepSeek, then Muse (providers.js), then Claude
 // (claude.js) when its key is set. A model that errors, or stays silent past
 // FIRST_OUTPUT_MS before producing any text or tool call, hands the same
 // request to the next. A failure after output has started is not retried: the

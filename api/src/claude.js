@@ -1,5 +1,5 @@
 // Claude as the last-resort model, through the official Anthropic SDK.
-// Muse and then DeepSeek answer first (providers.js); when both error or stall
+// DeepSeek and then Muse answer first (providers.js); when both error or stall
 // before producing anything, and ANTHROPIC_API_KEY is set, the same request
 // goes to Claude Opus 5.5, so the ASK section keeps answering.
 import Anthropic from "@anthropic-ai/sdk";
