@@ -66,195 +66,171 @@ L = {
 }
 
 
-BG = "#fbfbfd"
-CARD = "#ffffff"
-LINE = "#e3e3e8"
-GRAY, BLUE, INDIGO, ORANGE, TEAL = "#8e8e93", "#0071e3", "#5e5ce6", "#e8890c", "#0f9bb3"
+PAPER = "#ffffff"
+RULE = "#c9c9ce"
+SOFT = "#6e6e73"
 
 
-class Pretty(Svg):
-    """Card style: soft shadows, tinted zones, one colour per zone."""
+def tw(s, size):
+    return sum(size * (1.0 if ord(c) > 127 else 0.62) for c in s)
 
-    def card(self, x, y, w, h, r=12, fill=CARD, stroke=LINE, sw=1, shadow=True, tint=None, op=0.07):
-        f = ' filter="url(#sh)"' if shadow else ""
-        self.add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"{f}/>')
-        if tint:
-            self.add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{tint}" fill-opacity="{op}" stroke="none"/>')
 
-    def node(self, x, y, w, h, label, sub=None, color=None, size=15, weight=500, strong=False):
-        if strong:
-            self.card(x, y, w, h, r=14, stroke=color, sw=1.6, tint=color, op=0.06)
+class Ink(Svg):
+    """Engineering-drawing style: line work, square corners, one accent."""
+
+    def frame(self, x, y, w, h, label, idx):
+        self.add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="none" stroke="{RULE}" stroke-width="1"/>')
+        lab = f"{idx}  {label}"
+        lw = tw(lab, 11) + 14
+        self.add(f'<rect x="{x + 14}" y="{y - 8}" width="{lw:.0f}" height="16" fill="{PAPER}"/>')
+        self.text(x + 21, y, lab, size=11, color=SOFT, anchor="start", font=MONO, ls=1.2)
+
+    def node(self, x, y, w, h, label, sub=None, kind="plain", size=14):
+        if kind == "dark":
+            self.add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{INK}"/>')
+            lc, sc, wt = "#ffffff", "#a1a1a6", 600
         else:
-            self.card(x, y, w, h, stroke=LINE if not color else color, sw=1 if not color else 1.2, tint=color, op=0.05 if color else 0)
-        tc = INK if not (color and not strong) else color
+            sw = 1.6 if kind == "key" else 1
+            st = INK if kind == "key" else INK2
+            self.add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{PAPER}" stroke="{st}" stroke-width="{sw}"/>')
+            lc, sc, wt = INK, SOFT, 600 if kind == "key" else 400
         if sub:
             n = sub.count("\n") + 1
-            self.text(x + w / 2, y + h / 2 - 9 * n, label, size=size, weight=600 if strong else weight, color=tc)
-            self.text(x + w / 2, y + h / 2 + 12 + 7 * (n - 1), sub, size=12, color=MUTE)
+            self.text(x + w / 2, y + h / 2 - 9 * n, label, size=size, weight=wt, color=lc)
+            self.text(x + w / 2, y + h / 2 + 11 + 7 * (n - 1), sub, size=11.5, color=sc, font=MONO)
         else:
-            self.text(x + w / 2, y + h / 2, label, size=size, weight=600 if strong else weight, color=tc)
+            self.text(x + w / 2, y + h / 2, label, size=size, weight=wt, color=lc)
 
-    def area(self, x, y, w, h, label, color):
-        self.add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="20" fill="{color}" fill-opacity="0.035" stroke="{color}" stroke-opacity="0.28" stroke-width="1.2"/>')
-        self.add(f'<circle cx="{x + 24}" cy="{y + 24}" r="4" fill="{color}"/>')
-        self.text(x + 36, y + 24.5, label, size=11.5, color=color, anchor="start", font=MONO, ls=1.6, weight=600)
-
-    def flow(self, pts, color, sw=1.8, end=True, start=False, dash=None):
+    def flow(self, pts, color=INK2, sw=1, end=True, start=False, dash=None):
         d = "M" + " L".join(f"{x},{y}" for x, y in pts)
-        mk = color.lstrip("#")
-        me = f' marker-end="url(#e{mk})"' if end else ""
-        ms = f' marker-start="url(#s{mk})"' if start else ""
+        k = "a" if color == ACCENT else "k"
+        me = f' marker-end="url(#{k}e)"' if end else ""
+        ms = f' marker-start="url(#{k}e)"' if start else ""
         ds = f' stroke-dasharray="{dash}"' if dash else ""
-        self.add(f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{sw}" stroke-linejoin="round" stroke-linecap="round"{me}{ms}{ds}/>')
+        self.add(f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{sw}"{me}{ms}{ds}/>')
 
-    def num(self, x, y, n, color):
-        self.add(f'<circle cx="{x}" cy="{y}" r="14" fill="{color}" stroke="#fff" stroke-width="3"/>')
-        self.text(x, y + 0.5, str(n), size=13, color="#fff", weight=700)
+    def num(self, x, y, n):
+        self.add(f'<rect x="{x - 11}" y="{y - 11}" width="22" height="22" fill="{ACCENT}"/>')
+        self.text(x, y + 0.5, str(n), size=12, color="#fff", weight=700, font=MONO)
 
     def svg(self):
-        marks = "".join(
-            f'<marker id="{k}{c.lstrip("#")}" viewBox="0 0 10 10" refX="{8 if k == "e" else 2}" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">'
-            f'<path d="M1,1 L9,5 L1,9 z" fill="{c}"/></marker>'
-            for k in ("e", "s") for c in (GRAY, BLUE, INDIGO, ORANGE, TEAL, "#c7c7cc")
-        )
-        sh = ('<filter id="sh" x="-10%" y="-10%" width="120%" height="140%">'
-              '<feDropShadow dx="0" dy="1.5" stdDeviation="2.5" flood-color="#1d1d1f" flood-opacity="0.08"/></filter>')
+        def mk(i, c):
+            return (f'<marker id="{i}" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" '
+                    f'orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="{c}"/></marker>')
+        defs = mk("ke", INK2) + mk("ae", ACCENT)
         return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">'
-                f'<defs>{marks}{sh}</defs><rect width="{W}" height="{H}" fill="{BG}"/>' + "".join(self.parts) + "</svg>\n")
+                f'<defs>{defs}</defs><rect width="{W}" height="{H}" fill="{PAPER}"/>' + "".join(self.parts) + "</svg>\n")
 
 
-def person(s, x, y, label, color=GRAY):
-    s.add(f'<circle cx="{x}" cy="{y}" r="9" fill="{color}" fill-opacity=".9"/>')
-    s.add(f'<path d="M{x - 16},{y + 31} Q{x - 16},{y + 13} {x},{y + 13} Q{x + 16},{y + 13} {x + 16},{y + 31} z" fill="{color}" fill-opacity=".9"/>')
-    s.text(x, y + 52 + label.count("\n") * 8, label, size=13, weight=500)
+def person(s, x, y, label):
+    s.add(f'<circle cx="{x}" cy="{y}" r="7" fill="none" stroke="{INK2}" stroke-width="1.2"/>'
+          f'<path d="M{x - 13},{y + 26} L{x - 13},{y + 20} Q{x - 13},{y + 11} {x},{y + 11} Q{x + 13},{y + 11} {x + 13},{y + 20} L{x + 13},{y + 26}" '
+          f'fill="none" stroke="{INK2}" stroke-width="1.2"/>')
+    s.text(x, y + 46 + label.count("\n") * 8, label, size=13)
 
 
-def warehouse(s, x, y, color=GRAY):
-    s.add(f'<path d="M{x},{y + 9} L{x + 10},{y} L{x + 20},{y + 9} L{x + 20},{y + 20} L{x},{y + 20} z" fill="none" stroke="{color}" stroke-width="1.5" stroke-linejoin="round"/>'
-          f'<rect x="{x + 6}" y="{y + 12}" width="8" height="8" fill="{color}" fill-opacity=".5"/>')
-
-
-def amr(s, x, y, c=ORANGE):
-    s.add(f'<rect x="{x}" y="{y}" width="34" height="16" rx="5" fill="{c}" fill-opacity=".9"/>'
-          f'<rect x="{x + 6}" y="{y - 8}" width="22" height="9" rx="3" fill="{c}" fill-opacity=".45"/>'
-          f'<circle cx="{x + 8}" cy="{y + 18}" r="3.5" fill="{INK2}"/><circle cx="{x + 26}" cy="{y + 18}" r="3.5" fill="{INK2}"/>')
-
-
-def arm(s, x, y, c=ORANGE):
-    s.add(f'<rect x="{x}" y="{y + 18}" width="24" height="7" rx="2" fill="{INK2}"/>'
-          f'<path d="M{x + 12},{y + 18} L{x + 8},{y + 4} L{x + 26},{y - 4}" fill="none" stroke="{c}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
-          f'<circle cx="{x + 8}" cy="{y + 4}" r="3.5" fill="#fff" stroke="{c}" stroke-width="2"/>'
-          f'<path d="M{x + 26},{y - 4} l6,-5 M{x + 26},{y - 4} l7,3" stroke="{INK2}" stroke-width="2" stroke-linecap="round"/>')
-
-
-def cylinder(s, x, y, w, h, label, c=TEAL):
-    ry = 11
-    s.add(f'<path d="M{x},{y + ry} L{x},{y + h - ry} A{w / 2},{ry} 0 0 0 {x + w},{y + h - ry} L{x + w},{y + ry}" fill="{CARD}" stroke="{c}" stroke-opacity=".6" stroke-width="1.2" filter="url(#sh)"/>'
-          f'<path d="M{x},{y + ry} L{x},{y + h - ry} A{w / 2},{ry} 0 0 0 {x + w},{y + h - ry} L{x + w},{y + ry}" fill="{c}" fill-opacity=".06"/>'
-          f'<ellipse cx="{x + w / 2}" cy="{y + ry}" rx="{w / 2}" ry="{ry}" fill="#fff" stroke="{c}" stroke-opacity=".6" stroke-width="1.2"/>')
-    s.text(x + w / 2, y + h / 2 + 8, label, size=13, weight=500)
+def cylinder(s, x, y, w, h, label):
+    ry = 9
+    s.add(f'<path d="M{x},{y + ry} L{x},{y + h - ry} A{w / 2},{ry} 0 0 0 {x + w},{y + h - ry} L{x + w},{y + ry}" fill="{PAPER}" stroke="{INK2}" stroke-width="1"/>'
+          f'<ellipse cx="{x + w / 2}" cy="{y + ry}" rx="{w / 2}" ry="{ry}" fill="{PAPER}" stroke="{INK2}" stroke-width="1"/>')
+    s.text(x + w / 2, y + h / 2 + 6, label, size=13)
 
 
 def draw(t):
-    s = Pretty()
-    s.text(40, 46, t["title"], size=13, color=INK, anchor="start", font=MONO, ls=2, weight=700)
-    s.text(W - 40, 46, t["year"], size=13, color=MUTE, anchor="end", font=MONO, ls=2)
+    s = Ink()
+    s.text(40, 42, t["title"], size=12, color=INK, anchor="start", font=MONO, ls=1.6, weight=700)
+    s.text(W - 40, 42, t["year"], size=12, color=SOFT, anchor="end", font=MONO, ls=1.6)
+    s.add(f'<line x1="40" y1="60" x2="{W - 40}" y2="60" stroke="{INK}" stroke-width="1.2"/>')
 
-    # ── customer sites ──
-    s.area(40, 80, 1520, 160, t["zS"], GRAY)
+    # A · customer sites
+    s.frame(40, 84, 1520, 156, t["zS"], "A")
     whs = (("wa", 260), ("wb", 450), ("wn", 700))
     for k, x in whs:
-        s.card(x, 98, 170, 128, r=14)
-        warehouse(s, x + 16, 106)
-        s.text(x + 44, 117, t[k], size=13, color=INK2, anchor="start", weight=500)
-        s.node(x + 16, 138, 138, 34, t["erp"], size=13, weight=400)
-        s.node(x + 16, 180, 138, 34, t["wms"], size=13, weight=400)
-    s.text(660, 162, "· · ·", size=20, color=MUTE)
-    s.card(1180, 98, 360, 128, r=14)
+        s.add(f'<rect x="{x}" y="100" width="170" height="124" fill="none" stroke="{INK2}" stroke-width="1"/>')
+        s.text(x + 14, 117, t[k], size=12, color=SOFT, anchor="start", font=MONO)
+        s.node(x + 14, 134, 142, 36, t["erp"], size=13)
+        s.node(x + 14, 178, 142, 36, t["wms"], size=13)
+    s.text(660, 162, "· · ·", size=18, color=SOFT)
     person(s, 1270, 118, t["cust"])
     person(s, 1440, 118, t["field"])
 
-    # ── BPMN ──
-    s.card(240, 262, 1320, 50, r=14, stroke=BLUE, sw=1.2, tint=BLUE, op=0.05)
-    s.text(270, 287, t["bpmn"], size=15, weight=700, anchor="start", color=BLUE)
-    s.text(340, 287, t["bpmn_s"], size=13, color=INK2, anchor="start")
+    # BPMN
+    s.add(f'<rect x="240" y="262" width="1320" height="50" fill="{PAPER}" stroke="{INK}" stroke-width="1.6"/>')
+    s.text(264, 287, t["bpmn"], size=15, weight=700, anchor="start")
+    s.text(334, 287, t["bpmn_s"], size=13, color=SOFT, anchor="start")
     for _, x in whs:
-        s.flow([(x + 85, 226), (x + 85, 260)], BLUE, start=True)
-    s.num(915, 287, 1, BLUE)
+        s.flow([(x + 85, 224), (x + 85, 262)], ACCENT, sw=1.4, start=True)
+    s.num(915, 287, 1)
 
-    # ── customer apps & IoT ──
-    s.area(40, 330, 180, 440, t["zL"], GRAY)
+    # B · customer apps & IoT
+    s.frame(40, 336, 180, 434, t["zL"], "B")
     s.node(58, 380, 144, 70, t["capps"], size=13)
     s.node(58, 500, 144, 70, t["ciot"], size=13)
-    s.node(58, 640, 144, 76, t["iot"], size=13, color=BLUE)
+    s.node(58, 640, 144, 76, t["iot"], size=13)
 
-    # ── backbone ──
-    s.area(240, 330, 1320, 440, t["zB"], BLUE)
+    # C · backbone
+    s.frame(240, 336, 1320, 434, t["zB"], "C")
     for x in (400, 510, 620):
-        s.node(x, 362, 100, 40, t["adapter"], size=13, weight=500)
-        s.flow([(x + 50, 312), (x + 50, 360)], BLUE)
-        s.flow([(x + 50, 402), (x + 50, 430)], "#c7c7cc")
-    s.node(270, 432, 430, 96, t["found"], t["found_s"], color=BLUE, size=17, strong=True)
-    s.node(270, 596, 430, 110, t["wcs"], t["wcs_s"], color=BLUE, size=17, strong=True)
-    s.flow([(485, 530), (485, 594)], "#c7c7cc", start=True)
-    s.flow([(202, 415), (236, 415), (236, 470), (268, 470)], GRAY)
-    s.flow([(202, 535), (236, 535), (236, 632), (268, 632)], GRAY)
-    s.flow([(202, 678), (268, 678)], BLUE)
+        s.node(x, 362, 100, 40, t["adapter"], size=13)
+        s.flow([(x + 50, 312), (x + 50, 362)], ACCENT, sw=1.4)
+        s.flow([(x + 50, 402), (x + 50, 432)])
+    s.node(270, 432, 430, 96, t["found"], t["found_s"], kind="dark", size=17)
+    s.node(270, 596, 430, 110, t["wcs"], t["wcs_s"], kind="dark", size=17)
+    s.flow([(485, 528), (485, 596)], start=True)
+    s.flow([(202, 415), (236, 415), (236, 470), (270, 470)])
+    s.flow([(202, 535), (236, 535), (236, 632), (270, 632)])
+    s.flow([(202, 678), (270, 678)])
     s.node(780, 362, 200, 54, t["conf"], size=14)
-    s.card(780, 450, 200, 150, r=14, stroke=BLUE, sw=1.6, tint=BLUE, op=0.06)
-    s.text(880, 528, t["core"], size=14, weight=600)
-    s.card(818, 464, 124, 26, r=13, shadow=False)
-    s.text(880, 477, t["logic"], size=11, color=MUTE)
-    s.flow([(702, 455), (740, 455), (740, 389), (778, 389)], "#c7c7cc")
-    s.text(748, 420, t["l_conf"], size=11, color=MUTE, anchor="start")
-    s.flow([(702, 500), (740, 500), (740, 540), (778, 540)], "#c7c7cc")
-    s.text(784, 616, t["l_core"], size=11, color=MUTE, anchor="start")
+    s.node(780, 450, 200, 150, t["core"], kind="dark", size=14)
+    s.add(f'<rect x="818" y="466" width="124" height="24" fill="none" stroke="#5a5a5f" stroke-width="1"/>')
+    s.text(880, 478, t["logic"], size=11, color="#a1a1a6", font=MONO)
+    s.flow([(700, 455), (740, 455), (740, 389), (780, 389)])
+    s.text(748, 432, t["l_conf"], size=11, color=SOFT, anchor="start", font=MONO)
+    s.flow([(700, 500), (740, 500), (740, 540), (780, 540)])
+    s.text(784, 616, t["l_core"], size=11, color=SOFT, anchor="start", font=MONO)
     # application tier
-    s.add(f'<rect x="1022" y="346" width="326" height="370" rx="18" fill="{INDIGO}" fill-opacity=".04" stroke="{INDIGO}" stroke-opacity=".25" stroke-dasharray="5 5"/>')
+    s.add(f'<rect x="1022" y="346" width="326" height="372" fill="none" stroke="{RULE}" stroke-dasharray="3 4"/>')
     for (k, ks), y in ((("csp", "csp_s"), 360), (("asp", "asp_s"), 470), (("fsp", "fsp_s"), 580)):
-        s.node(1040, y, 290, 86, t[k], t[ks], color=INDIGO, size=18, strong=True)
-        s.flow([(982, 525), (1010, 525), (1010, y + 43), (1038, y + 43)], INDIGO)
-    s.text(1185, 698, t["tier"], size=11.5, color=INDIGO, font=MONO, ls=1.6, weight=700)
-    s.num(1010, 440, 4, INDIGO)
-    person(s, 1450, 470, t["ops"])
-    person(s, 1450, 590, t["fund"])
-    s.flow([(1418, 513), (1332, 513)], GRAY, dash="4 5")
-    s.flow([(1418, 623), (1332, 623)], GRAY, dash="4 5")
-    s.flow([(1440, 228), (1440, 338), (1185, 338), (1185, 358)], GRAY, dash="4 5")
-    s.card(1392, 327, 96, 22, r=11, shadow=False)
-    s.text(1440, 338, t["app"], size=11, color=MUTE)
+        s.node(1040, y, 290, 86, t[k], t[ks], kind="key", size=18)
+        s.flow([(980, 525), (1010, 525), (1010, y + 43), (1040, y + 43)], ACCENT, sw=1.4)
+    s.text(1185, 700, t["tier"], size=11, color=SOFT, font=MONO, ls=1.4)
+    s.num(1010, 440, 4)
+    person(s, 1462, 468, t["ops"])
+    person(s, 1462, 588, t["fund"])
+    s.flow([(1440, 486), (1330, 486)], dash="3 4")
+    s.flow([(1440, 606), (1330, 606)], dash="3 4")
+    s.flow([(1440, 228), (1440, 338), (1185, 338), (1185, 360)], dash="3 4")
+    s.add(f'<rect x="1396" y="327" width="88" height="22" fill="{PAPER}" stroke="{RULE}"/>')
+    s.text(1440, 338, t["app"], size=11, color=SOFT, font=MONO)
 
-    # ── vendor RCS ──
-    s.area(240, 800, 660, 190, t["zR"], ORANGE)
+    # D · vendor RCS
+    s.frame(240, 806, 660, 184, t["zR"], "D")
     for i, k in enumerate(("haiq", "libiao", "gs")):
         x = 280 + i * 205
-        s.node(x, 836, 170, 54, t[k], size=15, weight=600, color=ORANGE)
-        s.flow([(485, 708), (x + 85, 834)], ORANGE)
-        for j in (-1, 1):
-            s.flow([(x + 85, 892), (x + 85 + j * 36, 922)], "#c7c7cc", end=False, dash="2 4", sw=1.4)
-        if k == "gs":
-            arm(s, x + 34, 938); arm(s, x + 104, 938)
-        else:
-            amr(s, x + 32, 940); amr(s, x + 104, 940)
-    s.num(430, 770, 2, ORANGE)
+        s.node(x, 838, 170, 54, t[k], kind="key", size=15)
+        s.flow([(485, 706), (x + 85, 838)], ACCENT, sw=1.4)
+        s.flow([(x + 85, 892), (x + 85, 924)], end=False, dash="2 3")
+        s.add(f'<rect x="{x + 30}" y="924" width="110" height="34" fill="none" stroke="{INK2}" stroke-dasharray="3 3"/>')
+        s.text(x + 85, 941, f'{t["robots"]} × n', size=12, color=SOFT, font=MONO)
+    s.num(430, 770, 2)
 
-    # ── data lake ──
-    s.area(930, 800, 630, 190, t["zD"], TEAL)
-    s.node(950, 836, 120, 54, t["sim"], size=14, color=TEAL)
-    s.node(950, 900, 120, 54, t["ai"], size=14, color=TEAL)
-    cylinder(s, 1100, 836, 130, 118, t["dlo"])
-    cylinder(s, 1250, 836, 130, 118, t["dlr"])
-    s.node(1400, 836, 140, 118, t["viz"], size=14, color=TEAL, strong=True)
-    s.flow([(1072, 863), (1098, 880)], TEAL)
-    s.flow([(1382, 895), (1398, 895)], TEAL)
-    s.flow([(702, 650), (760, 650), (760, 780), (1050, 780), (1050, 834)], TEAL)
-    s.num(880, 780, 3, TEAL)
+    # E · data lake
+    s.frame(930, 806, 630, 184, t["zD"], "E")
+    s.node(950, 838, 120, 54, t["sim"], size=14)
+    s.node(950, 902, 120, 54, t["ai"], size=14)
+    cylinder(s, 1100, 838, 130, 118, t["dlo"])
+    cylinder(s, 1250, 838, 130, 118, t["dlr"])
+    s.node(1400, 838, 140, 118, t["viz"], kind="key", size=14)
+    s.flow([(1070, 865), (1100, 880)])
+    s.flow([(1380, 897), (1400, 897)])
+    s.flow([(700, 650), (760, 650), (760, 780), (1050, 780), (1050, 838)], ACCENT, sw=1.4)
+    s.num(880, 780, 3)
 
-    # ── backend platform ──
-    s.card(240, 1010, 1320, 60, r=14)
-    s.text(270, 1040, t["back"], size=15, weight=700, anchor="start")
-    s.text(450, 1040, t["back_s"], size=13, color=MUTE, anchor="start")
-    s.flow([(1315, 1008), (1315, 956)], TEAL, dash="4 5")
+    # backend platform
+    s.add(f'<rect x="240" y="1012" width="1320" height="58" fill="{PAPER}" stroke="{INK}" stroke-width="1.6"/>')
+    s.text(264, 1041, t["back"], size=15, weight=700, anchor="start")
+    s.text(450, 1041, t["back_s"], size=13, color=SOFT, anchor="start", font=MONO)
+    s.flow([(1315, 1012), (1315, 956)], dash="3 4")
     return s.svg()
 
 
