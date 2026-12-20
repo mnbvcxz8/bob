@@ -25,6 +25,7 @@ const PROJECTS = [
   ["13", "一念 / One Thought", "yinian.html"],
   ["14", "3rdmind", "3rdmind.html"],
   ["15", "Vehicle Backbone", "vehicle-backbone.html"],
+  ["16", "Robotics Control Center", "robotics-control-center.html"],
 ];
 
 const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", mdash: "—", ndash: "–", hellip: "…", middot: "·", rarr: "→", larr: "←" };
