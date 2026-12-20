@@ -45,6 +45,11 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://bob.gistory.work/3rdmind.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://bob.gistory.work/notisa.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>

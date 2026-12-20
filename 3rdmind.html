@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3rdmind｜Bob · AI &amp; Technology Executive</title>
+
+<meta name="description" content="3rdmind: from one sentence to a strategy that holds up. Agents form hypotheses, write executable code and train models; deterministic rules judge every result.">
+<meta name="author" content="Bob Wang">
+<meta name="theme-color" content="#0a0a0a">
+
+<link rel="canonical" href="https://bob.gistory.work/3rdmind.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Bob Wang — Portfolio">
+<meta property="og:title" content="3rdmind｜Bob · AI &amp; Technology Executive">
+<meta property="og:description" content="从一句话到一条站得住的策略：Agent 提出假设、生成可执行代码、训练模型，每个结果由确定性规则验收。">
+<meta property="og:url" content="https://bob.gistory.work/3rdmind.html">
+<meta property="og:image" content="https://bob.gistory.work/3rdmind/share.jpg">
+<meta property="og:image:alt" content="3rdmind｜Bob · AI &amp; Technology Executive">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+<meta property="og:locale" content="zh_CN">
+
+<meta itemprop="name" content="3rdmind｜Bob · AI &amp; Technology Executive">
+<meta itemprop="description" content="从一句话到一条站得住的策略：Agent 提出假设、生成可执行代码、训练模型，每个结果由确定性规则验收。">
+<meta itemprop="image" content="https://bob.gistory.work/3rdmind/share.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="3rdmind｜Bob · AI &amp; Technology Executive">
+<meta name="twitter:description" content="From one sentence to a strategy that holds up.">
+<meta name="twitter:image" content="https://bob.gistory.work/3rdmind/share.jpg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "3rdmind",
+  "headline": "From one sentence to a strategy that holds up.",
+  "description": "3rdmind — a three-column quant research workbench that runs on your own machine. An RD-Agent loop proposes hypotheses and writes factors evaluated on Qlib; the workbench adds a factor library, portfolio backtests with diagnosis and held-out search, and strategies that are tracked on new data.",
+  "url": "https://bob.gistory.work/3rdmind.html",
+  "image": "https://bob.gistory.work/3rdmind/film-poster.webp",
+  "inLanguage": "en",
+  "dateCreated": "2026",
+  "creator": { "@type": "Person", "name": "Bob Wang", "url": "https://bob.gistory.work/" },
+  "isPartOf": { "@type": "WebSite", "name": "Bob Wang — Portfolio", "url": "https://bob.gistory.work/" }
+}
+</script>
+
+<link rel="stylesheet" href="./translay_files/css2" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="./translay_files/css2"></noscript>
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  :root {
+    --ink: #1d1d1f;
+    --ink-2: #424245;
+    --mute: #6e6e73;
+    --mute-2: #86868b;
+    --hair: #d2d2d7;
+    --paper: #ffffff;
+    --paper-2: #f5f5f7;
+
+    --dark-bg: #000000;
+    --dark-text: #f5f5f7;
+    --dark-mute: #86868b;
+    --dark-hair: #2a2a2c;
+
+    --f-sans: "Geist", "Noto Sans SC", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --f-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+    --px: clamp(20px, 4vw, 56px);
+    --maxw: 1440px;
+    --maxr: 980px;
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--f-sans);
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "ss01","ss02","cv11";
+    overflow-x: hidden;
+  }
+  ::selection { background: #0a0a0a; color: #fff; }
+  a { color: inherit; text-decoration: none; }
+  img, video { display: block; }
+
+  .page-wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--px); }
+
+  /* NAV */
+  .nav {
+    display: flex; align-items: baseline; justify-content: space-between;
+    padding: 24px var(--px) 0;
+    max-width: var(--maxw); margin: 0 auto;
+    font-size: 13px;
+  }
+  .nav .left, .nav .right {
+    display: flex; gap: 28px; align-items: baseline;
+    font-family: var(--f-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase;
+  }
+  .nav .right { color: var(--mute); }
+  .nav .back { color: var(--ink); }
+  .nav .back .ar { display: inline-block; transition: transform .28s cubic-bezier(.22,.61,.36,1); margin-right: 6px; }
+  .nav .back:hover .ar { transform: translateX(-4px); }
+  .nav .crumb { color: var(--mute); }
+  .nav .crumb .cur { color: var(--ink); }
+  .lang-toggle { display: inline-flex; align-items: baseline; gap: 6px; background: none; border: 0; padding: 0; font: inherit; color: var(--ink); cursor: pointer; }
+  .lang-toggle .on { color: var(--ink); }
+  .lang-toggle .off { color: var(--mute-2); }
+  .lang-toggle .sep { color: var(--mute-2); }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 22vh 24px 18vh;
+    max-width: var(--maxr);
+    margin: 0 auto;
+    position: relative;
+    will-change: transform, opacity, filter;
+  }
+  .hero .label {
+    font-family: var(--f-mono);
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mute);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeIn 700ms 100ms cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .hero h1 {
+    margin: 0;
+    font-weight: 600;
+    font-size: clamp(56px, 11vw, 168px);
+    line-height: 0.94;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+  .hero h1 .ink2 { color: var(--ink-2); font-weight: 400; }
+  .hero h1 .mute { color: var(--mute-2); font-weight: 400; }
+  .hero h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.05em; }
+  .hero h1 .w > span {
+    display: inline-block;
+    transform: translateY(110%); opacity: 0;
+    animation: wordUp 1100ms cubic-bezier(.2,.7,.2,1) forwards;
+    animation-delay: var(--d, 0ms);
+  }
+  @keyframes wordUp { 0%{transform:translateY(110%);opacity:0;} 100%{transform:translateY(0);opacity:1;} }
+  @keyframes fadeIn { to { opacity: 1; } }
+  .hero .sub {
+    margin: 36px auto 0;
+    max-width: 32ch;
+    font-size: clamp(18px, 1.6vw, 24px);
+    line-height: 1.42;
+    color: var(--ink-2);
+    font-weight: 400;
+    opacity: 0;
+    animation: fadeIn 900ms 1100ms cubic-bezier(.2,.7,.2,1) forwards;
+  }
+
+  /* CHAPTER */
+  .chapter {
+    padding: 22vh 24px 6vh;
+    text-align: center;
+    max-width: var(--maxw);
+    margin: 0 auto;
+  }
+  .chapter .eyebrow {
+    font-family: var(--f-mono);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mute);
+    margin-bottom: 28px;
+  }
+  .chapter h2 {
+    margin: 0 auto;
+    max-width: 18ch;
+    font-weight: 600;
+    font-size: clamp(40px, 6.5vw, 96px);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  .chapter h2 .mute { color: var(--mute-2); font-weight: 400; }
+  .chapter .lede {
+    margin: 28px auto 0;
+    max-width: 36ch;
+    font-size: clamp(17px, 1.4vw, 21px);
+    line-height: 1.5;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+
+  /* MEDIA — phone variant for vertical iPhone screen recordings */
+  .chapter-media {
+    margin: 6vh auto 0;
+    padding: 0 24px;
+    max-width: var(--maxw);
+  }
+  .chapter-media.phone {
+    display: flex;
+    justify-content: center;
+  }
+  .chapter-media.phone .frame {
+    width: 100%;
+    max-width: 340px;
+    aspect-ratio: 592 / 1300;
+    overflow: hidden;
+    border-radius: 36px;
+    background: #0a0a0a;
+    box-shadow:
+      0 30px 60px -20px rgba(0,0,0,.32),
+      0 18px 38px -22px rgba(0,0,0,.22);
+  }
+  .chapter-media.phone .frame video,
+  .chapter-media.phone .frame img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    background: #0a0a0a;
+  }
+  .dark .chapter-media.phone .frame {
+    box-shadow:
+      0 30px 60px -20px rgba(0,0,0,.6),
+      0 18px 38px -22px rgba(0,0,0,.5);
+  }
+
+  .chapter-cap {
+    max-width: 56ch;
+    margin: 5vh auto 0;
+    padding: 0 24px;
+    text-align: center;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+  .chapter-cap p + p { margin-top: 1.1em; }
+
+  /* DARK */
+  .dark {
+    background: var(--dark-bg);
+    color: var(--dark-text);
+    padding: 22vh 0 18vh;
+    margin-top: 8vh;
+  }
+  .dark .chapter, .dark .chapter-media, .dark .chapter-cap { color: var(--dark-text); }
+  .dark .chapter .eyebrow { color: var(--dark-mute); }
+  .dark .chapter .lede { color: var(--dark-mute); }
+  .dark h2 .mute { color: var(--dark-mute); }
+  .dark .chapter-cap { color: var(--dark-mute); }
+
+  /* STATS */
+  .stats {
+    padding: 24vh 24px 22vh;
+    max-width: var(--maxw);
+    margin: 0 auto;
+    text-align: center;
+  }
+  .stats .eyebrow {
+    font-family: var(--f-mono);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mute);
+    margin-bottom: 32px;
+  }
+  .stats h2 {
+    margin: 0 auto 12vh;
+    max-width: 22ch;
+    font-weight: 600;
+    font-size: clamp(36px, 5.5vw, 80px);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .stats h2 .mute { color: var(--mute-2); font-weight: 400; }
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+    border-top: 1px solid var(--hair);
+  }
+  .stat {
+    padding: 56px 8px 24px;
+    border-right: 1px solid var(--hair);
+  }
+  .stat:last-child { border-right: 0; }
+  .stat .num {
+    font-weight: 500;
+    font-size: clamp(48px, 6.8vw, 100px);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .stat .lbl {
+    margin-top: 18px;
+    font-family: var(--f-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mute);
+  }
+
+  /* META + REFLECT */
+  .meta-strip {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 var(--px);
+  }
+  .meta-strip .grid {
+    border-top: 1px solid var(--hair);
+    padding: 28px 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    font-family: var(--f-mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .meta-strip .k { color: var(--mute); margin-bottom: 6px; }
+  .meta-strip .v { color: var(--ink); }
+
+  .reflect {
+    padding: 18vh 24px 18vh;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .reflect .body {
+    font-weight: 400;
+    font-size: clamp(24px, 3vw, 44px);
+    line-height: 1.28;
+    letter-spacing: -0.022em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .reflect .body .mute { color: var(--mute-2); }
+
+  /* NEXT + FOOT */
+  .next-band {
+    background: var(--paper-2);
+    padding: 8vh 0;
+  }
+  .next {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 var(--px);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+    align-items: end;
+    cursor: pointer;
+    transition: padding 360ms cubic-bezier(.22,.61,.36,1);
+  }
+  .next:hover { padding-left: calc(var(--px) + 8px); }
+  .next .label {
+    font-family: var(--f-mono);
+    font-size: 12px; color: var(--mute);
+    letter-spacing: .12em; text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .next .title {
+    font-size: clamp(40px, 7vw, 104px);
+    font-weight: 600; letter-spacing: -0.035em; line-height: 1;
+  }
+  .next .arr {
+    font-family: var(--f-mono); font-size: 16px; color: var(--mute);
+    transition: color .22s ease, transform .28s cubic-bezier(.22,.61,.36,1);
+    align-self: end; padding-bottom: 14px;
+  }
+  .next:hover .arr { color: var(--ink); transform: translate(6px, -4px); }
+
+  .foot {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 32px var(--px) 36px;
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-top: 1px solid var(--hair);
+    font-family: var(--f-mono); font-size: 11px; color: var(--mute);
+    letter-spacing: .06em; text-transform: uppercase;
+  }
+  .foot a { color: var(--ink); }
+  .foot a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .foot .right { display: flex; gap: 24px; }
+
+  /* REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 1024px) {
+    .stat-row { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 760px) {
+    .nav .right { gap: 14px; } .nav .right .clock { display: none; }
+    .stat-row { grid-template-columns: 1fr; }
+    .stat { border-right: 0; border-bottom: 1px solid var(--hair); padding: 36px 8px; }
+    .stat:last-child { border-bottom: 0; }
+    .meta-strip .grid { grid-template-columns: 1fr 1fr; }
+    .next { grid-template-columns: 1fr; }
+  }
+
+  /* MEDIA — wide variant for iPad / Mac / composed shots */
+  .chapter-media.wide .frame {
+    width: 100%; max-width: 1180px; margin: 0 auto;
+    aspect-ratio: 16 / 10; overflow: hidden; border-radius: 22px; background: #eceae6;
+    box-shadow: 0 30px 70px -30px rgba(0,0,0,.35), 0 18px 38px -22px rgba(0,0,0,.2);
+  }
+  .chapter-media.wide .frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .dark .chapter-media.wide .frame { box-shadow: 0 40px 80px -30px rgba(0,0,0,.7); }
+  .meta-strip .v a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--mute-2); }
+  .meta-strip .v a:hover { border-color: var(--ink); }
+
+  /* shared: model grid and the dark list */
+  .models { max-width: 1180px; margin: 6vh auto 0; padding: 0 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--ink); }
+  .model { padding: 26px 22px 30px 0; border-right: 1px solid var(--hair); margin-right: 22px; }
+  .model:last-child { border-right: 0; margin-right: 0; }
+  .model .tag { font-family: var(--f-mono, ui-monospace, monospace); font-size: 11px; letter-spacing: .12em; color: var(--mute); text-transform: uppercase; }
+  .model .nm { margin-top: 10px; font-size: clamp(30px, 3.2vw, 46px); font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
+  .model .full { margin-top: 6px; font-size: 14px; color: var(--mute); }
+  .model .how { margin-top: 18px; font-size: 15px; line-height: 1.5; color: var(--ink-2); min-height: 4.5em; }
+  .model .err { margin-top: 22px; font-size: clamp(40px, 4.4vw, 64px); font-weight: 600; letter-spacing: -0.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .model .err small { display: block; margin-top: 8px; font-size: 11px; font-weight: 400; letter-spacing: .1em; color: var(--mute); text-transform: uppercase; font-family: var(--f-mono, ui-monospace, monospace); }
+  .models-note { max-width: 1180px; margin: 14px auto 0; padding: 0 24px; font-size: 13px; color: var(--mute); }
+  .rivals { max-width: 980px; margin: 6vh auto 0; padding: 0 24px; list-style: none; border-top: 1px solid rgba(255,255,255,.22); }
+  .rivals li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,.12); font-size: 17px; }
+  .rivals li span { font-family: var(--f-mono, ui-monospace, monospace); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .55; }
+  .rivals li.win span { opacity: 1; color: #8fd0a3; }
+  @media (max-width: 900px) { .models { grid-template-columns: repeat(2, minmax(0, 1fr)); } .model:nth-child(2) { border-right: 0; margin-right: 0; } .model:nth-child(-n+2) { border-bottom: 1px solid var(--hair); } }
+  @media (max-width: 560px) { .models { grid-template-columns: 1fr; } .model { border-right: 0; margin-right: 0; border-bottom: 1px solid var(--hair); } }
+
+  .hero .visit { display: inline-flex; align-items: baseline; gap: 8px; margin-top: 32px; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); border-bottom: 1px solid var(--hair); padding-bottom: 6px; opacity: 0; animation: fadeIn 900ms 1500ms cubic-bezier(.2,.7,.2,1) forwards; transition: border-color .22s ease; }
+  .hero .visit:hover { border-color: var(--ink); }
+  .hero .visit .ar { display: inline-block; transition: transform .28s cubic-bezier(.22,.61,.36,1); }
+  .hero .visit:hover .ar { transform: translate(3px, -2px); }
+
+  /* FILM — the 48-second piece, set on the page like a plate */
+  .film { max-width: 1440px; margin: 2vh auto 0; padding: 0 24px; }
+  .film .frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 16px; background: #F1EFEA;
+    box-shadow: 0 0 0 1px rgba(18,18,18,.06), 0 40px 90px -50px rgba(0,0,0,.35); }
+  .film video { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .film .cap { display: flex; justify-content: space-between; margin-top: 14px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+  /* 3rdmind: the four steps of a round */
+  .steps4 { max-width: 1180px; margin: 6vh auto 0; padding: 0 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
+  .step4 { padding: 26px 22px 30px 0; border-right: 1px solid var(--hair); margin-right: 22px; }
+  .step4:last-child { border-right: 0; margin-right: 0; }
+  .step4 .tag { font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; color: var(--mute); text-transform: uppercase; }
+  .step4 .nm { margin-top: 10px; font-size: clamp(26px, 2.6vw, 38px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; }
+  .step4 .how { margin-top: 16px; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+  .policies { max-width: 1180px; margin: 4vh auto 0; padding: 0 24px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .policies span { font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--hair); color: var(--ink-2); }
+  .policies span.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .steps4.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .steps4.g3 .step4:nth-child(3n) { border-right: 0; margin-right: 0; }
+  .steps4.g3 .step4:nth-child(-n+3) { border-bottom: 1px solid var(--hair); }
+  .dark .steps4 { border-top-color: var(--dark-text); }
+  .dark .step4 { border-color: var(--dark-hair); }
+  .dark .step4 .how { color: var(--dark-mute); }
+  .loopback { max-width: 1180px; margin: 4vh auto 0; padding: 18px 24px; display: flex; gap: 14px; align-items: baseline; font-size: 17px; line-height: 1.5; color: var(--ink-2); }
+  .loopback .ar { font-size: 22px; color: #1f8a4c; }
+  .loopback b { color: var(--ink); font-weight: 600; }
+  .checks { max-width: 1000px; margin: 5vh auto 0; padding: 0 24px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .checks span { font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; padding: 9px 14px; border-radius: 8px; background: #e9f4ee; color: #1f6b3d; }
+  .checks span.own { background: var(--ink); color: #fff; }
+  .checks.dark-chips span { background: #1c1c1e; color: var(--dark-text); }
+  .gate { max-width: 980px; margin: 6vh auto 0; padding: 0 24px; border-top: 1px solid var(--ink); }
+  .gate .gr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--hair); font-size: 17px; align-items: baseline; }
+  .gate .gr b { font-weight: 500; }
+  .gate .gr span { font-family: var(--f-mono); font-size: 13px; letter-spacing: .04em; color: var(--ink-2); text-align: right; }
+  .levels { max-width: 980px; margin: 4vh auto 0; padding: 0 24px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .levels span { font-size: 15px; font-weight: 600; padding: 8px 16px; border-radius: 999px; }
+  .levels .ok { background: #e4f3ea; color: #1f8a4c; } .levels .mid { background: #f6eedf; color: #a15f00; } .levels .bad { background: #f8e6e4; color: #c4453a; }
+  @media (max-width: 900px) { .steps4.g3 { grid-template-columns: 1fr 1fr; } .steps4.g3 .step4 { border-right: 1px solid var(--hair); margin-right: 22px; } .steps4.g3 .step4:nth-child(2n) { border-right: 0; margin-right: 0; } }
+  @media (max-width: 560px) { .steps4.g3 { grid-template-columns: 1fr; } .steps4.g3 .step4 { border-right: 0; margin-right: 0; border-bottom: 1px solid var(--hair); } .gate .gr { grid-template-columns: 1fr; gap: 6px; } .gate .gr span { text-align: left; } }
+  .dark .rivals li span { opacity: .7; }
+  .dark .chapter-media.wide .frame { background: #111; }
+  @media (max-width: 900px) { .steps4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .step4:nth-child(2) { border-right: 0; margin-right: 0; } .step4:nth-child(-n+2) { border-bottom: 1px solid var(--hair); } }
+  @media (max-width: 560px) { .steps4 { grid-template-columns: 1fr; } .step4 { border-right: 0; margin-right: 0; border-bottom: 1px solid var(--hair); } }
+</style>
+<script>/* language before first paint: the visitor's choice, else the browser's preference */try{var s=localStorage.getItem("lang"),p=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""]).filter(function(l){return /^(zh|en)\b/i.test(l)})[0]||"";document.documentElement.lang=(s==="zh"||s==="en")?s:(/^zh/i.test(p)?"zh":"en");}catch(e){}</script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav reveal in">
+  <div class="left">
+    <a class="back" href="./index.html"><span class="ar">←</span><span data-i18n="back">INDEX</span></a>
+    <span class="crumb"><span data-i18n="crumb_sel">AI WORK</span> / <span class="cur" data-i18n="crumb_cur">3rdmind</span></span>
+  </div>
+  <div class="right">
+    <span class="clock" id="clock">00:00:00 CST</span>
+    <span data-i18n="of">14 / 14</span>
+    <button class="lang-toggle" id="lang">
+      <span id="lang-en" class="on">EN</span>
+      <span class="sep">/</span>
+      <span id="lang-zh" class="off">中</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="hero">
+  <div class="label" data-i18n="hero_label">3RDMIND · AGENT RESEARCH STUDIO · 2026</div>
+  <h1 id="hero-h1" data-i18n-html="hero_h1">From one sentence <span class="mute">to a strategy that holds up.</span></h1>
+  <p class="sub" data-i18n="hero_sub">A local studio for quant research. You give a direction in plain words; agents form hypotheses, write the code, train models, and every result is judged by rules before it becomes a strategy.</p>
+  <div><a class="visit" href="https://github.com/mailbobg/3rdmind" target="_blank" rel="noopener noreferrer"><span data-i18n="hero_visit">VIEW THE SOURCE — github.com/mailbobg/3rdmind</span><span class="ar">↗</span></a></div>
+</header>
+
+<!-- FILM -->
+<section class="film reveal" aria-label="Film">
+  <div class="frame">
+    <video id="tm-film" muted loop playsinline webkit-playsinline x5-playsinline preload="none"
+      poster="./3rdmind/film-poster.webp"
+      data-src-en="./3rdmind/film.mp4" data-src-zh="./3rdmind/film-zh.mp4"
+      data-poster-en="./3rdmind/film-poster.webp" data-poster-zh="./3rdmind/film-poster-zh.webp"></video>
+  </div>
+  <div class="cap"><span data-i18n="film_cap">FILM · 60 S · NO SOUND</span><span data-i18n="film_note">Interface recreated · examples and curves illustrative</span></div>
+</section>
+
+<!-- PART I · MAIN LINE -->
+<section>
+  <div class="chapter reveal">
+    <div class="eyebrow" data-i18n="ml_eye">PART I · THE MAIN LINE</div>
+    <h2 data-i18n-html="ml_h">One loop, <span class="mute">closed.</span></h2>
+    <p class="lede" data-i18n="ml_lede">Six stages, one direction of travel, and a way back: whatever fails on the way returns as the reason for the next hypothesis.</p>
+  </div>
+  <div class="steps4 g3">
+    <div class="step4 reveal"><div class="tag">01</div><div class="nm" data-i18n="ml1">Direction in plain words</div><p class="how" data-i18n="ml1d">A sentence about what to look for, a research report, a paper, or a saved strategy to build on.</p></div>
+    <div class="step4 reveal"><div class="tag">02</div><div class="nm" data-i18n="ml2">Research hypothesis</div><p class="how" data-i18n="ml2d">The agent proposes one, already told what the sample can prove and what has been tried.</p></div>
+    <div class="step4 reveal"><div class="tag">03</div><div class="nm" data-i18n="ml3">Factor mining · model training</div><p class="how" data-i18n="ml3d">The hypothesis becomes executable factor and model code, run on real market data.</p></div>
+    <div class="step4 reveal"><div class="tag">04</div><div class="nm" data-i18n="ml4">Deterministic verdict</div><p class="how" data-i18n="ml4d">Rules, not the LLM, decide which factors pass, and say why the others do not.</p></div>
+    <div class="step4 reveal"><div class="tag">05</div><div class="nm" data-i18n="ml5">Portfolio backtest</div><p class="how" data-i18n="ml5d">Passing parts are combined, neutralised and tested walk-forward with real fills.</p></div>
+    <div class="step4 reveal"><div class="tag">06</div><div class="nm" data-i18n="ml6">Strategy, tracked</div><p class="how" data-i18n="ml6d">Saved with its evidence, updated on new data, exported as the next day's book.</p></div>
+  </div>
+  <div class="loopback reveal"><span class="ar">↺</span><span data-i18n-html="ml_back"><b>Reverse review.</b> Verdict reasons and a reflection memo flow back into stage 02, and a strategy can seed a new research run.</span></div>
+  <div class="chapter-media wide reveal">
+    <div class="frame"><img data-img-en="./3rdmind/research.webp" data-img-zh="./3rdmind/research-zh.webp" src="./3rdmind/research.webp" alt="AI Research: an experiment expanded into its rounds, with the selected round's hypothesis, agent feedback and run summary" loading="lazy" decoding="async"></div>
+  </div>
+</section>
+
+<!-- PART II · CORE 01 -->
+<section class="dark">
+  <div class="chapter reveal">
+    <div class="eyebrow" data-i18n="c1_eye">PART II · CORE 01 · HOW HYPOTHESES FORM</div>
+    <h2 data-i18n-html="c1_h">The agent starts <span class="mute">with a memory.</span></h2>
+    <p class="lede" data-i18n="c1_lede">Before the first hypothesis, the studio attaches a research memory to your direction, computed from everything it has already judged.</p>
+  </div>
+  <ul class="rivals reveal">
+    <li><b data-i18n="c1r1" style="font-weight:500">Statistical power: t = ICIR × √(days ÷ horizon) gives the |Rank IC| each holding period needs in this sample</b><span data-i18n="c1r1s">Per universe</span></li>
+    <li><b data-i18n="c1r2" style="font-weight:500">Horizons that need more than OHLCV factors reach (|Rank IC| 0.04) are named before any round is spent</b><span data-i18n="c1r2s">Ruled out</span></li>
+    <li><b data-i18n="c1r3" style="font-weight:500">Tested-mechanism map: every factor judged so far, on every market, with its verdict</b><span data-i18n="c1r3s">Cross-market</span></li>
+    <li><b data-i18n="c1r4" style="font-weight:500">Campaign statistics: pass, duplicate and noise rates, and re-proposals of the same idea</b><span data-i18n="c1r4s">This run</span></li>
+    <li class="win"><b data-i18n="c1r5" style="font-weight:500">Around a strategy: its members become base features and the agent must find low-correlation increments</b><span data-i18n="c1r5s">Increments only</span></li>
+  </ul>
+  <div class="chapter-cap reveal"><p data-i18n="c1_p1">Directions can also come from research-report PDFs, whose factors are extracted and implemented, and from papers, whose models are turned into code. The last direction used on a universe is offered again for the next run.</p></div>
+</section>
+
+<!-- CORE 02 -->
+<section>
+  <div class="chapter reveal">
+    <div class="eyebrow" data-i18n="c2_eye">CORE 02 · FROM WORDS TO EXECUTABLE CODE</div>
+    <h2 data-i18n-html="c2_h">Described in words, <span class="mute">shipped as code that runs.</span></h2>
+    <p class="lede" data-i18n="c2_lede">Each hypothesis is split into tasks with a name, a description and a formula. An evolving coder turns every task into a factor.py or model code, runs it, checks it, and repairs it until it passes.</p>
+  </div>
+  <div class="checks reveal">
+    <span data-i18n="ck1">executes</span><span data-i18n="ck2">no inf</span><span data-i18n="ck3">single column</span><span class="own" data-i18n="ck4">coverage · rule-based</span><span data-i18n="ck5">output format</span><span data-i18n="ck6">daily index</span><span data-i18n="ck7">row count</span><span data-i18n="ck8">missing values</span><span data-i18n="ck9">constant ratio</span><span data-i18n="ck10">final review</span>
+  </div>
+  <div class="steps4 g3" style="margin-top:5vh">
+    <div class="step4 reveal"><div class="tag" data-i18n="kb_t">ON FAILURE · 1</div><div class="nm" data-i18n="kb1">This task's failed trace</div><p class="how" data-i18n="kb1d">The previous attempt and exactly which check it failed.</p></div>
+    <div class="step4 reveal"><div class="tag" data-i18n="kb_t2">ON FAILURE · 2</div><div class="nm" data-i18n="kb2">Similar tasks that passed</div><p class="how" data-i18n="kb2d">Working implementations of related factors, retrieved from the knowledge base.</p></div>
+    <div class="step4 reveal"><div class="tag" data-i18n="kb_t3">ON FAILURE · 3</div><div class="nm" data-i18n="kb3">Similar errors and their fixes</div><p class="how" data-i18n="kb3d">Pairs of broken and repaired code for the same kind of error.</p></div>
+  </div>
+  <div class="chapter-cap reveal"><p data-i18n="c2_p1">Up to ten evolving rounds per task; code that passes goes back into the knowledge base for the next run. The coverage check was added so a window longer than the data, or a near-constant output, is caught by rule before any LLM reads the code.</p></div>
+</section>
+
+<!-- CORE 03 -->
+<section class="dark">
+  <div class="chapter reveal">
+    <div class="eyebrow" data-i18n="c3_eye">CORE 03 · FACTOR MINING & OWN MODELS</div>
+    <h2 data-i18n-html="c3_h">More data, own models, <span class="mute">matched tests.</span></h2>
+    <p class="lede" data-i18n="c3_lede">Five research scenarios share one pipeline. Factors read point-in-time fields well beyond prices; models are designed, coded and trained by the agent.</p>
+  </div>
+  <ul class="rivals reveal">
+    <li><b data-i18n="sc1" style="font-weight:500">Factor R&amp;D: hypothesis → factor.py → Qlib evaluation → feedback</b><span data-i18n="sc1s">Iterates</span></li>
+    <li><b data-i18n="sc2" style="font-weight:500">Model R&amp;D: architecture, loss and training proposed; PyTorch code trained in Qlib</b><span data-i18n="sc2s">pred.pkl → signal</span></li>
+    <li><b data-i18n="sc3" style="font-weight:500">Factor × model: the agent decides each round which side to change</b><span data-i18n="sc3s">Joint loop</span></li>
+    <li><b data-i18n="sc4" style="font-weight:500">Research reports: factors extracted from PDFs and implemented</b><span data-i18n="sc4s">One pass</span></li>
+    <li><b data-i18n="sc5" style="font-weight:500">Papers: model structure and training details turned into code</b><span data-i18n="sc5s">PDF or link</span></li>
+  </ul>
+  <div class="checks dark-chips reveal" style="margin-top:6vh">
+    <span data-i18n="f1">money flow by order size</span><span data-i18n="f2">margin</span><span data-i18n="f3">chips</span><span data-i18n="f4">valuation</span><span data-i18n="f5">report-dated financials</span><span data-i18n="f6">unlocks</span><span data-i18n="f7">top-list</span><span data-i18n="f8">insider buys</span><span data-i18n="f9">buybacks</span><span data-i18n="f10">index adds</span>
+  </div>
+  <div class="chapter-cap reveal"><p data-i18n="c3_p1">Candidates are compared to the baseline on one frozen, hash-checked data snapshot over three seeds. If the two configurations differ anywhere but the factors, the round cannot advance, whatever the LLM's feedback says.</p></div>
+  <div class="chapter-media wide reveal">
+    <div class="frame"><img data-img-en="./3rdmind/factors.webp" data-img-zh="./3rdmind/factors-zh.webp" src="./3rdmind/factors.webp" alt="Factor Library: a factor's formula, the agent's reasoning, coverage and single-factor analysis" loading="lazy" decoding="async"></div>
+  </div>
+</section>
+
+<!-- CORE 04 -->
+<section>
+  <div class="chapter reveal">
+    <div class="eyebrow" data-i18n="c4_eye">CORE 04 · THE VERDICT</div>
+    <h2 data-i18n-html="c4_h">Judged by rules, <span class="mute">not by the LLM.</span></h2>
+    <p class="lede" data-i18n="c4_lede">Every factor a round produces is judged deterministically, and the verdict replaces the agent's own accept or reject.</p>
+  </div>
+  <div class="gate reveal">
+    <div class="gr"><b data-i18n="g1">Size-neutral Rank IC t, by horizon</b><span>1d ≥ 3.0 · 5d ≥ 2.5 · 10d/20d ≥ 2.0</span></div>
+    <div class="gr"><b data-i18n="g2">Signal strength</b><span>|Rank IC| ≥ 0.02</span></div>
+    <div class="gr"><b data-i18n="g3">Not a copy</b><span data-i18n="g3v">rank correlation with the library</span></div>
+    <div class="gr"><b data-i18n="g4">Replicates</b><span data-i18n="g4v">same sign on a second universe</span></div>
+    <div class="gr"><b data-i18n="g5">Builds a book</b><span data-i18n="g5v">own equal-weight book beats the universe, t ≥ 2, ≤ 70% from the best 3 periods</span></div>
+  </div>
+  <div class="levels reveal">
+    <span class="ok" data-i18n="lv1">Pass</span><span class="mid" data-i18n="lv2">Weak</span><span class="bad" data-i18n="lv3">Noise</span><span class="bad" data-i18n="lv4">Duplicate</span><span class="bad" data-i18n="lv5">Unreplicated</span><span class="mid" data-i18n="lv6">Signal, no contribution</span>
+  </div>
+  <div class="chapter-cap reveal"><p data-i18n="c4_p1">The reasons are written into the round's feedback, so the next hypothesis starts from them. A factor with a fine IC but no book of its own is kept as information, not used as a part.</p></div>
+</section>
+
+<!-- CORE 05 -->
+<section class="dark">
+  <div class="chapter reveal">
+    <div class="eyebrow" data-i18n="c5_eye">CORE 05 · PORTFOLIO BACKTEST</div>
+    <h2 data-i18n-html="c5_h">Combined, then tested <span class="mute">as it would trade.</span></h2>
+    <p class="lede" data-i18n="c5_lede">The backtest engine is part of the product, and its source can be read on the page.</p>
+  </div>
+  <div class="steps4 dark-steps">
+    <div class="step4 reveal"><div class="tag">01</div><div class="nm" data-i18n="bt1">LightGBM blend</div><p class="how" data-i18n="bt1d">Every factor above the weak bar is a part. Train, validation and test windows must come in order, or the run is refused.</p></div>
+    <div class="step4 reveal"><div class="tag">02</div><div class="nm" data-i18n="bt2">Walk-forward</div><p class="how" data-i18n="bt2d">63-day folds; each re-picks its parts on the prior 252 days by their own book, then the folds join into one account.</p></div>
+    <div class="step4 reveal"><div class="tag">03</div><div class="nm" data-i18n="bt3">Neutralised</div><p class="how" data-i18n="bt3d">Score purged of size, or size and industry; only the universe's members as of each day are held.</p></div>
+    <div class="step4 reveal"><div class="tag">04</div><div class="nm" data-i18n="bt4">Real fills</div><p class="how" data-i18n="bt4d">Whole lots, limit-up and limit-down days, fees and a capital floor; buys in score order when cash runs short.</p></div>
+  </div>
+  <div class="chapter-cap reveal"><p data-i18n="c5_p1">Diagnosis backtests every signal alone and the portfolio without it. Search picks on the first two thirds and reports on the held-out third. A saved strategy is updated on new data, exports the next day's book, and is tracked weekly against exit rules fixed in advance.</p></div>
+  <div class="chapter-media wide reveal">
+    <div class="frame"><img data-img-en="./3rdmind/backtest.webp" data-img-zh="./3rdmind/backtest-zh.webp" src="./3rdmind/backtest.webp" alt="Portfolio Backtest: signal basket, net metrics, equity and drawdown against the benchmark, per-signal diagnosis" loading="lazy" decoding="async"></div>
+  </div>
+</section>
+
+<!-- CORE 06 -->
+<section>
+  <div class="chapter reveal">
+    <div class="eyebrow" data-i18n="c6_eye">CORE 06 · REVERSE REVIEW</div>
+    <h2 data-i18n-html="c6_h">Failures become <span class="mute">the next direction.</span></h2>
+    <p class="lede" data-i18n="c6_lede">On the verdicts so far, an LLM acting as the campaign's reviewer writes a reflection memo in three parts.</p>
+  </div>
+  <div class="steps4 g3">
+    <div class="step4 reveal"><div class="tag" data-i18n="rv1t">OBSERVE</div><div class="nm" data-i18n="rv1">What failed, what worked</div><p class="how" data-i18n="rv1d">Which mechanism families are exhausted, which produced, and which mistake the agent keeps repeating.</p></div>
+    <div class="step4 reveal"><div class="tag" data-i18n="rv2t">REFLECT</div><div class="nm" data-i18n="rv2">Why</div><p class="how" data-i18n="rv2d">Data, market, horizon or implementation, stated specifically.</p></div>
+    <div class="step4 reveal"><div class="tag" data-i18n="rv3t">DIRECT</div><div class="nm" data-i18n="rv3">Where next, where never</div><p class="how" data-i18n="rv3d">Concrete mechanisms and horizons to try next, and directions not to touch again.</p></div>
+  </div>
+  <div class="levels reveal" style="margin-top:5vh">
+    <span class="bad" data-i18n="cn1">✕ cite backtest returns</span><span class="bad" data-i18n="cn2">✕ suggest a lower bar</span><span class="bad" data-i18n="cn3">✕ propose same-family variants</span>
+  </div>
+  <div class="chapter-cap reveal"><p data-i18n="c6_p1">The memo can only steer the next hypotheses. It never touches the thresholds, and it is recorded with the run so the next one inherits it.</p></div>
+</section>
+
+<!-- STATS -->
+<section class="stats reveal">
+  <div class="eyebrow" data-i18n="stats_eye">BY THE NUMBERS</div>
+  <h2 data-i18n-html="stats_h">Five ways in, <span class="mute">ten checks on the code, no LLM in the verdict.</span></h2>
+  <div class="stat-row">
+    <div class="stat"><div class="num">5</div><div class="lbl" data-i18n="s1_lbl">RESEARCH SCENARIOS</div></div>
+    <div class="stat"><div class="num">10</div><div class="lbl" data-i18n="s2_lbl">CHECKS ON EVERY ATTEMPT</div></div>
+    <div class="stat"><div class="num">0</div><div class="lbl" data-i18n="s3_lbl">LLM CALLS IN THE VERDICT</div></div>
+  </div>
+</section>
+
+<!-- META STRIP -->
+<div class="meta-strip">
+  <div class="grid reveal">
+    <div><div class="k" data-i18n="m_role">ROLE</div><div class="v" data-i18n="m_role_v">LEAD · PRODUCT &amp; ENGINEERING</div></div>
+    <div><div class="k" data-i18n="m_team">TEAM</div><div class="v" data-i18n="m_team_v">SOLO · AI-ASSISTED</div></div>
+    <div><div class="k" data-i18n="m_domain">DOMAIN</div><div class="v" data-i18n="m_domain_v">QUANT RESEARCH · AGENTS</div></div>
+    <div><div class="k" data-i18n="m_status">STATUS</div><div class="v" data-i18n-html="m_status_v">OPEN SOURCE · <a href="https://github.com/mailbobg/3rdmind" target="_blank" rel="noopener">GitHub ↗</a></div></div>
+  </div>
+</div>
+
+<!-- REFLECTION -->
+<section class="reflect reveal">
+  <p class="body" data-i18n-html="ref_body">The agent is allowed to be wrong as often as it likes. <span class="mute">What it is not allowed to do is decide that it was right. That decision belongs to rules that can be read, rerun and checked.</span></p>
+</section>
+
+<!-- NEXT -->
+<div class="next-band">
+  <a class="next reveal" href="./crm-agent.html">
+    <div>
+      <div class="label" data-i18n="next_label">NEXT — 01 / 14</div>
+      <div class="title" data-i18n="next_title">ERP/CRM Agent</div>
+    </div>
+    <div class="arr">↗</div>
+  </a>
+</div>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div data-i18n="foot_copy">© 2026 — All work shown by permission.</div>
+  <div class="right">
+    <a href="mailto:wangbo77@hotmail.com">EMAIL</a>
+    <a href="https://www.linkedin.com/in/imbob/" target="_blank" rel="me noopener noreferrer">LINKEDIN</a>
+    <a href="https://github.com/mailbobg" target="_blank" rel="me noopener noreferrer">GITHUB</a>
+  </div>
+</footer>
+
+<script>
+  /* i18n */
+  const I18N = {
+    en: {
+      back: "INDEX", crumb_sel: "AI WORK", crumb_cur: "3rdmind", of: "14 / 14",
+      hero_label: "3RDMIND · AGENT RESEARCH STUDIO · 2026",
+      hero_h1: "From one sentence <span class='mute'>to a strategy that holds up.</span>",
+      hero_sub: "A local studio for quant research. You give a direction in plain words; agents form hypotheses, write the code, train models, and every result is judged by rules before it becomes a strategy.",
+      hero_visit: "VIEW THE SOURCE — github.com/mailbobg/3rdmind",
+      film_cap: "FILM · 60 S · NO SOUND", film_note: "Interface recreated · examples and curves illustrative",
+      ml_eye: "PART I · THE MAIN LINE", ml_h: "One loop, <span class='mute'>closed.</span>",
+      ml_lede: "Six stages, one direction of travel, and a way back: whatever fails on the way returns as the reason for the next hypothesis.",
+      ml1: "Direction in plain words", ml1d: "A sentence about what to look for, a research report, a paper, or a saved strategy to build on.",
+      ml2: "Research hypothesis", ml2d: "The agent proposes one, already told what the sample can prove and what has been tried.",
+      ml3: "Factor mining · model training", ml3d: "The hypothesis becomes executable factor and model code, run on real market data.",
+      ml4: "Deterministic verdict", ml4d: "Rules, not the LLM, decide which factors pass, and say why the others do not.",
+      ml5: "Portfolio backtest", ml5d: "Passing parts are combined, neutralised and tested walk-forward with real fills.",
+      ml6: "Strategy, tracked", ml6d: "Saved with its evidence, updated on new data, exported as the next day's book.",
+      ml_back: "<b>Reverse review.</b> Verdict reasons and a reflection memo flow back into stage 02, and a strategy can seed a new research run.",
+      c1_eye: "PART II · CORE 01 · HOW HYPOTHESES FORM", c1_h: "The agent starts <span class='mute'>with a memory.</span>",
+      c1_lede: "Before the first hypothesis, the studio attaches a research memory to your direction, computed from everything it has already judged.",
+      c1r1: "Statistical power: t = ICIR × √(days ÷ horizon) gives the |Rank IC| each holding period needs in this sample", c1r1s: "Per universe",
+      c1r2: "Horizons that need more than OHLCV factors reach (|Rank IC| 0.04) are named before any round is spent", c1r2s: "Ruled out",
+      c1r3: "Tested-mechanism map: every factor judged so far, on every market, with its verdict", c1r3s: "Cross-market",
+      c1r4: "Campaign statistics: pass, duplicate and noise rates, and re-proposals of the same idea", c1r4s: "This run",
+      c1r5: "Around a strategy: its members become base features and the agent must find low-correlation increments", c1r5s: "Increments only",
+      c1_p1: "Directions can also come from research-report PDFs, whose factors are extracted and implemented, and from papers, whose models are turned into code. The last direction used on a universe is offered again for the next run.",
+      c2_eye: "CORE 02 · FROM WORDS TO EXECUTABLE CODE", c2_h: "Described in words, <span class='mute'>shipped as code that runs.</span>",
+      c2_lede: "Each hypothesis is split into tasks with a name, a description and a formula. An evolving coder turns every task into a factor.py or model code, runs it, checks it, and repairs it until it passes.",
+      ck1: "executes", ck2: "no inf", ck3: "single column", ck4: "coverage · rule-based", ck5: "output format", ck6: "daily index", ck7: "row count", ck8: "missing values", ck9: "constant ratio", ck10: "final review",
+      kb_t: "ON FAILURE · 1", kb_t2: "ON FAILURE · 2", kb_t3: "ON FAILURE · 3",
+      kb1: "This task's failed trace", kb1d: "The previous attempt and exactly which check it failed.",
+      kb2: "Similar tasks that passed", kb2d: "Working implementations of related factors, retrieved from the knowledge base.",
+      kb3: "Similar errors and their fixes", kb3d: "Pairs of broken and repaired code for the same kind of error.",
+      c2_p1: "Up to ten evolving rounds per task; code that passes goes back into the knowledge base for the next run. The coverage check was added so a window longer than the data, or a near-constant output, is caught by rule before any LLM reads the code.",
+      c3_eye: "CORE 03 · FACTOR MINING & OWN MODELS", c3_h: "More data, own models, <span class='mute'>matched tests.</span>",
+      c3_lede: "Five research scenarios share one pipeline. Factors read point-in-time fields well beyond prices; models are designed, coded and trained by the agent.",
+      sc1: "Factor R&D: hypothesis → factor.py → Qlib evaluation → feedback", sc1s: "Iterates",
+      sc2: "Model R&D: architecture, loss and training proposed; PyTorch code trained in Qlib", sc2s: "pred.pkl → signal",
+      sc3: "Factor × model: the agent decides each round which side to change", sc3s: "Joint loop",
+      sc4: "Research reports: factors extracted from PDFs and implemented", sc4s: "One pass",
+      sc5: "Papers: model structure and training details turned into code", sc5s: "PDF or link",
+      f1: "money flow by order size", f2: "margin", f3: "chips", f4: "valuation", f5: "report-dated financials", f6: "unlocks", f7: "top-list", f8: "insider buys", f9: "buybacks", f10: "index adds",
+      c3_p1: "Candidates are compared to the baseline on one frozen, hash-checked data snapshot over three seeds. If the two configurations differ anywhere but the factors, the round cannot advance, whatever the LLM's feedback says.",
+      c4_eye: "CORE 04 · THE VERDICT", c4_h: "Judged by rules, <span class='mute'>not by the LLM.</span>",
+      c4_lede: "Every factor a round produces is judged deterministically, and the verdict replaces the agent's own accept or reject.",
+      g1: "Size-neutral Rank IC t, by horizon", g2: "Signal strength", g3: "Not a copy", g3v: "rank correlation with the library", g4: "Replicates", g4v: "same sign on a second universe", g5: "Builds a book", g5v: "own equal-weight book beats the universe, t ≥ 2, ≤ 70% from the best 3 periods",
+      lv1: "Pass", lv2: "Weak", lv3: "Noise", lv4: "Duplicate", lv5: "Unreplicated", lv6: "Signal, no contribution",
+      c4_p1: "The reasons are written into the round's feedback, so the next hypothesis starts from them. A factor with a fine IC but no book of its own is kept as information, not used as a part.",
+      c5_eye: "CORE 05 · PORTFOLIO BACKTEST", c5_h: "Combined, then tested <span class='mute'>as it would trade.</span>",
+      c5_lede: "The backtest engine is part of the product, and its source can be read on the page.",
+      bt1: "LightGBM blend", bt1d: "Every factor above the weak bar is a part. Train, validation and test windows must come in order, or the run is refused.",
+      bt2: "Walk-forward", bt2d: "63-day folds; each re-picks its parts on the prior 252 days by their own book, then the folds join into one account.",
+      bt3: "Neutralised", bt3d: "Score purged of size, or size and industry; only the universe's members as of each day are held.",
+      bt4: "Real fills", bt4d: "Whole lots, limit-up and limit-down days, fees and a capital floor; buys in score order when cash runs short.",
+      c5_p1: "Diagnosis backtests every signal alone and the portfolio without it. Search picks on the first two thirds and reports on the held-out third. A saved strategy is updated on new data, exports the next day's book, and is tracked weekly against exit rules fixed in advance.",
+      c6_eye: "CORE 06 · REVERSE REVIEW", c6_h: "Failures become <span class='mute'>the next direction.</span>",
+      c6_lede: "On the verdicts so far, an LLM acting as the campaign's reviewer writes a reflection memo in three parts.",
+      rv1t: "OBSERVE", rv1: "What failed, what worked", rv1d: "Which mechanism families are exhausted, which produced, and which mistake the agent keeps repeating.",
+      rv2t: "REFLECT", rv2: "Why", rv2d: "Data, market, horizon or implementation, stated specifically.",
+      rv3t: "DIRECT", rv3: "Where next, where never", rv3d: "Concrete mechanisms and horizons to try next, and directions not to touch again.",
+      cn1: "✕ cite backtest returns", cn2: "✕ suggest a lower bar", cn3: "✕ propose same-family variants",
+      c6_p1: "The memo can only steer the next hypotheses. It never touches the thresholds, and it is recorded with the run so the next one inherits it.",
+      stats_eye: "BY THE NUMBERS", stats_h: "Five ways in, <span class='mute'>ten checks on the code, no LLM in the verdict.</span>",
+      s1_lbl: "RESEARCH SCENARIOS", s2_lbl: "CHECKS ON EVERY ATTEMPT", s3_lbl: "LLM CALLS IN THE VERDICT",
+      m_role: "ROLE", m_role_v: "LEAD · PRODUCT & ENGINEERING", m_team: "TEAM", m_team_v: "SOLO · AI-ASSISTED",
+      m_domain: "DOMAIN", m_domain_v: "QUANT RESEARCH · AGENTS",
+      m_status: "STATUS", m_status_v: "OPEN SOURCE · <a href='https://github.com/mailbobg/3rdmind' target='_blank' rel='noopener'>GitHub ↗</a>",
+      ref_body: "The agent is allowed to be wrong as often as it likes. <span class='mute'>What it is not allowed to do is decide that it was right. That decision belongs to rules that can be read, rerun and checked.</span>",
+      next_label: "NEXT — 01 / 14", next_title: "ERP/CRM Agent",
+      foot_copy: "© 2026 — All work shown by permission.",
+    },
+    zh: {
+      back: "返回索引", crumb_sel: "AI 作品", crumb_cur: "3rdmind", of: "14 / 14",
+      hero_label: "3RDMIND · 量化研究 AGENT 工作台 · 2026",
+      hero_h1: "从一句话，<span class='mute'>到一条站得住的策略。</span>",
+      hero_sub: "本地运行的量化研究工作台。你用一句话给出方向；Agent 提出假设、写代码、训练模型，每个结果都要先过规则判决，才能成为策略。",
+      hero_visit: "查看源码 — github.com/mailbobg/3rdmind",
+      film_cap: "影片 · 60 秒 · 无声", film_note: "界面为重绘 · 示例与曲线为示意",
+      ml_eye: "第一部分 · 主线", ml_h: "一个闭环，<span class='mute'>走到底。</span>",
+      ml_lede: "六个环节，一个方向，还有一条回路：路上失败的东西，会变成下一个假设的理由。",
+      ml1: "自然语言方向", ml1d: "一句话说想找什么；也可以是一份研报、一篇论文，或者一条已保存的策略。",
+      ml2: "研究假设", ml2d: "Agent 提出假设之前，已经知道这段样本能证明什么、哪些东西试过了。",
+      ml3: "因子挖掘 · 模型训练", ml3d: "假设变成能执行的因子和模型代码，在真实行情上运行。",
+      ml4: "确定性验收", ml4d: "由规则而不是 LLM 决定哪些因子通过，并说清其余的为什么不通过。",
+      ml5: "组合回测", ml5d: "通过的零件被组合、中性化，按前向滚动和真实成交回测。",
+      ml6: "策略持续跟踪", ml6d: "连同证据一起保存，在新数据上更新，导出下一交易日持仓。",
+      ml_back: "<b>反向检讨。</b>验收理由和反思备忘录回到第 02 步；策略本身也能发起新一轮研究。",
+      c1_eye: "第二部分 · 核心技术 01 · 假设怎么形成", c1_h: "Agent 带着<span class='mute'>研究记忆出发。</span>",
+      c1_lede: "第一个假设之前，工作台就把研究记忆附在你的方向后面，内容来自它判过的一切。",
+      c1r1: "统计功效：t = ICIR × √(天数 ÷ 持有期)，算出这段样本里每个持有期需要多大的 |Rank IC|", c1r1s: "按股票池",
+      c1r2: "需要的 |Rank IC| 超过 OHLCV 因子可达的 0.04，这个持有期在花任何一轮之前就被点名", c1r2s: "直接排除",
+      c1r3: "已检验机制地图：所有市场上判过的每个因子和结论", c1r3s: "跨市场",
+      c1r4: "研究统计：通过、重复、噪声的比例，以及同一想法被反复提出的次数", c1r4s: "本次运行",
+      c1r5: "围绕策略研究：成员因子作为基础特征，Agent 只能找低相关的增量信号", c1r5s: "只找增量",
+      c1_p1: "方向也可以来自研报 PDF（抽出其中的因子并实现）和论文（把模型实现成代码）。同一个股票池上一次用过的方向，下次会自动带出。",
+      c2_eye: "核心技术 02 · 策略生成可执行代码", c2_h: "用话描述，<span class='mute'>落成能跑的代码。</span>",
+      c2_lede: "每个假设被拆成带名称、描述和公式的任务。演化式编码器把每个任务写成 factor.py 或模型代码，运行、检查，不通过就修，直到通过。",
+      ck1: "能执行", ck2: "无穷值", ck3: "单列", ck4: "覆盖率 · 规则检查", ck5: "输出格式", ck6: "日频索引", ck7: "行数", ck8: "缺失值", ck9: "常数比例", ck10: "最终审查",
+      kb_t: "失败时 · 1", kb_t2: "失败时 · 2", kb_t3: "失败时 · 3",
+      kb1: "这个任务的失败轨迹", kb1d: "上一次实现，以及它具体没过哪一项检查。",
+      kb2: "相似任务的成功实现", kb2d: "从知识库里取出相关因子已经跑通的代码。",
+      kb3: "相似报错和修法", kb3d: "同类错误的出错代码和修好之后的对照。",
+      c2_p1: "每个任务最多 10 轮演化；跑通的代码沉淀回知识库，下次运行继续用。覆盖率检查是新加的：窗口比数据还长、输出几乎是常数，这类问题在 LLM 读代码之前就被规则拦下。",
+      c3_eye: "核心技术 03 · 因子挖掘与自训练模型", c3_h: "更多数据，自训练模型，<span class='mute'>配对检验。</span>",
+      c3_lede: "五种研究场景共用一条流水线。因子能读到远超价格的按公告日生效的字段；模型由 Agent 设计、编码、训练。",
+      sc1: "因子研发：假设 → factor.py → Qlib 评估 → 反馈", sc1s: "迭代",
+      sc2: "模型研发：提出网络、损失和训练方式；PyTorch 代码在 Qlib 里训练", sc2s: "pred.pkl → 信号",
+      sc3: "因子 × 模型联合：Agent 每轮自己决定改哪一边", sc3s: "联合循环",
+      sc4: "研报因子提取：从 PDF 抽出因子并实现", sc4s: "单次",
+      sc5: "论文模型实现：把模型结构和训练细节写成代码", sc5s: "PDF 或链接",
+      f1: "分单资金流", f2: "融资融券", f3: "筹码", f4: "估值", f5: "财报（公告日）", f6: "解禁", f7: "龙虎榜", f8: "高管增持", f9: "回购", f10: "指数纳入",
+      c3_p1: "候选与基线在同一份冻结、校验过哈希的数据快照上，用三个种子配对比较。两边配置只要在因子之外有任何不同，这一轮就不能进入下一阶段，不管 LLM 的反馈怎么说。",
+      c4_eye: "核心技术 04 · 验收", c4_h: "规则判决，<span class='mute'>不经 LLM。</span>",
+      c4_lede: "每一轮产出的每个因子都由确定性规则判定，结论直接替代 Agent 自己的接受或拒绝。",
+      g1: "市值中性 Rank IC 的 t 值，按持有期", g2: "信号强度", g3: "不是复制品", g3v: "与库内因子的秩相关", g4: "能复现", g4v: "在第二个股票池上同号", g5: "能建成组合", g5v: "单因子等权组合跑赢全池，t ≥ 2，最好 3 个周期贡献不超过 70%",
+      lv1: "通过", lv2: "偏弱", lv3: "噪声", lv4: "重复", lv5: "未复现", lv6: "有信号无贡献",
+      c4_p1: "判定理由写进这一轮的反馈，下一个假设就从这里出发。IC 不错但自己建不成组合的因子，只当信息保留，不当零件用。",
+      c5_eye: "核心技术 05 · 组合回测", c5_h: "组合起来，<span class='mute'>按真能成交来算。</span>",
+      c5_lede: "回测引擎是产品的一部分，源码可以在页面上直接读。",
+      bt1: "LightGBM 零件组合", bt1d: "过了偏弱线的因子都是零件。训练、验证、回测窗口必须先后排列，否则拒绝运行。",
+      bt2: "前向滚动", bt2d: "每 63 天一折，每折按零件自己的组合 t 值、用前 252 天重新挑零件，再拼成一本连续的账。",
+      bt3: "中性化", bt3d: "得分去掉市值，或市值加行业；只持有当时在股票池里的成分股。",
+      bt4: "真实成交", bt4d: "整手、涨跌停、费用、资金门槛；资金不够时按得分顺序买入。",
+      c5_p1: "组合诊断把每个信号单独回测，再把组合去掉它回测一次。组合搜索前三分之二挑选，在留出的后三分之一上报告。保存的策略在新数据上更新、导出下一交易日持仓，并按事先固定的退出规则每周跟踪。",
+      c6_eye: "核心技术 06 · 反向检讨", c6_h: "失败，<span class='mute'>变成下一轮的方向。</span>",
+      c6_lede: "依据已有的验收判定，LLM 以研究复盘人的身份写一份三段式反思备忘录。",
+      rv1t: "观察", rv1: "什么失败了，什么有效", rv1d: "哪些机制族已被证明无效、哪些有产出、Agent 在重复什么错误。",
+      rv2t: "反思", rv2: "为什么", rv2d: "数据、市场、期限还是实现，要具体，不泛泛而谈。",
+      rv3t: "方向", rv3: "下一步去哪，哪里别碰", rv3d: "下一轮要试的具体机制和期限，以及明确不要再碰的方向。",
+      cn1: "✕ 引用回测收益", cn2: "✕ 建议放宽标准", cn3: "✕ 提出同族变体",
+      c6_p1: "备忘录只能引导下一轮假设，不能碰验收门槛；它和这次运行一起保存，下一次运行会继承它。",
+      stats_eye: "用数字说话", stats_h: "五种入口，<span class='mute'>每次代码十项检查，判决里没有 LLM。</span>",
+      s1_lbl: "种研究场景", s2_lbl: "项检查，每次实现都要过", s3_lbl: "次 LLM 调用参与判决",
+      m_role: "角色", m_role_v: "负责人 · 产品与工程", m_team: "团队", m_team_v: "独立 · AI 辅助",
+      m_domain: "领域", m_domain_v: "量化研究 · AGENT",
+      m_status: "状态", m_status_v: "开源 · <a href='https://github.com/mailbobg/3rdmind' target='_blank' rel='noopener'>GitHub ↗</a>",
+      ref_body: "Agent 想错多少次都可以。<span class='mute'>它唯一不能做的，是自己宣布自己对了。这个决定属于可以阅读、重跑、核对的规则。</span>",
+      next_label: "下一个 — 01 / 14", next_title: "ERP/CRM Agent",
+      foot_copy: "© 2026 — 作品授权使用。",
+    }
+  };
+  let lang = "en";
+  let langChosen = false;
+  try {
+    const stored = localStorage.getItem("lang");
+    if (stored === "zh" || stored === "en") lang = stored;
+    // First visit, nothing chosen yet: follow the browser's language list (usually the system's).
+    else if (/^zh\b/i.test((navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""]).find((l) => /^(zh|en)\b/i.test(l)) || "")) lang = "zh";
+  } catch(e){}
+  // Only a click on EN/中 is remembered; a detected language is not stored.
+  document.getElementById("lang")?.addEventListener("click", () => { langChosen = true; }, true);
+  function applyLang() {
+    document.documentElement.lang = lang === "zh" ? "zh" : "en";
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const k = el.getAttribute("data-i18n");
+      if (I18N[lang][k] !== undefined) el.textContent = I18N[lang][k];
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach(el => {
+      const k = el.getAttribute("data-i18n-html");
+      if (I18N[lang][k] !== undefined) el.innerHTML = I18N[lang][k];
+    });
+    document.getElementById("lang-en").className = lang === "en" ? "on" : "off";
+    document.getElementById("lang-zh").className = lang === "zh" ? "on" : "off";
+    splitHeroWords();
+    // videos with a per-language source (data-src-en / data-src-zh)
+    document.querySelectorAll("video[data-src-en]").forEach(v => {
+      const want = v.dataset["src" + (lang === "zh" ? "Zh" : "En")];
+      const poster = v.dataset["poster" + (lang === "zh" ? "Zh" : "En")];
+      if (poster) v.poster = poster;
+      if (v.dataset.src === want) return;
+      v.dataset.src = want;
+      if (v.src) { v.src = want; v.load(); v.play().catch(() => {}); }
+    });
+    if (langChosen) { try { localStorage.setItem("lang", lang); } catch(e){} }
+  }
+  document.getElementById("lang").addEventListener("click", () => { lang = lang === "en" ? "zh" : "en"; applyLang(); });
+  applyLang();
+
+  /* HERO word-split */
+  function splitHeroWords() {
+    const h1 = document.getElementById("hero-h1");
+    if (!h1) return;
+    const html = h1.innerHTML;
+    const tokens = [];
+    const re = /(<br[^>]*>)|(<span[^>]*>[^<]*<\/span>)|([^\s<]+)|(\s+)/gi;
+    let m;
+    while ((m = re.exec(html)) !== null) {
+      if (m[1]) tokens.push({type:"br"});
+      else if (m[2]) {
+        const inner = m[2].match(/>([^<]*)</)[1];
+        const cls = m[2].match(/class=['"]([^'"]*)['"]/);
+        const c = cls ? cls[1] : "";
+        const parts = inner.split(/\s+/).filter(Boolean);
+        parts.forEach(p => tokens.push({type:"w", text: p, cls: c}));
+      }
+      else if (m[3]) tokens.push({type:"w", text: m[3], cls: ""});
+    }
+    let out = "", i = 0;
+    tokens.forEach(t => {
+      if (t.type === "br") { out += "<br/>"; return; }
+      const d = i * 70 + 200;
+      const cls = t.cls ? ` class="${t.cls}"` : "";
+      out += `<span class="w" style="margin-right:.24em"><span${cls} style="--d:${d}ms; display:inline-block;">${t.text}</span></span>`;
+      i++;
+    });
+    h1.innerHTML = out;
+  }
+
+  /* clock */
+  const clockEl = document.getElementById("clock");
+  function tickClock() {
+    const d = new Date();
+    const pad = n => String(n).padStart(2,"0");
+    clockEl.textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())} CST`;
+  }
+  tickClock(); setInterval(tickClock, 1000);
+
+  /* reveal on scroll */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".reveal:not(.in)").forEach(el => io.observe(el));
+
+  /* hero subtle scroll fade */
+  const hero = document.getElementById("hero");
+  let lastY = -1;
+  function onScroll() {
+    const y = window.scrollY || window.pageYOffset;
+    if (y === lastY) return;
+    lastY = y;
+    const h = window.innerHeight;
+    const range = h * 0.8;
+    const p = Math.min(1, Math.max(0, y / range));
+    const ease = p < 0.5 ? 2*p*p : 1 - Math.pow(-2*p+2, 2)/2;
+    hero.style.opacity = (1 - ease).toFixed(3);
+    hero.style.transform = `translate3d(0, ${(-ease * 40).toFixed(1)}px, 0) scale(${(1 - ease*0.04).toFixed(3)})`;
+    hero.style.filter = `blur(${(ease * 6).toFixed(2)}px)`;
+    hero.style.pointerEvents = (1 - ease) < 0.05 ? "none" : "auto";
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+</script>
+
+<script>
+(function(){
+  const vids = Array.from(document.querySelectorAll('video'));
+  if (!vids.length) return;
+
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saveData = navigator.connection && navigator.connection.saveData;
+  const isWeChat = /MicroMessenger/i.test(navigator.userAgent);
+
+  vids.forEach(attachPosterOverlay);
+
+  function loadVideo(v) {
+    if (v.src || !v.dataset.src) return;
+    v.preload = 'metadata';
+    v.src = v.dataset.src;
+    v.load();
+    v.playbackRate = 1.5;
+  }
+
+  function pauseVideo(v) {
+    if (!v.paused) v.pause();
+  }
+
+  function attachPosterOverlay(v) {
+    if (!v.poster || v.dataset.posterOverlay === 'true') return;
+    v.dataset.posterOverlay = 'true';
+    const parent = v.parentElement;
+    if (!parent) return;
+    if (getComputedStyle(parent).position === 'static') parent.style.position = 'relative';
+
+    const poster = document.createElement('img');
+    poster.src = v.poster;
+    poster.alt = '';
+    poster.decoding = 'async';
+    poster.style.cssText = [
+      'position:absolute',
+      'inset:0',
+      'z-index:2',
+      'width:100%',
+      'height:100%',
+      `object-fit:${getComputedStyle(v).objectFit || 'cover'}`,
+      'background:#0a0a0a',
+      'transition:opacity 180ms ease',
+      'pointer-events:none'
+    ].join(';');
+    parent.appendChild(poster);
+
+    const hidePoster = () => {
+      requestAnimationFrame(() => {
+        poster.style.opacity = '0';
+        window.setTimeout(() => { poster.style.display = 'none'; }, 220);
+      });
+    };
+    v.addEventListener('playing', hidePoster, { once: true });
+  }
+
+  // ── Re-armable tap unlock + WeChat bridge unlock.
+  // Original implementation deferred the WeixinJSBridgeReady listener until
+  // play() had already rejected — by which point on X5/WeChat the event has
+  // usually fired and the listener never runs. Also armUnlock latched on
+  // first tap and never re-armed, so any retry that also rejected (codec
+  // hiccup, race with v.load()) killed subsequent taps. Both are fixed below.
+  let unlockArmed = false;
+  function retryAllPaused() {
+    // Retry only videos that are already loaded — let IntersectionObserver
+    // drive src assignment. Eagerly loading every video on every gesture (or
+    // when the WeChat bridge fires at load) starts N simultaneous downloads
+    // and saturates mobile bandwidth.
+    vids.forEach(v => {
+      if (!v.paused || !v.src) return;
+      const p = v.play();
+      if (p && p.catch) p.catch(err => {
+        console.warn('[video] retry play() failed', v.dataset.src || v.src, err && err.name, err && err.message);
+        armUnlock(); // re-arm — next tap tries again
+      });
+    });
+  }
+  function unlockHandler() {
+    document.removeEventListener('touchend', unlockHandler);
+    document.removeEventListener('pointerup', unlockHandler);
+    unlockArmed = false;
+    retryAllPaused();
+  }
+  function armUnlock() {
+    if (unlockArmed) return;
+    unlockArmed = true;
+    document.addEventListener('touchend', unlockHandler, { passive: true });
+    document.addEventListener('pointerup', unlockHandler, { passive: true });
+  }
+  // WeChat bridge: register before any play attempt, plus handle the case
+  // where the bridge is already ready by the time this script runs.
+  if (typeof window.WeixinJSBridge !== 'undefined') {
+    setTimeout(retryAllPaused, 0);
+  } else {
+    document.addEventListener('WeixinJSBridgeReady', retryAllPaused, { once: true });
+  }
+  // In WeChat, arm the gesture unlock eagerly so the first tap anywhere on
+  // the page retries play — don't wait for tryPlay's catch to do it.
+  if (isWeChat) armUnlock();
+
+  function tryPlay(v) {
+    const p = v.play();
+    if (p && p.catch) p.catch(err => {
+      console.warn('[video] play() failed', v.dataset.src || v.src, err && err.name, err && err.message);
+      armUnlock();
+    });
+  }
+
+  if (reduceMotion || saveData) {
+    vids.forEach(v => {
+      v.addEventListener('click', () => {
+        loadVideo(v);
+        tryPlay(v);
+      }, { once: true });
+    });
+    return;
+  }
+
+  if (!('IntersectionObserver' in window)) {
+    loadVideo(vids[0]);
+    tryPlay(vids[0]);
+    return;
+  }
+
+  const visible = new Map();
+  let scheduled = false;
+
+  function syncPlayback() {
+    scheduled = false;
+    let current = null;
+    let bestRatio = 0;
+    visible.forEach((ratio, v) => {
+      if (ratio > bestRatio) {
+        bestRatio = ratio;
+        current = v;
+      }
+    });
+
+    vids.forEach(v => {
+      if (v === current && bestRatio >= 0.25) {
+        loadVideo(v);
+        tryPlay(v);
+      } else {
+        pauseVideo(v);
+      }
+    });
+  }
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) visible.set(e.target, e.intersectionRatio);
+      else visible.delete(e.target);
+    });
+    if (!scheduled) {
+      scheduled = true;
+      requestAnimationFrame(syncPlayback);
+    }
+  }, { rootMargin: '40px 0px', threshold: [0, 0.25, 0.5, 0.75] });
+
+  vids.forEach(v => io.observe(v));
+})();
+</script>
+<script>
+  /* 3rdmind: screenshots follow the language; the film plays at its own pace */
+  (function(){
+    function swapImgs(){ var zh = document.documentElement.lang === "zh";
+      document.querySelectorAll("img[data-img-en]").forEach(function(i){ var w = zh ? i.dataset.imgZh : i.dataset.imgEn; if (i.getAttribute("src") !== w) i.src = w; }); }
+    swapImgs();
+    new MutationObserver(swapImgs).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    var v = document.getElementById("tm-film");
+    if (v) ["loadedmetadata","play","ratechange"].forEach(function(e){ v.addEventListener(e, function(){ if (v.playbackRate !== 1) v.playbackRate = 1; }); });
+  })();
+</script>
+<script src="./autoplay.js" async></script>
+</body>
+</html>

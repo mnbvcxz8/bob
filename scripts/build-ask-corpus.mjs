@@ -23,6 +23,7 @@ const PROJECTS = [
   ["11", "Notisa", "notisa.html"],
   ["12", "Guru", "guru.html"],
   ["13", "一念 / One Thought", "yinian.html"],
+  ["14", "3rdmind", "3rdmind.html"],
 ];
 
 const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", mdash: "—", ndash: "–", hellip: "…", middot: "·", rarr: "→", larr: "←" };
