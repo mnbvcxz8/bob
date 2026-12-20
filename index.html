@@ -334,7 +334,64 @@
   .work-filter button.cited { color: #fff; background: var(--ink); padding: 6px 12px; border-radius: 999px; animation: chipIn .7s var(--ease) both; }
   .work-filter button.cited i { font-style: normal; margin-left: 8px; opacity: .7; }
 
-  .wk-pin { position: relative; height: calc(100svh + 10 * 32svh); }
+  .wk-pin { position: relative; height: calc(100svh + 6 * 32svh); }
+
+  /* § 01: only rows marked data-feature ride the stage (and the phone list);
+     every entry is in the complete index below */
+  .work-row:not([data-feature]) { display: none !important; }
+
+  /* § 01 complete index */
+  .ix-head { margin-top: 12vh; padding-top: 28px; border-top: 1px solid var(--ink); display: flex; justify-content: space-between; align-items: baseline; gap: 40px; flex-wrap: wrap; }
+  .ix-lbl { font-family: var(--f-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+  .ix-lbl .idx { color: var(--mute); margin-right: 14px; }
+  .ix-jump { display: flex; flex-wrap: wrap; gap: 6px 26px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+  .ix-jump a { color: var(--mute); text-decoration: none; transition: color .3s var(--ease); }
+  .ix-jump a:hover { color: var(--ink); }
+  .ix { display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr); gap: clamp(32px, 4vw, 72px); align-items: start; padding: 26px 0 10vh; }
+  .ix-grp { margin-top: 38px; scroll-margin-top: 90px; }
+  .ix-grp:first-child { margin-top: 0; }
+  .ix-gh { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 0 0 10px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); border-bottom: 1px solid var(--ink); }
+  .ix-gh b { color: var(--ink); font-weight: 500; }
+  .ix-row { position: relative; display: grid; grid-template-columns: 36px minmax(0, 1.35fr) minmax(0, .8fr) 172px 40px; align-items: center; gap: 16px; min-height: 62px; border-bottom: 1px solid var(--hair); color: var(--ink); text-decoration: none; transition: opacity .4s var(--ease); }
+  .ix-row::before { content: ""; position: absolute; left: -16px; top: 14px; bottom: 14px; width: 3px; background: var(--chroma); transform: scaleY(0); transition: transform .5s var(--ease); }
+  .ix-row.on::before, .ix-row.cited::before { transform: scaleY(1); }
+  .ix-row .n { font-family: var(--f-mono); font-size: 11px; color: var(--mute); }
+  .ix-row .t { font-size: clamp(17px, 1.45vw, 22px); font-weight: 500; letter-spacing: -.015em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: transform .5s var(--ease), color .3s; }
+  .ix-row .d { font-size: 13px; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ix-row .s { font-family: var(--f-mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); white-space: nowrap; }
+  .ix-row .s::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; border: 1px solid var(--mute-2); margin-right: 7px; vertical-align: 1px; }
+  .ix-row .s.live::before { background: #6fa07e; border-color: #6fa07e; }
+  .ix-row .y { font-family: var(--f-mono); font-size: 11px; color: var(--mute); text-align: right; }
+  .ix-row:hover .t, .ix-row.on .t { transform: translateX(6px); }
+  .ix-rows:hover .ix-row:not(:hover) .t { color: var(--mute); }
+  .ix-rows.citing .ix-row.dim { opacity: .28; }
+  .ix-pv { position: sticky; top: 92px; }
+  .ix-media { display: block; position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #0a0a0a; border: 1px solid var(--hair); }
+  .ix-media.light { background: var(--paper); }
+  .ix-media img, .ix-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .35s var(--ease); }
+  .ix-media.light img { object-fit: contain; padding: 10px; }
+  .ix-media .fade { opacity: 0; }
+  .ix-cap { padding-top: 22px; transition: opacity .3s var(--ease); }
+  .ix-cap.fade { opacity: 0; }
+  .ix-cap .k { font-family: var(--f-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
+  .ix-cap .h { font-size: clamp(24px, 2.2vw, 34px); font-weight: 500; letter-spacing: -.02em; margin: 10px 0 12px; }
+  .ix-cap p { font-size: 15px; line-height: 1.6; color: var(--ink-2); max-width: 56ch; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .ix-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .ix-links a { display: inline-flex; gap: 10px; align-items: center; padding: 10px 16px; border: 1px solid var(--hair); border-radius: 999px; font-size: 13px; color: var(--ink); text-decoration: none; transition: border-color .3s var(--ease); }
+  .ix-links a:hover { border-color: var(--ink); }
+  .ix-links a.pri { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  @media (max-width: 1023px) {
+    .ix-head { margin-top: 56px; }
+    .ix { grid-template-columns: 1fr; }
+    .ix-pv { display: none; }
+    .ix-row { grid-template-columns: 30px minmax(0, 1fr) 40px; min-height: 56px; gap: 12px; }
+    .ix-row .d, .ix-row .s { display: none; }
+    .ix-row::before { left: -10px; }
+    .ix-gh span { display: none; }
+    .ix-jump { display: none; }
+    .ix-row.on:not(.cited)::before { transform: scaleY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) { .ix-row, .ix-row .t, .ix-row::before, .ix-cap, .ix-media img, .ix-media video { transition: none; } }
   .wk {
     position: sticky; top: 0; height: 100svh;
     display: grid; grid-template-columns: minmax(0, 8.4fr) minmax(0, 2.6fr); column-gap: clamp(28px, 3.4vw, 60px);
@@ -1650,19 +1707,11 @@
         <span data-i18n="work_title">AI WORK</span>
       </div>
       <div class="right">
-        <span data-i18n="work_count">16 ENTRIES · 2019 — 2026</span>
+        <span data-i18n="work_count">6 FEATURED · 16 IN THE INDEX</span>
       </div>
     </div>
 
-    <div class="work-filter" id="work-filter" role="toolbar" aria-label="Filter work">
-      <button type="button" data-f="all" class="on"><span data-i18n="wf_all">All</span><sup>16</sup></button>
-      <button type="button" data-f="live"><span data-i18n="wf_live">Try it now</span><sup>04</sup></button>
-      <button type="button" data-f="auto"><span data-i18n="wf_auto">Automotive</span><sup>04</sup></button>
-      <button type="button" data-f="enterprise"><span data-i18n="wf_enterprise">Enterprise AI</span><sup>04</sup></button>
-      <button type="button" data-f="agents"><span data-i18n="wf_agents">Talk to act</span><sup>02</sup></button>
-      <button type="button" data-f="translation"><span data-i18n="wf_translation">Translation</span><sup>03</sup></button>
-      <button type="button" data-f="reasoning"><span data-i18n="wf_reasoning">Models &amp; reasoning</span><sup>04</sup></button>
-      <button type="button" data-f="tools"><span data-i18n="wf_tools">Everyday tools</span><sup>03</sup></button>
+    <div class="work-filter" id="work-filter" role="toolbar" aria-label="Cited work">
       <button type="button" data-f="cited" class="cited" hidden><span class="lbl"></span><i aria-hidden="true">×</i></button>
     </div>
 
@@ -1674,23 +1723,41 @@
     </div>
     <div class="wk">
       <ul class="work-list" id="work">
-      <li class="work-row" data-slot="0" data-tags="enterprise" data-href="./crm-agent.html" data-img="./work/13.webp" data-video="./work/v/13.mp4" data-poster="./work/v/13.webp">
-        <video class="wk-img" muted loop playsinline webkit-playsinline x5-playsinline preload="none" data-poster="./work/v/13.webp" data-src="./work/v/13.mp4" aria-hidden="true"></video>
-        <div class="wk-head"><span class="num">01</span><span class="title">ERP/CRM Agent</span></div>
-        <div class="desc" data-i18n="p13_desc">Bringing AI agents into legacy enterprise systems without rebuilding them. A controlled execution layer enables agents to interact with existing CRM workflows while preserving human approval for sensitive operations.</div>
-        <div class="tags"><span class="st proto" data-i18n="st_pilot">Pilot</span><span data-i18n="dom_13">Enterprise systems · Agents</span><span data-i18n="role_p13">Architecture · Engineering</span></div>
+      <li class="work-row" data-slot="15" data-group="sys" data-feature="1" data-tags="enterprise" data-href="./robotics-control-center.html" data-img="./Robotics/card.webp">
+        <img class="wk-img" src="./Robotics/card.webp" alt="" loading="lazy" decoding="async" aria-hidden="true">
+        <div class="wk-head"><span class="num">16</span><span class="title">Robotics Control Center</span></div>
+        <div class="desc" data-i18n="prc_desc">The general architecture of the robot control center built from zero at GLP Robotics. One backbone connects customers' ERP and WMS, drives several vendors' robots through one WCS, turns every task into data, and carries the billing, asset operation and asset-backed financing behind robots as a service.</div>
+        <div class="tags"><span class="st live" data-i18n="st_deliv">Delivered</span><span data-i18n="dom_rc">Robotics · RaaS</span><span data-i18n="role_prc">CTO · Architecture</span></div>
       </li>
-      <li class="work-row" data-slot="1" data-tags="live auto enterprise" data-href="./product-design-studio.html" data-links="app:https://app.vehicledesign.studio/?try=1#new-scene|site:https://www.vehicledesign.studio/" data-img="./work/01.webp" data-video="./work/v/01d.mp4" data-poster="./work/v/01d.webp">
+      <li class="work-row" data-slot="14" data-group="sys" data-feature="2" data-tags="auto" data-href="./vehicle-backbone.html" data-img="./Backbone/card.webp">
+        <img class="wk-img" src="./Backbone/card.webp" alt="" loading="lazy" decoding="async" aria-hidden="true">
+        <div class="wk-head"><span class="num">15</span><span class="title">Vehicle Backbone</span></div>
+        <div class="desc" data-i18n="pvb_desc">A general digital architecture for a car company, drawn in 2019: the car, the cloud, customer services and digital manufacturing, joined by four connections. Central computing and AI have since rebuilt the boxes; the connections still hold.</div>
+        <div class="tags"><span class="st proto" data-i18n="st_ref">Reference architecture</span><span data-i18n="dom_vb">Automotive · Digital architecture</span><span data-i18n="role_pvb">Architecture</span></div>
+      </li>
+      <li class="work-row" data-slot="1" data-group="auto" data-feature="3" data-tags="live auto enterprise" data-href="./product-design-studio.html" data-links="app:https://app.vehicledesign.studio/?try=1#new-scene|site:https://www.vehicledesign.studio/" data-img="./work/01.webp" data-video="./work/v/01d.mp4" data-poster="./work/v/01d.webp">
         <video class="wk-img" muted loop playsinline webkit-playsinline x5-playsinline preload="none" data-poster="./work/v/01d.webp" data-src="./work/v/01d.mp4" aria-hidden="true"></video>
         <div class="wk-head"><span class="num">02</span><span class="title">Product Design Studio</span></div>
         <div class="desc" data-i18n="p1_desc">Turning human intent into engineering reality. A structured product-definition framework that connects user needs, scenarios, product capabilities and technical requirements — transforming 3,400+ engineering requirements into approximately 250 reusable product functions.</div>
         <div class="tags"><span class="st live" data-i18n="st_live">Live</span><span data-i18n="dom_1">Intelligent vehicles</span><span data-i18n="role_p1">Product definition · Architecture · Engineering</span></div>
       </li>
-      <li class="work-row" data-slot="2" data-tags="auto enterprise" data-href="./pixelforge-artifax.html" data-img="./work/02.webp" data-video="./work/v/02c.mp4" data-poster="./work/v/02c.webp">
+      <li class="work-row" data-slot="2" data-group="auto" data-feature="4" data-tags="auto enterprise" data-href="./pixelforge-artifax.html" data-img="./work/02.webp" data-video="./work/v/02c.mp4" data-poster="./work/v/02c.webp">
         <video class="wk-img" muted loop playsinline webkit-playsinline x5-playsinline preload="none" data-poster="./work/v/02c.webp" data-src="./work/v/02c.mp4" aria-hidden="true"></video>
         <div class="wk-head"><span class="num">03</span><span class="title">PixelForge/Artifex</span></div>
         <div class="desc" data-i18n="p2_desc">An AI-powered product design engine that transforms feature descriptions into structured requirements, HMX specifications, UI designs and interactive prototypes through a multi-stage, multi-model workflow.</div>
         <div class="tags"><span class="st proto" data-i18n="st_proto">Prototype</span><span data-i18n="dom_2">Automotive · Agentic</span><span data-i18n="role_p2">Architecture · Engineering</span></div>
+      </li>
+      <li class="work-row" data-slot="0" data-group="sys" data-feature="5" data-tags="enterprise" data-href="./crm-agent.html" data-img="./work/13.webp" data-video="./work/v/13.mp4" data-poster="./work/v/13.webp">
+        <video class="wk-img" muted loop playsinline webkit-playsinline x5-playsinline preload="none" data-poster="./work/v/13.webp" data-src="./work/v/13.mp4" aria-hidden="true"></video>
+        <div class="wk-head"><span class="num">01</span><span class="title">ERP/CRM Agent</span></div>
+        <div class="desc" data-i18n="p13_desc">Bringing AI agents into legacy enterprise systems without rebuilding them. A controlled execution layer enables agents to interact with existing CRM workflows while preserving human approval for sensitive operations.</div>
+        <div class="tags"><span class="st proto" data-i18n="st_pilot">Pilot</span><span data-i18n="dom_13">Enterprise systems · Agents</span><span data-i18n="role_p13">Architecture · Engineering</span></div>
+      </li>
+      <li class="work-row" data-slot="6" data-group="auto" data-feature="6" data-tags="live auto reasoning" data-href="./forecastru.html" data-links="monitor:https://mota.vehicledesign.studio/" data-img="./work/11c.webp" data-video="./work/v/11c.mp4" data-poster="./work/v/11c.webp">
+        <video class="wk-img" muted loop playsinline webkit-playsinline x5-playsinline preload="none" data-poster="./work/v/11c.webp" data-src="./work/v/11c.mp4" aria-hidden="true"></video>
+        <div class="wk-head"><span class="num">07</span><span class="title">ForecastRU</span></div>
+        <div class="desc" data-i18n="p11_desc">A powertrain-specific forecasting system for Russia's automotive market. Four independently trained models, validated through 136 experiments and rolling backtests, achieving 6.0% one-month-ahead total-market error.</div>
+        <div class="tags"><span class="st live" data-i18n="st_live">Live</span><span data-i18n="dom_11">Forecasting · Model training</span><span data-i18n="role_p11">Model training · Engineering</span></div>
       </li>
       <li class="work-row" data-slot="3" data-tags="live translation" data-href="https://www.gistory.work/sublay/" data-links="appstore:https://apps.apple.com/app/id6758927997" data-img="./work/03.webp" data-shape="portrait" data-ratio="0.5618" data-pposter="./work/v/03pb.webp" data-pvideo="./work/v/03pb.mp4" data-video="./work/v/03.mp4" data-poster="./work/v/03.webp">
         <video class="wk-img" muted loop playsinline webkit-playsinline x5-playsinline preload="none" data-poster="./work/v/03.webp" data-src="./work/v/03.mp4" aria-hidden="true"></video>
@@ -1709,12 +1776,6 @@
         <div class="wk-head"><span class="num">06</span><span class="title">Gistory</span></div>
         <div class="desc" data-i18n="p10_desc">A cross-device speech and translation ecosystem for iPhone, iPad, Apple Watch and Mac, designed for real-time understanding with on-device processing.</div>
         <div class="tags"><span class="st live" data-i18n="st_live">Live</span><span data-i18n="dom_10">Speech · Translation</span><span data-i18n="role_p10">Product definition · Engineering</span></div>
-      </li>
-      <li class="work-row" data-slot="6" data-tags="live auto reasoning" data-href="./forecastru.html" data-links="monitor:https://mota.vehicledesign.studio/" data-img="./work/11c.webp" data-video="./work/v/11c.mp4" data-poster="./work/v/11c.webp">
-        <video class="wk-img" muted loop playsinline webkit-playsinline x5-playsinline preload="none" data-poster="./work/v/11c.webp" data-src="./work/v/11c.mp4" aria-hidden="true"></video>
-        <div class="wk-head"><span class="num">07</span><span class="title">ForecastRU</span></div>
-        <div class="desc" data-i18n="p11_desc">A powertrain-specific forecasting system for Russia's automotive market. Four independently trained models, validated through 136 experiments and rolling backtests, achieving 6.0% one-month-ahead total-market error.</div>
-        <div class="tags"><span class="st live" data-i18n="st_live">Live</span><span data-i18n="dom_11">Forecasting · Model training</span><span data-i18n="role_p11">Model training · Engineering</span></div>
       </li>
       <li class="work-row" data-slot="7" data-tags="tools" data-href="./shelr.html" data-img="./work/12.webp" data-shape="portrait" data-ratio="0.5625" data-pposter="./work/v/12p.webp" data-pvideo="./work/v/12p.mp4" data-video="./work/v/12.mp4" data-poster="./work/v/12.webp">
         <video class="wk-img" muted loop playsinline webkit-playsinline x5-playsinline preload="none" data-poster="./work/v/12.webp" data-src="./work/v/12.mp4" aria-hidden="true"></video>
@@ -1759,20 +1820,18 @@
         <div class="desc" data-i18n="p3m_desc">A quant trading research system built on recursive self-improvement (RSI). Agents propose factor hypotheses, code and backtest them on Qlib, and use each round's results to improve the next; the factors that hold up become portfolios, saved as strategies and tracked.</div>
         <div class="tags"><span class="st live" data-i18n="st_open">Open source</span><span data-i18n="dom_3m">Quant trading · RSI</span><span data-i18n="role_p3m">RSI loop design · Model training · Engineering</span></div>
       </li>
-      <li class="work-row" data-slot="14" data-tags="auto" data-href="./vehicle-backbone.html" data-img="./Backbone/card.webp">
-        <img class="wk-img" src="./Backbone/card.webp" alt="" loading="lazy" decoding="async" aria-hidden="true">
-        <div class="wk-head"><span class="num">15</span><span class="title">Vehicle Backbone</span></div>
-        <div class="desc" data-i18n="pvb_desc">A general digital architecture for a car company, drawn in 2019: the car, the cloud, customer services and digital manufacturing, joined by four connections. Central computing and AI have since rebuilt the boxes; the connections still hold.</div>
-        <div class="tags"><span class="st proto" data-i18n="st_ref">Reference architecture</span><span data-i18n="dom_vb">Automotive · Digital architecture</span><span data-i18n="role_pvb">Architecture</span></div>
-      </li>
-      <li class="work-row" data-slot="15" data-tags="enterprise" data-href="./robotics-control-center.html" data-img="./Robotics/card.webp">
-        <img class="wk-img" src="./Robotics/card.webp" alt="" loading="lazy" decoding="async" aria-hidden="true">
-        <div class="wk-head"><span class="num">16</span><span class="title">Robotics Control Center</span></div>
-        <div class="desc" data-i18n="prc_desc">The general architecture of the robot control center built from zero at GLP Robotics. One backbone connects customers' ERP and WMS, drives several vendors' robots through one WCS, turns every task into data, and carries the billing, asset operation and asset-backed financing behind robots as a service.</div>
-        <div class="tags"><span class="st live" data-i18n="st_deliv">Delivered</span><span data-i18n="dom_rc">Robotics · RaaS</span><span data-i18n="role_prc">CTO · Architecture</span></div>
-      </li>
       </ul>
     </div>
+    </div>
+
+    <!-- complete index: every entry, grouped; preview on the right (script at the end) -->
+    <div class="ix-head">
+      <div class="ix-lbl"><span class="idx">§ 01.2</span><span data-i18n="ix_title">Complete index</span> · <span id="ix-count">16</span></div>
+      <nav class="ix-jump" id="ix-jump" aria-label="Index groups"></nav>
+    </div>
+    <div class="ix">
+      <div class="ix-rows" id="ix-rows"></div>
+      <aside class="ix-pv" aria-live="polite"><a class="ix-media" id="ix-media" href="#" tabindex="-1"></a><div class="ix-cap" id="ix-cap"></div></aside>
     </div>
   </section>
 
@@ -1879,7 +1938,7 @@
       work_title: "AI WORK",
       fig_train: "Training pipeline · SFT → RL ↗",
       work_lede: "Explorations: 4 years of hands-on AI, from fine-tuning and predictive models to quant trading, Ontology for legacy IT and translation models.",
-      work_count: "16 ENTRIES · 2019 — 2026",
+      work_count: "6 FEATURED · 16 IN THE INDEX", ix_title: "Complete index",
       p1_desc: "Turning human intent into engineering reality. A structured product-definition framework that connects user needs, scenarios, product capabilities and technical requirements — transforming 3,400+ engineering requirements into approximately 250 reusable product functions.",
       p2_desc: "An AI-powered product design engine that transforms feature descriptions into structured requirements, HMX specifications, UI designs and interactive prototypes through a multi-stage, multi-model workflow.",
       p3_desc: "An on-device translation experience for iOS. Translate any screen while preserving its original layout, combining screen recognition, text extraction and contextual translation.",
@@ -1928,7 +1987,7 @@
       work_title: "AI 作品",
       fig_train: "训练流程 · SFT → RL ↗",
       work_lede: "探索实践：四年里亲手做的模型微调、预测模型、量化交易、用 Ontology 改造老旧企业 IT、翻译模型。",
-      work_count: "16 项 · 2019 — 2026",
+      work_count: "精选 6 项 · 完整目录 16 项", ix_title: "完整目录",
       p1_desc: "把人的意图变成工程现实。一套结构化的产品定义框架，连接用户需求、场景、产品能力与技术需求，把 3,400 多条工程需求转化为约 250 项可复用的产品功能。",
       p2_desc: "AI 驱动的产品设计引擎。通过多阶段、多模型工作流，把功能描述转化为结构化需求、HMX 规格、UI 设计和可交互原型。",
       p3_desc: "iOS 上的端侧翻译体验。翻译任意屏幕并保留原有版式，结合屏幕识别、文字提取与上下文翻译。",
@@ -2241,7 +2300,9 @@
   const mq = matchMedia("(min-width: 1024px)");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const pin = document.getElementById("wk-pin"), sw = document.getElementById("sw");
-  const rows = [...document.querySelectorAll(".work-row")], N = rows.length;
+  const rows = [...document.querySelectorAll(".work-row[data-feature]")].sort((a, b) => a.dataset.feature - b.dataset.feature), N = rows.length;
+  const num = (k) => rows[k].querySelector(".num").textContent;
+  pin.style.setProperty("--m", N);   // the pinned run fits the featured entries from the start
   const zh = () => document.documentElement.lang.startsWith("zh");
   const pad = (n) => String(n).padStart(2, "0");
   const card = document.getElementById("sw-card"), ghost = document.getElementById("sw-ghost");
@@ -2293,7 +2354,7 @@
   const labels = rows.map((r, k) => {
     const b = document.createElement("button"); b.type = "button";
     b.style.top = ((k + 0.5) / N) * 100 + "%";
-    b.append(pad(k + 1), Object.assign(document.createElement("span"), { textContent: r.querySelector(".title").textContent }));
+    b.append(num(k), Object.assign(document.createElement("span"), { textContent: r.querySelector(".title").textContent }));
     b.addEventListener("click", () => go(k));
     labelsBox.append(b); return b;
   });
@@ -2416,7 +2477,7 @@
     if (k === cur && !force) return;
     const prev = cur; cur = k;
     const pk = posOf(k);
-    ghost.textContent = pad(k + 1);                       // counters move at once; the text card follows after its fade
+    ghost.textContent = num(k);                       // counters move at once; the text card follows after its fade
     countEl.innerHTML = `<b>${pad(pk + 1)}</b> / ${pad(vis.length)}`;
     clips.forEach((c, i) => { c.classList.toggle("on", i === k); c.classList.toggle("was", vis.indexOf(i) >= 0 && posOf(i) < pk); });
     segs.forEach((s, i) => { s.classList.toggle("on", i === k); s.classList.toggle("past", vis.indexOf(i) >= 0 && posOf(i) < pk); });
@@ -2449,7 +2510,8 @@
     const run = pin.offsetHeight - innerHeight;
     scrollTo({ top: pin.getBoundingClientRect().top + scrollY + run * ((posOf(k) + 0.5) / vis.length), behavior: behavior || (reduce ? "auto" : "smooth") });
   }
-  window.workStage = { go(i) { if (!mq.matches) return false; go(i); return true; } };
+  // slot: the entry's data-slot; false when it is not on the stage (the index takes it)
+  window.workStage = { go(slot) { const k = rows.findIndex((r) => +r.dataset.slot === slot); if (!mq.matches || k < 0) return false; go(k); return true; } };
 
   // a filter (or an ASK citation) narrows the stage to its entries and starts at the first of them
   new MutationObserver(() => {
@@ -2979,7 +3041,7 @@
     const row = document.querySelector(`.work-row[data-slot="${n - 1}"]`);
     if (!row) return;
     document.querySelectorAll(".work-row.is-cited").forEach((r) => r.classList.remove("is-cited"));
-    if (!window.workStage?.go(n - 1)) row.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+    if (!window.workStage?.go(n - 1) && !window.workIndex?.go(n - 1)) row.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
     row.classList.add("is-cited");
     clearTimeout(row._cited);
     row._cited = setTimeout(() => row.classList.remove("is-cited"), 3200);
@@ -3602,5 +3664,122 @@
 })();
 </script>
 <script src="./autoplay.js" async></script>
+<script>
+/* § 01 complete index: every entry, grouped by kind of work, with a preview
+   beside the list on desktop. Built from the .work-row list, so text follows
+   the language toggle. A row's data-group sets its group (sys, auto, else
+   indie); data-feature also puts it on the stage above and orders it. */
+(() => {
+  const box = document.getElementById("ix-rows");
+  if (!box) return;
+  const zh = () => document.documentElement.lang.startsWith("zh");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const pad = (n) => String(n).padStart(2, "0");
+  const years = {};
+  document.querySelectorAll('a[role="menuitem"]').forEach((a) => (years[a.getAttribute("href")] = a.querySelector(".y")?.textContent.trim() || ""));
+  const ARCH = {
+    "./vehicle-backbone.html": ["./Backbone/architecture.svg", "./Backbone/architecture-zh.svg"],
+    "./robotics-control-center.html": ["./Robotics/architecture.svg", "./Robotics/architecture-zh.svg"],
+  };
+  const GROUPS = [
+    { k: "sys", en: "Enterprise & industrial systems", zh: "企业与产业系统", en2: "Built and led as CTO and architect", zh2: "作为 CTO 与架构师主导" },
+    { k: "auto", en: "Automotive AI", zh: "汽车 AI", en2: "Product definition, design and forecasting", zh2: "产品定义、设计与预测" },
+    { k: "indie", en: "Independent products & experiments", zh: "独立产品与实验", en2: "Apps and research built on the side", zh2: "业余做的 App 与研究" },
+  ];
+  const W = [...document.querySelectorAll(".work-row")].map((r) => ({
+    r, slot: +r.dataset.slot, href: r.dataset.href, n: r.querySelector(".num").textContent,
+    g: GROUPS.some((g) => g.k === r.dataset.group) ? r.dataset.group : "indie",
+    rank: r.dataset.feature ? +r.dataset.feature : 100 + +r.dataset.slot,
+    video: r.dataset.video, cover: r.dataset.poster || r.dataset.img, arch: ARCH[r.dataset.href], year: years[r.dataset.href] || "",
+  }));
+  const T = (w, sel) => w.r.querySelector(sel)?.textContent.trim() || "";
+  const S = (w) => [...w.r.querySelectorAll(".tags span")];
+  const ext = (w) => /^https?:/i.test(w.href);
+  const els = new Map();
+  const jump = document.getElementById("ix-jump"), count = document.getElementById("ix-count");
+
+  function build() {
+    const z = zh();
+    box.innerHTML = "";
+    count.textContent = pad(W.length);
+    GROUPS.forEach((g) => {
+      const list = W.filter((w) => w.g === g.k).sort((a, b) => a.rank - b.rank);
+      if (!list.length) return;
+      const sec = document.createElement("div");
+      sec.className = "ix-grp"; sec.id = "ix-" + g.k;
+      sec.innerHTML = `<div class="ix-gh"><b>${z ? g.zh : g.en}</b><span>${z ? g.zh2 : g.en2} · ${pad(list.length)}</span></div>`;
+      list.forEach((w) => {
+        const sp = S(w);
+        const a = document.createElement("a");
+        a.className = "ix-row"; a.href = w.href; a.dataset.slot = w.slot;
+        if (ext(w)) { a.target = "_blank"; a.rel = "noopener"; }
+        a.innerHTML = `<span class="n">${w.n}</span><span class="t">${T(w, ".title")}</span><span class="d">${sp[1]?.textContent || ""}</span><span class="s${sp[0]?.classList.contains("live") ? " live" : ""}">${sp[0]?.textContent || ""}</span><span class="y">${w.year}</span>`;
+        a.addEventListener("mouseenter", () => show(w));
+        a.addEventListener("focus", () => show(w));
+        els.set(w, a);
+        sec.appendChild(a);
+      });
+      box.appendChild(sec);
+    });
+    jump.innerHTML = GROUPS.map((g) => `<a href="#ix-${g.k}">${z ? g.zh : g.en}</a>`).join("");
+    mirror();
+  }
+
+  // preview (desktop): the hovered entry's clip, text and links
+  const media = document.getElementById("ix-media"), cap = document.getElementById("ix-cap");
+  let cur = null, timer, near = false;
+  function show(w, force) {
+    if (!w || (w === cur && !force)) return;
+    cur = w;
+    els.forEach((e, x) => e.classList.toggle("on", x === w));
+    if (!near) return;
+    const z = zh(), sp = S(w);
+    let m;
+    if (w.arch) m = Object.assign(document.createElement("img"), { src: w.arch[z ? 1 : 0], alt: "" });
+    else if (w.video && !reduce) { m = document.createElement("video"); Object.assign(m, { muted: true, loop: true, playsInline: true, autoplay: true, poster: w.cover, src: w.video }); m.setAttribute("muted", ""); }
+    else m = Object.assign(document.createElement("img"), { src: w.cover, alt: "" });
+    m.classList.add("fade");
+    media.classList.toggle("light", !!w.arch);
+    media.href = w.href;
+    if (ext(w)) { media.target = "_blank"; media.rel = "noopener"; } else { media.removeAttribute("target"); media.removeAttribute("rel"); }
+    media.appendChild(m);
+    requestAnimationFrame(() => requestAnimationFrame(() => m.classList.remove("fade")));
+    cap.classList.add("fade");
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      [...media.children].slice(0, -1).forEach((c) => c.remove());
+      const go = ext(w) ? (z ? "访问网站" : "Visit the site") : (z ? "查看案例" : "Open case study");
+      const tgt = ext(w) ? ' target="_blank" rel="noopener"' : "";
+      cap.innerHTML = `<div class="k">${w.n} · ${sp[0]?.textContent || ""} · ${w.year}</div><h3 class="h">${T(w, ".title")}</h3><p>${T(w, ".desc")}</p>
+        <div class="ix-links"><a class="pri" href="${w.href}"${tgt}>${go} ↗</a>${workLinks(w.r).map((l) => `<a href="${l.href}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("")}</div>`;
+      cap.classList.remove("fade");
+    }, reduce ? 0 : 160);
+  }
+  const first = () => W.filter((w) => !w.r.classList.contains("is-dim")).sort((a, b) => GROUPS.findIndex((g) => g.k === a.g) - GROUPS.findIndex((g) => g.k === b.g) || a.rank - b.rank)[0];
+  new IntersectionObserver(([e]) => { if (e.isIntersecting && !near) { near = true; show(cur || first(), true); } }, { rootMargin: "50% 0px" }).observe(box);
+
+  // an ASK citation dims the other entries here too
+  function mirror() {
+    W.forEach((w) => els.get(w)?.classList.toggle("dim", w.r.classList.contains("is-dim")));
+    box.classList.toggle("citing", W.some((w) => w.r.classList.contains("is-dim")));
+  }
+  new MutationObserver(mirror).observe(document.getElementById("work"), { attributes: true, subtree: true, attributeFilter: ["class"] });
+
+  window.workIndex = {
+    go(slot) {
+      const w = W.find((x) => x.slot === slot), a = w && els.get(w);
+      if (!a) return false;
+      a.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+      show(w);
+      a.classList.add("cited");
+      clearTimeout(a._c); a._c = setTimeout(() => a.classList.remove("cited"), 3200);
+      return true;
+    },
+  };
+
+  build();
+  document.getElementById("lang").addEventListener("click", () => setTimeout(() => { build(); if (cur) show(cur, true); }, 0));
+})();
+</script>
 </body>
 </html>
