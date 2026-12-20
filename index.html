@@ -341,15 +341,23 @@
   .work-row:not([data-feature]) { display: none !important; }
 
   /* § 01 complete index */
-  .ix-head { margin-top: 12vh; padding-top: 28px; border-top: 1px solid var(--ink); display: flex; justify-content: space-between; align-items: baseline; gap: 40px; flex-wrap: wrap; }
+  .ix-head { margin-top: 12vh; padding-top: 28px; border-top: 1px solid var(--ink); display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
   .ix-lbl { font-family: var(--f-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
   .ix-lbl .idx { color: var(--mute); margin-right: 14px; }
-  .ix-jump { display: flex; flex-wrap: wrap; gap: 6px 26px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
-  .ix-jump a { color: var(--mute); text-decoration: none; transition: color .3s var(--ease); }
-  .ix-jump a:hover { color: var(--ink); }
+  .ix-head .work-filter { gap: 8px; padding: 0; width: 100%; }
+  .ix-head .work-filter button { display: inline-flex; align-items: center; padding: 9px 15px; border: 1px solid var(--hair); border-radius: 999px; color: var(--ink-2); background: var(--paper);
+    transition: border-color .3s var(--ease), background-color .3s var(--ease), color .3s var(--ease); }
+  .ix-head .work-filter button::after { display: none; }
+  .ix-head .work-filter button sup { vertical-align: 0; font-size: 10px; margin-left: 9px; color: var(--mute); transition: color .3s var(--ease); }
+  .ix-head .work-filter button:hover { border-color: var(--ink); color: var(--ink); }
+  .ix-head .work-filter button.on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .ix-head .work-filter button.on sup { color: rgba(255, 255, 255, .5); }
+  .ix-head .work-filter [data-f="live"] span::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #6fa07e; margin-right: 8px; vertical-align: 1px; }
+  .ix-row.out, .ix-grp.out { display: none; }
+  .ix-gh i { font-style: normal; }
   .ix { display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr); gap: clamp(32px, 4vw, 72px); align-items: start; padding: 26px 0 10vh; }
-  .ix-grp { margin-top: 38px; scroll-margin-top: 90px; }
-  .ix-grp:first-child { margin-top: 0; }
+  .ix-rows { display: flex; flex-direction: column; gap: 38px; }   /* gap, not margins: a hidden group leaves no space */
+  .ix-grp { scroll-margin-top: 90px; }
   .ix-gh { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 0 0 10px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); border-bottom: 1px solid var(--ink); }
   .ix-gh b { color: var(--ink); font-weight: 500; }
   .ix-row { position: relative; display: grid; grid-template-columns: 36px minmax(0, 1.35fr) minmax(0, .8fr) 172px 40px; align-items: center; gap: 16px; min-height: 62px; border-bottom: 1px solid var(--hair); color: var(--ink); text-decoration: none; transition: opacity .4s var(--ease); }
@@ -388,7 +396,6 @@
     .ix-row .d, .ix-row .s { display: none; }
     .ix-row::before { left: -10px; }
     .ix-gh span { display: none; }
-    .ix-jump { display: none; }
     .ix-row.on:not(.cited)::before { transform: scaleY(0); }
   }
   @media (prefers-reduced-motion: reduce) { .ix-row, .ix-row .t, .ix-row::before, .ix-cap, .ix-media img, .ix-media video { transition: none; } }
@@ -1711,7 +1718,7 @@
       </div>
     </div>
 
-    <div class="work-filter" id="work-filter" role="toolbar" aria-label="Cited work">
+    <div class="work-filter" id="work-cited" role="toolbar" aria-label="Cited work">
       <button type="button" data-f="cited" class="cited" hidden><span class="lbl"></span><i aria-hidden="true">×</i></button>
     </div>
 
@@ -1825,9 +1832,18 @@
     </div>
 
     <!-- complete index: every entry, grouped; preview on the right (script at the end) -->
-    <div class="ix-head">
+    <div class="ix-head" id="ix-head">
       <div class="ix-lbl"><span class="idx">§ 01.2</span><span data-i18n="ix_title">Complete index</span> · <span id="ix-count">16</span></div>
-      <nav class="ix-jump" id="ix-jump" aria-label="Index groups"></nav>
+      <div class="work-filter" id="work-filter" role="toolbar" aria-label="Filter work">
+        <button type="button" data-f="all" class="on"><span data-i18n="wf_all">All</span><sup>16</sup></button>
+        <button type="button" data-f="live"><span data-i18n="wf_live">Try it now</span><sup>04</sup></button>
+        <button type="button" data-f="auto"><span data-i18n="wf_auto">Automotive</span><sup>04</sup></button>
+        <button type="button" data-f="enterprise"><span data-i18n="wf_enterprise">Enterprise AI</span><sup>04</sup></button>
+        <button type="button" data-f="agents"><span data-i18n="wf_agents">Talk to act</span><sup>02</sup></button>
+        <button type="button" data-f="translation"><span data-i18n="wf_translation">Translation</span><sup>03</sup></button>
+        <button type="button" data-f="reasoning"><span data-i18n="wf_reasoning">Models &amp; reasoning</span><sup>04</sup></button>
+        <button type="button" data-f="tools"><span data-i18n="wf_tools">Everyday tools</span><sup>03</sup></button>
+      </div>
     </div>
     <div class="ix">
       <div class="ix-rows" id="ix-rows"></div>
@@ -2241,20 +2257,20 @@
 
   const bar = document.getElementById("work-filter");
   const rows = [...document.querySelectorAll(".work-row")];
-  const citedBtn = bar.querySelector('[data-f="cited"]');
+  const citedBtn = document.querySelector('#work-cited [data-f="cited"]');
 
   function apply(match, key) {
     rows.forEach((r) => r.classList.toggle("is-dim", !match(r)));
     bar.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.f === key));
     if (key !== "cited") citedBtn.hidden = true;
   }
-  bar.addEventListener("click", (e) => {
+  [bar, citedBtn.parentElement].forEach((el) => el.addEventListener("click", (e) => {
     const b = e.target.closest("button");
     if (!b) return;
     const f = b.dataset.f;
     if (f === "cited" || f === "all") return apply(() => true, "all");
     apply((r) => r.dataset.tags.split(" ").includes(f), f);
-  });
+  }));
 
   window.workFilter = {
     // nums: cited entry numbers (1-based); q: the question number, e.g. "Q.03"
@@ -2530,7 +2546,7 @@
   document.getElementById("lang").addEventListener("click", () => { if (mq.matches) layout(); if (cur >= 0) fill(cur); });
 
   // desktop: the section head and the filters ride inside the pinned stage, as § 02's head does
-  const headEl = document.getElementById("work-head"), filterEl = document.getElementById("work-filter");
+  const headEl = document.getElementById("work-head"), filterEl = document.getElementById("work-cited");
   const top = document.createElement("div"); top.className = "sw-top"; sw.prepend(top);
   function dock() {
     if (mq.matches) {
@@ -3137,7 +3153,7 @@
       const b = document.querySelector(`[data-f="${tag}"]`);
       if (!b) return `FAILED: no "${tag}" filter on this page.`;
       b.click(); turn && (turn.filtered = true);
-      document.getElementById("work-head")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      document.getElementById("ix-head")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
       back.textContent = `↑ ${isZh() ? "回到提问" : "Back to"} Q.${pad(count)}`; back.classList.add("show");
       const shown = document.querySelectorAll(".work-row:not(.is-dim)").length;
       return `Filtered the work index to "${tag}" (${shown || "some"} entries).`;
@@ -3696,7 +3712,13 @@
   const S = (w) => [...w.r.querySelectorAll(".tags span")];
   const ext = (w) => /^https?:/i.test(w.href);
   const els = new Map();
-  const jump = document.getElementById("ix-jump"), count = document.getElementById("ix-count");
+  const count = document.getElementById("ix-count");
+  // chip counts follow the rows' tags
+  const has = (w, f) => w.r.dataset.tags.split(" ").includes(f);
+  document.querySelectorAll("#work-filter [data-f]").forEach((b) => {
+    const f = b.dataset.f, sup = b.querySelector("sup");
+    if (sup) sup.textContent = pad(f === "all" ? W.length : W.filter((w) => has(w, f)).length);
+  });
 
   function build() {
     const z = zh();
@@ -3707,7 +3729,7 @@
       if (!list.length) return;
       const sec = document.createElement("div");
       sec.className = "ix-grp"; sec.id = "ix-" + g.k;
-      sec.innerHTML = `<div class="ix-gh"><b>${z ? g.zh : g.en}</b><span>${z ? g.zh2 : g.en2} · ${pad(list.length)}</span></div>`;
+      sec.innerHTML = `<div class="ix-gh"><b>${z ? g.zh : g.en}</b><span>${z ? g.zh2 : g.en2} · <i class="c">${pad(list.length)}</i></span></div>`;
       list.forEach((w) => {
         const sp = S(w);
         const a = document.createElement("a");
@@ -3721,7 +3743,6 @@
       });
       box.appendChild(sec);
     });
-    jump.innerHTML = GROUPS.map((g) => `<a href="#ix-${g.k}">${z ? g.zh : g.en}</a>`).join("");
     mirror();
   }
 
@@ -3759,9 +3780,21 @@
   new IntersectionObserver(([e]) => { if (e.isIntersecting && !near) { near = true; show(cur || first(), true); } }, { rootMargin: "50% 0px" }).observe(box);
 
   // an ASK citation dims the other entries here too
+  // a topic chip hides the other entries; an ASK citation only dims them
   function mirror() {
-    W.forEach((w) => els.get(w)?.classList.toggle("dim", w.r.classList.contains("is-dim")));
-    box.classList.toggle("citing", W.some((w) => w.r.classList.contains("is-dim")));
+    const citing = !document.querySelector('#work-cited [data-f="cited"]').hidden;
+    W.forEach((w) => {
+      const off = w.r.classList.contains("is-dim"), a = els.get(w);
+      a?.classList.toggle("dim", citing && off);
+      a?.classList.toggle("out", !citing && off);
+    });
+    box.classList.toggle("citing", citing);
+    box.querySelectorAll(".ix-grp").forEach((g) => {
+      const n = g.querySelectorAll(".ix-row:not(.out)").length;
+      g.classList.toggle("out", !n);
+      g.querySelector(".c").textContent = pad(n);
+    });
+    if (cur && els.get(cur)?.classList.contains("out")) show(first());
   }
   new MutationObserver(mirror).observe(document.getElementById("work"), { attributes: true, subtree: true, attributeFilter: ["class"] });
 
