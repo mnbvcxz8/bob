@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vehicle Backbone｜Bob · AI &amp; Technology Executive</title>
+
+<meta name="description" content="A general digital architecture for a car company, drawn in 2019: in-vehicle central computing, connected services and cloud, customer and partner channels, and product, manufacturing and enterprise systems.">
+<meta name="author" content="Bob Wang">
+<meta name="theme-color" content="#0a0a0a">
+
+<link rel="canonical" href="https://bob.gistory.work/vehicle-backbone.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Bob Wang — Portfolio">
+<meta property="og:title" content="Vehicle Backbone｜Bob · AI &amp; Technology Executive">
+<meta property="og:description" content="Drawn in 2019, still holds: the car, the cloud, customer services and digital manufacturing, joined by four connections.">
+<meta property="og:url" content="https://bob.gistory.work/vehicle-backbone.html">
+<meta property="og:image" content="https://bob.gistory.work/Backbone/share.jpg">
+<meta property="og:image:alt" content="Vehicle Backbone｜Bob · AI &amp; Technology Executive">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+
+<meta itemprop="name" content="Vehicle Backbone｜Bob · AI &amp; Technology Executive">
+<meta itemprop="description" content="2019 年设计的汽车通用数字化架构：车端、云端、用户服务与数字化制造之间的四条连接。">
+<meta itemprop="image" content="https://bob.gistory.work/Backbone/share.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Vehicle Backbone｜Bob · AI &amp; Technology Executive">
+<meta name="twitter:description" content="Drawn in 2019. Still holds.">
+<meta name="twitter:image" content="https://bob.gistory.work/Backbone/share.jpg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Vehicle Backbone · Digital Architecture",
+  "headline": "Drawn in 2019. Still holds.",
+  "description": "A general digital architecture for a car company: in-vehicle central computing, connected services and cloud, customer and partner channels, and product, manufacturing and enterprise systems, joined by four connections.",
+  "url": "https://bob.gistory.work/vehicle-backbone.html",
+  "image": "https://bob.gistory.work/Backbone/card.webp",
+  "inLanguage": "en",
+  "dateCreated": "2019",
+  "creator": { "@type": "Person", "name": "Bob Wang", "url": "https://bob.gistory.work/" },
+  "isPartOf": { "@type": "WebSite", "name": "Bob Wang — Portfolio", "url": "https://bob.gistory.work/" }
+}
+</script>
+
+<link rel="stylesheet" href="./translay_files/css2" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="./translay_files/css2"></noscript>
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  :root {
+    --ink: #1d1d1f;
+    --ink-2: #424245;
+    --mute: #6e6e73;
+    --mute-2: #86868b;
+    --hair: #d2d2d7;
+    --paper: #ffffff;
+    --paper-2: #f5f5f7;
+
+    --dark-bg: #000000;
+    --dark-text: #f5f5f7;
+    --dark-mute: #86868b;
+    --dark-hair: #2a2a2c;
+
+    --f-sans: "Geist", "Noto Sans SC", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --f-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+    --px: clamp(20px, 4vw, 56px);
+    --maxw: 1440px;
+    --maxr: 980px;
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--f-sans);
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "ss01","ss02","cv11";
+    overflow-x: hidden;
+  }
+  ::selection { background: #0a0a0a; color: #fff; }
+  a { color: inherit; text-decoration: none; }
+  img, video { display: block; }
+
+  .page-wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--px); }
+
+  /* NAV */
+  .nav {
+    display: flex; align-items: baseline; justify-content: space-between;
+    padding: 24px var(--px) 0;
+    max-width: var(--maxw); margin: 0 auto;
+    font-size: 13px;
+  }
+  .nav .left, .nav .right {
+    display: flex; gap: 28px; align-items: baseline;
+    font-family: var(--f-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase;
+  }
+  .nav .right { color: var(--mute); }
+  .nav .back { color: var(--ink); }
+  .nav .back .ar { display: inline-block; transition: transform .28s cubic-bezier(.22,.61,.36,1); margin-right: 6px; }
+  .nav .back:hover .ar { transform: translateX(-4px); }
+  .nav .crumb { color: var(--mute); }
+  .nav .crumb .cur { color: var(--ink); }
+  .lang-toggle { display: inline-flex; align-items: baseline; gap: 6px; background: none; border: 0; padding: 0; font: inherit; color: var(--ink); cursor: pointer; }
+  .lang-toggle .on { color: var(--ink); }
+  .lang-toggle .off { color: var(--mute-2); }
+  .lang-toggle .sep { color: var(--mute-2); }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 22vh 24px 18vh;
+    max-width: var(--maxr);
+    margin: 0 auto;
+    position: relative;
+    will-change: transform, opacity, filter;
+  }
+  .hero .label {
+    font-family: var(--f-mono);
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mute);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeIn 700ms 100ms cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .hero h1 {
+    margin: 0;
+    font-weight: 600;
+    font-size: clamp(56px, 11vw, 168px);
+    line-height: 0.94;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+  .hero h1 .ink2 { color: var(--ink-2); font-weight: 400; }
+  .hero h1 .mute { color: var(--mute-2); font-weight: 400; }
+  .hero h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.05em; }
+  .hero h1 .w > span {
+    display: inline-block;
+    transform: translateY(110%); opacity: 0;
+    animation: wordUp 1100ms cubic-bezier(.2,.7,.2,1) forwards;
+    animation-delay: var(--d, 0ms);
+  }
+  @keyframes wordUp { 0%{transform:translateY(110%);opacity:0;} 100%{transform:translateY(0);opacity:1;} }
+  @keyframes fadeIn { to { opacity: 1; } }
+  .hero .sub {
+    margin: 36px auto 0;
+    max-width: 32ch;
+    font-size: clamp(18px, 1.6vw, 24px);
+    line-height: 1.42;
+    color: var(--ink-2);
+    font-weight: 400;
+    opacity: 0;
+    animation: fadeIn 900ms 1100ms cubic-bezier(.2,.7,.2,1) forwards;
+  }
+
+  /* CHAPTER */
+  .chapter {
+    padding: 22vh 24px 6vh;
+    text-align: center;
+    max-width: var(--maxw);
+    margin: 0 auto;
+  }
+  .chapter .eyebrow {
+    font-family: var(--f-mono);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mute);
+    margin-bottom: 28px;
+  }
+  .chapter h2 {
+    margin: 0 auto;
+    max-width: 18ch;
+    font-weight: 600;
+    font-size: clamp(40px, 6.5vw, 96px);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  .chapter h2 .mute { color: var(--mute-2); font-weight: 400; }
+  .chapter .lede {
+    margin: 28px auto 0;
+    max-width: 36ch;
+    font-size: clamp(17px, 1.4vw, 21px);
+    line-height: 1.5;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+
+  /* MEDIA — phone variant for vertical iPhone screen recordings */
+  .chapter-media {
+    margin: 6vh auto 0;
+    padding: 0 24px;
+    max-width: var(--maxw);
+  }
+  .chapter-media.phone {
+    display: flex;
+    justify-content: center;
+  }
+  .chapter-media.phone .frame {
+    width: 100%;
+    max-width: 340px;
+    aspect-ratio: 592 / 1300;
+    overflow: hidden;
+    border-radius: 36px;
+    background: #0a0a0a;
+    box-shadow:
+      0 30px 60px -20px rgba(0,0,0,.32),
+      0 18px 38px -22px rgba(0,0,0,.22);
+  }
+  .chapter-media.phone .frame video,
+  .chapter-media.phone .frame img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    background: #0a0a0a;
+  }
+  .dark .chapter-media.phone .frame {
+    box-shadow:
+      0 30px 60px -20px rgba(0,0,0,.6),
+      0 18px 38px -22px rgba(0,0,0,.5);
+  }
+
+  .chapter-cap {
+    max-width: 56ch;
+    margin: 5vh auto 0;
+    padding: 0 24px;
+    text-align: center;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+  .chapter-cap p + p { margin-top: 1.1em; }
+
+  /* DARK */
+  .dark {
+    background: var(--dark-bg);
+    color: var(--dark-text);
+    padding: 22vh 0 18vh;
+    margin-top: 8vh;
+  }
+  .dark .chapter, .dark .chapter-media, .dark .chapter-cap { color: var(--dark-text); }
+  .dark .chapter .eyebrow { color: var(--dark-mute); }
+  .dark .chapter .lede { color: var(--dark-mute); }
+  .dark h2 .mute { color: var(--dark-mute); }
+  .dark .chapter-cap { color: var(--dark-mute); }
+
+  /* STATS */
+  .stats {
+    padding: 24vh 24px 22vh;
+    max-width: var(--maxw);
+    margin: 0 auto;
+    text-align: center;
+  }
+  .stats .eyebrow {
+    font-family: var(--f-mono);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mute);
+    margin-bottom: 32px;
+  }
+  .stats h2 {
+    margin: 0 auto 12vh;
+    max-width: 22ch;
+    font-weight: 600;
+    font-size: clamp(36px, 5.5vw, 80px);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .stats h2 .mute { color: var(--mute-2); font-weight: 400; }
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+    border-top: 1px solid var(--hair);
+  }
+  .stat {
+    padding: 56px 8px 24px;
+    border-right: 1px solid var(--hair);
+  }
+  .stat:last-child { border-right: 0; }
+  .stat .num {
+    font-weight: 500;
+    font-size: clamp(48px, 6.8vw, 100px);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .stat .lbl {
+    margin-top: 18px;
+    font-family: var(--f-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mute);
+  }
+
+  /* META + REFLECT */
+  .meta-strip {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 var(--px);
+  }
+  .meta-strip .grid {
+    border-top: 1px solid var(--hair);
+    padding: 28px 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    font-family: var(--f-mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .meta-strip .k { color: var(--mute); margin-bottom: 6px; }
+  .meta-strip .v { color: var(--ink); }
+
+  .reflect {
+    padding: 18vh 24px 18vh;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .reflect .body {
+    font-weight: 400;
+    font-size: clamp(24px, 3vw, 44px);
+    line-height: 1.28;
+    letter-spacing: -0.022em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .reflect .body .mute { color: var(--mute-2); }
+
+  /* NEXT + FOOT */
+  .next-band {
+    background: var(--paper-2);
+    padding: 8vh 0;
+  }
+  .next {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 var(--px);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+    align-items: end;
+    cursor: pointer;
+    transition: padding 360ms cubic-bezier(.22,.61,.36,1);
+  }
+  .next:hover { padding-left: calc(var(--px) + 8px); }
+  .next .label {
+    font-family: var(--f-mono);
+    font-size: 12px; color: var(--mute);
+    letter-spacing: .12em; text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .next .title {
+    font-size: clamp(40px, 7vw, 104px);
+    font-weight: 600; letter-spacing: -0.035em; line-height: 1;
+  }
+  .next .arr {
+    font-family: var(--f-mono); font-size: 16px; color: var(--mute);
+    transition: color .22s ease, transform .28s cubic-bezier(.22,.61,.36,1);
+    align-self: end; padding-bottom: 14px;
+  }
+  .next:hover .arr { color: var(--ink); transform: translate(6px, -4px); }
+
+  .foot {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 32px var(--px) 36px;
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-top: 1px solid var(--hair);
+    font-family: var(--f-mono); font-size: 11px; color: var(--mute);
+    letter-spacing: .06em; text-transform: uppercase;
+  }
+  .foot a { color: var(--ink); }
+  .foot a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .foot .right { display: flex; gap: 24px; }
+
+  /* REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 1024px) {
+    .stat-row { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 760px) {
+    .nav .right { gap: 14px; } .nav .right .clock { display: none; }
+    .stat-row { grid-template-columns: 1fr; }
+    .stat { border-right: 0; border-bottom: 1px solid var(--hair); padding: 36px 8px; }
+    .stat:last-child { border-bottom: 0; }
+    .meta-strip .grid { grid-template-columns: 1fr 1fr; }
+    .next { grid-template-columns: 1fr; }
+  }
+
+  /* MEDIA — wide variant for iPad / Mac / composed shots */
+  .chapter-media.wide .frame {
+    width: 100%; max-width: 1180px; margin: 0 auto;
+    aspect-ratio: 16 / 10; overflow: hidden; border-radius: 22px; background: #eceae6;
+    box-shadow: 0 30px 70px -30px rgba(0,0,0,.35), 0 18px 38px -22px rgba(0,0,0,.2);
+  }
+  .chapter-media.wide .frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .dark .chapter-media.wide .frame { box-shadow: 0 40px 80px -30px rgba(0,0,0,.7); }
+  .meta-strip .v a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--mute-2); }
+  .meta-strip .v a:hover { border-color: var(--ink); }
+
+  /* shared: model grid and the dark list */
+  .models { max-width: 1180px; margin: 6vh auto 0; padding: 0 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--ink); }
+  .model { padding: 26px 22px 30px 0; border-right: 1px solid var(--hair); margin-right: 22px; }
+  .model:last-child { border-right: 0; margin-right: 0; }
+  .model .tag { font-family: var(--f-mono, ui-monospace, monospace); font-size: 11px; letter-spacing: .12em; color: var(--mute); text-transform: uppercase; }
+  .model .nm { margin-top: 10px; font-size: clamp(30px, 3.2vw, 46px); font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
+  .model .full { margin-top: 6px; font-size: 14px; color: var(--mute); }
+  .model .how { margin-top: 18px; font-size: 15px; line-height: 1.5; color: var(--ink-2); min-height: 4.5em; }
+  .model .err { margin-top: 22px; font-size: clamp(40px, 4.4vw, 64px); font-weight: 600; letter-spacing: -0.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .model .err small { display: block; margin-top: 8px; font-size: 11px; font-weight: 400; letter-spacing: .1em; color: var(--mute); text-transform: uppercase; font-family: var(--f-mono, ui-monospace, monospace); }
+  .models-note { max-width: 1180px; margin: 14px auto 0; padding: 0 24px; font-size: 13px; color: var(--mute); }
+  .rivals { max-width: 980px; margin: 6vh auto 0; padding: 0 24px; list-style: none; border-top: 1px solid rgba(255,255,255,.22); }
+  .rivals li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,.12); font-size: 17px; }
+  .rivals li span { font-family: var(--f-mono, ui-monospace, monospace); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .55; }
+  .rivals li.win span { opacity: 1; color: #8fd0a3; }
+  @media (max-width: 900px) { .models { grid-template-columns: repeat(2, minmax(0, 1fr)); } .model:nth-child(2) { border-right: 0; margin-right: 0; } .model:nth-child(-n+2) { border-bottom: 1px solid var(--hair); } }
+  @media (max-width: 560px) { .models { grid-template-columns: 1fr; } .model { border-right: 0; margin-right: 0; border-bottom: 1px solid var(--hair); } }
+
+  .hero .visit { display: inline-flex; align-items: baseline; gap: 8px; margin-top: 32px; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); border-bottom: 1px solid var(--hair); padding-bottom: 6px; opacity: 0; animation: fadeIn 900ms 1500ms cubic-bezier(.2,.7,.2,1) forwards; transition: border-color .22s ease; }
+  .hero .visit:hover { border-color: var(--ink); }
+  .hero .visit .ar { display: inline-block; transition: transform .28s cubic-bezier(.22,.61,.36,1); }
+  .hero .visit:hover .ar { transform: translate(3px, -2px); }
+
+  /* FILM — the 48-second piece, set on the page like a plate */
+  .film { max-width: 1440px; margin: 2vh auto 0; padding: 0 24px; }
+  .film .frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 16px; background: #F1EFEA;
+    box-shadow: 0 0 0 1px rgba(18,18,18,.06), 0 40px 90px -50px rgba(0,0,0,.35); }
+  .film video { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .film .cap { display: flex; justify-content: space-between; margin-top: 14px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+  /* 3rdmind: the four steps of a round */
+  .steps4 { max-width: 1180px; margin: 6vh auto 0; padding: 0 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
+  .step4 { padding: 26px 22px 30px 0; border-right: 1px solid var(--hair); margin-right: 22px; }
+  .step4:last-child { border-right: 0; margin-right: 0; }
+  .step4 .tag { font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; color: var(--mute); text-transform: uppercase; }
+  .step4 .nm { margin-top: 10px; font-size: clamp(26px, 2.6vw, 38px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; }
+  .step4 .how { margin-top: 16px; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+  .policies { max-width: 1180px; margin: 4vh auto 0; padding: 0 24px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .policies span { font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--hair); color: var(--ink-2); }
+  .policies span.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .steps4.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .steps4.g3 .step4:nth-child(3n) { border-right: 0; margin-right: 0; }
+  .steps4.g3 .step4:nth-child(-n+3) { border-bottom: 1px solid var(--hair); }
+  .dark .steps4 { border-top-color: var(--dark-text); }
+  .dark .step4 { border-color: var(--dark-hair); }
+  .dark .step4 .how { color: var(--dark-mute); }
+  .loopback { max-width: 1180px; margin: 4vh auto 0; padding: 18px 24px; display: flex; gap: 14px; align-items: baseline; font-size: 17px; line-height: 1.5; color: var(--ink-2); }
+  .loopback .ar { font-size: 22px; color: #1f8a4c; }
+  .loopback b { color: var(--ink); font-weight: 600; }
+  .checks { max-width: 1000px; margin: 5vh auto 0; padding: 0 24px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .checks span { font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; padding: 9px 14px; border-radius: 8px; background: #e9f4ee; color: #1f6b3d; }
+  .checks span.own { background: var(--ink); color: #fff; }
+  .checks.dark-chips span { background: #1c1c1e; color: var(--dark-text); }
+  .gate { max-width: 980px; margin: 6vh auto 0; padding: 0 24px; border-top: 1px solid var(--ink); }
+  .gate .gr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--hair); font-size: 17px; align-items: baseline; }
+  .gate .gr b { font-weight: 500; }
+  .gate .gr span { font-family: var(--f-mono); font-size: 13px; letter-spacing: .04em; color: var(--ink-2); text-align: right; }
+  .levels { max-width: 980px; margin: 4vh auto 0; padding: 0 24px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .levels span { font-size: 15px; font-weight: 600; padding: 8px 16px; border-radius: 999px; }
+  .levels .ok { background: #e4f3ea; color: #1f8a4c; } .levels .mid { background: #f6eedf; color: #a15f00; } .levels .bad { background: #f8e6e4; color: #c4453a; }
+  @media (max-width: 900px) { .steps4.g3 { grid-template-columns: 1fr 1fr; } .steps4.g3 .step4 { border-right: 1px solid var(--hair); margin-right: 22px; } .steps4.g3 .step4:nth-child(2n) { border-right: 0; margin-right: 0; } }
+  @media (max-width: 560px) { .steps4.g3 { grid-template-columns: 1fr; } .steps4.g3 .step4 { border-right: 0; margin-right: 0; border-bottom: 1px solid var(--hair); } .gate .gr { grid-template-columns: 1fr; gap: 6px; } .gate .gr span { text-align: left; } }
+  .dark .rivals li span { opacity: .7; }
+  .dark .chapter-media.wide .frame { background: #111; }
+  @media (max-width: 900px) { .steps4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .step4:nth-child(2) { border-right: 0; margin-right: 0; } .step4:nth-child(-n+2) { border-bottom: 1px solid var(--hair); } }
+  @media (max-width: 560px) { .steps4 { grid-template-columns: 1fr; } .step4 { border-right: 0; margin-right: 0; border-bottom: 1px solid var(--hair); } }
+  /* DIAGRAM — the redrawn architecture, shown whole */
+  .diagram { max-width: 1440px; margin: 2vh auto 0; padding: 0 24px; }
+  .diagram .frame { display: block; aspect-ratio: 1600 / 1060; overflow: hidden; border-radius: 16px; background: #fff;
+    border: 1px solid var(--hair); box-shadow: 0 30px 70px -30px rgba(0,0,0,.25); cursor: zoom-in; }
+  .diagram .frame img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .diagram .cap { display: flex; justify-content: space-between; margin-top: 14px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+</style>
+<script>/* language before first paint: the visitor's choice, else the browser's preference */try{var s=localStorage.getItem("lang"),p=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""]).filter(function(l){return /^(zh|en)\b/i.test(l)})[0]||"";document.documentElement.lang=(s==="zh"||s==="en")?s:(/^zh/i.test(p)?"zh":"en");}catch(e){}</script>
+<body>
+
+<!-- NAV -->
+<nav class="nav reveal in">
+  <div class="left">
+    <a class="back" href="./index.html"><span class="ar">←</span><span data-i18n="back">INDEX</span></a>
+    <span class="crumb"><span data-i18n="crumb_sel">AI WORK</span> / <span class="cur" data-i18n="crumb_cur">Vehicle Backbone</span></span>
+  </div>
+  <div class="right">
+    <span class="clock" id="clock">00:00:00 CST</span>
+    <span data-i18n="of">15 / 15</span>
+    <button class="lang-toggle" id="lang">
+      <span id="lang-en" class="on">EN</span>
+      <span class="sep">/</span>
+      <span id="lang-zh" class="off">中</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="hero">
+  <div class="label" data-i18n="hero_label">VEHICLE BACKBONE · DIGITAL ARCHITECTURE · 2019</div>
+  <h1 id="hero-h1" data-i18n-html="hero_h1">Drawn in 2019. <span class="mute">Still holds.</span></h1>
+  <p class="sub" data-i18n="hero_sub">A general digital architecture for a car company, from the chips in the car to the factory floor. Seven years on, the boxes have been rebuilt; the lines between them have not moved.</p>
+</header>
+
+<!-- DIAGRAM -->
+<section class="diagram reveal" aria-label="Architecture diagram">
+  <a class="frame" id="bb-full" href="./Backbone/architecture.svg" target="_blank" rel="noopener">
+    <img data-img-en="./Backbone/architecture.svg" data-img-zh="./Backbone/architecture-zh.svg" src="./Backbone/architecture.svg" alt="Vehicle backbone architecture: in-vehicle central computing, connected services and cloud, customer and partner channels, and product, manufacturing and enterprise systems, joined by four numbered connections" decoding="async">
+  </a>
+  <div class="cap"><span data-i18n="fig_cap">DRAWN 2019 · REDRAWN 2026</span><span data-i18n="fig_note">Open full size ↗</span></div>
+</section>
+
+<!-- PART I · FOUR CONNECTIONS -->
+<section>
+  <div class="chapter reveal">
+    <div class="eyebrow" data-i18n="p1_eye">PART I · FOUR ZONES, FOUR CONNECTIONS</div>
+    <h2 data-i18n-html="p1_h">The boxes are parts. <span class="mute">The lines are the architecture.</span></h2>
+    <p class="lede" data-i18n="p1_lede">The car, the cloud, the people who drive, sell and service it, and the business that designs and builds it. The diagram is mostly about how those four join up.</p>
+  </div>
+  <div class="steps4">
+    <div class="step4 reveal"><div class="tag">01</div><div class="nm" data-i18n="c1">Car ↔ cloud</div><p class="how" data-i18n="c1d">One secure pipe through the gateway and the 5G modem to an IoT hub: signals go up, commands and software updates come down.</p></div>
+    <div class="step4 reveal"><div class="tag">02</div><div class="nm" data-i18n="c2">One data platform</div><p class="how" data-i18n="c2d">Telemetry streams into one platform that serves the cloud apps, remote diagnostics, OTA and analytics, with a vehicle identity and a user identity kept apart.</p></div>
+    <div class="step4 reveal"><div class="tag">03</div><div class="nm" data-i18n="c3">One API for every channel</div><p class="how" data-i18n="c3d">Owners, technicians, partners, stores, dealers and staff all reach the same services through one gateway.</p></div>
+    <div class="step4 reveal"><div class="tag">04</div><div class="nm" data-i18n="c4">Same car, design to service</div><p class="how" data-i18n="c4d">Concept, R&amp;D, the factory and ERP/CRM share the record of each car; the factory reaches the cloud through an IoT edge, enterprise systems through a cached API.</p></div>
+  </div>
+</section>
+
+<!-- PART II · WHAT CHANGED -->
+<section class="dark">
+  <div class="chapter reveal">
+    <div class="eyebrow" data-i18n="p2_eye">PART II · 2019 → 2026</div>
+    <h2 data-i18n-html="p2_h">Almost every box rebuilt. <span class="mute">No line moved.</span></h2>
+    <p class="lede" data-i18n="p2_lede">E/E architecture went from distributed ECUs to central computing, and AI and software now define much of the car. Each change landed inside a box.</p>
+  </div>
+  <div class="gate reveal">
+    <div class="gr"><b data-i18n="t1">Central computing on a hypervisor</b><span data-i18n="t1v">central compute with zonal controllers, service-oriented software</span></div>
+    <div class="gr"><b data-i18n="t2">ADAS · FSD block</b><span data-i18n="t2v">end-to-end driving models trained on fleet data</span></div>
+    <div class="gr"><b data-i18n="t3">F/SOTA</b><span data-i18n="t3v">whole-vehicle OTA as a routine release channel</span></div>
+    <div class="gr"><b data-i18n="t4">Data lake · time-series DB</b><span data-i18n="t4v">a data loop that feeds model training</span></div>
+    <div class="gr"><b data-i18n="t5">Cockpit apps · customer app</b><span data-i18n="t5v">AI assistants in the cockpit, the app and the store</span></div>
+  </div>
+  <div class="chapter-cap reveal"><p data-i18n="p2_p1">Read across each row: the left is what the 2019 diagram names, the right is what fills the same box today. The connections around it are the same four.</p></div>
+</section>
+
+<!-- STATS -->
+<section class="stats reveal">
+  <div class="eyebrow" data-i18n="stats_eye">BY THE NUMBERS</div>
+  <h2 data-i18n-html="stats_h">Four zones, four connections, <span class="mute">seven years.</span></h2>
+  <div class="stat-row">
+    <div class="stat"><div class="num">4</div><div class="lbl" data-i18n="s1_lbl">ZONES</div></div>
+    <div class="stat"><div class="num">4</div><div class="lbl" data-i18n="s2_lbl">CONNECTIONS</div></div>
+    <div class="stat"><div class="num">7</div><div class="lbl" data-i18n="s3_lbl">YEARS, STILL IN USE</div></div>
+  </div>
+</section>
+
+<!-- META STRIP -->
+<div class="meta-strip">
+  <div class="grid reveal">
+    <div><div class="k" data-i18n="m_role">ROLE</div><div class="v" data-i18n="m_role_v">ARCHITECTURE</div></div>
+    <div><div class="k" data-i18n="m_team">TEAM</div><div class="v" data-i18n="m_team_v">SOLO</div></div>
+    <div><div class="k" data-i18n="m_domain">DOMAIN</div><div class="v" data-i18n="m_domain_v">AUTOMOTIVE · DIGITAL</div></div>
+    <div><div class="k" data-i18n="m_status">STATUS</div><div class="v" data-i18n="m_status_v">REFERENCE ARCHITECTURE · 2019</div></div>
+  </div>
+</div>
+
+<!-- REFLECTION -->
+<section class="reflect reveal">
+  <p class="body" data-i18n-html="ref_body">Technology keeps turning over. <span class="mute">The architecture underneath has held.</span></p>
+</section>
+
+<!-- NEXT -->
+<div class="next-band">
+  <a class="next reveal" href="./crm-agent.html">
+    <div>
+      <div class="label" data-i18n="next_label">NEXT — 01 / 15</div>
+      <div class="title" data-i18n="next_title">ERP/CRM Agent</div>
+    </div>
+    <div class="arr">↗</div>
+  </a>
+</div>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div data-i18n="foot_copy">© 2026 — All work shown by permission.</div>
+  <div class="right">
+    <a href="mailto:wangbo77@hotmail.com">EMAIL</a>
+    <a href="https://www.linkedin.com/in/imbob/" target="_blank" rel="me noopener noreferrer">LINKEDIN</a>
+    <a href="https://github.com/mailbobg" target="_blank" rel="me noopener noreferrer">GITHUB</a>
+  </div>
+</footer>
+
+<script>
+  /* i18n */
+  const I18N = {
+    en: {
+      back: "INDEX", crumb_sel: "AI WORK", crumb_cur: "Vehicle Backbone", of: "15 / 15",
+      hero_label: "VEHICLE BACKBONE · DIGITAL ARCHITECTURE · 2019",
+      hero_h1: 'Drawn in 2019. <span class="mute">Still holds.</span>',
+      hero_sub: "A general digital architecture for a car company, from the chips in the car to the factory floor. Seven years on, the boxes have been rebuilt; the lines between them have not moved.",
+      fig_cap: "DRAWN 2019 · REDRAWN 2026", fig_note: "Open full size ↗",
+      p1_eye: "PART I · FOUR ZONES, FOUR CONNECTIONS",
+      p1_h: 'The boxes are parts. <span class="mute">The lines are the architecture.</span>',
+      p1_lede: "The car, the cloud, the people who drive, sell and service it, and the business that designs and builds it. The diagram is mostly about how those four join up.",
+      c1: "Car ↔ cloud", c1d: "One secure pipe through the gateway and the 5G modem to an IoT hub: signals go up, commands and software updates come down.",
+      c2: "One data platform", c2d: "Telemetry streams into one platform that serves the cloud apps, remote diagnostics, OTA and analytics, with a vehicle identity and a user identity kept apart.",
+      c3: "One API for every channel", c3d: "Owners, technicians, partners, stores, dealers and staff all reach the same services through one gateway.",
+      c4: "Same car, design to service", c4d: "Concept, R&D, the factory and ERP/CRM share the record of each car; the factory reaches the cloud through an IoT edge, enterprise systems through a cached API.",
+      p2_eye: "PART II · 2019 → 2026",
+      p2_h: 'Almost every box rebuilt. <span class="mute">No line moved.</span>',
+      p2_lede: "E/E architecture went from distributed ECUs to central computing, and AI and software now define much of the car. Each change landed inside a box.",
+      t1: "Central computing on a hypervisor", t1v: "central compute with zonal controllers, service-oriented software",
+      t2: "ADAS · FSD block", t2v: "end-to-end driving models trained on fleet data",
+      t3: "F/SOTA", t3v: "whole-vehicle OTA as a routine release channel",
+      t4: "Data lake · time-series DB", t4v: "a data loop that feeds model training",
+      t5: "Cockpit apps · customer app", t5v: "AI assistants in the cockpit, the app and the store",
+      p2_p1: "Read across each row: the left is what the 2019 diagram names, the right is what fills the same box today. The connections around it are the same four.",
+      stats_eye: "BY THE NUMBERS",
+      stats_h: 'Four zones, four connections, <span class="mute">seven years.</span>',
+      s1_lbl: "ZONES", s2_lbl: "CONNECTIONS", s3_lbl: "YEARS, STILL IN USE",
+      m_role: "ROLE", m_role_v: "ARCHITECTURE", m_team: "TEAM", m_team_v: "SOLO",
+      m_domain: "DOMAIN", m_domain_v: "AUTOMOTIVE · DIGITAL", m_status: "STATUS", m_status_v: "REFERENCE ARCHITECTURE · 2019",
+      ref_body: 'Technology keeps turning over. <span class="mute">The architecture underneath has held.</span>',
+      next_label: "NEXT — 01 / 15", next_title: "ERP/CRM Agent",
+      foot_copy: "© 2026 — All work shown by permission."
+    },
+    zh: {
+      back: "返回索引", crumb_sel: "AI 作品", crumb_cur: "汽车数字化架构", of: "15 / 15",
+      hero_label: "汽车通用数字化架构 · 2019",
+      hero_h1: '画于 2019，<span class="mute">依然成立。</span>',
+      hero_sub: "一张车企的通用数字化架构图，从车里的芯片一直画到工厂车间。七年过去，图里的方框几乎都换过了，方框之间的连线没有动。",
+      fig_cap: "2019 设计 · 2026 重绘", fig_note: "查看大图 ↗",
+      p1_eye: "第一部分 · 四个区域，四条连接",
+      p1_h: '方框是零件，<span class="mute">连线才是架构。</span>',
+      p1_lede: "车、云、开车卖车修车的人、设计和制造它的企业。这张图主要讲这四块怎么连在一起。",
+      c1: "车 ↔ 云", c1d: "经网关和 5G 模组，一条安全通道接到 IoT Hub：信号上云，指令和软件升级下车。",
+      c2: "一个数据平台", c2d: "遥测数据流进同一个平台，供云端应用、远程诊断、OTA 和分析使用；车辆身份和用户身份分开管理。",
+      c3: "一套 API 服务所有渠道", c3d: "车主、技师、合作伙伴、体验店、4S 店和员工，都通过同一个网关用同一套服务。",
+      c4: "同一辆车，从设计到售后", c4d: "产品概念、研发、工厂和 ERP/CRM 共用每辆车的记录；工厂经 IoT 边缘接云，企业系统经带缓存的 API 接云。",
+      p2_eye: "第二部分 · 2019 → 2026",
+      p2_h: '方框几乎全换了，<span class="mute">连线一条没动。</span>',
+      p2_lede: "电子电气架构从分布式 ECU 走到中央计算，AI 和软件重新定义了汽车的很大一部分。这些变化都发生在方框内部。",
+      t1: "基于 Hypervisor 的中央计算", t1v: "中央计算加区域控制器，面向服务的软件",
+      t2: "智驾 · FSD 模块", t2v: "用车队数据训练的端到端驾驶模型",
+      t3: "F/SOTA", t3v: "整车 OTA 成为常规发布渠道",
+      t4: "数据湖 · 时序数据库", t4v: "为模型训练供数的数据闭环",
+      t5: "座舱应用 · 车主 App", t5v: "座舱、App 和门店里的 AI 助手",
+      p2_p1: "每一行左边是 2019 年图里的名字，右边是今天同一个方框里装的东西。它周围的连接还是那四条。",
+      stats_eye: "用数字说话",
+      stats_h: '四个区域，四条连接，<span class="mute">七年。</span>',
+      s1_lbl: "个区域", s2_lbl: "条连接", s3_lbl: "年，依然适用",
+      m_role: "角色", m_role_v: "架构设计", m_team: "团队", m_team_v: "个人",
+      m_domain: "领域", m_domain_v: "汽车 · 数字化", m_status: "状态", m_status_v: "参考架构 · 2019",
+      ref_body: '技术一直在换代，<span class="mute">架构的底层逻辑留了下来。</span>',
+      next_label: "下一个 — 01 / 15", next_title: "ERP/CRM Agent",
+      foot_copy: "© 2026 — 作品授权使用。"
+    }
+  };
+  let lang = "en";
+  let langChosen = false;
+  try {
+    const stored = localStorage.getItem("lang");
+    if (stored === "zh" || stored === "en") lang = stored;
+    // First visit, nothing chosen yet: follow the browser's language list (usually the system's).
+    else if (/^zh\b/i.test((navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""]).find((l) => /^(zh|en)\b/i.test(l)) || "")) lang = "zh";
+  } catch(e){}
+  // Only a click on EN/中 is remembered; a detected language is not stored.
+  document.getElementById("lang")?.addEventListener("click", () => { langChosen = true; }, true);
+  function applyLang() {
+    document.documentElement.lang = lang === "zh" ? "zh" : "en";
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const k = el.getAttribute("data-i18n");
+      if (I18N[lang][k] !== undefined) el.textContent = I18N[lang][k];
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach(el => {
+      const k = el.getAttribute("data-i18n-html");
+      if (I18N[lang][k] !== undefined) el.innerHTML = I18N[lang][k];
+    });
+    document.getElementById("lang-en").className = lang === "en" ? "on" : "off";
+    document.getElementById("lang-zh").className = lang === "zh" ? "on" : "off";
+    splitHeroWords();
+    // videos with a per-language source (data-src-en / data-src-zh)
+    document.querySelectorAll("video[data-src-en]").forEach(v => {
+      const want = v.dataset["src" + (lang === "zh" ? "Zh" : "En")];
+      const poster = v.dataset["poster" + (lang === "zh" ? "Zh" : "En")];
+      if (poster) v.poster = poster;
+      if (v.dataset.src === want) return;
+      v.dataset.src = want;
+      if (v.src) { v.src = want; v.load(); v.play().catch(() => {}); }
+    });
+    if (langChosen) { try { localStorage.setItem("lang", lang); } catch(e){} }
+  }
+  document.getElementById("lang").addEventListener("click", () => { lang = lang === "en" ? "zh" : "en"; applyLang(); });
+  applyLang();
+
+  /* HERO word-split */
+  function splitHeroWords() {
+    const h1 = document.getElementById("hero-h1");
+    if (!h1) return;
+    const html = h1.innerHTML;
+    const tokens = [];
+    const re = /(<br[^>]*>)|(<span[^>]*>[^<]*<\/span>)|([^\s<]+)|(\s+)/gi;
+    let m;
+    while ((m = re.exec(html)) !== null) {
+      if (m[1]) tokens.push({type:"br"});
+      else if (m[2]) {
+        const inner = m[2].match(/>([^<]*)</)[1];
+        const cls = m[2].match(/class=['"]([^'"]*)['"]/);
+        const c = cls ? cls[1] : "";
+        const parts = inner.split(/\s+/).filter(Boolean);
+        parts.forEach(p => tokens.push({type:"w", text: p, cls: c}));
+      }
+      else if (m[3]) tokens.push({type:"w", text: m[3], cls: ""});
+    }
+    let out = "", i = 0;
+    tokens.forEach(t => {
+      if (t.type === "br") { out += "<br/>"; return; }
+      const d = i * 70 + 200;
+      const cls = t.cls ? ` class="${t.cls}"` : "";
+      out += `<span class="w" style="margin-right:.24em"><span${cls} style="--d:${d}ms; display:inline-block;">${t.text}</span></span>`;
+      i++;
+    });
+    h1.innerHTML = out;
+  }
+
+  /* clock */
+  const clockEl = document.getElementById("clock");
+  function tickClock() {
+    const d = new Date();
+    const pad = n => String(n).padStart(2,"0");
+    clockEl.textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())} CST`;
+  }
+  tickClock(); setInterval(tickClock, 1000);
+
+  /* reveal on scroll */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".reveal:not(.in)").forEach(el => io.observe(el));
+
+  /* hero subtle scroll fade */
+  const hero = document.getElementById("hero");
+  let lastY = -1;
+  function onScroll() {
+    const y = window.scrollY || window.pageYOffset;
+    if (y === lastY) return;
+    lastY = y;
+    const h = window.innerHeight;
+    const range = h * 0.8;
+    const p = Math.min(1, Math.max(0, y / range));
+    const ease = p < 0.5 ? 2*p*p : 1 - Math.pow(-2*p+2, 2)/2;
+    hero.style.opacity = (1 - ease).toFixed(3);
+    hero.style.transform = `translate3d(0, ${(-ease * 40).toFixed(1)}px, 0) scale(${(1 - ease*0.04).toFixed(3)})`;
+    hero.style.filter = `blur(${(ease * 6).toFixed(2)}px)`;
+    hero.style.pointerEvents = (1 - ease) < 0.05 ? "none" : "auto";
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+</script>
+<script>
+  /* Vehicle Backbone: the diagram follows the language, and "full size" opens the same one */
+  (function(){
+    function swapImgs(){ var zh = document.documentElement.lang === "zh";
+      document.querySelectorAll("img[data-img-en]").forEach(function(i){ var w = zh ? i.dataset.imgZh : i.dataset.imgEn; if (i.getAttribute("src") !== w) i.src = w; });
+      var a = document.getElementById("bb-full"); if (a) a.href = zh ? "./Backbone/architecture-zh.svg" : "./Backbone/architecture.svg"; }
+    swapImgs();
+    new MutationObserver(swapImgs).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  })();
+</script>
+<script src="./autoplay.js" async></script>
+</body>
+</html>
