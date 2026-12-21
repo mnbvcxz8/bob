@@ -78,7 +78,8 @@ def check(browser, width):
     if width == 390:
         page.click("#lang")
         page.wait_for_selector("html[lang^=zh]")
-    page.click("[data-guide=mic]")
+    page.click(".ask-mic")
+    assert not page.locator(".ask-quick [data-guide=mic]").count()
     assert page.input_value("#ask-input") == "Show me Tesla"
     page.click("[data-guide=overview]")
     assert not page.evaluate("spoken.length"), "Narration must be off by default"

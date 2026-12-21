@@ -358,24 +358,63 @@ window.createPortfolioGuide = function ({ isZh, reduce, back, quick, input, over
       dialog.showModal();
       field.focus();
     });
-    if (!Recognition) return;
-    const title = tr('Dictate','语音输入');
-    const b = chip('mic', title, () => {
+    syncMic(busy);
+  }
+  let askBusy = false;
+  function syncMic(busy = askBusy) {
+    askBusy = busy;
+    if (!micBtn) return;
+    micBtn.disabled = busy && !mic;
+    micBtn.ariaLabel = mic ? tr('Stop dictation','停止语音输入') : tr('Dictate a question','语音提问');
+    micBtn.title = micBtn.ariaLabel;
+  }
+
+  // Dictation lives in the question line itself, between the field and Return.
+  // Words stream into the field as they are heard; the visitor still presses Return.
+  let micBtn;
+  if (Recognition && input?.form) {
+    micBtn = document.createElement('button');
+    micBtn.type = 'button';
+    micBtn.className = 'ask-mic';
+    micBtn.dataset.guide = 'mic';
+    micBtn.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="2.5" width="6" height="10" rx="3"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5"/></svg><i aria-hidden="true"><b></b><b></b><b></b></i>';
+    input.form.insertBefore(micBtn, input.form.querySelector('[type=submit]'));
+    let hint;
+    const stopUi = () => {
+      input.form.classList.remove('is-listening');
+      micBtn.setAttribute('aria-pressed', 'false');
+      if (hint != null) { input.placeholder = hint; hint = null; }
+      syncMic();
+    };
+    micBtn.onclick = () => {
       if (mic) { mic.stop(); return; }
       end();
       const rec = mic = new Recognition();
       rec.lang = tr('en-US','zh-CN');
-      b.textContent = tr('Stop listening','停止录音');
+      rec.interimResults = true;
+      hint = input.placeholder;
+      input.value = '';
+      input.dispatchEvent(new Event('input'));
+      input.placeholder = tr('Listening…','正在听…');
+      input.form.classList.add('is-listening');
+      micBtn.setAttribute('aria-pressed', 'true');
+      syncMic();
       rec.onresult = e => {
         if (mic !== rec) return;
-        input.value = e.results[0][0].transcript.slice(0, input.maxLength);
+        const text = Array.from(e.results, r => r[0].transcript).join('');
+        input.value = text.slice(0, input.maxLength);
         input.dispatchEvent(new Event('input'));
+      };
+      rec.onerror = e => {
+        if (e.error !== 'aborted' && e.error !== 'no-speech') input.placeholder = hint = tr('Mic unavailable. Type instead.','麦克风不可用，请直接输入');
+      };
+      rec.onend = () => {
+        if (mic === rec) mic = null;
+        stopUi();
         input.focus();
       };
-      rec.onerror = e => { if (e.error !== 'aborted') b.textContent = tr('Retry dictation','重试语音输入'); };
-      rec.onend = () => { if (mic === rec) mic = null; if (b.textContent === tr('Stop listening','停止录音')) b.textContent = title; };
       try { rec.start(); } catch { rec.onerror({}); rec.onend(); }
-    });
+    };
   }
   return { play, end, point, render, resetFilter, get interaction() { return interaction; } };
 };
