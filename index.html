@@ -3811,7 +3811,7 @@
   // preview (desktop): the hovered entry's clip, text and links
   const media = document.getElementById("ix-media"), cap = document.getElementById("ix-cap");
   let cur = null, timer, near = false;
-  function show(w, force) {
+  function show(w, force, now) {
     if (!w || (w === cur && !force)) return;
     cur = w;
     els.forEach((e, x) => e.classList.toggle("on", x === w));
@@ -3832,16 +3832,17 @@
     if (ext(w)) { media.target = "_blank"; media.rel = "noopener"; } else { media.removeAttribute("target"); media.removeAttribute("rel"); }
     media.appendChild(m);
     requestAnimationFrame(() => requestAnimationFrame(() => m.classList.remove("fade")));
-    cap.classList.add("fade");
-    clearTimeout(timer);
-    timer = setTimeout(() => {
+    const swapCap = () => {
       [...media.children].slice(0, -1).forEach((c) => c.remove());
       const go = ext(w) ? (z ? "访问网站" : "Visit the site") : (z ? "查看案例" : "Open case study");
       const tgt = ext(w) ? ' target="_blank" rel="noopener"' : "";
       cap.innerHTML = `<div class="k">${w.n} · ${sp[0]?.textContent || ""} · ${w.year}</div><h3 class="h">${T(w, ".title")}</h3><p>${T(w, ".desc")}</p>
         <div class="ix-links"><a class="pri" href="${w.href}"${tgt}>${go} ↗</a>${workLinks(w.r).map((l) => `<a href="${l.href}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("")}</div>`;
       cap.classList.remove("fade");
-    }, reduce ? 0 : 160);
+    };
+    clearTimeout(timer);
+    if (now || reduce) swapCap();
+    else { cap.classList.add("fade"); timer = setTimeout(swapCap, 160); }
   }
   const first = () => W.filter((w) => !w.r.classList.contains("is-dim")).sort((a, b) => GROUPS.findIndex((g) => g.k === a.g) - GROUPS.findIndex((g) => g.k === b.g) || a.rank - b.rank)[0];
   new IntersectionObserver(([e]) => { if (e.isIntersecting && !near) { near = true; show(cur || first(), true); } }, { rootMargin: "50% 0px" }).observe(box);
@@ -3870,8 +3871,19 @@
     go(slot) {
       const w = W.find((x) => x.slot === slot), a = w && els.get(w);
       if (!a) return false;
-      a.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
-      show(w);
+      near = true;
+      show(w, true, true);
+      const pv = document.querySelector(".ix-pv");
+      if (pv && getComputedStyle(pv).position === "sticky") {
+        // Sticky stops at #ix-rows' bottom (inside .ix padding), so clamp scrollY there
+        // to keep the preview card unclipped when jumping to bottom rows (e.g. 14 3rdmind).
+        const topPad = Math.max(48, Math.min(92, (innerHeight - pv.offsetHeight) / 2));
+        const rowY = a.getBoundingClientRect().top + scrollY - innerHeight / 2 + a.offsetHeight / 2;
+        const pvSafeY = box.getBoundingClientRect().bottom + scrollY - pv.offsetHeight - topPad;
+        scrollTo({ top: Math.max(0, Math.min(rowY, pvSafeY)), behavior: reduce ? "auto" : "smooth" });
+      } else {
+        a.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+      }
       a.classList.add("cited");
       clearTimeout(a._c); a._c = setTimeout(() => a.classList.remove("cited"), 3200);
       return true;

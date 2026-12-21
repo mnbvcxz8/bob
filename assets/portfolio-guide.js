@@ -9,15 +9,25 @@ window.createPortfolioGuide = function ({ isZh, reduce, back, quick, input, over
   let stops = [], index = 0, paused = false, remaining, duration, started, video, home = 0;
   const pointer = document.createElement('div');
   pointer.className = 'guide-pointer';
-  pointer.innerHTML = '<svg width="24" height="27" viewBox="0 0 24 27"><path d="M2 2L21 15L12 16L7 24Z" stroke="white" stroke-width="2" fill="currentColor"/></svg><span>Bob</span>';
+  // A highlighter-yellow pointer with an ink keyline and a paper halo: visible on white pages and dark screenshots alike.
+  pointer.innerHTML = `<svg viewBox="0 0 30 34" aria-hidden="true">
+    <path d="M2 2 L2 30 L10 22.5 L24 22.5 Z" fill="none" stroke="#fff" stroke-width="5.5" stroke-linejoin="round"/>
+    <path d="M2 2 L2 30 L10 22.5 L24 22.5 Z" fill="#ffd60a" stroke="#0a0a0a" stroke-width="2" stroke-linejoin="round"/>
+  </svg><span><b></b>Bob<em></em></span>`;
+  const tag = pointer.querySelector('em');
   const ring = document.createElement('div');
   ring.className = 'guide-ring';
+  ring.innerHTML = '<i></i><i></i><i></i><i></i>';
   for (const node of [pointer, ring]) {
     node.setAttribute('aria-hidden', 'true');
     document.body.append(node);
   }
 
+  let landing;
   function clearFocus() {
+    clearTimeout(landing);
+    pointer.classList.remove('is-ping');
+    ring.classList.remove('is-lock');
     clearTimeout(expiry);
     cancelAnimationFrame(frame);
     target = null;
@@ -27,13 +37,15 @@ window.createPortfolioGuide = function ({ isZh, reduce, back, quick, input, over
     clearFocus();
     if (!node) return;
     target = node;
+    // Inside a tour the tag counts the stops, in the page's 02 / 06 style.
+    tag.textContent = panel ? String(index + 1).padStart(2, '0') + '/' + String(stops.length).padStart(2, '0') : '';
     let previous = '';
     function track() {
       const r = node.getBoundingClientRect();
       const bottom = panel ? innerHeight - panel.offsetHeight - 30 : innerHeight - 8;
       const y = Math.max(8, r.top), h = Math.min(bottom, r.bottom) - y;
       const x = Math.max(8, r.left), w = Math.min(r.right, innerWidth - 8) - x;
-      const geometry = [x,y,w,h].join();
+      const geometry = [x,y,w,h,innerWidth,bottom].join();
       frame = requestAnimationFrame(track);
       if (geometry === previous) return;
       previous = geometry;
@@ -41,7 +53,22 @@ window.createPortfolioGuide = function ({ isZh, reduce, back, quick, input, over
       ring.style.opacity = pointer.style.opacity = visible ? '1' : '0';
       if (visible) {
         Object.assign(ring.style, { width: w + 'px', height: h + 'px', transform: 'translate('+x+'px,'+y+'px)' });
-        pointer.style.transform = 'translate('+Math.min(innerWidth - 68, x + w * .83)+'px,'+(y + h * .23)+'px)';
+        // Dock to the right on wide stages, above full-width cards on phones.
+        const width = pointer.querySelector('span').offsetWidth + 30, height = 72;
+        const beside = x + w + width <= innerWidth;
+        const above = y > height && (!beside || y + h * .25 + height > bottom);
+        const left = x > innerWidth - width;
+        const inset = Math.min(9, w / 4);
+        const tipX = left ? x + inset : Math.min(innerWidth - width, x + w - inset);
+        pointer.classList.toggle('left', left);
+        const tipY = above ? y + 6 : Math.min(bottom - height, y + (beside ? h * .25 : 8));
+        pointer.classList.toggle('above', above);
+        pointer.style.transform = 'translate('+tipX+'px,'+tipY+'px)';
+        // Start the pulse after scrolling and pointer travel have settled.
+        if (!reduce && !pointer.classList.contains('is-ping')) {
+          clearTimeout(landing);
+          landing = setTimeout(() => { pointer.classList.add('is-ping'); ring.classList.add('is-lock'); }, 520);
+        }
       }
     }
     track();
@@ -222,13 +249,71 @@ window.createPortfolioGuide = function ({ isZh, reduce, back, quick, input, over
 
   const dialog = document.createElement('dialog');
   dialog.className = 'guide-jd';
-  dialog.innerHTML = '<form method="dialog"><label for="guide-role"></label><textarea id="guide-role" maxlength="4000" required></textarea><small></small><div><button value="cancel" formnovalidate></button><button value="match"></button></div></form>';
+  dialog.innerHTML = [
+    '<form method="dialog">',
+    '<div class="guide-jd-bar">',
+    '<span><span class="idx">§ 00.JD</span><span class="guide-jd-kicker"></span></span>',
+    '<button type="submit" class="guide-jd-x" value="cancel" formnovalidate>×</button>',
+    '</div>',
+    '<div class="guide-jd-head"><div class="guide-jd-head-in">',
+    '<label for="guide-role" class="guide-jd-title"></label>',
+    '<p class="guide-jd-sub"></p>',
+    '</div></div>',
+    '<div class="guide-jd-field">',
+    '<textarea id="guide-role" maxlength="4000" required></textarea>',
+    '<div class="guide-jd-meta">',
+    '<small></small>',
+    '<span class="guide-jd-meta-r">',
+    '<button type="button" class="guide-jd-clear" hidden></button>',
+    '<span class="guide-jd-count"></span>',
+    '</span>',
+    '</div>',
+    '</div>',
+    '<div class="guide-jd-foot">',
+    '<span class="guide-jd-hint"><kbd></kbd><kbd>↵</kbd><span></span></span>',
+    '<div class="guide-jd-btns">',
+    '<button type="submit" class="guide-jd-cancel" value="cancel" formnovalidate></button>',
+    '<button type="submit" class="guide-jd-submit" value="match"></button>',
+    '</div>',
+    '</div>',
+    '</form>'
+  ].join('');
   document.body.append(dialog);
   const field = dialog.querySelector('textarea');
+  const countEl = dialog.querySelector('.guide-jd-count');
+  const clearBtn = dialog.querySelector('.guide-jd-clear');
+  const submitBtn = dialog.querySelector('[value=match]');
+  const isMac = /Mac|iPhone|iPad|iPod/.test(navigator.platform || '');
+  dialog.querySelector('.guide-jd-hint kbd').textContent = isMac ? '⌘' : 'Ctrl';
+  function syncJd() {
+    const len = field.value.length;
+    const filled = !!field.value.trim();
+    dialog.classList.toggle('is-filled', filled);
+    countEl.textContent = len.toLocaleString() + ' / 4,000';
+    countEl.classList.toggle('near', len >= 3600);
+    clearBtn.hidden = !len;
+    submitBtn.disabled = !filled;
+  }
+  field.addEventListener('input', syncJd);
+  field.addEventListener('keydown', e => {
+    if ((e.metaKey || e.ctrlKey) && e.key === 'Enter' && field.value.trim()) {
+      e.preventDefault();
+      dialog.close('match');
+    }
+  });
+  clearBtn.onclick = () => {
+    field.value = '';
+    syncJd();
+    field.focus();
+  };
+  dialog.addEventListener('click', e => {
+    if (e.target === dialog) dialog.close('cancel');
+  });
   dialog.onclose = () => {
     if (dialog.returnValue === 'match' && field.value.trim()) {
       match(field.value.trim());
       field.value = '';
+      syncJd();
     }
   };
   function render(busy) {
@@ -247,11 +332,28 @@ window.createPortfolioGuide = function ({ isZh, reduce, back, quick, input, over
     chip('jd', tr('Match a JD','匹配 JD'), () => {
       end();
       dialog.returnValue = '';
-      dialog.querySelector('label').textContent = tr('Paste a job description','粘贴职位描述');
-      dialog.querySelector('small').textContent = tr('Up to 4,000 characters. Ask Bob will process this text. Remove confidential details.','最多 4000 字，提交给 Ask Bob 分析。请先移除机密信息。');
-      dialog.querySelector('[value=cancel]').textContent = tr('Cancel','取消');
-      dialog.querySelector('[value=match]').textContent = tr('Show matching work →','查看匹配经历 →');
+      dialog.querySelector('.guide-jd-kicker').textContent = tr('Match a JD','匹配 JD');
+      dialog.querySelector('.guide-jd-x').ariaLabel = tr('Close','关闭');
+      dialog.querySelector('.guide-jd-title').textContent = tr('Paste a job description','粘贴职位描述');
+      dialog.querySelector('.guide-jd-sub').textContent = tr(
+        'Ask Bob maps the requirements to the most relevant projects and career stops, then walks you through them.',
+        'Ask Bob 会提取岗位要求，匹配最相关的项目与职业经历，并带你按顺序浏览。'
+      );
+      field.placeholder = tr(
+        'Role overview, responsibilities, required experience, domain or team scope…',
+        '粘贴岗位简介、职责、任职要求、行业背景或团队规模…'
+      );
+      dialog.querySelector('small').textContent = tr(
+        'Processed by Ask Bob · remove confidential details',
+        '由 Ask Bob 分析处理 · 请先移除机密信息'
+      );
+      clearBtn.textContent = tr('Clear','清空');
+      dialog.querySelector('.guide-jd-hint span').textContent = tr('to match','直接匹配');
+      dialog.querySelector('.guide-jd-cancel').textContent = tr('Cancel','取消');
+      submitBtn.textContent = tr('Show matching work →','查看匹配经历 →');
+      syncJd();
       dialog.showModal();
+      field.focus();
     });
     if (!Recognition) return;
     const title = tr('Dictate','语音输入');
