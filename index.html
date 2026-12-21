@@ -3019,12 +3019,14 @@
     }).filter(Boolean);
     return stops.length >= 2 ? stops : null;
   }
+  // Every entry the answer cites gets a stop, so the tour matches the list under it.
+  // Stops are short (7 s) because a stored answer can cite ten or more.
   function quickTour(nums) {
-    return nums.slice(0, 5).map((n) => {
+    return [...new Set(nums)].map((n) => {
       const row = document.querySelector(`.work-row[data-slot="${n - 1}"]`);
       const desc = (row?.querySelector(".desc")?.textContent || "").trim();
       const first = (desc.match(/^.+?(?:[.!?](?=\s|$)|[。！？])/) || [desc])[0];
-      return { label: `${pad(n)} ${P[n - 1].t}`, why: first.length > 140 ? first.slice(0, 138) + "…" : first, go: () => cite(n) };
+      return { label: `${pad(n)} ${P[n - 1].t}`, why: first.length > 140 ? first.slice(0, 138) + "…" : first, ms: 7000, go: () => cite(n) };
     });
   }
 
