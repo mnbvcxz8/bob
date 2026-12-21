@@ -2535,12 +2535,19 @@
     const nv = next.length ? next : rows.map((_, k) => k);
     if (nv.join() === vis.join()) return;
     const all = nv.length === N;
+    // where the visitor is, measured before the stage changes length
+    const r = pin.getBoundingClientRect();
+    const inside = mq.matches && r.top <= 2 && r.bottom > innerHeight;
+    const past = mq.matches && r.bottom <= innerHeight;   // scrolled down to the index below
+    const bar = document.getElementById("ix-head");
+    const anchor = past ? bar.getBoundingClientRect().top : 0;
     vis = nv; placeRail();
     if (!mq.matches) return;
     const k = all && cur >= 0 ? cur : vis[0];
-    const inside = pin.getBoundingClientRect().top <= 2;
     show(k, true);
     if (inside) go(k, "auto");
+    // a chip clicked down at the index keeps the index where it was, though the stage above got shorter
+    else if (past) scrollBy({ top: bar.getBoundingClientRect().top - anchor, behavior: "instant" });
   }).observe(document.getElementById("work"), { attributes: true, subtree: true, attributeFilter: ["class"] });
   new IntersectionObserver(([e]) => { if (!e.isIntersecting) pauseAll(-1); else if (cur >= 0) play(cur); }).observe(sw);
   document.getElementById("lang").addEventListener("click", () => { if (mq.matches) layout(); if (cur >= 0) fill(cur); });
