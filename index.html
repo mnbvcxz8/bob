@@ -379,6 +379,11 @@
   .ix-media img, .ix-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .35s var(--ease); }
   .ix-media.light img { object-fit: contain; padding: 10px; }
   .ix-media .fade { opacity: 0; }
+  .ix-media .ix-flow { position: absolute; inset: 0; transition: opacity .35s var(--ease); }
+  /* a diagram card with moving dashes: the picture and a small SVG overlay stacked */
+  .wk-flowbox { position: relative; overflow: hidden; }
+  .wk-flowbox img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .sw-clip > img.flow { position: absolute; inset: 0; pointer-events: none; }
   .ix-cap { padding-top: 22px; transition: opacity .3s var(--ease); }
   .ix-cap.fade { opacity: 0; }
   .ix-cap .k { font-family: var(--f-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
@@ -1629,7 +1634,7 @@
           <span class="y">2026</span>
         </a>
         <a href="./vehicle-backbone.html" role="menuitem">
-          <span class="logo"><img src="./Backbone/card.webp" alt=""></span>
+          <span class="logo"><img src="./Backbone/logo.webp" alt=""></span>
           <span class="n">15</span>
           <span class="t">Vehicle Backbone</span>
           <span class="y">2019</span>
@@ -1736,8 +1741,8 @@
         <div class="desc" data-i18n="prc_desc">The general architecture of the robot control center built from zero at GLP Robotics. One backbone connects customers' ERP and WMS, drives several vendors' robots through one WCS, turns every task into data, and carries the billing, asset operation and asset-backed financing behind robots as a service.</div>
         <div class="tags"><span class="st live" data-i18n="st_deliv">Delivered</span><span data-i18n="dom_rc">Robotics · RaaS</span><span data-i18n="role_prc">CTO · Architecture</span></div>
       </li>
-      <li class="work-row" data-slot="14" data-group="sys" data-feature="2" data-tags="auto" data-href="./vehicle-backbone.html" data-img="./Backbone/card.webp">
-        <img class="wk-img" src="./Backbone/card.webp" alt="" loading="lazy" decoding="async" aria-hidden="true">
+      <li class="work-row" data-slot="14" data-group="sys" data-feature="2" data-tags="auto" data-href="./vehicle-backbone.html" data-img="./Backbone/card-2026.webp" data-flow="./Backbone/flow-card.svg">
+        <span class="wk-img wk-flowbox" aria-hidden="true"><img src="./Backbone/card-2026.webp" alt="" loading="lazy" decoding="async"><img src="./Backbone/flow-card.svg" alt="" loading="lazy" decoding="async"></span>
         <div class="wk-head"><span class="num">15</span><span class="title">Vehicle Backbone</span></div>
         <div class="desc" data-i18n="pvb_desc">A general digital architecture for a car company, drawn in 2019: the car, the cloud, customer services and digital manufacturing, joined by four connections. Central computing and AI have since rebuilt the boxes; the connections still hold.</div>
         <div class="tags"><span class="st proto" data-i18n="st_ref">Reference architecture</span><span data-i18n="dom_vb">Automotive · Digital architecture</span><span data-i18n="role_pvb">Architecture</span></div>
@@ -2355,6 +2360,7 @@
       m.dataset.poster = poster; m.dataset.src = src;   // both set once the stage is near (see `near`)
     } else { m = document.createElement("img"); m.src = poster || r.dataset.img; m.alt = ""; m.loading = "lazy"; }
     c.append(m);
+    if (r.dataset.flow) c.append(Object.assign(document.createElement("img"), { className: "flow", src: r.dataset.flow, alt: "", loading: "lazy" }));
     c.addEventListener("click", () => r.click());
     mediaBox.append(c);
     return c;
@@ -3701,7 +3707,6 @@
   const years = {};
   document.querySelectorAll('a[role="menuitem"]').forEach((a) => (years[a.getAttribute("href")] = a.querySelector(".y")?.textContent.trim() || ""));
   const ARCH = {
-    "./vehicle-backbone.html": ["./Backbone/architecture.svg", "./Backbone/architecture-zh.svg"],
     "./robotics-control-center.html": ["./Robotics/architecture.svg", "./Robotics/architecture-zh.svg"],
   };
   const GROUPS = [
@@ -3713,7 +3718,7 @@
     r, slot: +r.dataset.slot, href: r.dataset.href, n: r.querySelector(".num").textContent,
     g: GROUPS.some((g) => g.k === r.dataset.group) ? r.dataset.group : "indie",
     rank: r.dataset.feature ? +r.dataset.feature : 100 + +r.dataset.slot,
-    video: r.dataset.video, cover: r.dataset.poster || r.dataset.img, arch: ARCH[r.dataset.href], year: years[r.dataset.href] || "",
+    video: r.dataset.video, cover: r.dataset.poster || r.dataset.img, flow: r.dataset.flow, arch: ARCH[r.dataset.href], year: years[r.dataset.href] || "",
   }));
   const T = (w, sel) => w.r.querySelector(sel)?.textContent.trim() || "";
   const S = (w) => [...w.r.querySelectorAll(".tags span")];
@@ -3766,6 +3771,11 @@
     if (w.arch) m = Object.assign(document.createElement("img"), { src: w.arch[z ? 1 : 0], alt: "" });
     else if (w.video && !reduce) { m = document.createElement("video"); Object.assign(m, { muted: true, loop: true, playsInline: true, autoplay: true, poster: w.cover, src: w.video }); m.setAttribute("muted", ""); }
     else m = Object.assign(document.createElement("img"), { src: w.cover, alt: "" });
+    if (w.flow && !w.arch) {
+      const box = document.createElement("div"); box.className = "ix-flow";
+      box.append(m, Object.assign(document.createElement("img"), { src: w.flow, alt: "" }));
+      m = box;
+    }
     m.classList.add("fade");
     media.classList.toggle("light", !!w.arch);
     media.href = w.href;

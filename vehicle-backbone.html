@@ -37,7 +37,7 @@
   "headline": "Drawn in 2019. Still holds.",
   "description": "A general digital architecture for a car company: in-vehicle central computing, connected services and cloud, customer and partner channels, and product, manufacturing and enterprise systems, joined by four connections.",
   "url": "https://bob.gistory.work/vehicle-backbone.html",
-  "image": "https://bob.gistory.work/Backbone/card.webp",
+  "image": "https://bob.gistory.work/Backbone/card-2026.webp",
   "inLanguage": "en",
   "dateCreated": "2019",
   "creator": { "@type": "Person", "name": "Bob Wang", "url": "https://bob.gistory.work/" },
@@ -488,9 +488,11 @@
   @media (max-width: 560px) { .steps4 { grid-template-columns: 1fr; } .step4 { border-right: 0; margin-right: 0; border-bottom: 1px solid var(--hair); } }
   /* DIAGRAM — the redrawn architecture, shown whole */
   .diagram { max-width: 1440px; margin: 2vh auto 0; padding: 0 24px; }
-  .diagram .frame { display: block; aspect-ratio: 1600 / 1060; overflow: hidden; border-radius: 16px; background: #fff;
+  .diagram .frame { display: block; position: relative; aspect-ratio: 2000 / 1024; overflow: hidden; border-radius: 16px; background: #fdfdfd;
     border: 1px solid var(--hair); box-shadow: 0 30px 70px -30px rgba(0,0,0,.25); cursor: zoom-in; }
-  .diagram .frame img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .diagram .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+  /* the moving dashes along the connectors: a 2 KB SVG laid over the picture */
+  .diagram .frame .flow { pointer-events: none; }
   .diagram .cap { display: flex; justify-content: space-between; margin-top: 14px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
 </style>
 <script>/* language before first paint: the visitor's choice, else the browser's preference */try{var s=localStorage.getItem("lang"),p=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""]).filter(function(l){return /^(zh|en)\b/i.test(l)})[0]||"";document.documentElement.lang=(s==="zh"||s==="en")?s:(/^zh/i.test(p)?"zh":"en");}catch(e){}</script>
@@ -522,8 +524,9 @@
 
 <!-- DIAGRAM -->
 <section class="diagram reveal" aria-label="Architecture diagram">
-  <a class="frame" id="bb-full" href="./Backbone/architecture.svg" target="_blank" rel="noopener">
-    <img data-img-en="./Backbone/architecture.svg" data-img-zh="./Backbone/architecture-zh.svg" src="./Backbone/architecture.svg" alt="Vehicle backbone architecture: in-vehicle central computing, connected services and cloud, customer and partner channels, and product, manufacturing and enterprise systems, joined by four numbered connections" decoding="async">
+  <a class="frame" id="bb-full" href="./Backbone/diagram.webp" target="_blank" rel="noopener">
+    <img src="./Backbone/diagram-1200.webp" srcset="./Backbone/diagram-1200.webp 1200w, ./Backbone/diagram.webp 2000w" sizes="(max-width: 1488px) calc(100vw - 48px), 1392px" width="2000" height="1024" fetchpriority="high" decoding="async" alt="General backbone architecture for a vehicle: the vehicle and its central computing, connected services and cloud applications, the customer and partner ecosystem, and enterprise and digital manufacturing, with the data flowing between them">
+    <img class="flow" src="./Backbone/flow.svg" width="2000" height="1024" alt="" aria-hidden="true" decoding="async">
   </a>
   <div class="cap"><span data-i18n="fig_cap">DRAWN 2019 · REDRAWN 2026</span><span data-i18n="fig_note">Open full size ↗</span></div>
 </section>
@@ -773,16 +776,6 @@
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
-</script>
-<script>
-  /* Vehicle Backbone: the diagram follows the language, and "full size" opens the same one */
-  (function(){
-    function swapImgs(){ var zh = document.documentElement.lang === "zh";
-      document.querySelectorAll("img[data-img-en]").forEach(function(i){ var w = zh ? i.dataset.imgZh : i.dataset.imgEn; if (i.getAttribute("src") !== w) i.src = w; });
-      var a = document.getElementById("bb-full"); if (a) a.href = zh ? "./Backbone/architecture-zh.svg" : "./Backbone/architecture.svg"; }
-    swapImgs();
-    new MutationObserver(swapImgs).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
-  })();
 </script>
 <script src="./autoplay.js" async></script>
 </body>
