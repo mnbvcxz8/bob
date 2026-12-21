@@ -45,14 +45,17 @@ window.createPortfolioGuide = function ({ isZh, reduce, back, quick, input, over
       const bottom = panel ? innerHeight - panel.offsetHeight - 30 : innerHeight - 8;
       const y = Math.max(8, r.top), h = Math.min(bottom, r.bottom) - y;
       const x = Math.max(8, r.left), w = Math.min(r.right, innerWidth - 8) - x;
-      const geometry = [x,y,w,h,innerWidth,bottom].join();
+      const geometry = [x,y,w,h,innerWidth,bottom,r.top,r.height].join();
       frame = requestAnimationFrame(track);
       if (geometry === previous) return;
       previous = geometry;
       const visible = h > 12 && w > 12;
       ring.style.opacity = pointer.style.opacity = visible ? '1' : '0';
       if (visible) {
-        Object.assign(ring.style, { width: w + 'px', height: h + 'px', transform: 'translate('+x+'px,'+y+'px)' });
+        // Vertically the frame follows the target's real edges, so a corner below the screen
+        // or under the tour bar stays hidden instead of cutting across the work. Sideways it
+        // stays inside the screen, so full-bleed cards on phones keep all four corners.
+        Object.assign(ring.style, { width: w + 'px', height: r.height + 'px', transform: 'translate('+x+'px,'+r.top+'px)' });
         // Dock to the right on wide stages, above full-width cards on phones.
         const width = pointer.querySelector('span').offsetWidth + 30, height = 72;
         const beside = x + w + width <= innerWidth;
