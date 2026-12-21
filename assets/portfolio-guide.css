@@ -1,0 +1,42 @@
+.guide-pointer, .guide-ring {
+  position: fixed; left: 0; top: 0; z-index: 55; pointer-events: none;
+  opacity: 0; transition: opacity .2s; color: var(--ink);
+}
+.guide-pointer {
+  transform: translate(50vw,60vh); z-index: 56;
+  transition: transform .48s cubic-bezier(.16,.75,.22,1), opacity .2s;
+  filter: drop-shadow(0 2px 4px #0002);
+}
+.guide-pointer span {
+  position: absolute; left: 14px; top: 19px; background: var(--ink); color: white;
+  font: 12px var(--f-mono); border-radius: 2px 12px 12px; padding: 4px 9px;
+}
+.guide-ring { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 4px; box-shadow: 0 0 0 5px #fff9, 0 0 0 100vmax #17161412; }
+.guide-jd {
+  width: min(520px,90vw); padding: 24px; margin: auto; color: var(--ink);
+  background: var(--paper); border: 1px solid var(--hair);
+}
+.guide-jd::backdrop { background: #13121066; }
+.guide-jd textarea {
+  width: 100%; height: min(32dvh,300px); margin: 16px 0 8px; padding: 12px;
+  font: 16px/1.5 var(--f-sans); color: inherit; background: transparent; border: 1px solid var(--hair);
+}
+.guide-jd small { color: var(--mute); }
+.guide-jd form div { display: flex; justify-content: end; gap: 8px; margin-top: 20px; }
+.guide-jd button { border: 1px solid var(--hair); background: transparent; color: inherit; cursor: pointer; padding: 10px 16px; }
+.guide-jd button:last-child { color: white; background: var(--ink); }
+.tour { bottom: max(12px,env(safe-area-inset-bottom)); }
+.tour-why { max-height: 24dvh; overflow: auto; }
+.tour-ctrl button { min-height: 36px; }
+@media (max-width: 680px) {
+  .tour-top { flex-wrap: wrap; gap: 8px; }
+  .tour-ctrl { width: 100%; }
+  .tour-ctrl button { min-height: 40px; flex: auto; }
+  .tour-why { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guide-pointer, .guide-ring { transition: none; }
+}
+@media (max-width: 1023px) {
+  #work .work-row.guided:not(.is-dim) { display: block !important; }
+}

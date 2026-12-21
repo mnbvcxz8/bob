@@ -125,7 +125,7 @@ export function createAskAgent({ runtimeUrl, bridge }) {
 
   let contextId = null;
 
-  async function ask(q, { onToolCall } = {}) {
+  async function ask(q, { onToolCall, transient = false } = {}) {
     const agent = await ready;
     // Fresh page state for this run: where the visitor is, which language.
     if (contextId) core.removeContext(contextId);
@@ -139,6 +139,7 @@ export function createAskAgent({ runtimeUrl, bridge }) {
     const timer = setTimeout(() => core.stopAgent({ agent }), RUN_TIMEOUT);
     const textOf = () => agent.messages.slice(before.length + 1)
       .filter((m) => m.role === "assistant" && typeof m.content === "string" && m.content.trim()).map((m) => m.content.trim());
+    let texts;
     try {
       await core.runAgent({ agent });
       // One round is the norm. A second only when the model acted without
@@ -146,14 +147,14 @@ export function createAskAgent({ runtimeUrl, bridge }) {
       if (!lastError && (toolFailed || !textOf().length) && agent.messages.slice(-1)[0]?.role === "tool") {
         await core.runAgent({ agent });
       }
+      texts = textOf();
     } finally {
+      // Do not resend pasted job descriptions with later questions.
+      if (transient || !texts?.length || lastError) agent.setMessages(before);
       clearTimeout(timer);
       onTool = null;
     }
-    const texts = textOf();
     if (lastError || !texts.length) {
-      // A failed run must not poison the next one: roll the thread back.
-      agent.setMessages(before);
       throw Object.assign(new Error(lastError?.code || "empty"), { code: lastError?.code || "empty" });
     }
     // The reply after the tool results is the answer; earlier text in the same
