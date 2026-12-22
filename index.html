@@ -2178,7 +2178,7 @@
   // Extra links on a work row (data-links="kind:url|kind:url"): a product's own
   // site, its App Store pages. Shown beside the case-study / site button.
   const LINK_LABELS = {
-    app: ["Try it · no sign-up", "在线试用 · 无需注册"],
+    app: ["Open the app · demo account from Bob", "打开应用 · 联系 Bob 获取演示账号"],
     site: ["Official site", "访问官网"],
     monitor: ["Live dashboard", "打开预测看板"],
     appstore: ["App Store", "App Store 下载"],
@@ -2252,14 +2252,14 @@
    the § 00 ASK answers drive through window.workFilter.cite(). */
 (() => {
   Object.assign(I18N.en, {
-    wk_open: "Open case study", wk_visit: "Visit the site", wl_app: "Try it · no sign-up", wl_site: "Official site", wl_monitor: "Live dashboard", wl_appstore: "App Store", wl_iphone: "App Store · iPhone", wl_mac: "Mac App Store", wl_github: "Source · GitHub", wf_all: "All", wf_live: "Try it now", wf_auto: "Automotive", wf_enterprise: "Enterprise AI", wf_agents: "Talk to act", wf_translation: "Translation", wf_reasoning: "Models & reasoning", wf_tools: "Everyday tools",
+    wk_open: "Open case study", wk_visit: "Visit the site", wl_app: "Open the app · demo account from Bob", wl_site: "Official site", wl_monitor: "Live dashboard", wl_appstore: "App Store", wl_iphone: "App Store · iPhone", wl_mac: "Mac App Store", wl_github: "Source · GitHub", wf_all: "All", wf_live: "Try it now", wf_auto: "Automotive", wf_enterprise: "Enterprise AI", wf_agents: "Talk to act", wf_translation: "Translation", wf_reasoning: "Models & reasoning", wf_tools: "Everyday tools",
     st_live: "Live", st_open: "Open source", dom_3m: "Quant trading · RSI", role_p3m: "RSI loop design · Model training · Engineering", st_ref: "Reference architecture", dom_vb: "Automotive · Enterprise architecture", role_pvb: "Technology strategy · Architecture design", st_deliv: "Delivered", dom_rc: "Robotics · RaaS", role_prc: "CTO · Technology strategy · Platform architecture", st_proto: "Prototype", team_solo: "Solo · AI-assisted",
     role_p13: "Architecture \u00b7 Engineering", role_p1: "Product definition \u00b7 Architecture \u00b7 Engineering", role_p2: "Architecture \u00b7 Engineering", role_p3: "Product definition \u00b7 Engineering", role_p4: "Product definition \u00b7 Engineering", role_p10: "Product definition \u00b7 Engineering", role_p11: "Model training \u00b7 Engineering", role_p12: "Engineering", role_p5: "Product definition \u00b7 Engineering", role_p6: "Reasoning design \u00b7 Engineering", role_p7: "Product definition \u00b7 Engineering", role_p8: "Product definition \u00b7 Engineering", role_p9: "Model training \u00b7 Reasoning design \u00b7 Engineering",
     dom_1: "Intelligent vehicles", dom_2: "Automotive · Agentic", dom_3: "iOS · Translation", dom_4: "AI travel planning",
     dom_5: "Germany job aggregation", dom_6: "Divination · Agentic", dom_7: "Civic · Locale", dom_8: "Agentic UI · Travel", dom_9: "Reasoning · Divination", dom_10: "Speech · Translation", dom_11: "Forecasting · Model training", dom_12: "macOS · Developer tools", dom_13: "Enterprise systems · Agents", st_beta: "Private beta", st_pilot: "Pilot", st_internal: "Internal tool",
   });
   Object.assign(I18N.zh, {
-    wk_open: "查看案例", wk_visit: "访问网站", wl_app: "在线试用 · 无需注册", wl_site: "访问官网", wl_monitor: "打开预测看板", wl_appstore: "App Store 下载", wl_iphone: "iPhone 版下载", wl_mac: "Mac 版下载", wl_github: "GitHub 源码", wf_all: "全部", wf_live: "可体验", wf_auto: "汽车", wf_enterprise: "企业 AI", wf_agents: "对话即操作", wf_translation: "翻译", wf_reasoning: "模型与推理", wf_tools: "效率工具",
+    wk_open: "查看案例", wk_visit: "访问网站", wl_app: "打开应用 · 联系 Bob 获取演示账号", wl_site: "访问官网", wl_monitor: "打开预测看板", wl_appstore: "App Store 下载", wl_iphone: "iPhone 版下载", wl_mac: "Mac 版下载", wl_github: "GitHub 源码", wf_all: "全部", wf_live: "可体验", wf_auto: "汽车", wf_enterprise: "企业 AI", wf_agents: "对话即操作", wf_translation: "翻译", wf_reasoning: "模型与推理", wf_tools: "效率工具",
     st_live: "已上线", st_open: "开源", dom_3m: "量化交易 · RSI", role_p3m: "RSI 闭环设计 · 模型训练 · 工程实现", st_ref: "参考架构", dom_vb: "汽车 · 企业架构", role_pvb: "技术战略 · 架构设计", st_deliv: "已交付", dom_rc: "机器人 · RaaS", role_prc: "CTO · 技术战略 · 平台架构", st_proto: "原型", team_solo: "独立 · AI 辅助",
     role_p13: "架构设计 · 工程实现", role_p1: "产品定义 · 架构设计 · 工程实现", role_p2: "架构设计 · 工程实现", role_p3: "产品定义 · 工程实现", role_p4: "产品定义 · 工程实现", role_p10: "产品定义 · 工程实现", role_p11: "模型训练 · 工程实现", role_p12: "工程实现", role_p5: "产品定义 · 工程实现", role_p6: "推理设计 · 工程实现", role_p7: "产品定义 · 工程实现", role_p8: "产品定义 · 工程实现", role_p9: "模型训练 · 推理设计 · 工程实现",
     dom_1: "智能整车", dom_2: "汽车 · 智能体", dom_3: "iOS · 翻译", dom_4: "AI 行程定制",
@@ -2898,8 +2898,8 @@
   // rest would ever reach a model.
   const INTENTS = [
     { re: /\btry\b|\bdemo\b|hands.?on|play with|试用|演示|体验一下|上手|能玩/i, demo: true, stay: true,
-      en: "Four of the entries can be used right now.\n[02] Product Design Studio: vehicledesign.studio. It opens in the browser with *no sign-up*: describe a moment in a car and it writes the scene blueprint, the interaction flow and the product functions behind it.\n[04] Sublay: gistory.work/sublay, and on the App Store.\n[06] Gistory: gistory.work, on the App Store for iPhone and Mac.\n[07] ForecastRU: the live forecast dashboard at mota.vehicledesign.studio.\nThe button below opens Product Design Studio with a ready-made example; its demo data resets every night.",
-      zh: "现在有 4 个作品可以直接用。\n[02] Product Design Studio：vehicledesign.studio。在浏览器里打开，*不用注册*：描述一个用车场景，它会写出场景蓝图、交互流程和背后的产品功能。\n[04] Sublay：gistory.work/sublay，App Store 可下载。\n[06] Gistory：gistory.work，App Store 有 iPhone 版和 Mac 版。\n[07] ForecastRU：在线预测看板 mota.vehicledesign.studio。\n点下面的按钮进入 Product Design Studio，里面有现成的示例；演示数据每晚自动重置。" },
+      en: "Three of the entries can be used right now, and a fourth with a demo account.\n[02] Product Design Studio: app.vehicledesign.studio. *Contact Bob for a demo account*, then sign in and describe a moment in a car and it writes the scene blueprint, the interaction flow and the product functions behind it.\n[04] Sublay: gistory.work/sublay, and on the App Store.\n[06] Gistory: gistory.work, on the App Store for iPhone and Mac.\n[07] ForecastRU: the live forecast dashboard at mota.vehicledesign.studio.\nThe first button below writes to Bob for a demo account; the second opens Product Design Studio.",
+      zh: "现在有 3 个作品可以直接用，另有 1 个需要演示账号。\n[02] Product Design Studio：app.vehicledesign.studio。*联系 Bob 获取演示账号*，登录后描述一个用车场景，它会写出场景蓝图、交互流程和背后的产品功能。\n[04] Sublay：gistory.work/sublay，App Store 可下载。\n[06] Gistory：gistory.work，App Store 有 iPhone 版和 Mac 版。\n[07] ForecastRU：在线预测看板 mota.vehicledesign.studio。\n下面第一个按钮写信给 Bob 要演示账号，第二个打开 Product Design Studio。" },
     { re: /\bcrm\b|\berp\b|legacy|oracle|\bapex\b|\bmcp\b|老系统|传统系统|业务系统|企业系统/i,
       en: "[01] ERP/CRM Agent gives a decade-old Oracle APEX CRM an AI entry *without rebuilding it*.\n«Unchanged»: pages, table structures and triggers stay as they are; the layer stores no business data.\n«Native»: every write opens an APEX session as the real user, so the old triggers record the real operator; permissions, button conditions and amounts come from the CRM's own functions.\n«Structure»: 8 business lines with their own endpoints, 37 tools that each match a page button or view, 19 skills; anything involving money is confirmed by the person in the CRM, never by the model.",
       zh: "[01] ERP/CRM Agent 给一套十年前的 Oracle APEX CRM 接上了 AI，*没有重建*。\n«不改原系统»：页面、表结构、触发器原样不动，命令层不存业务数据。\n«复用原生能力»：每次写入都以真人身份开 APEX 会话，原有触发器照常记下操作人；权限、按钮条件、金额口径都调 CRM 自己的函数。\n«结构»：8 条业务线各有端点，37 个工具各对应页面上一个按钮或视图，19 个技能；涉及钱的写入由本人在 CRM 里确认，模型代替不了。" },
@@ -2974,17 +2974,20 @@
     return lastHit ? (isZh() ? lastHit.zh : lastHit.en) : null;
   }
 
-  // [02] Product Design Studio, signed in to its public demo account, on New Scene.
+  // [02] Product Design Studio: ask Bob for a demo account, or open the app on New Scene.
   function demoButton(idea) {
     const url = new URL("https://app.vehicledesign.studio/");
     url.searchParams.set("try", "1");
     if (idea) url.searchParams.set("idea", idea);
     url.hash = "new-scene";
     const box = document.createElement("div"); box.className = "ask-files";
+    const ask = document.createElement("a");
+    ask.href = `mailto:wangbo77@hotmail.com?subject=${encodeURIComponent("Product Design Studio demo account")}`;
+    ask.textContent = isZh() ? "联系 Bob 获取演示账号 ↗" : "Ask Bob for a demo account ↗";
     const a = document.createElement("a");
     a.href = url.toString(); a.target = "_blank"; a.rel = "noopener";
-    a.textContent = isZh() ? "试用 Product Design Studio · 无需注册 ↗" : "Try Product Design Studio · no sign-up ↗";
-    box.append(a);
+    a.textContent = isZh() ? "打开 Product Design Studio ↗" : "Open Product Design Studio ↗";
+    box.append(ask, a);
     return box;
   }
 
@@ -3215,7 +3218,7 @@
   const agentUrl = document.querySelector('meta[name="ask-agent"]')?.content.trim();
   let agentPromise = null, turn = null;   // turn = { a, trace, cv } for the question being answered
   let agentReady = false;
-  const loadAgent = () => (agentPromise ??= import("./assets/ask-agent.js?v=75db016fdb")
+  const loadAgent = () => (agentPromise ??= import("./assets/ask-agent.js?v=9e590d2b6e")
     .then(({ createAskAgent }) => createAskAgent({ runtimeUrl: agentUrl, bridge }))
     .then((agent) => agent.ready.then(() => { agentReady = true; return agent; }))
     .catch((e) => { agentPromise = null; throw e; }));
@@ -3269,7 +3272,7 @@
     openDemo(idea) {
       if (!turn) return "FAILED: no answer to attach the button to.";
       turn.demo = demoButton(idea);
-      return `Shown: a button that opens [02] Product Design Studio, signed in to the demo account, on New Scene${idea ? `, with the idea prefilled: "${idea}"` : ", with its own example ready"}.`;
+      return `Shown: a button that writes to Bob for a demo account, and one that opens [02] Product Design Studio, where the visitor signs in with it, on New Scene${idea ? `, with the idea prefilled: "${idea}"` : ", with its own example ready"}.`;
     },
     // Validate the stops now (the model gets the truth back), play them once the answer is on screen.
     startTour(list) {

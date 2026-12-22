@@ -72,7 +72,7 @@ function tools(bridge) {
     },
     {
       name: "openDemo",
-      description: "Show a button under the answer that opens [02] Product Design Studio, live, already signed in to a public demo account, on its New Scene page. Optionally prefill a scene idea that fits this visitor.",
+      description: "Show two buttons under the answer: one writes to Bob for a demo account, the other opens [02] Product Design Studio, live, on its New Scene page after sign-in. Optionally prefill a scene idea that fits this visitor.",
       parameters: z.object({
         idea: z.string().optional().describe("Optional. One sentence in the visitor's language: an in-car moment that fits what the visitor described"),
       }),
